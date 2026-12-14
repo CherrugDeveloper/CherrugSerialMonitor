@@ -101,7 +101,6 @@ py -3.12 -m venv .\.venv-docs
 & .\.venv-docs\Scripts\python.exe `
   .\scripts\docs\build_commmonitor_manual.py
 ```
-
 ## Controlli Finali
 
 ```powershell
@@ -109,3 +108,16 @@ git diff --check
 dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
 Invoke-Pester -Path .\tests\powershell -Output Detailed
 ```
+
+## Gestire i File Temporanei
+
+Se lo script di build segnala che l'albero sorgenti non è pulito (ad esempio, mostrando un avviso come `?? src/CommMonitor.App/CommMonitor.App_2pvalsym_wpftmp.csproj`), pulisci prima i file temporanei:
+
+```powershell
+# Pulisci i file di progetto WPF temporanei
+Get-ChildItem -Path .\src -Recurse -Filter "*_wpftmp.csproj" -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -Path .\src -Recurse -Filter "*2pvalsym*" -ErrorAction SilentlyContinue | Remove-Item -Force
+```
+
+Questi file temporanei vengono generati da Visual Studio / il compilatore WPF durante le compilazioni e sono artefatti di build, non codice sorgente. Il file `.gitignore` è configurato per ignorare questi pattern, garantendo che l'installer possa essere compilato solo su un albero sorgenti pulito.
+

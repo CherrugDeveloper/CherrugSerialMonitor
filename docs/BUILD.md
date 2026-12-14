@@ -168,4 +168,16 @@ Invoke-Pester -Path .\tests\powershell -Output Detailed
 - Windows 10/11 与已实际执行的 Server 平台/契约测试；Server 托管任务不能替代驱动端到端验收
 - 安装、重启、真实串口监控、AI 读取、完整卸载和残留核验记录
 
-不要把“编译成功”当成“安装包可发布”。内核驱动版本必须有真实系统门禁和可恢复卸载证据。
+不要把"编译成功"当成"安装包可发布"。内核驱动版本必须有真实系统门禁和可恢复卸载证据。
+
+## 处理临时文件
+
+如果构建脚本报告源码树不干净（例如出现类似 `?? src/CommMonitor.App/CommMonitor.App_2pvalsym_wpftmp.csproj` 的警告），请先清理临时文件：
+
+```powershell
+# 清理 WPF 临时项目文件
+Get-ChildItem -Path .\src -Recurse -Filter "*_wpftmp.csproj" -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -Path .\src -Recurse -Filter "*2pvalsym*" -ErrorAction SilentlyContinue | Remove-Item -Force
+```
+
+这些临时文件由 Visual Studio / WPF 编译器在构建期间生成，属于构建产物而非源码。`.gitignore` 已配置忽略此类模式，确保在干净的工作树上才能构建安装包。
