@@ -5,6 +5,7 @@ using System.Threading;
 using CommMonitor.Core.Ai;
 using CommMonitor.Core.Models;
 using CommMonitor.Core.Sessions;
+using CommMonitor.Service.Tests;
 using Microsoft.Data.Sqlite;
 
 namespace CommMonitor.Core.Tests.Sessions;
@@ -405,33 +406,7 @@ public sealed class SessionStoreV3Tests
 
     private static void SafeDeleteDirectory(string directory)
     {
-        if (!Directory.Exists(directory))
-        {
-            return;
-        }
-
-        SqliteConnection.ClearAllPools();
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-        Thread.Sleep(100);
-
-        for (int i = 0; i < 5; i++)
-        {
-            try
-            {
-                Directory.Delete(directory, recursive: true);
-                return;
-            }
-            catch (IOException) when (i < 4)
-            {
-                SqliteConnection.ClearAllPools();
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                Thread.Sleep(100);
-            }
-        }
-        // Final attempt
-        Directory.Delete(directory, recursive: true);
+        TestHelpers.SafeDeleteDirectoryWithGC(directory);
     }
 
     private static async Task CreateVersionedSessionAsync(

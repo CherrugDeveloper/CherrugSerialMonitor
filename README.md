@@ -146,10 +146,13 @@ Puoi avviare la disinstallazione completa da "Impostazioni → App → App insta
 Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Il software è fornito "come è", senza alcuna garanzia espressa o implicita; vedi [LICENSE](LICENSE) per i termini completi.
 
 ### Versione 0.1.4
-- Aggiornati test per risolvere instabilità SQLite con retry logic e pulizia pool connectioni
-- Aggiunte utilità `SafeDeleteDirectory` per gestire correttamente il delete delle directory temporanee
-- Corretti test in `ReadOnlySessionReaderTests.cs` e `SessionStoreV3Tests.cs`
-- Ripristinato metodo `ClearAsync` mancante e corretto errore di sintassi in `ISessionStore.cs`
+- Aggiunti file di localizzazione cinese mancante `Strings.zh-CN.resx`
+- Migliorata la stabilità dei test centralizzando la logica di pulizia SQLite in `TestHelpers`:
+  - `SafeDeleteDirectory` e `SafeDeleteDirectoryWithGC` ora chiudono esplicitamente tutti i pool di connessione SQLite prima della cancellazione
+  - Eliminata la duplicazione del codice in `SessionStoreTests.cs`, `SessionStoreV3Tests.cs` e `ReadOnlySessionReaderTests.cs`
+- Corretto bug di overflow in `TerminalViewModel.TrimToVisibleLimit()`:
+  - Utilizza aritmetica `long` per proteggere da overflow con testi molto lunghi
+  - Aggiunta guardia per evitare operazioni di trim inutili quando non necessario
 
 ### Versione 0.1.2
 - Corretti 7 avvisi del compilatore in `TerminalViewModel.cs` e `Strings.cs`

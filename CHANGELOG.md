@@ -7,15 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.4] - 2026-12-14
 
+### Added
+- Added missing Chinese localization resource file `Strings.zh-CN.resx`
+
 ### Fixed
-- Further improved test stability by extending `SafeDeleteDirectory` pattern to more test suites:
-  - Applied retry logic and connection pool clearing to `ReadOnlySessionReaderTests.cs` and `SessionStoreV3Tests.cs`
-  - Fixed missing `using System.Threading;` in multiple test files
-  - Restored missing `ClearAsync` method and fixed syntax error (double brace) in `ISessionStore.cs` interface
-- Enhanced SQLite test cleanup in SessionStore tests to prevent file lock issues on Windows:
-  - Added pre-emptive `ClearAllPools()`, `GC.Collect()`, and `GC.WaitForPendingFinalizers()` before deletion attempts
-  - Added initial `Thread.Sleep(100)` before first deletion attempt
-  - Improved retry logic with consistent cleanup steps across all iterations
+- Improved test stability by centralizing and strengthening SQLite cleanup helpers:
+  - Centralized retry logic in `TestHelpers.SafeDeleteDirectoryWithGC` and `TestHelpers.SafeDeleteDirectory`
+  - Ensured `SqliteConnection.ClearAllPools()` is called before all deletion attempts to prevent file lock contention
+- Corrected `TerminalViewModel.TrimToVisibleLimit()` logic:
+  - Added arithmetic overflow protection using `long`
+  - Added guard to prevent unnecessary trimming operations
 
 ## [0.1.3] - 2026-12-14
 

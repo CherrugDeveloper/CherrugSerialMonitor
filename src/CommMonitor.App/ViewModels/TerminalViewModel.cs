@@ -195,15 +195,16 @@ public sealed class TerminalViewModel : ObservableObject
 
         int removalCount = 0;
         int removedLength = 0;
-        int targetLength = MaximumVisibleTextLength - TrimHeadroom;
-        while (VisibleTextLength - removedLength > targetLength &&
+        int targetLength = Math.Max(0, MaximumVisibleTextLength - TrimHeadroom);
+        
+        while ((long)VisibleTextLength - removedLength > targetLength &&
             removalCount < _segments.Count)
         {
             TerminalSegment? removed = _segments[removalCount];
             if (removed is not null)
             {
-                removedLength = checked(
-                    removedLength + GetRenderedContentLength(removed));
+                int segmentLength = GetRenderedContentLength(removed);
+                removedLength = checked(removedLength + segmentLength);
                 _segmentsBySequence.Remove(removed.Sequence);
             }
             removalCount++;
@@ -215,8 +216,11 @@ public sealed class TerminalViewModel : ObservableObject
             SelectedSegment = null;
         }
 
-        _segments.TrimFromStart(removalCount);
-        VisibleTextLength -= removedLength;
+        if (removalCount > 0)
+        {
+            _segments.TrimFromStart(removalCount);
+            VisibleTextLength -= removedLength;
+        }
     }
 
     private void RecalculateVisibleContentLength()

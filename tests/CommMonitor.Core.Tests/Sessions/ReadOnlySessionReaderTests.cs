@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using CommMonitor.Core.Models;
 using CommMonitor.Core.Sessions;
+using CommMonitor.Service.Tests;
 using Microsoft.Data.Sqlite;
 
 namespace CommMonitor.Core.Tests.Sessions;

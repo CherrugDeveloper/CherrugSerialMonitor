@@ -65,10 +65,12 @@ public static class TestHelpers
 
     /// <summary>
     /// Deletes a directory recursively if it exists.
+    /// Includes cleanup of SQLite connection pools before deletion.
     /// </summary>
     /// <param name="path">The path to the directory to delete.</param>
     public static void DeleteDirectoryIfExists(string path)
     {
+        ClearSQLitePools();
         if (Directory.Exists(path))
         {
             Directory.Delete(path, recursive: true);
@@ -77,7 +79,7 @@ public static class TestHelpers
 
     /// <summary>
     /// Safely deletes a directory recursively with retry logic for potential lock contention.
-    /// Calls ClearAllPools in each retry attempt to release SQLite file locks.
+    /// Calls ClearAllPools before the first attempt and on each retry to release SQLite file locks.
     /// </summary>
     /// <param name="directory">The path to the directory to delete.</param>
     /// <param name="maxRetries">Maximum number of retry attempts (default: 5).</param>
@@ -89,6 +91,7 @@ public static class TestHelpers
             return;
         }
 
+        ClearSQLitePools();
         for (int i = 0; i < maxRetries; i++)
         {
             try
@@ -103,8 +106,7 @@ public static class TestHelpers
             }
         }
 
-        // Final attempt with ClearAllPools before retry
-        ClearSQLitePools();
+        // Final attempt
         Directory.Delete(directory, recursive: true);
     }
 
@@ -122,6 +124,7 @@ public static class TestHelpers
             return;
         }
 
+        ClearSQLitePools();
         for (int i = 0; i < maxRetries; i++)
         {
             try
@@ -138,7 +141,7 @@ public static class TestHelpers
             }
         }
 
-        // Final attempt with cleanup before retry
+        // Final attempt
         ClearSQLitePools();
         GC.Collect();
         GC.WaitForPendingFinalizers();
