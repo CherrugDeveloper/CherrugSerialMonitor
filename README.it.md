@@ -132,6 +132,22 @@ Puoi avviare la disinstallazione completa da "Impostazioni → App → App insta
 
 Il repository include la documentazione MANUALE accreditata DOCX/PDF. Per compilare dal codice sorgente serve: Visual Studio 2022, WDK, librerie Spectre, .NET SDK, Pester e Inno Setup 6.7.3. Vedi [Istruzioni di Build](docs/BUILD.md) per i comandi di build, firma, test e creazione dell'installer.
 
+**Nota sulla policy di esecuzione PowerShell:**
+
+Se ricevi l'errore "Script execution is disabled on this system", puoi utilizzare una di queste due soluzioni:
+
+1. **Esecuzione con bypass della policy** (consigliata):
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1 -Configuration Release
+```
+
+2. **Configurazione permanente della policy** (se necessario):
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Entrambi i metodi consentono l'esecuzione degli script PowerShell necessari per la build.
+
 Vedi [Modello di Sicurezza](docs/SECURITY.it.md) e [Note di Rilascio 0.1.1](docs/RELEASE_NOTES_0.1.1.md) per i dettagli.
 
 ## Licenza MIT

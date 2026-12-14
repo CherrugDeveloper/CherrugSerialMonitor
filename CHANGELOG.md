@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed Download section from README files (releases not yet available)
 - Removed release badge and total downloads badge from README.md and README.en.md
 - Updated .NET SDK version requirement from 10.0.301 to 10.0.115+ or 11.0+ in README.md, README.en.md, docs/BUILD.it.md, and docs/BUILD.en.md
+- Added PowerShell execution policy documentation to README files and BUILD instructions (documenting solution for "Script execution is disabled on this system" error)
 
 ### Changed (internal versions)
 - Bumped project version to 0.1.2 across all projects (CommMonitor.Core, CommMonitor.App, CommMonitor.Service, Lemon.SerialMonitor.AI, Lemon.UninstallHelper)

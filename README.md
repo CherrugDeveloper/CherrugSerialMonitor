@@ -39,6 +39,22 @@ powershell -File .\scripts\Build-Installer.ps1 -Configuration Release
 
 L'installer verrà generato in `artifacts\installer\`.
 
+**Note sulla policy di esecuzione PowerShell:**
+
+Se ricevi l'errore "Script execution is disabled on this system", utilizza una di queste due soluzioni:
+
+1. **Esecuzione temporanea con bypass della policy** (consigliata):
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1 -Configuration Release
+```
+
+2. **Configurazione permanente della policy** (solo se necessario):
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Entrambi i metodi consentono l'esecuzione degli script PowerShell necessari per la build.
+
 ## Obiettivi di Compatibilità
 
 - Windows 10 x64

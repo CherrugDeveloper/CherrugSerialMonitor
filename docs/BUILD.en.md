@@ -4,6 +4,14 @@
 
 This document is for developers who need to build, test, and generate the installer from source. Regular users should download the installer from the Release instead.
 
+## PowerShell Execution Policy
+
+If you encounter the **"Script execution is disabled on this system"** error when running PowerShell scripts, use the `-ExecutionPolicy Bypass` flag as shown in the examples in this document, or configure the policy permanently:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
 ## Development Machine Requirements
 
 - Windows x64

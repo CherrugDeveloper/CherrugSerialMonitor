@@ -2,9 +2,17 @@
 
 [English](BUILD.en.md) | [简体中文](BUILD.md)
 
-Questo documento è destinato agli sviluppatori che necessitano di compilare, testare e generare il pacchetto di installazione dai sorgenti. Gli utenti normali dovrebbero scaricare direttamente l'installer dalla pagina delle Release.
+Questo documento è destinato agli sviluppatori che necessitano di compilare, testare e generare il pacchetto di installazione dai sorgenti. Gli utenti normali dovrebbero scaricare direttamente l'installer dalla pagina delle Releases.
 
 *Nota: La generazione del pacchetto di installazione (`.exe`) richiede un ambiente Windows.*
+
+## Policy di Esecuzione PowerShell
+
+Se ricevi l'errore **"Script execution is disabled on this system"** quando esegui gli script PowerShell, utilizza il flag `-ExecutionPolicy Bypass` come mostrato negli esempi di questo documento, oppure configura la policy permanentemente:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
 
 ## Requisiti della Macchina di Sviluppo
 
