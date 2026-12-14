@@ -2,13 +2,13 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-[![Latest release](https://img.shields.io/github/v/release/qingningmneg/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest) [![Total downloads](https://img.shields.io/github/downloads/qingningmneg/LemonSerialMonitor/total?label=downloads)](https://github.com/qingningmneg/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#compatibility-targets)
+[![Latest release](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#compatibility-targets)
 
 I built Lemon Serial Monitor (Lemon串口监控) because I wanted an MIT-licensed, open-source Windows x64 serial-port monitor, COM-port monitor, and serial sniffer for read-only COM-port capture and serial traffic analysis. Commercial use is allowed. Its kernel filter driver copies completed read, write, and control events without the desktop application opening or occupying the monitored COM port; the WPF UI, CLI, and MCP support interactive inspection, automation, and AI-assisted hardware/software debugging. Compatibility targets include Windows 10/11 x64 and Windows Server 2019/2022/2025 x64; Server Core installs only non-UI components, and the validation limits are documented below.
 
 The current version is `0.1.1` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice.
 
-**[Download `LemonSerialMonitor-Setup-x64.exe` directly](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)**
+**[Download `LemonSerialMonitor-Setup-x64.exe` directly](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)**
 
 After downloading, verify the installer with the corresponding Release's `SHA256SUMS.txt`.
 
@@ -41,10 +41,11 @@ The complete operating manual is available in Simplified Chinese: [PDF manual (S
 ## Compatibility targets
 
 - Windows 10 x64
-- Windows 11 x64
+- Windows 11 x64 (including 24H2)
 - Windows Server 2019 x64 (Desktop Experience / Server Core)
 - Windows Server 2022 x64 (Desktop Experience / Server Core)
 - Windows Server 2025 x64 (Desktop Experience / Server Core)
+- Windows Server 2026 x64 (Desktop Experience / Server Core)
 
 Server Core does not install the WPF desktop application. It installs only the driver, background service, AI/command-line interfaces, and documentation. Setup rejects x86, ARM64, unknown Windows Server builds, and environments where Secure Boot is enabled.
 
@@ -135,7 +136,7 @@ See [Security](docs/SECURITY.en.md) for the security boundaries and threat model
 
 ## Open-source license
 
-Lemon Serial Monitor is open sourced by `qingningmneg` under the [MIT License](LICENSE). MIT permits personal and commercial use, modification, redistribution, sublicensing, and sale. Copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice. The software is provided “as is,” without express or implied warranties; see [LICENSE](LICENSE) for the complete terms.
+Lemon Serial Monitor is open sourced by `qingningmneg` under the [MIT License](LICENSE). MIT permits personal and commercial use, modification, redistribution, sublicensing, and sale. Copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice. The software is provided "as is," without express or implied warranties; see [LICENSE](LICENSE) for the complete terms.
 
 ## Independent implementation
 

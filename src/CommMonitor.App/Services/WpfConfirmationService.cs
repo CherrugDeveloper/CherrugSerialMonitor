@@ -1,4 +1,5 @@
 using System.Windows;
+using CommMonitor.App.Localization;
 
 namespace CommMonitor.App.Services;
 
@@ -20,8 +21,8 @@ public sealed class WpfConfirmationService : IConfirmationService
 
     public bool ConfirmClearSession() =>
         _showMessage(
-            "清空会永久删除当前会话中的全部捕获记录，且无法撤销。是否继续？",
-            "确认清空会话",
+            Strings.GetString("ConfirmClearSessionMessage"),
+            Strings.GetString("ConfirmClearSession"),
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning) == MessageBoxResult.Yes;
 }

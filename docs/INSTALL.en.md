@@ -8,9 +8,9 @@ This document explains how to install, reboot, verify, migrate, and fully uninst
 
 The installer accepts the following x64 compatibility targets:
 
-- Windows 10 and Windows 11
-- Windows Server 2019, 2022, and 2025 with Desktop Experience
-- Windows Server 2019, 2022, and 2025 Server Core
+- Windows 10 and Windows 11 (including 24H2)
+- Windows Server 2019, 2022, 2025, and 2026 with Desktop Experience
+- Windows Server 2019, 2022, 2025, and 2026 Server Core
 
 Installation requires local administrator privileges. The driver currently uses a local test certificate rather than Microsoft production signing, so the following conditions must also be met:
 

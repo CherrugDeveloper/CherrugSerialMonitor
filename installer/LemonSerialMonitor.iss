@@ -8,10 +8,10 @@ AppId={{F5B0783F-74F4-4058-90D1-5A4ACC4254A7}
 AppName=Lemon串口监控
 AppVersion={#ProductVersion}
 AppVerName={#ProductName} {#ProductVersion}
-AppPublisher=qingningmneg
-AppPublisherURL=https://github.com/qingningmneg/LemonSerialMonitor
-AppSupportURL=https://github.com/qingningmneg/LemonSerialMonitor/issues
-AppUpdatesURL=https://github.com/qingningmneg/LemonSerialMonitor/releases
+AppPublisher=CherrugDeveloper
+AppPublisherURL=https://github.com/CherrugDeveloper/LemonSerialMonitor
+AppSupportURL=https://github.com/CherrugDeveloper/LemonSerialMonitor/issues
+AppUpdatesURL=https://github.com/CherrugDeveloper/LemonSerialMonitor/releases
 DefaultDirName={autopf}\Lemon串口监控
 DisableDirPage=no
 UsePreviousAppDir=yes
@@ -44,7 +44,7 @@ VersionInfoVersion={#ProductVersion}.0
 VersionInfoProductName=Lemon串口监控
 VersionInfoProductVersion={#ProductVersion}
 VersionInfoDescription=Lemon串口监控安装程序
-VersionInfoCompany=qingningmneg
+VersionInfoCompany=CherrugDeveloper
 VersionInfoCopyright=Copyright (C) 2026 qingningmneg
 
 [Languages]

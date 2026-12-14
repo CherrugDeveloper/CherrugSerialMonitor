@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Lemon Serial Monitor</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>Lemon Serial Monitor</value>
+  </data>
+  <data name="ProductDescription" xml:space="preserve">
+    <value>Strumento di monitoraggio della comunicazione seriale senzaoccupazione porta</value>
+  </data>
+  <data name="RefreshPorts" xml:space="preserve">
+    <value>Aggiorna porte</value>
+  </data>
+  <data name="Session" xml:space="preserve">
+    <value>Sessione</value>
+  </data>
+  <data name="SessionTooltip" xml:space="preserve">
+    <value>Nome file della sessione (salvato nella directory Sessions del servizio)</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Avvia</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Riprendi</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Arresta</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Cancella</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Esporta</value>
+  </data>
+  <data name="ExportTooltip" xml:space="preserve">
+    <value>Nome file per l'esportazione (salvato nella directory Exports del servizio)</value>
+  </data>
+  <data name="CopyData" xml:space="preserve">
+    <value>Copia dati</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Ricerca</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Precedente</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Succedente</value>
+  </data>
+  <data name="SerialPorts" xml:space="preserve">
+    <value>Porte seriale</value>
+  </data>
+  <data name="CaptureList" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="Dump" xml:space="preserve">
+    <value>Dump</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminale</value>
+  </data>
+  <data name="Encode" xml:space="preserve">
+    <value>Codifica</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>Porta</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>Direzione</value>
+  </data>
+  <data name="AutoWrap" xml:space="preserve">
+    <value>Acapa ritorno a capo</value>
+  </data>
+  <data name="AutoScroll" xml:space="preserve">
+    <value>Scorrimento automatico</value>
+  </data>
+  <data name="ServiceLabel" xml:space="preserve">
+    <value>Servizio:</value>
+  </data>
+  <data name="DriverLabel" xml:space="preserve">
+    <value>Driver:</value>
+  </data>
+  <data name="EventLabel" xml:space="preserve">
+    <value>Evento:</value>
+  </data>
+  <data name="DropLabel" xml:space="preserve">
+    <value>Persi:</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Process" xml:space="preserve">
+    <value>Processo</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Length" xml:space="preserve">
+    <value>Lunghezza</value>
+  </data>
+  <data name="Flags" xml:space="preserve">
+    <value>Flag</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="ExportCSV" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="ExportTXT" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="ExportRAW" xml:space="preserve">
+    <value>RAW</value>
+  </data>
+  <data name="CopyHexSpaced" xml:space="preserve">
+    <value>HEX (spaziato)</value>
+  </data>
+  <data name="CopyHexCompact" xml:space="preserve">
+    <value>HEX (compatto)</value>
+  </data>
+  <data name="CopyText" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="CopyCArray" xml:space="preserve">
+    <value>Array C</value>
+  </data>
+  <data name="CopyPythonBytes" xml:space="preserve">
+    <value>Python bytes</value>
+  </data>
+  <data name="CopyTSV" xml:space="preserve">
+    <value>TSV</value>
+  </data>
+  <data name="CopyCSV" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="CopyJSON" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SearchHex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="SearchText" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>Non connesso</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Sconosciuto</value>
+  </data>
+  <data name="ConfirmClearSessionMessage" xml:space="preserve">
+    <value>Cancellinge la sessione eliminerà permanentemente tutti i dati catturati e non potrà essere annullato. Continuare?</value>
+  </data>
+  <data name="ConfirmClearSession" xml:space="preserve">
+    <value>Conferma cancellazione sessione</value>
+  </data>
+  <data name="DefaultSessionFile" xml:space="preserve">
+    <value>capture.db</value>
+  </data>
+  <data name="DefaultExportFile" xml:space="preserve">
+    <value>capture.csv</value>
+  </data>
+</root>

@@ -29,6 +29,17 @@ public sealed class CaptureSearchMatcherTests
         Assert.Null(error);
     }
 
+    [Fact]
+    public void IsMatch_returns_true_when_pattern_is_all_wildcards()
+    {
+        CaptureEvent captureEvent = CreateEvent([0x01, 0x02, 0x03]);
+
+        bool matched = CaptureSearchMatcher.IsMatch(captureEvent, "?? ?", out string? error);
+
+        Assert.True(matched);
+        Assert.Null(error);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("0")]
@@ -43,12 +54,66 @@ public sealed class CaptureSearchMatcherTests
         Assert.False(string.IsNullOrWhiteSpace(error));
     }
 
-    private static CaptureEvent CreateEvent(byte[] payload) => new(
+    [Fact]
+    public void IsMatch_with_capture_event_checks_search_text_against_payload()
+    {
+        CaptureEvent captureEvent = CreateEvent([0x01, 0x02, 0x03, 0x04]);
+
+        bool matched = CaptureSearchMatcher.IsMatch(captureEvent, "02 03", CaptureKind.Write, out string? error);
+
+        Assert.True(matched);
+        Assert.Null(error);
+    }
+
+    [Fact]
+    public void IsMatch_with_capture_event_handles_different_capture_kinds()
+    {
+        CaptureEvent writeEvent = CreateEvent([0x01, 0x02], CaptureKind.Write);
+        CaptureEvent readEvent = CreateEvent([0x01, 0x02], CaptureKind.Read);
+
+        bool writeMatched = CaptureSearchMatcher.IsMatch(writeEvent, "01", CaptureKind.Write, out _);
+        bool readMatched = CaptureSearchMatcher.IsMatch(readEvent, "01", CaptureKind.Read, out _);
+
+        Assert.True(writeMatched);
+        Assert.True(readMatched);
+    }
+
+    [Fact]
+    public void IsMatch_with_capture_event_handles_exact_match()
+    {
+        CaptureEvent captureEvent = CreateEvent([0xDE, 0xAD, 0xBE, 0xEF], CaptureKind.Read);
+
+        bool matched = CaptureSearchMatcher.IsMatch(
+            captureEvent,
+            "DE AD BE EF",
+            CaptureKind.Read,
+            out string? error);
+
+        Assert.True(matched);
+        Assert.Null(error);
+    }
+
+    [Fact]
+    public void IsMatch_with_capture_event_returns_false_for_kind_mismatch()
+    {
+        CaptureEvent writeEvent = CreateEvent([0x01, 0x02], CaptureKind.Write);
+
+        bool matched = CaptureSearchMatcher.IsMatch(
+            writeEvent,
+            "01",
+            CaptureKind.Read,
+            out string? error);
+
+        Assert.False(matched);
+        Assert.False(string.IsNullOrWhiteSpace(error));
+    }
+
+    private static CaptureEvent CreateEvent(byte[] payload, CaptureKind kind = CaptureKind.Write) => new(
         1,
         0,
         1,
         42,
-        CaptureKind.Write,
+        kind,
         0,
         0,
         payload.Length,

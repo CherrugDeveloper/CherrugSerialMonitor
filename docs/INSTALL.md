@@ -8,9 +8,9 @@
 
 安装器接受以下 x64 兼容目标：
 
-- Windows 10、Windows 11
-- Windows Server 2019、2022、2025 桌面体验
-- Windows Server 2019、2022、2025 Server Core
+- Windows 10、Windows 11（含 24H2）
+- Windows Server 2019、2022、2025、2026 桌面体验
+- Windows Server 2019、2022、2025、2026 Server Core
 
 安装需要本机管理员权限。驱动当前使用本地测试证书，不是微软正式发布签名，因此还需要满足以下条件：
 

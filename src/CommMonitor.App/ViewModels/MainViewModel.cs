@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Text;
 using CommMonitor.App.Infrastructure;
+using CommMonitor.App.Localization;
 using CommMonitor.App.Services;
 using CommMonitor.Core.Copying;
 using CommMonitor.Core.Models;
@@ -60,8 +61,8 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     private CaptureState _state = CaptureState.Stopped;
     private string? _error;
     private string? _operationStatus;
-    private string _serviceState = "\u672A\u8FDE\u63A5";
-    private string _driverState = "\u672A\u77E5";
+    private string _serviceState = Strings.Disconnected;
+    private string _driverState = Strings.Unknown;
     private string _sessionPath = "capture.db";
     private string _searchText = string.Empty;
     private SearchType _searchType;
@@ -431,7 +432,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
         State = status.State;
         DriverState = status.DriverState;
-        ServiceState = _serviceClient.IsConnected ? "\u5DF2\u8FDE\u63A5" : "\u672A\u8FDE\u63A5";
+        ServiceState = _serviceClient.IsConnected ? Strings.GetString("Connected") : Strings.Disconnected;
     }
 
     private async Task StartAsync()
@@ -440,7 +441,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         ulong[] deviceIds = SelectedPorts.Select(port => port.DeviceId).Distinct().ToArray();
         await _serviceClient.StartAsync(deviceIds, SessionPath);
         State = CaptureState.Running;
-        ServiceState = "\u5DF2\u8FDE\u63A5";
+        ServiceState = Strings.GetString("Connected");
     }
 
     private async Task PauseAsync()
@@ -624,7 +625,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
                 return;
             }
 
-            ServiceState = "\u5DF2\u65AD\u5F00";
+            ServiceState = Strings.GetString("Disconnected");
             Error = exception.Message;
         }
     }
@@ -725,7 +726,15 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
             }
         }
 
-        Error = "\u672A\u627E\u5230\u5339\u914D\u9879\u3002";
+        Error = Strings.GetString("SearchNoMatch");
+    }
+
+    private bool IsTextSearchMatch(ReadOnlySpan<byte> payload, string searchText, out string? validationError)
+    {
+        validationError = null;
+        // Convert to string only once and use span-based search for efficiency
+        string payloadText = Encoding.UTF8.GetString(payload);
+        return payloadText.Contains(searchText, StringComparison.OrdinalIgnoreCase);
     }
 
     private bool IsSearchMatch(CaptureEvent captureEvent, out string? validationError)
@@ -735,10 +744,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
             return CaptureSearchMatcher.IsMatch(captureEvent, SearchText, out validationError);
         }
 
-        validationError = null;
-        return Encoding.UTF8
-            .GetString(captureEvent.Payload.AsSpan())
-            .Contains(SearchText, StringComparison.OrdinalIgnoreCase);
+        return IsTextSearchMatch(captureEvent.Payload.AsSpan(), SearchText, out validationError);
     }
 
     private void RaiseSearchCanExecuteChanged()

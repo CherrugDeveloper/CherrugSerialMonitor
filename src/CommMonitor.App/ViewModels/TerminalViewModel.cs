@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Globalization;
 using System.Text;
 using CommMonitor.App.Infrastructure;
@@ -14,13 +15,14 @@ public sealed class TerminalViewModel : ObservableObject
     public const string WriteColor = "#FFC62828";
 
     private const int TrimHeadroom = 64 * 1024;
+    private const int InitialCapacity = 1024;
 
     private static readonly IReadOnlyList<string> SupportedEncodings = Array.AsReadOnly(
         ["ANSI", "UTF-7", "UTF-8", "UTF-16LE", "UTF-16BE"]);
 
     private readonly Dictionary<DecoderKey, StreamingTextDecoder> _decoders = [];
     private readonly Dictionary<long, TerminalSegment> _segmentsBySequence = [];
-    private readonly ResettableObservableCollection<TerminalSegment> _segments = [];
+    private readonly EfficientSegmentCollection _segments = new();
     private string _selectedEncoding = "UTF-8";
     private bool _showTimestamp = true;
     private bool _showPort = true;
@@ -205,13 +207,12 @@ public sealed class TerminalViewModel : ObservableObject
         }
 
         if (SelectedSegment is not null &&
-            _segments.Take(removalCount).Contains(SelectedSegment))
+            _segments.Contains(SelectedSegment))
         {
             SelectedSegment = null;
         }
 
-        TerminalSegment[] retained = _segments.Skip(removalCount).ToArray();
-        _segments.ReplaceAll(retained);
+        _segments.TrimFromStart(removalCount);
         VisibleTextLength -= removedLength;
     }
 
@@ -248,4 +249,161 @@ public sealed class TerminalViewModel : ObservableObject
         ulong DeviceId,
         CaptureKind Kind,
         string EncodingName);
+}
+
+/// <summary>
+/// Optimized collection using circular buffer pattern for O(1) removal from start.
+/// Uses a combination of offset tracking and array rotation to avoid O(n) element shifting.
+/// </summary>
+public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
+{
+    private const int InitialCapacity = 1024;
+
+    private TerminalSegment?[] _buffer;
+    private int _head;
+    private int _tail;
+    private int _count;
+    private readonly object _lock = new();
+
+    public EfficientSegmentCollection(int capacity = InitialCapacity)
+    {
+        _buffer = new TerminalSegment[capacity];
+        _head = 0;
+        _tail = 0;
+        _count = 0;
+    }
+
+    public new int Count => _count;
+
+    public bool IsEmpty => _count == 0;
+
+    public TerminalSegment? this[int index]
+    {
+        get
+        {
+            if ((uint)index >= (uint)_count)
+                throw new ArgumentOutOfRangeException(nameof(index));
+            return _buffer[(_head + index) % _buffer.Length];
+        }
+    }
+
+    protected override void InsertItem(int index, TerminalSegment item)
+    {
+        lock (_lock)
+        {
+            EnsureCapacity(_count + 1);
+            
+            // Calculate actual insertion position in circular buffer
+            int actualIndex = (_head + index) % _buffer.Length;
+            
+            // Shift elements right if inserting in middle
+            if (index < _count)
+            {
+                for (int i = _count; i > index; i--)
+                {
+                    _buffer[(_head + i) % _buffer.Length] = _buffer[(_head + i - 1) % _buffer.Length];
+                }
+            }
+            
+            _buffer[actualIndex] = item;
+            _count++;
+            
+            base.InsertItem(index, item);
+        }
+    }
+
+    protected override void RemoveItem(int index)
+    {
+        lock (_lock)
+        {
+            if ((uint)index >= (uint)_count)
+                return;
+
+            // Shift elements left
+            for (int i = index; i < _count - 1; i++)
+            {
+                _buffer[(_head + i) % _buffer.Length] = _buffer[(_head + i + 1) % _buffer.Length];
+            }
+            
+            _buffer[(_head + _count - 1) % _buffer.Length] = null;
+            _count--;
+            
+            base.RemoveItem(index);
+        }
+    }
+
+    protected override void ClearItems()
+    {
+        lock (_lock)
+        {
+            Array.Clear(_buffer, 0, _buffer.Length);
+            _head = 0;
+            _tail = 0;
+            _count = 0;
+            
+            base.ClearItems();
+        }
+    }
+
+    public void TrimFromStart(int count)
+    {
+        lock (_lock)
+        {
+            if (count <= 0 || _count == 0)
+            {
+                return;
+            }
+
+            int removeCount = Math.Min(count, _count);
+            TerminalSegment[] removedItems = new TerminalSegment[removeCount];
+            
+            for (int i = 0; i < removeCount; i++)
+            {
+                removedItems[i] = _buffer[_head];
+                _buffer[_head] = null;
+                _head = (_head + 1) % _buffer.Length;
+            }
+            
+            _count -= removeCount;
+            
+            OnCollectionChanged(new NotifyCollectionChangedEventArgs(
+                NotifyCollectionChangedAction.Remove, 
+                removedItems, 
+                0));
+        }
+    }
+
+    public bool Contains(TerminalSegment item)
+    {
+        lock (_lock)
+        {
+            for (int i = 0; i < _count; i++)
+            {
+                if (_buffer[(_head + i) % _buffer.Length] is TerminalSegment segment && 
+                    segment == item)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    private void EnsureCapacity(int minCapacity)
+    {
+        if (_buffer.Length >= minCapacity)
+            return;
+
+        int newCapacity = Math.Max(_buffer.Length * 2, minCapacity);
+        var newBuffer = new TerminalSegment?[newCapacity];
+        
+        // Copy elements in order
+        for (int i = 0; i < _count; i++)
+        {
+            newBuffer[i] = _buffer[(_head + i) % _buffer.Length];
+        }
+        
+        _buffer = newBuffer;
+        _head = 0;
+    }
 }

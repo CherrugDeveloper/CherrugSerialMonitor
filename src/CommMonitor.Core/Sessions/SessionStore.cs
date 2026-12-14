@@ -125,12 +125,15 @@ public sealed class SessionStore : ISessionStore
 
     public SessionStore(string path)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            throw new ArgumentException("Path cannot be null or empty.", nameof(path));
+        }
         _connectionString = new SqliteConnectionStringBuilder
         {
             DataSource = path,
             Mode = SqliteOpenMode.ReadWriteCreate,
-            Pooling = false,
+            Pooling = true,
         }.ToString();
     }
 
@@ -573,24 +576,24 @@ public sealed class SessionStore : ISessionStore
 
     private static CaptureEvent ReadEvent(SqliteDataReader reader)
     {
-        byte[] payload = reader.GetFieldValue<byte[]>(14);
+        byte[] payload = reader.GetFieldValue<byte[]>(reader.GetOrdinal("payload"));
         return new CaptureEvent(
-            reader.GetInt64(0),
-            reader.GetInt64(2),
-            unchecked((ulong)reader.GetInt64(4)),
-            reader.GetInt32(6),
-            (CaptureKind)reader.GetInt64(8),
-            unchecked((uint)reader.GetInt64(9)),
-            reader.GetInt32(10),
-            reader.GetInt32(11),
-            reader.GetInt32(12),
-            (CaptureFlags)reader.GetInt64(13),
+            reader.GetInt64(reader.GetOrdinal("sequence")),
+            reader.GetInt64(reader.GetOrdinal("qpc_ticks")),
+            unchecked((ulong)reader.GetInt64(reader.GetOrdinal("device_id"))),
+            reader.GetInt32(reader.GetOrdinal("process_id")),
+            (CaptureKind)reader.GetInt64(reader.GetOrdinal("kind")),
+            unchecked((uint)reader.GetInt64(reader.GetOrdinal("ioctl_code"))),
+            reader.GetInt32(reader.GetOrdinal("nt_status")),
+            reader.GetInt32(reader.GetOrdinal("requested_length")),
+            reader.GetInt32(reader.GetOrdinal("completed_length")),
+            (CaptureFlags)reader.GetInt64(reader.GetOrdinal("flags")),
             ImmutableArray.CreateRange(payload))
         {
-            WireSequence = reader.GetInt64(1),
-            Timestamp = SessionRecordSerialization.ParseUtc(reader.GetString(3)),
-            PortName = reader.GetString(5),
-            ProcessName = reader.GetString(7),
+            WireSequence = reader.GetInt64(reader.GetOrdinal("wire_sequence")),
+            Timestamp = SessionRecordSerialization.ParseUtc(reader.GetString(reader.GetOrdinal("timestamp_utc"))),
+            PortName = reader.GetString(reader.GetOrdinal("port_name")),
+            ProcessName = reader.GetString(reader.GetOrdinal("process_name")),
         };
     }
 

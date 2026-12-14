@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Lemon串口监控</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>Lemon串口监控</value>
+  </data>
+  <data name="ProductDescription" xml:space="preserve">
+    <value>不占用串口的串口通信监控工具</value>
+  </data>
+  <data name="RefreshPorts" xml:space="preserve">
+    <value>刷新端口</value>
+  </data>
+  <data name="Session" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="SessionTooltip" xml:space="preserve">
+    <value>会话文件名（保存在服务 Sessions 目录中）</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="ExportPathTooltip" xml:space="preserve">
+    <value>导出文件名（保存在服务 Exports 目录中）</value>
+  </data>
+  <data name="CopyData" xml:space="preserve">
+    <value>复制数据</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>查找</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一个</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一个</value>
+  </data>
+  <data name="SerialPorts" xml:space="preserve">
+    <value>监控端口</value>
+  </data>
+  <data name="CaptureList" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="Dump" xml:space="preserve">
+    <value>Dump</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>终端</value>
+  </data>
+  <data name="Encode" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>端口</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>方向</value>
+  </data>
+  <data name="AutoWrap" xml:space="preserve">
+    <value>自动换行</value>
+  </data>
+  <data name="AutoScroll" xml:space="preserve">
+    <value>自动滚动</value>
+  </data>
+  <data name="ServiceLabel" xml:space="preserve">
+    <value>服务：</value>
+  </data>
+  <data name="DriverLabel" xml:space="preserve">
+    <value>驱动：</value>
+  </data>
+  <data name="EventLabel" xml:space="preserve">
+    <value>事件：</value>
+  </data>
+  <data name="DropLabel" xml:space="preserve">
+    <value>丢失：</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>序号</value>
+  </data>
+  <data name="TimeColumn" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="ProcessColumn" xml:space="preserve">
+    <value>进程</value>
+  </data>
+  <data name="OperationColumn" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="StatusColumn" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="LengthColumn" xml:space="preserve">
+    <value>长度</value>
+  </data>
+  <data name="FlagsColumn" xml:space="preserve">
+    <value>标志</value>
+  </data>
+  <data name="HexColumn" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="TextColumn" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="ExportCSV" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="ExportTXT" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="ExportRAW" xml:space="preserve">
+    <value>RAW</value>
+  </data>
+  <data name="CopyHexSpaced" xml:space="preserve">
+    <value>HEX（空格）</value>
+  </data>
+  <data name="CopyHexCompact" xml:space="preserve">
+    <value>HEX（紧凑）</value>
+  </data>
+  <data name="CopyText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="CopyCArray" xml:space="preserve">
+    <value>C 数组</value>
+  </data>
+  <data name="CopyPythonBytes" xml:space="preserve">
+    <value>Python bytes</value>
+  </data>
+  <data name="CopyTSV" xml:space="preserve">
+    <value>TSV</value>
+  </data>
+  <data name="CopyCSV" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="CopyJSON" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SearchHex" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="SearchText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Connected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="ConfirmClearSessionMessage" xml:space="preserve">
+    <value>清空会永久删除当前会话中的全部捕获记录，且无法撤销。是否继续？</value>
+  </data>
+  <data name="ConfirmClearSession" xml:space="preserve">
+    <value>确认清空会话</value>
+  </data>
+  <data name="DefaultSessionFile" xml:space="preserve">
+    <value>capture.db</value>
+  </data>
+  <data name="DefaultExportFile" xml:space="preserve">
+    <value>capture.csv</value>
+  </data>
+  <data name="SearchNoMatch" xml:space="preserve">
+    <value>未找到匹配项。</value>
+  </data>
+</root>

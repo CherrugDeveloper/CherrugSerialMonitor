@@ -22,11 +22,9 @@ public sealed class CsvCaptureExporter : ICaptureExporter
         ArgumentNullException.ThrowIfNull(destination);
         ArgumentNullException.ThrowIfNull(events);
 
-        byte[] preamble = Encoding.UTF8.GetPreamble();
-        await destination.WriteAsync(preamble, cancellationToken);
-
         string csv = CopyFormatter.Format(events, Options, Encoding.UTF8);
-        byte[] content = Encoding.UTF8.GetBytes(csv);
-        await destination.WriteAsync(content, cancellationToken);
+        await using var writer = new StreamWriter(destination, Encoding.UTF8, leaveOpen: true);
+        await writer.WriteAsync(csv);
+        await writer.FlushAsync();
     }
 }

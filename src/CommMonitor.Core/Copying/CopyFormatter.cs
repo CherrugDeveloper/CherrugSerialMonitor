@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -19,39 +20,42 @@ public static class CopyFormatter
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(encoding);
 
-        return options.Format switch
-        {
-            CopyFormat.HexSpaced => ByteFormatter.Format(CombinePayloads(events), ByteFormat.HexSpaced),
-            CopyFormat.HexCompact => ByteFormatter.Format(CombinePayloads(events), ByteFormat.HexCompact),
-            CopyFormat.Text => encoding.GetString(CombinePayloads(events)),
-            CopyFormat.CArray => ByteFormatter.Format(CombinePayloads(events), ByteFormat.CArray),
-            CopyFormat.PythonBytes => ByteFormatter.Format(CombinePayloads(events), ByteFormat.PythonBytes),
-            CopyFormat.Tsv => FormatDelimited(events, options, '\t'),
-            CopyFormat.Csv => FormatDelimited(events, options, ','),
-            CopyFormat.Json => FormatJson(events, options),
-            _ => throw new ArgumentOutOfRangeException(nameof(options), options.Format, "Unknown copy format."),
-        };
-    }
-
-    private static byte[] CombinePayloads(IReadOnlyList<CaptureEvent> events)
-    {
-        int length = 0;
+        int totalLength = 0;
         foreach (CaptureEvent captureEvent in events)
         {
             ArgumentNullException.ThrowIfNull(captureEvent);
-            length = checked(length + captureEvent.Payload.Length);
+            totalLength = checked(totalLength + captureEvent.Payload.Length);
         }
 
-        byte[] combined = new byte[length];
-        int offset = 0;
-        foreach (CaptureEvent captureEvent in events)
+        byte[] buffer = ArrayPool<byte>.Shared.Rent(totalLength);
+        try
         {
-            ReadOnlySpan<byte> payload = captureEvent.Payload.AsSpan();
-            payload.CopyTo(combined.AsSpan(offset));
-            offset += payload.Length;
-        }
+            int offset = 0;
+            foreach (CaptureEvent captureEvent in events)
+            {
+                captureEvent.Payload.AsSpan().CopyTo(buffer.AsSpan(offset));
+                offset += captureEvent.Payload.Length;
+            }
 
-        return combined;
+            ReadOnlySpan<byte> data = buffer.AsSpan(0, totalLength);
+
+            return options.Format switch
+            {
+                CopyFormat.HexSpaced => ByteFormatter.Format(data, ByteFormat.HexSpaced),
+                CopyFormat.HexCompact => ByteFormatter.Format(data, ByteFormat.HexCompact),
+                CopyFormat.Text => encoding.GetString(data),
+                CopyFormat.CArray => ByteFormatter.Format(data, ByteFormat.CArray),
+                CopyFormat.PythonBytes => ByteFormatter.Format(data, ByteFormat.PythonBytes),
+                CopyFormat.Tsv => FormatDelimited(events, options, '\t'),
+                CopyFormat.Csv => FormatDelimited(events, options, ','),
+                CopyFormat.Json => FormatJson(events, options),
+                _ => throw new ArgumentOutOfRangeException(nameof(options), options.Format, "Unknown copy format."),
+            };
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
+        }
     }
 
     private static string FormatDelimited(
@@ -60,7 +64,7 @@ public static class CopyFormatter
         char delimiter)
     {
         List<string> headers = GetHeaders(options);
-        var result = new StringBuilder();
+        var result = new StringBuilder(headers.Count * 20 + events.Count * 100);
         AppendDelimitedRow(result, headers, delimiter);
 
         foreach (CaptureEvent captureEvent in events)

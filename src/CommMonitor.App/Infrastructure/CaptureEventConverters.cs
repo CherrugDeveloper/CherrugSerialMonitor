@@ -10,9 +10,9 @@ namespace CommMonitor.App.Infrastructure;
 public sealed class PayloadHexConverter : IValueConverter
 {
     public object Convert(
-        object value,
+        object? value,
         Type targetType,
-        object parameter,
+        object? parameter,
         CultureInfo culture) => value is ImmutableArray<byte> { IsDefault: false } payload
             ? ByteFormatter.Format(payload.AsSpan(), ByteFormat.HexSpaced)
             : string.Empty;
@@ -27,9 +27,9 @@ public sealed class PayloadHexConverter : IValueConverter
 public sealed class PayloadTextConverter : IValueConverter
 {
     public object Convert(
-        object value,
+        object? value,
         Type targetType,
-        object parameter,
+        object? parameter,
         CultureInfo culture) => value is ImmutableArray<byte> { IsDefault: false } payload
             ? Encoding.UTF8.GetString(payload.AsSpan())
             : string.Empty;

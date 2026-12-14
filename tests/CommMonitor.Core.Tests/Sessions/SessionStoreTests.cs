@@ -78,6 +78,30 @@ public sealed class SessionStoreTests
     }
 
     [Fact]
+    public async Task Connection_string_uses_pooling_enabled()
+    {
+        string directory = CreateTemporaryDirectory();
+        string path = Path.Combine(directory, $"{Guid.NewGuid():N}.cmsession");
+
+        try
+        {
+            var store = new SessionStore(path);
+            await store.InitializeAsync(CancellationToken.None);
+
+            var connectionStringField = typeof(SessionStore)
+                .GetField("_connectionString", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            string connectionString = (string)connectionStringField.GetValue(store)!;
+
+            var builder = new SqliteConnectionStringBuilder(connectionString);
+            Assert.True(builder.Pooling);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task Every_connection_uses_normal_synchronous_mode()
     {
         string directory = CreateTemporaryDirectory();
@@ -124,6 +148,83 @@ public sealed class SessionStoreTests
             await store.ClearAsync(CancellationToken.None);
 
             Assert.Empty(await store.ReadAfterAsync(0, 100, CancellationToken.None));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ReadAfterAsync_returns_empty_list_when_no_events_exist()
+    {
+        string directory = CreateTemporaryDirectory();
+        string path = Path.Combine(directory, $"{Guid.NewGuid():N}.cmsession");
+
+        try
+        {
+            var store = new SessionStore(path);
+            await store.InitializeAsync(CancellationToken.None);
+
+            var events = await store.ReadAfterAsync(0, 100, CancellationToken.None);
+            Assert.Empty(events);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task Constructor_throws_for_null_or_empty_path()
+    {
+        Assert.Throws<ArgumentException>(() => new SessionStore(string.Empty));
+        Assert.Throws<ArgumentException>(() => new SessionStore("   "));
+        Assert.Throws<ArgumentException>(() => new SessionStore(null!));
+    }
+
+    [Fact]
+    public async Task GetLastSequenceAsync_returns_zero_for_empty_session()
+    {
+        string directory = CreateTemporaryDirectory();
+        string path = Path.Combine(directory, $"{Guid.NewGuid():N}.cmsession");
+
+        try
+        {
+            var store = new SessionStore(path);
+            await store.InitializeAsync(CancellationToken.None);
+
+            long lastSequence = await store.GetLastSequenceAsync(CancellationToken.None);
+            Assert.Equal(0, lastSequence);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ReadAfterAsync_limits_results_correctly()
+    {
+        string directory = CreateTemporaryDirectory();
+        string path = Path.Combine(directory, $"{Guid.NewGuid():N}.cmsession");
+
+        try
+        {
+            var store = new SessionStore(path);
+            await store.InitializeAsync(CancellationToken.None);
+
+            CaptureEvent[] events = [
+                CreateEvent(sequence: 1, payload: [0x01]),
+                CreateEvent(sequence: 2, payload: [0x02]),
+                CreateEvent(sequence: 3, payload: [0x03]),
+            ];
+            await store.AppendAsync(events, CancellationToken.None);
+
+            var lastTwo = await store.ReadAfterAsync(1, 2, CancellationToken.None);
+            Assert.Equal(2, lastTwo.Count);
+            Assert.Equal(2L, lastTwo[0].Sequence);
+            Assert.Equal(3L, lastTwo[1].Sequence);
         }
         finally
         {

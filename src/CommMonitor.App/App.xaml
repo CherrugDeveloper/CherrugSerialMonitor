@@ -1,8 +1,10 @@
 <Application x:Class="CommMonitor.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:CommMonitor.App"
+             xmlns:local="clr-namespace=CommMonitor.App"
+             xmlns:loc="clr-namespace:CommMonitor.App.Localization"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <loc:StringLocalizer x:Key="StringLocalizer" />
     </Application.Resources>
 </Application>
