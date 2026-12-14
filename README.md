@@ -1,6 +1,6 @@
 # Lemon Serial Monitor
 
-[简体中文](README.md) | [English](README.en.md) | [Italiano](README.it.md)
+[简体中文](README.md) | [English](README.en.md)
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
