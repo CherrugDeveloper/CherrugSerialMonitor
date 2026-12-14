@@ -1,6 +1,7 @@
 using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Threading;
+using CommMonitor.App.Localization;
 using CommMonitor.App.Services;
 using CommMonitor.App.ViewModels;
 
@@ -24,6 +25,7 @@ public partial class MainWindow : Window
     internal MainWindow(MainViewModel viewModel)
     {
         InitializeComponent();
+        Title = Strings.WindowTitle;
         _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
         DataContext = _viewModel;
         _viewModel.TerminalViewModel.Segments.CollectionChanged +=

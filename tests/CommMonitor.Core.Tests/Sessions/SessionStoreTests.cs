@@ -378,6 +378,8 @@ public sealed class SessionStoreTests
     private static void SafeDeleteDirectory(string directory)
     {
         SqliteConnection.ClearAllPools();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
         for (int i = 0; i < 5; i++)
         {
             try
@@ -390,6 +392,9 @@ public sealed class SessionStoreTests
             }
             catch (IOException) when (i < 4)
             {
+                SqliteConnection.ClearAllPools();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
                 Thread.Sleep(50);
             }
         }

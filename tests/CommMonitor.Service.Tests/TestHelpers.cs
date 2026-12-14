@@ -55,6 +55,15 @@ public static class TestHelpers
     }
 
     /// <summary>
+    /// Clears all SQLite connection pools to release file locks before cleanup.
+    /// This must be called before attempting to delete SQLite files.
+    /// </summary>
+    public static void ClearSQLitePools()
+    {
+        SqliteConnection.ClearAllPools();
+    }
+
+    /// <summary>
     /// Deletes a directory recursively if it exists.
     /// </summary>
     /// <param name="path">The path to the directory to delete.</param>
@@ -67,16 +76,8 @@ public static class TestHelpers
     }
 
     /// <summary>
-    /// Clears all SQLite connection pools to release file locks before cleanup.
-    /// This must be called before attempting to delete SQLite files.
-    /// </summary>
-    private static void ClearSQLitePools()
-    {
-        SqliteConnection.ClearAllPools();
-    }
-
-    /// <summary>
     /// Safely deletes a directory recursively with retry logic for potential lock contention.
+    /// Calls ClearAllPools in each retry attempt to release SQLite file locks.
     /// </summary>
     /// <param name="directory">The path to the directory to delete.</param>
     /// <param name="maxRetries">Maximum number of retry attempts (default: 5).</param>
@@ -97,11 +98,50 @@ public static class TestHelpers
             }
             catch (IOException) when (i < maxRetries - 1)
             {
+                ClearSQLitePools();
                 Thread.Sleep(delayMs);
             }
         }
 
-        // Final attempt without catching exception
+        // Final attempt with ClearAllPools before retry
+        ClearSQLitePools();
+        Directory.Delete(directory, recursive: true);
+    }
+
+    /// <summary>
+    /// Safely deletes a directory recursively with retry logic and forced garbage collection.
+    /// Calls ClearAllPools and GC.Collect in each retry attempt to release SQLite file locks.
+    /// </summary>
+    /// <param name="directory">The path to the directory to delete.</param>
+    /// <param name="maxRetries">Maximum number of retry attempts (default: 5).</param>
+    /// <param name="delayMs">Delay between retries in milliseconds (default: 50).</param>
+    public static void SafeDeleteDirectoryWithGC(string directory, int maxRetries = 5, int delayMs = 50)
+    {
+        if (!Directory.Exists(directory))
+        {
+            return;
+        }
+
+        for (int i = 0; i < maxRetries; i++)
+        {
+            try
+            {
+                Directory.Delete(directory, recursive: true);
+                return;
+            }
+            catch (IOException) when (i < maxRetries - 1)
+            {
+                ClearSQLitePools();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                Thread.Sleep(delayMs);
+            }
+        }
+
+        // Final attempt with cleanup before retry
+        ClearSQLitePools();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
         Directory.Delete(directory, recursive: true);
     }
 
