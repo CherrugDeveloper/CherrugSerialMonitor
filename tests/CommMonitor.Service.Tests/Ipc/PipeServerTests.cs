@@ -19,6 +19,8 @@ using CommMonitor.Service.Sessions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
+using CommMonitor.Service.Tests;
+
 namespace CommMonitor.Service.Tests.Ipc;
 
 public sealed class PipeServerTests
@@ -772,18 +774,8 @@ public sealed class PipeServerTests
             using var cancellation = new CancellationTokenSource(TestTimeout);
             await Server.StopAsync(cancellation.Token);
             await Coordinator.DisposeAsync();
-            DeleteIfExists(_storePath);
-            DeleteIfExists(_storePath + "-shm");
-            DeleteIfExists(_storePath + "-wal");
-            Directory.Delete(_sessionRoot, recursive: true);
-        }
-
-        private static void DeleteIfExists(string path)
-        {
-            if (File.Exists(path))
-            {
-                File.Delete(path);
-            }
+            TestHelpers.DeleteSQLiteFiles(_storePath);
+            TestHelpers.DeleteDirectoryIfExists(_sessionRoot);
         }
     }
 

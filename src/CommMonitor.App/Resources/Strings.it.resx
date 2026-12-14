@@ -39,6 +39,9 @@
   <data name="ExportTooltip" xml:space="preserve">
     <value>Nome file per l'esportazione (salvato nella directory Exports del servizio)</value>
   </data>
+  <data name="ExportPathTooltip" xml:space="preserve">
+    <value>Nome file per l'esportazione (salvato nella directory Exports del servizio)</value>
+  </data>
   <data name="CopyData" xml:space="preserve">
     <value>Copia dati</value>
   </data>
@@ -96,23 +99,44 @@
   <data name="Index" xml:space="preserve">
     <value>#</value>
   </data>
-  <data name="Time" xml:space="preserve">
+  <data name="TimeColumn" xml:space="preserve">
     <value>Tempo</value>
   </data>
-  <data name="Process" xml:space="preserve">
+  <data name="ProcessColumn" xml:space="preserve">
     <value>Processo</value>
   </data>
-  <data name="Status" xml:space="preserve">
+  <data name="Port" xml:space="preserve">
+    <value>Porta</value>
+  </data>
+  <data name="OperationColumn" xml:space="preserve">
+    <value>Operazione</value>
+  </data>
+  <data name="StatusColumn" xml:space="preserve">
     <value>Stato</value>
   </data>
-  <data name="Length" xml:space="preserve">
+  <data name="LengthColumn" xml:space="preserve">
     <value>Lunghezza</value>
   </data>
-  <data name="Flags" xml:space="preserve">
+  <data name="FlagsColumn" xml:space="preserve">
     <value>Flag</value>
   </data>
-  <data name="Text" xml:space="preserve">
+  <data name="HexColumn" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="TextColumn" xml:space="preserve">
     <value>Testo</value>
+  </data>
+  <data name="ConfirmClearSession" xml:space="preserve">
+    <value>Conferma cancellazione sessione</value>
+  </data>
+  <data name="ConfirmClearSessionMessage" xml:space="preserve">
+    <value>Cancellinge la sessione eliminerà permanentemente tutti i dati catturati e non potrà essere annullato. Continuare?</value>
+  </data>
+  <data name="DefaultSessionFile" xml:space="preserve">
+    <value>capture.db</value>
+  </data>
+  <data name="DefaultExportFile" xml:space="preserve">
+    <value>capture.csv</value>
   </data>
   <data name="ExportCSV" xml:space="preserve">
     <value>CSV</value>
@@ -159,16 +183,16 @@
   <data name="Unknown" xml:space="preserve">
     <value>Sconosciuto</value>
   </data>
-  <data name="ConfirmClearSessionMessage" xml:space="preserve">
-    <value>Cancellinge la sessione eliminerà permanentemente tutti i dati catturati e non potrà essere annullato. Continuare?</value>
+  <data name="Connected" xml:space="preserve">
+    <value>Connesso</value>
   </data>
-  <data name="ConfirmClearSession" xml:space="preserve">
-    <value>Conferma cancellazione sessione</value>
+  <data name="SearchNoMatch" xml:space="preserve">
+    <value>Nessun risultato trovato.</value>
   </data>
-  <data name="DefaultSessionFile" xml:space="preserve">
-    <value>capture.db</value>
+  <data name="ConnectedLabel" xml:space="preserve">
+    <value>Connesso</value>
   </data>
-  <data name="DefaultExportFile" xml:space="preserve">
-    <value>capture.csv</value>
+  <data name="DroppedLabel" xml:space="preserve">
+    <value>Persi:</value>
   </data>
 </root>

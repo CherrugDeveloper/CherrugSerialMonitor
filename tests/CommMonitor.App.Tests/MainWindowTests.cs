@@ -1,10 +1,13 @@
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Runtime.ExceptionServices;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
+using CommMonitor.App.Localization;
 using CommMonitor.App.Services;
 using CommMonitor.App.ViewModels;
 using CommMonitor.Core.Models;
@@ -21,83 +24,97 @@ public sealed class MainWindowTests
     {
         RunOnStaThread(() =>
         {
-            var viewModel = new MainViewModel(
-                new FakeServiceClient(),
-                new FakeClipboardService(),
-                new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
-            var window = new MainWindow(viewModel);
-            window.Show();
+            CultureInfo originalCulture = Thread.CurrentThread.CurrentCulture;
+            CultureInfo originalUiCulture = Thread.CurrentThread.CurrentUICulture;
+            try
+            {
+                Thread.CurrentThread.CurrentCulture = new CultureInfo("zh-CN");
+                Thread.CurrentThread.CurrentUICulture = new CultureInfo("zh-CN");
+                Strings.SetCulture(new CultureInfo("zh-CN"));
 
-            Assert.Equal("Lemon\u4E32\u53E3\u76D1\u63A7", window.Title);
-            var captureGrid = Assert.IsType<DataGrid>(window.FindName("CaptureGrid"));
-            Assert.True(captureGrid.EnableRowVirtualization);
-            Assert.True(VirtualizingPanel.GetIsVirtualizing(captureGrid));
-            Assert.Equal(
-                VirtualizationMode.Recycling,
-                VirtualizingPanel.GetVirtualizationMode(captureGrid));
-            Assert.Contains(
-                "标志",
-                captureGrid.Columns.Select(column => column.Header?.ToString()));
+                var viewModel = new MainViewModel(
+                    new FakeServiceClient(),
+                    new FakeClipboardService(),
+                    new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
+                var window = new MainWindow(viewModel);
+                window.Show();
 
-            CaptureEvent selectedEvent = CreateEvent(1);
-            viewModel.ListViewModel.AddEvents(ImmutableArray.Create(selectedEvent));
-            viewModel.TerminalViewModel.Append(selectedEvent);
-            captureGrid.SelectedItem = selectedEvent;
-            Assert.Same(selectedEvent, Assert.Single(viewModel.SelectedEvents));
-            Assert.Same(selectedEvent, viewModel.CurrentEvent);
+                Assert.Equal("Lemon\u4E32\u53E3\u76D1\u63A7", window.Title);
+                var captureGrid = Assert.IsType<DataGrid>(window.FindName("CaptureGrid"));
+                Assert.True(captureGrid.EnableRowVirtualization);
+                Assert.True(VirtualizingPanel.GetIsVirtualizing(captureGrid));
+                Assert.Equal(
+                    VirtualizationMode.Recycling,
+                    VirtualizingPanel.GetVirtualizationMode(captureGrid));
+                Assert.Contains(
+                    "标志",
+                    captureGrid.Columns.Select(column => column.Header?.ToString()));
 
-            var dumpGrid = Assert.IsType<DataGrid>(window.FindName("DumpGrid"));
-            Assert.Equal("01", Assert.IsType<DumpRow>(Assert.Single(dumpGrid.Items)).Hex);
-            var terminalSegments = Assert.IsType<ListBox>(window.FindName("TerminalSegmentsList"));
-            Assert.Same(
-                Assert.Single(viewModel.TerminalViewModel.Segments),
-                terminalSegments.SelectedItem);
-            Assert.Equal(
-                ScrollBarVisibility.Disabled,
-                ScrollViewer.GetHorizontalScrollBarVisibility(terminalSegments));
-            viewModel.TerminalViewModel.Wrap = false;
-            Assert.Equal(
-                ScrollBarVisibility.Auto,
-                ScrollViewer.GetHorizontalScrollBarVisibility(terminalSegments));
+                CaptureEvent selectedEvent = CreateEvent(1);
+                viewModel.ListViewModel.AddEvents(ImmutableArray.Create(selectedEvent));
+                viewModel.TerminalViewModel.Append(selectedEvent);
+                captureGrid.SelectedItem = selectedEvent;
+                Assert.Same(selectedEvent, Assert.Single(viewModel.SelectedEvents));
+                Assert.Same(selectedEvent, viewModel.CurrentEvent);
 
-            KeyBinding[] bindings = window.InputBindings.OfType<KeyBinding>().ToArray();
-            Assert.Contains(
-                bindings,
-                binding => binding.Gesture is KeyGesture
-                {
-                    Key: Key.C,
-                    Modifiers: ModifierKeys.Control,
-                });
-            Assert.Contains(
-                bindings,
-                binding => binding.Gesture is KeyGesture
-                {
-                    Key: Key.C,
-                    Modifiers: ModifierKeys.Control | ModifierKeys.Shift,
-                });
+                var dumpGrid = Assert.IsType<DataGrid>(window.FindName("DumpGrid"));
+                Assert.Equal("01", Assert.IsType<DumpRow>(Assert.Single(dumpGrid.Items)).Hex);
+                var terminalSegments = Assert.IsType<ListBox>(window.FindName("TerminalSegmentsList"));
+                Assert.Same(
+                    Assert.Single(viewModel.TerminalViewModel.Segments),
+                    terminalSegments.SelectedItem);
+                Assert.Equal(
+                    ScrollBarVisibility.Disabled,
+                    ScrollViewer.GetHorizontalScrollBarVisibility(terminalSegments));
+                viewModel.TerminalViewModel.Wrap = false;
+                Assert.Equal(
+                    ScrollBarVisibility.Auto,
+                    ScrollViewer.GetHorizontalScrollBarVisibility(terminalSegments));
 
-            var tabs = Assert.IsType<TabControl>(window.FindName("ViewTabs"));
-            Assert.Equal(
-                ["\u5217\u8868", "Dump", "\u7EC8\u7AEF"],
-                tabs.Items.Cast<TabItem>().Select(tab => tab.Header?.ToString()));
-            var copyButton = Assert.IsType<Button>(window.FindName("CopyButton"));
-            Assert.Equal("\u590D\u5236\u6570\u636E", copyButton.Content);
-            Assert.NotNull(window.FindName("PortChecklist"));
-            Assert.IsType<TextBox>(window.FindName("SessionPathBox"));
-            Assert.IsType<TextBox>(window.FindName("ExportPathBox"));
-            Assert.IsType<ComboBox>(window.FindName("ExportFormatSelector"));
-            Assert.NotNull(window.FindName("ServiceStateText"));
-            Assert.NotNull(window.FindName("DriverStateText"));
-            Assert.NotNull(window.FindName("EventCountText"));
-            Assert.NotNull(window.FindName("DropCountText"));
-            Assert.NotNull(window.FindName("OperationStatusText"));
-            Assert.IsType<ComboBox>(window.FindName("TerminalEncodingSelector"));
-            Assert.IsType<CheckBox>(window.FindName("TerminalTimestampToggle"));
-            Assert.IsType<CheckBox>(window.FindName("TerminalPortToggle"));
-            Assert.IsType<CheckBox>(window.FindName("TerminalDirectionToggle"));
-            Assert.IsType<CheckBox>(window.FindName("TerminalWrapToggle"));
-            Assert.IsType<CheckBox>(window.FindName("TerminalAutoScrollToggle"));
-            window.Close();
+                KeyBinding[] bindings = window.InputBindings.OfType<KeyBinding>().ToArray();
+                Assert.Contains(
+                    bindings,
+                    binding => binding.Gesture is KeyGesture
+                    {
+                        Key: Key.C,
+                        Modifiers: ModifierKeys.Control,
+                    });
+                Assert.Contains(
+                    bindings,
+                    binding => binding.Gesture is KeyGesture
+                    {
+                        Key: Key.C,
+                        Modifiers: ModifierKeys.Control | ModifierKeys.Shift,
+                    });
+
+                var tabs = Assert.IsType<TabControl>(window.FindName("ViewTabs"));
+                Assert.Equal(
+                    ["\u5217\u8868", "Dump", "\u7EC8\u7AEF"],
+                    tabs.Items.Cast<TabItem>().Select(tab => tab.Header?.ToString()));
+                var copyButton = Assert.IsType<Button>(window.FindName("CopyButton"));
+                Assert.Equal("\u590D\u5236\u6570\u636E", copyButton.Content);
+                Assert.NotNull(window.FindName("PortChecklist"));
+                Assert.IsType<TextBox>(window.FindName("SessionPathBox"));
+                Assert.IsType<TextBox>(window.FindName("ExportPathBox"));
+                Assert.IsType<ComboBox>(window.FindName("ExportFormatSelector"));
+                Assert.NotNull(window.FindName("ServiceStateText"));
+                Assert.NotNull(window.FindName("DriverStateText"));
+                Assert.NotNull(window.FindName("EventCountText"));
+                Assert.NotNull(window.FindName("DropCountText"));
+                Assert.NotNull(window.FindName("OperationStatusText"));
+                Assert.IsType<ComboBox>(window.FindName("TerminalEncodingSelector"));
+                Assert.IsType<CheckBox>(window.FindName("TerminalTimestampToggle"));
+                Assert.IsType<CheckBox>(window.FindName("TerminalPortToggle"));
+                Assert.IsType<CheckBox>(window.FindName("TerminalDirectionToggle"));
+                Assert.IsType<CheckBox>(window.FindName("TerminalWrapToggle"));
+                Assert.IsType<CheckBox>(window.FindName("TerminalAutoScrollToggle"));
+                window.Close();
+            }
+            finally
+            {
+                Thread.CurrentThread.CurrentCulture = originalCulture;
+                Thread.CurrentThread.CurrentUICulture = originalUiCulture;
+            }
         });
     }
 

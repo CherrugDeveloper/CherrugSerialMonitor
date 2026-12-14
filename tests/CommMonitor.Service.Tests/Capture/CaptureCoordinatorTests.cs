@@ -3,6 +3,8 @@ using CommMonitor.Core.Models;
 using CommMonitor.Core.Sessions;
 using CommMonitor.Service.Capture;
 
+using CommMonitor.Service.Tests;
+
 namespace CommMonitor.Service.Tests.Capture;
 
 public sealed class CaptureCoordinatorTests
@@ -250,18 +252,8 @@ public sealed class CaptureCoordinatorTests
 
         public ValueTask DisposeAsync()
         {
-            DeleteIfExists(_path);
-            DeleteIfExists(_path + "-shm");
-            DeleteIfExists(_path + "-wal");
+            TestHelpers.DeleteSQLiteFiles(_path);
             return ValueTask.CompletedTask;
-        }
-
-        private static void DeleteIfExists(string path)
-        {
-            if (File.Exists(path))
-            {
-                File.Delete(path);
-            }
         }
     }
 
