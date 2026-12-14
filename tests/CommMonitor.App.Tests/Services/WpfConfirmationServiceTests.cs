@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Threading;
 using System.Windows;
 using CommMonitor.App.Localization;
 using CommMonitor.App.Services;
@@ -17,13 +19,13 @@ public sealed class WpfConfirmationServiceTests
         MessageBoxImage? image = null;
 
         // Save original culture
-        var originalCulture = System.Globalization.Thread.CurrentThread.CurrentUICulture;
+        var originalCulture = Thread.CurrentThread.CurrentUICulture;
         
         try
         {
             // Set culture to simplified Chinese for consistent string retrieval
-            var culture = new System.Globalization.CultureInfo("zh-CN");
-            System.Globalization.Thread.CurrentThread.CurrentUICulture = culture;
+            var culture = new CultureInfo("zh-CN");
+            Thread.CurrentThread.CurrentUICulture = culture;
             Strings.SetCulture(culture);
 
             // Get expected localized strings
@@ -46,7 +48,7 @@ public sealed class WpfConfirmationServiceTests
         finally
         {
             // Restore original culture
-            System.Globalization.Thread.CurrentThread.CurrentUICulture = originalCulture;
+            Thread.CurrentThread.CurrentUICulture = originalCulture;
         }
     }
 }
