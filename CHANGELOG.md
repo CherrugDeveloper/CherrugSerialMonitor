@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed broken navigation links in documentation files
 - Updated README.en.md to use impersonal tone (removed first-person narration)
 - Removed direct `.exe` download links from README files with note about Windows-only build requirements
+- Removed Download section from README files (releases not yet available)
 
 ## [Unreleased]
 
