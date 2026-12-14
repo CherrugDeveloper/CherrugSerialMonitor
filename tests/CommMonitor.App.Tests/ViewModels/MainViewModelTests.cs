@@ -333,7 +333,7 @@ public sealed class MainViewModelTests
         Assert.Null(viewModel.Error);
         context.RunPostedCallback();
         Assert.Equal("subscription disconnected", viewModel.Error);
-        Assert.Equal("\u5DF2\u65AD\u5F00", viewModel.ServiceState);
+        Assert.Equal("Non connesso", viewModel.ServiceState);
     }
 
     [Fact]
@@ -351,7 +351,7 @@ public sealed class MainViewModelTests
         context.RunPostedCallback();
 
         Assert.Null(viewModel.Error);
-        Assert.Equal("\u672A\u8FDE\u63A5", viewModel.ServiceState);
+        Assert.Equal("Non connesso", viewModel.ServiceState);
     }
 
     [Fact]

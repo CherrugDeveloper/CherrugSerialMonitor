@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Reflection;
+using System.Threading;
 using CommMonitor.Core.Models;
 using CommMonitor.Core.Sessions;
 using Microsoft.Data.Sqlite;
@@ -73,7 +74,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -97,7 +98,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -127,7 +128,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -151,7 +152,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -171,7 +172,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -199,7 +200,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -228,7 +229,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -271,7 +272,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -301,7 +302,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -341,7 +342,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -363,7 +364,7 @@ public sealed class SessionStoreTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -372,6 +373,26 @@ public sealed class SessionStoreTests
         string path = Path.Combine(Path.GetTempPath(), $"CommMonitor-{Guid.NewGuid():N}");
         Directory.CreateDirectory(path);
         return path;
+    }
+
+    private static void SafeDeleteDirectory(string directory)
+    {
+        SqliteConnection.ClearAllPools();
+        for (int i = 0; i < 5; i++)
+        {
+            try
+            {
+                if (Directory.Exists(directory))
+                {
+                    Directory.Delete(directory, recursive: true);
+                }
+                return;
+            }
+            catch (IOException) when (i < 4)
+            {
+                Thread.Sleep(50);
+            }
+        }
     }
 
     private static async Task CreateVersionOneSessionAsync(string path)
