@@ -32,6 +32,7 @@ tmp/
 *.db-wal
 *.db-shm
 *.log
+INSTALLATION_LOG.md
 
 # WPF temporary project files (generated during build, should not be committed)
 *2pvalsym*.csproj
