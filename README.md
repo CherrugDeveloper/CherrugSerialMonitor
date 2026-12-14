@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [中文](README.zh-CN.md)
 
-[![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 qingningmneg ha sviluppato Lemon Serial Monitor, uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. Ideale per la cattura di pacchetti COM, l'intercettazione di comunicazioni seriali e l'analisi dei protocolli.
 
@@ -14,7 +14,7 @@ Versione corrente: `0.1.1`, rilasciata sotto licenza [MIT](LICENSE). È consenti
 
 ## Compilazione dal Codice Sorgente
 
-Per generare l'applicazione e l'installer su Windows, è necessito:
+Per generare l'applicazione e l'installer su Windows, è necessario:
 
 - Visual Studio 2022 con Componenti WDK
 - .NET SDK 10.0.301
