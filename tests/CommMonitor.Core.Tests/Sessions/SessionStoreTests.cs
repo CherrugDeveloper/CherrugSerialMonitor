@@ -377,17 +377,21 @@ public sealed class SessionStoreTests
 
     private static void SafeDeleteDirectory(string directory)
     {
+        if (!Directory.Exists(directory))
+        {
+            return;
+        }
+
         SqliteConnection.ClearAllPools();
         GC.Collect();
         GC.WaitForPendingFinalizers();
+        Thread.Sleep(100);
+
         for (int i = 0; i < 5; i++)
         {
             try
             {
-                if (Directory.Exists(directory))
-                {
-                    Directory.Delete(directory, recursive: true);
-                }
+                Directory.Delete(directory, recursive: true);
                 return;
             }
             catch (IOException) when (i < 4)
@@ -395,9 +399,11 @@ public sealed class SessionStoreTests
                 SqliteConnection.ClearAllPools();
                 GC.Collect();
                 GC.WaitForPendingFinalizers();
-                Thread.Sleep(50);
+                Thread.Sleep(100);
             }
         }
+        // Final attempt
+        Directory.Delete(directory, recursive: true);
     }
 
     private static async Task CreateVersionOneSessionAsync(string path)
