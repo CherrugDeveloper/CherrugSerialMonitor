@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-14
+
+### Changed
+- Reorganized documentation: Italian now the primary language (README.md, docs/SECURITY.md)
+- Fixed broken navigation links in documentation files
+- Updated README.en.md to use impersonal tone (removed first-person narration)
+- Removed direct `.exe` download links from README files with note about Windows-only build requirements
+
 ## [Unreleased]
 
 ### Added
