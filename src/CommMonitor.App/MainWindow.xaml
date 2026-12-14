@@ -104,7 +104,7 @@
                                     DockPanel.Dock="Left"
                                     Margin="0"
                                     Padding="16,5"
-                                    Content="Copy Data"
+                                    Content="{local:Localization CopyData}"
                                     Foreground="White"
                                     Background="#FF356DAA"
                                     BorderThickness="0"
@@ -198,7 +198,7 @@
             <TabControl x:Name="ViewTabs"
                         Grid.Column="2"
                         Margin="0,8,8,8">
-                <TabItem Header="List">
+                <TabItem Header="{local:Localization CaptureList}">
                     <DataGrid x:Name="CaptureGrid"
                               ItemsSource="{Binding ListViewModel.Events}"
                               SelectedItem="{Binding CurrentEvent, Mode=TwoWay}"
@@ -220,36 +220,36 @@
                               VirtualizingPanel.VirtualizationMode="Recycling">
                                                       <DataGrid.Columns>
                             <DataGridTextColumn Width="70"
-                                                Header="Index"
+                                                Header="{local:Localization Index}"
                                                 Binding="{Binding Sequence}" />
                             <DataGridTextColumn Width="150"
-                                                Header="Time"
+                                                Header="{local:Localization TimeColumn}"
                                                 Binding="{Binding Timestamp, StringFormat={}{0:HH:mm:ss.fff}}" />
                             <DataGridTextColumn Width="130"
-                                                Header="Process"
+                                                Header="{local:Localization ProcessColumn}"
                                                 Binding="{Binding ProcessName}" />
                             <DataGridTextColumn Width="75"
-                                                Header="Port"
+                                                Header="{local:Localization Port}"
                                                 Binding="{Binding PortName}" />
                             <DataGridTextColumn Width="75"
-                                                Header="Direction"
+                                                Header="{local:Localization Direction}"
                                                 Binding="{Binding Kind}" />
                             <DataGridTextColumn Width="105"
-                                                Header="Operation"
+                                                Header="{local:Localization OperationColumn}"
                                                 Binding="{Binding IoctlCode, StringFormat=0x{0:X8}}" />
                             <DataGridTextColumn Width="105"
-                                                Header="Status"
+                                                Header="{local:Localization StatusColumn}"
                                                 Binding="{Binding NtStatus, StringFormat=0x{0:X8}}" />
                             <DataGridTextColumn Width="70"
-                                                Header="Length"
+                                                Header="{local:Localization LengthColumn}"
                                                 Binding="{Binding CompletedLength}" />
                             <DataGridTextColumn Width="110"
-                                                Header="Flags"
+                                                Header="{local:Localization FlagsColumn}"
                                                 Binding="{Binding Flags}" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </TabItem>
-                <TabItem Header="Dump">
+                <TabItem Header="{local:Localization Dump}">
                     <DataGrid x:Name="DumpGrid"
                               ItemsSource="{Binding DumpViewModel.Rows}"
                               AutoGenerateColumns="False"
@@ -276,7 +276,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
                 </TabItem>
-                <TabItem Header="Terminal">
+                <TabItem Header="{local:Localization Terminal}">
                     <DockPanel Background="White">
                         <Border DockPanel.Dock="Top"
                               Padding="6"

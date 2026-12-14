@@ -28,7 +28,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -56,7 +56,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 

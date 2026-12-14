@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.5] - 2026-12-15
+
+### Fixed
+- Resolved Windows file lock contention by adding `SqliteConnection.ClearAllPools()` before `File.Move` in `CaptureAuthority.PublishInitializedSessionAsync` to release pooled SQLite connections before atomic file operations
+- Fixed Chinese localization in `MainWindow.xaml` by replacing hardcoded English strings with `{local:Localization ...}` markup extension:
+  - Tab headers: "List", "Dump", "Terminal" → localized strings from resource files
+  - Copy button: "Copy Data" → "复制数据" (zh-CN)
+  - DataGrid column headers: "Index", "Time", "Process", "Port", "Direction", "Operation", "Status", "Length", "Flags" → localized strings
+
 ## [0.1.4] - 2026-12-14
 
 ### Added

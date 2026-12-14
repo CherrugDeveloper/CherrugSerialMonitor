@@ -242,7 +242,7 @@ public sealed class CaptureCoordinatorSessionTests
 
         public ValueTask DisposeAsync()
         {
-            Directory.Delete(_path, recursive: true);
+            TestHelpers.SafeDeleteDirectoryWithGC(_path);
             return ValueTask.CompletedTask;
         }
     }

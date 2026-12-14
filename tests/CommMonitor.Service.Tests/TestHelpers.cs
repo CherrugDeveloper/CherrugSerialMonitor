@@ -26,6 +26,7 @@ public static class TestHelpers
             return;
         }
 
+        SqliteConnection.ClearAllPools();
         for (int attempt = 0; attempt < maxRetries; attempt++)
         {
             try
@@ -35,11 +36,17 @@ public static class TestHelpers
             }
             catch (IOException) when (attempt < maxRetries - 1)
             {
+                SqliteConnection.ClearAllPools();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
                 Thread.Sleep(delayMs);
             }
         }
 
         // Final attempt without catching exception
+        SqliteConnection.ClearAllPools();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
         File.Delete(path);
     }
 

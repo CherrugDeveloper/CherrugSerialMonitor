@@ -8,6 +8,7 @@ using CommMonitor.Core.Sessions;
 using CommMonitor.Service.Driver;
 using CommMonitor.Service.Ipc;
 using CommMonitor.Service.Sessions;
+using Microsoft.Data.Sqlite;
 
 namespace CommMonitor.Service.Capture;
 
@@ -746,6 +747,7 @@ internal sealed class CaptureAuthority : IWpfCaptureController
                     "The initialized AI session did not use schema version 3.");
             }
 
+            SqliteConnection.ClearAllPools();
             File.Move(temporaryPath, canonicalPath, overwrite: false);
             _storageBoundary.VerifySessionPath(canonicalPath);
         }
