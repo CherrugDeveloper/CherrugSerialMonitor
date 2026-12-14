@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Applied retry logic and connection pool clearing to `ReadOnlySessionReaderTests.cs` and `SessionStoreV3Tests.cs`
   - Fixed missing `using System.Threading;` in multiple test files
   - Restored missing `ClearAsync` method and fixed syntax error (double brace) in `ISessionStore.cs` interface
+- Enhanced SQLite test cleanup in SessionStore tests to prevent file lock issues on Windows:
+  - Added pre-emptive `ClearAllPools()`, `GC.Collect()`, and `GC.WaitForPendingFinalizers()` before deletion attempts
+  - Added initial `Thread.Sleep(100)` before first deletion attempt
+  - Improved retry logic with consistent cleanup steps across all iterations
 
 ## [0.1.3] - 2026-12-14
 
