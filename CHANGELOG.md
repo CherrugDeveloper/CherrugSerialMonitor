@@ -11,9 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added missing Chinese localization resource file `Strings.zh-CN.resx`
 
 ### Fixed
-- Improved test stability by centralizing and strengthening SQLite cleanup helpers:
-  - Centralized retry logic in `TestHelpers.SafeDeleteDirectoryWithGC` and `TestHelpers.SafeDeleteDirectory`
-  - Ensured `SqliteConnection.ClearAllPools()` is called before all deletion attempts to prevent file lock contention
+- Improved test stability by implementing robust SQLite cleanup with retry logic in Core tests:
+  - Added retry logic with `SqliteConnection.ClearAllPools()` before deletion attempts to prevent file lock contention
+  - Implemented local `SafeDeleteDirectory` helpers in `SessionStoreTests.cs`, `SessionStoreV3Tests.cs`, and `ReadOnlySessionReaderTests.cs` (Service tests use `TestHelpers`)
 - Corrected `TerminalViewModel.TrimToVisibleLimit()` logic:
   - Added arithmetic overflow protection using `long`
   - Added guard to prevent unnecessary trimming operations

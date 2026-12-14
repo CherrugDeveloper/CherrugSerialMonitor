@@ -18,6 +18,6 @@ dotnet test CommMonitor.sln -c Release  # May have platform-specific failures on
 
 **Package Versioning**: Version is stored in `.csproj` files (e.g., `<Version>0.1.4</Version>`), not `package.json`.
 
-**SQLite Test Cleanup Pattern**: Tests that create SQLite databases must use `SafeDeleteDirectory()` helper (5 retries with 50ms sleep and `SqliteConnection.ClearAllPools()`) to avoid file lock `IOException` on parallel test execution.
+**SQLite Test Cleanup Pattern**: Tests that create SQLite databases must use a robust `SafeDeleteDirectory` pattern (5 retries with 50ms-100ms sleep and `SqliteConnection.ClearAllPools()`) to avoid file lock `IOException` on parallel test execution. `CommMonitor.Service.Tests` uses `TestHelpers.SafeDeleteDirectory` or `TestHelpers.SafeDeleteDirectoryWithGC`; `CommMonitor.Core.Tests` uses local implementations of the same pattern to avoid cross-project dependencies.
 
 **Sensitive Files**: `.env`, `.env.*`, `*.key`, `*.pem`, `*.cert` are blocked by `.gitignore`.

@@ -147,9 +147,9 @@ Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto lic
 
 ### Versione 0.1.4
 - Aggiunti file di localizzazione cinese mancante `Strings.zh-CN.resx`
-- Migliorata la stabilità dei test centralizzando la logica di pulizia SQLite in `TestHelpers`:
-  - `SafeDeleteDirectory` e `SafeDeleteDirectoryWithGC` ora chiudono esplicitamente tutti i pool di connessione SQLite prima della cancellazione
-  - Eliminata la duplicazione del codice in `SessionStoreTests.cs`, `SessionStoreV3Tests.cs` e `ReadOnlySessionReaderTests.cs`
+- Migliorata la stabilità dei test implementando logica di pulizia SQLite robusta con retry:
+  - Aggiunto retry logic con `SqliteConnection.ClearAllPools()` prima di ogni tentativo di cancellazione per prevenire contention su file bloccati
+  - Implementati helper `SafeDeleteDirectory` locali in `SessionStoreTests.cs`, `SessionStoreV3Tests.cs` e `ReadOnlySessionReaderTests.cs` (i test di Service usano `TestHelpers`)
 - Corretto bug di overflow in `TerminalViewModel.TrimToVisibleLimit()`:
   - Utilizza aritmetica `long` per proteggere da overflow con testi molto lunghi
   - Aggiunta guardia per evitare operazioni di trim inutili quando non necessario

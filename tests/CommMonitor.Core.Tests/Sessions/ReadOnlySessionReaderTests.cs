@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using CommMonitor.Core.Models;
 using CommMonitor.Core.Sessions;
-using CommMonitor.Service.Tests;
 using Microsoft.Data.Sqlite;
 
 namespace CommMonitor.Core.Tests.Sessions;
@@ -414,10 +413,6 @@ public sealed class ReadOnlySessionReaderTests
         }
 
         SqliteConnection.ClearAllPools();
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-        Thread.Sleep(100);
-
         for (int i = 0; i < 5; i++)
         {
             try
@@ -425,16 +420,15 @@ public sealed class ReadOnlySessionReaderTests
                 Directory.Delete(directory, recursive: true);
                 return;
             }
-            catch (IOException) when (i < 4)
+            catch (IOException)
             {
+                if (i == 4) throw;
                 SqliteConnection.ClearAllPools();
                 GC.Collect();
                 GC.WaitForPendingFinalizers();
                 Thread.Sleep(100);
             }
         }
-        // Final attempt
-        Directory.Delete(directory, recursive: true);
     }
 
     private static async Task SeedV3SessionAsync(string path)
