@@ -11,7 +11,7 @@ This document is for developers who need to build, test, and generate the instal
 - MSVC x64 C++ tools
 - The Visual Studio WDK component and WDK 10.0.26100
 - Spectre-mitigated libraries for the corresponding toolset
-- The .NET SDK 10.0.301 specified by `global.json` (the project targets .NET 8)
+- The .NET SDK 10.0.115+ (or 11.0+) specified by `global.json`
 - PowerShell 5.1 or later
 - Pester 4.10.1
 - Official Inno Setup 6.7.3

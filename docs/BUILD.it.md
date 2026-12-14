@@ -13,7 +13,7 @@ Questo documento è destinato agli sviluppatori che necessitano di compilare, te
 - Strumenti C++ MSVC x64
 - Componente Visual Studio WDK e WDK 10.0.26100
 - Librerie Spectre-mitigated per il toolset corrispondente
-- .NET SDK 10.0.301 specificato da `global.json` (il progetto punta a .NET 8)
+- .NET SDK 10.0.115+ (o 11.0+) come specificato in `global.json`
 - PowerShell 5.1 o superiore
 - Pester 4.10.1
 - Inno Setup 6.7.3 ufficiale

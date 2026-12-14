@@ -101,7 +101,7 @@ Start a full uninstall from **Settings → Apps → Installed apps**, select **L
 
 ## Build from source
 
-The repository already contains the validated DOCX/PDF manuals required to build the installer. Building from source also requires Visual Studio 2022, the WDK, Spectre libraries, the .NET SDK, Pester, and Inno Setup 6.7.3. See [Build instructions](docs/BUILD.en.md) for the build, signing, test, and installer commands.
+The repository already contains the validated DOCX/PDF manuals required to build the installer. Building from source also requires Visual Studio 2022, the WDK, Spectre libraries, the .NET SDK (10.0.115+ or 11.0+), Pester, and Inno Setup 6.7.3. See [Build instructions](docs/BUILD.en.md) for the build, signing, test, and installer commands.
 
 See [Security](docs/SECURITY.en.md) for the security boundaries and threat model, and the [0.1.1 release notes](docs/RELEASE_NOTES_0.1.1.en.md) for version changes.
 

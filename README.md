@@ -17,7 +17,7 @@ Versione corrente: `0.1.1`, rilasciata sotto licenza [MIT](LICENSE). È consenti
 Per generare l'applicazione e l'installer su Windows, è necessario:
 
 - Visual Studio 2022 con Componenti WDK
-- .NET SDK 10.0.301
+- .NET SDK 10.0.115+ (o 11.0+)
 - Inno Setup 6.7.3
 - PowerShell 5.1+ e Pester 4.10.1
 
