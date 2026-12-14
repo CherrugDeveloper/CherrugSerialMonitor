@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json;
+using System.Threading;
 using CommMonitor.Core.Ai;
 using CommMonitor.Core.Models;
 using CommMonitor.Core.Sessions;
@@ -78,7 +79,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -113,7 +114,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -137,7 +138,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -163,7 +164,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -186,7 +187,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -220,7 +221,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -253,7 +254,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -291,7 +292,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -328,7 +329,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -366,7 +367,7 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -398,7 +399,27 @@ public sealed class SessionStoreV3Tests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
+        }
+    }
+
+    private static void SafeDeleteDirectory(string directory)
+    {
+        SqliteConnection.ClearAllPools();
+        for (int i = 0; i < 5; i++)
+        {
+            try
+            {
+                if (Directory.Exists(directory))
+                {
+                    Directory.Delete(directory, recursive: true);
+                }
+                return;
+            }
+            catch (IOException) when (i < 4)
+            {
+                Thread.Sleep(50);
+            }
         }
     }
 

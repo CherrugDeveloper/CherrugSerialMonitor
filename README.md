@@ -10,7 +10,7 @@ Il driver filtrante a livello kernel copia solo gli eventi di lettura, scrittura
 
 Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64. Server Core installa solo i componenti senza interfaccia grafica.
 
-Versione corrente: `0.1.3`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
+Versione corrente: `0.1.4`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
 
 ## Compilazione dal Codice Sorgente
 
@@ -145,7 +145,11 @@ Puoi avviare la disinstallazione completa da "Impostazioni → App → App insta
 
 Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Il software è fornito "come è", senza alcuna garanzia espressa o implicita; vedi [LICENSE](LICENSE) per i termini completi.
 
-## Modifiche Recenti
+### Versione 0.1.4
+- Aggiornati test per risolvere instabilità SQLite con retry logic e pulizia pool connectioni
+- Aggiunte utilità `SafeDeleteDirectory` per gestire correttamente il delete delle directory temporanee
+- Corretti test in `ReadOnlySessionReaderTests.cs` e `SessionStoreV3Tests.cs`
+- Ripristinato metodo `ClearAsync` mancante e corretto errore di sintassi in `ISessionStore.cs`
 
 ### Versione 0.1.2
 - Corretti 7 avvisi del compilatore in `TerminalViewModel.cs` e `Strings.cs`

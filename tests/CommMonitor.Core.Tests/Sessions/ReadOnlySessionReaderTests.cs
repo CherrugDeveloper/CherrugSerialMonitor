@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using CommMonitor.Core.Models;
 using CommMonitor.Core.Sessions;
 using Microsoft.Data.Sqlite;
@@ -25,7 +26,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -76,7 +77,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -112,7 +113,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -152,7 +153,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -199,7 +200,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -226,7 +227,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -294,7 +295,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -334,7 +335,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -365,7 +366,7 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
         }
     }
 
@@ -400,7 +401,27 @@ public sealed class ReadOnlySessionReaderTests
         }
         finally
         {
-            Directory.Delete(directory, recursive: true);
+            SafeDeleteDirectory(directory);
+        }
+    }
+
+    private static void SafeDeleteDirectory(string directory)
+    {
+        SqliteConnection.ClearAllPools();
+        for (int i = 0; i < 5; i++)
+        {
+            try
+            {
+                if (Directory.Exists(directory))
+                {
+                    Directory.Delete(directory, recursive: true);
+                }
+                return;
+            }
+            catch (IOException) when (i < 4)
+            {
+                Thread.Sleep(50);
+            }
         }
     }
 

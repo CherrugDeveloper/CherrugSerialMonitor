@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] - 2026-12-14
+
+### Fixed
+- Further improved test stability by extending `SafeDeleteDirectory` pattern to more test suites:
+  - Applied retry logic and connection pool clearing to `ReadOnlySessionReaderTests.cs` and `SessionStoreV3Tests.cs`
+  - Fixed missing `using System.Threading;` in multiple test files
+  - Restored missing `ClearAsync` method and fixed syntax error (double brace) in `ISessionStore.cs` interface
+
 ## [0.1.3] - 2026-12-14
 
 ### Fixed
