@@ -1,4 +1,7 @@
-using System.Runtime.CompilerServices;
+using Microsoft.Data.Sqlite;
+using System;
+using System.IO;
+using System.Threading;
 
 namespace CommMonitor.Service.Tests;
 
@@ -64,6 +67,45 @@ public static class TestHelpers
     }
 
     /// <summary>
+    /// Clears all SQLite connection pools to release file locks before cleanup.
+    /// This must be called before attempting to delete SQLite files.
+    /// </summary>
+    private static void ClearSQLitePools()
+    {
+        SqliteConnection.ClearAllPools();
+    }
+
+    /// <summary>
+    /// Safely deletes a directory recursively with retry logic for potential lock contention.
+    /// </summary>
+    /// <param name="directory">The path to the directory to delete.</param>
+    /// <param name="maxRetries">Maximum number of retry attempts (default: 5).</param>
+    /// <param name="delayMs">Delay between retries in milliseconds (default: 50).</param>
+    public static void SafeDeleteDirectory(string directory, int maxRetries = 5, int delayMs = 50)
+    {
+        if (!Directory.Exists(directory))
+        {
+            return;
+        }
+
+        for (int i = 0; i < maxRetries; i++)
+        {
+            try
+            {
+                Directory.Delete(directory, recursive: true);
+                return;
+            }
+            catch (IOException) when (i < maxRetries - 1)
+            {
+                Thread.Sleep(delayMs);
+            }
+        }
+
+        // Final attempt without catching exception
+        Directory.Delete(directory, recursive: true);
+    }
+
+    /// <summary>
     /// Performs cleanup for test session files including SQLite files and directory.
     /// </summary>
     /// <param name="dbPath">The path to the SQLite database file.</param>
@@ -72,10 +114,11 @@ public static class TestHelpers
         string dbPath,
         string? sessionRoot = null)
     {
+        ClearSQLitePools();
         DeleteSQLiteFiles(dbPath);
         if (sessionRoot != null)
         {
-            DeleteDirectoryIfExists(sessionRoot);
+            SafeDeleteDirectory(sessionRoot);
         }
     }
 }

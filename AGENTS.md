@@ -4,9 +4,9 @@ This file provides guidance to agents when working with code in this repository.
 
 ## Project-Specific Non-Obvious Details
 
-**Platform**: Windows-only .NET 10.0 C# project with kernel driver component. Running tests on Linux will fail for Service tests (PlatformNotSupportedException).
+**Platform**: Windows-only .NET 10.0 C# project with kernel driver component. Running tests on Linux will fail for Service tests (PlatformNotSupportedException) and App tests (WindowsDesktop.App framework not available).
 
-**Build Commands**: 
+**Build Commands**:
 ```powershell
 dotnet restore CommMonitor.sln
 dotnet test CommMonitor.sln -c Release  # May have platform-specific failures on non-Windows
@@ -16,6 +16,8 @@ dotnet test CommMonitor.sln -c Release  # May have platform-specific failures on
 
 **Driver Builds**: Require Windows Driver Kit (WDK) - see `scripts/Build-Driver.ps1`.
 
-**Package Versioning**: Version is stored in `.csproj` files (e.g., `<Version>0.1.3</Version>`), not `package.json`.
+**Package Versioning**: Version is stored in `.csproj` files (e.g., `<Version>0.1.4</Version>`), not `package.json`.
+
+**SQLite Test Cleanup Pattern**: Tests that create SQLite databases must use `SafeDeleteDirectory()` helper (5 retries with 50ms sleep and `SqliteConnection.ClearAllPools()`) to avoid file lock `IOException` on parallel test execution.
 
 **Sensitive Files**: `.env`, `.env.*`, `*.key`, `*.pem`, `*.cert` are blocked by `.gitignore`.
