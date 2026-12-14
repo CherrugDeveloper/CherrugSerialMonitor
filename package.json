@@ -1,0 +1,25 @@
+{
+  "name": "lemonserialmonitor",
+  "version": "0.1.2",
+  "description": "Lemon Serial Monitor - Serial port communication monitoring tool",
+  "productName": "Lemon串口监控",
+  "author": "Lemon Serial Monitor",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qingningmneg/LemonSerialMonitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qingningmneg/LemonSerialMonitor/issues"
+  },
+  "homepage": "https://github.com/qingningmneg/LemonSerialMonitor#readme",
+  "keywords": [
+    "serial-port",
+    "serial-monitor",
+    "communication",
+    "windows"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}

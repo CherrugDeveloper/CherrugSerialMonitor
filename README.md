@@ -10,7 +10,7 @@ Il driver filtrante a livello kernel copia solo gli eventi di lettura, scrittura
 
 Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64. Server Core installa solo i componenti senza interfaccia grafica.
 
-Versione corrente: `0.1.1`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
+Versione corrente: `0.1.2`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
 
 ## Compilazione dal Codice Sorgente
 
