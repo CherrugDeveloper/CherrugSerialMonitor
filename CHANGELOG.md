@@ -7,8 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.2] - 2026-12-14
 
+### Security
+- Fixed high-severity vulnerability CVE-2025-6965 (GHSA-2m69-gcr7-jv3q) by updating SQLite dependency chain:
+  - Updated `Microsoft.Data.Sqlite` from 10.0.2 to 11.0.1
+  - Updated `SQLitePCLRaw.bundle_e_sqlite3` from 2.1.11 to 3.0.5
+  - Native SQLite library updated to 3.53.4 (addresses memory corruption issue in aggregate terms handling)
+- Removed explicit `SQLitePCLRaw.bundle_e_sqlite3` version pinning in `CommMonitor.Core.csproj` (dependency now transitively resolved to secure version)
+
 ### Changed
-- Security: Updated `CommMonitor.Core.csproj` to use `SQLitePCLRaw.bundle_e_sqlite3` instead of individual SQLite packages (`SQLitePCLRaw.core`, `SQLitePCLRaw.provider.e_sqlite3`, `SQLitePCLRaw.lib.e_sqlite3`), addressing high-severity vulnerability GHSA-2m69-gcr7-jv3q
+- Reorganized documentation: Italian now the primary language (README.md, docs/SECURITY.md)
+- Fixed broken navigation links in documentation files
+- Updated README.en.md to use impersonal tone (removed first-person narration)
+- Removed direct `.exe` download links from README files with note about Windows-only build requirements
+- Removed Download section from README files (releases not yet available)
+- Removed release badge and total downloads badge from README.md and README.en.md
+- Updated .NET SDK version requirement from 10.0.301 to 10.0.115+ or 11.0+ in README.md, README.en.md, docs/BUILD.it.md, and docs/BUILD.en.md
+
+### Changed (internal versions)
+- Bumped project version to 0.1.2 across all projects (CommMonitor.Core, CommMonitor.App, CommMonitor.Service, Lemon.SerialMonitor.AI, Lemon.UninstallHelper)
 
 ## [0.1.1] - 2026-12-14
 

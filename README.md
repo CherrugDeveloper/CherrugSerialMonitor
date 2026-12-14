@@ -10,7 +10,7 @@ Il driver filtrante a livello kernel copia solo gli eventi di lettura, scrittura
 
 Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64. Server Core installa solo i componenti senza interfaccia grafica.
 
-Versione corrente: `0.1.2`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
+Versione corrente: `0.1.3`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
 
 ## Compilazione dal Codice Sorgente
 
@@ -55,7 +55,7 @@ Per dettagli sulle validazioni, vedi le [Note di Rilascio 0.1.1](docs/RELEASE_NO
 ## Differenze rispetto a terminali/serial assistant tradizionali
 
 | Aspetto | Lemon Serial Monitor | Metodo tipico di terminale/serial assistant |
-|---------|---------------|---------------------------------------------|
+|---------|-------------------|---------------------------------------------|
 | Relazione con porta COM | L'interfaccia desktop non apre né detiene il controllo della porta COM monitorata; il driver kernel filtra le attività di lettura/scrittura già avvenute | Gli strumenti aprono direttamente la porta COM e partecipano alla comunicazione |
 | Direzione dati | Solo monitoraggio in lettura, non invia, inietta né riproduce dati | Solitamente permette l'invio attivo di dati |
 | Debug AI | Attraverso CLI/MCP locale protetto, lettura paginata di eventi catturati per il debug AI hardware/software | L'automazione e le interfacce paginate dipendono dagli strumenti specifici |
