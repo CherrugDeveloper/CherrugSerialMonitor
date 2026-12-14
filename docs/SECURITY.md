@@ -1,6 +1,6 @@
-# Lemon串口监控安全说明
+# Lemon Serial Monitor Security Notes
 
-[简体中文](SECURITY.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.it.md)
+[简体中文](SECURITY.zh-CN.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.it.md)
 
 ## 设计边界
 

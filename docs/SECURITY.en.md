@@ -1,6 +1,6 @@
 # Lemon Serial Monitor Security Notes
 
-[简体中文](SECURITY.md) | [English](SECURITY.en.md)
+[简体中文](SECURITY.zh-CN.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.it.md)
 
 ## Design Boundaries
 
