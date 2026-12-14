@@ -1,61 +1,61 @@
-# Lemon Serial Monitor Security Notes
+# Note di Sicurezza di Lemon Serial Monitor
 
-[简体中文](SECURITY.zh-CN.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.it.md)
+[中文](SECURITY.zh-CN.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.md)
 
-## 设计边界
+## Design e Confini
 
-软件的监控功能是只读的：不主动发送、不注入、不修改、不阻断、不重放串口数据。桌面程序和 AI 客户端不直接打开被监控 COM 端口；内核过滤驱动位于 Ports 类设备栈中，复制已完成的读写和控制事件。
+Le funzionalità di monitoraggio del software sono di sola lettura: non invia, non inietta, non modifica, non blocca e non riproduce dati seriali. L'applicazione desktop e il client AI non aprono direttamente le porte COM monitorate; il driver filtrante a livello kernel si posiziona nello stack di dispositivi di classe Ports e copia gli eventi di lettura, scrittura e controllo già completati.
 
-“不占用 COM 端口”不等于“系统中没有驱动参与”。任何内核过滤驱动都应先在可恢复环境验证，业务关键设备要保留原软件日志和卸载回退方案。
+Il fatto che il software "non occupi la porta COM" non implica che non vi siano driver di sistema coinvolti. Ogni driver filtrante a livello kernel deve essere verificato in un ambiente ripristnabile; per dispositivi critici per l'attività, è necessario conservare log del software originale e pianificare una strategia di ripristino in caso di disinstallazione.
 
-## 本地测试签名
+## Firma di Test Locale
 
-0.1.1 使用本地测试证书，不是微软 WHQL/Attestation/生产签名：
+La versione 0.1.1 utilizza un certificato di test locale, non una firma WHQL/Attestation/Produzione Microsoft:
 
-- 安装包只携带公钥 `.cer`，不携带私钥。
-- 构建机测试证书私钥标记为不可导出。
-- 安装器在修改系统前同时核对 SYS、CAT、EXE、CER 指纹和载荷 SHA-256。
-- 安装程序把精确证书导入 LocalMachine Root 和 TrustedPublisher。
-- 卸载只删除本次安装实际拥有并记录的证书条目。
-- 安装可能启用 `TESTSIGNING`；只有在安装程序实际改变它时，卸载才恢复关闭。
+- Il pacchetto di installazione trasporta solo la chiave pubblica `.cer`, non la chiave privata.
+- La chiave privata del certificato di test della macchina di compilazione è contrassegnata come non esportabile.
+- L'installer verifica le impronte digitali SYS, CAT, EXE, CER e l'hash SHA-256 del payload prima di modificare il sistema.
+- L'installer importa il certificato preciso in `LocalMachine Root` e `TrustedPublisher`.
+- La disinstallazione rimuove solo le voci del certificato effettivamente possedute e registrate durante l'installazione corrente.
+- L'installazione può abilitare `TESTSIGNING`; la disinstallazione ripristora la disabilitazione solo se l'installazione l'ha effettivamente modificata.
 
-安全启动开启时安装停止。软件不会关闭安全启动、修改 BitLocker 或绕过代码完整性。
+L'installazione si interrompe se l'Avvio Sicuro (Secure Boot) è abilitato. Il software non disattiva l'Avvio Sicuro, non modifica BitLocker e non aggira l'integrità del codice.
 
-0.1.1 的发布文件没有微软信任链，也没有 RFC 3161 公共时间戳。首次运行安装程序时，测试证书尚未导入，Windows 仍可能显示 SmartScreen 或“未知发布者”；本地测试签名不能替代正式发布签名。下载后应先用 Release 中的 `SHA256SUMS.txt` 核对文件，证书指纹以同一次构建的 `BUILD-INFO.json` 为准。
+Il file di rilascio 0.1.1 non possiede una catena di fiducia Microsoft né un timestamp pubblico RFC 3161. Al primo avvio dell'installer, il certificato di test non è ancora stato importato, quindi Windows potrebbe mostrare SmartScreen o "Autore Sconosciuto"; la firma di test locale non sostituisce una firma di rilascio ufficiale. Dopo il download, verificare il file con `SHA256SUMS.txt` presente nella Release; le impronte digitali del certificato corrispondono a quelle contenute nel file `BUILD-INFO.json` della stessa compilazione.
 
-## 高权限文件
+## File ad Alta Priorità
 
-服务以 LocalSystem 运行，因此服务、驱动、卸载助手和安装状态位于普通用户不可写目录。安装/卸载会拒绝：
+Il servizio viene eseguito come `LocalSystem`, pertanto il servizio, il driver, l'assistente alla disinstallazione e lo stato dell'installazione risiedono in directory non scrivibili dall'utente comune. L'installazione/disinstallazione rifiuta:
 
-- 重解析点、符号链接或路径逃逸
-- 不可信所有者或普通用户可写目录
-- 与记录不一致的文件哈希、大小、路径或产品标记
-- 身份不明确的服务、驱动包、证书和快捷方式
-- 跨不受支持卷或不安全根目录的事务
+- Punti di rianalisi, collegamenti simbolici o escape di percorso.
+- Directory non attendibili o scrivibili dall'utente comune.
+- Hash, dimensioni, percorsi o marcatori di prodotto dei file incoerenti con la registrazione.
+- Servizi, pacchetti driver, certificati e collegamenti con identità ambigua.
+- Transazioni tra volumi non supportati o directory radice non sicure.
 
-安装状态使用受保护密钥与 HMAC 完整性校验，关键根目录还记录物理文件身份。卸载按精确所有权清理，不按名称通配删除。
+Lo stato di installazione utilizza chiavi protette con verifica dell'integrità HMAC; la directory radice critica registra anche l'identità fisica dei file. La disinstallazione esegue la pulizia in base alla proprietà precisa e non elimina i file per nome con caratteri jolly.
 
-## AI 接口
+## Interfaccia AI
 
-AI 接口不监听 HTTP/TCP，仅使用本机命名管道。服务校验 Windows SID、登录 LUID、客户端映像路径和 SHA-256。初始请求有超时，身份不匹配会在读取请求前断开，避免未授权或空闲连接耗尽管道实例。
+L'interfaccia AI non ascolta su HTTP/TCP, ma utilizza solo Named Pipes locali. Il servizio verifica il SID di Windows, il LUID di accesso, il percorso dell'immagine del client e l'hash SHA-256. La richiesta iniziale ha un timeout; se l'identità non corrisponde, la connessione viene chiusa prima di leggere la richiesta, per evitare che connessioni non autorizzate o inattive esauriscano le istanze della pipe.
 
-AI 租约密钥由当前用户 DPAPI 保护。MCP/CLI 返回值不会暴露租约密钥。接口不提供任意路径、发送、注入、删除、清空或覆盖操作。
+Le chiavi di affitto (lease key) dell'AI sono protette dal DPAPI dell'utente corrente. I valori di ritorno di MCP/CLI non espongono la chiave di affitto. L'interfaccia non fornisce operazioni di percorso arbitrario, invio, iniezione, eliminazione, svuotamento o sovrascrittura.
 
-## 数据
+## Dati
 
-会话、导出、日志和安装状态都保存在本机。软件不会自行上传数据。公开问题报告前，应检查串口负载是否包含密钥、设备标识、账号、令牌、客户信息或固件内容。
+Sessioni, esportazioni, log e stato dell'installazione sono salvati localmente. Il software non carica autonomamente dati. Prima di segnalare problemi pubblicamente, verificare se il carico della porta seriale contiene chiavi, identificativi di dispositivi, account, token, informazioni sul cliente o contenuti del firmware.
 
-完整卸载默认删除全部本软件数据。需要保留的导出必须先复制到软件管理目录之外。
+La disinstallazione completa elimina per default tutti i dati del software. I dati che devono essere conservati devono essere copiati al di fuori della directory di gestione del software prima della disinstallazione.
 
-## 完整性证据
+## Prove di Integrità
 
-内核环形缓冲、服务持久化和客户端显示都有容量边界。严谨分析不能只看屏幕：
+Il buffer circolare del kernel, la persistenza del servizio e la visualizzazione del client hanno limiti di capacità. Un'analisi rigorosa non può limitarsi alla visualizzazione sullo schermo:
 
-- 检查截断、驱动丢弃、服务丢弃和序号缺口。
-- AI 每页检查 `completeForReturnedRange` 和 `continuityProven`。
-- 保留发送端/接收端独立日志、事件计数和文件 SHA-256。
-- 不能把文本预览当作原始字节证据。
+- Controllare troncamenti, perdite del driver, perdite del servizio e lacune nella numerazione.
+- L'AI verifica per ogni pagina `completeForReturnedRange` e `continuityProven`.
+- Conservare log indipendenti del mittente/ricevente, conteggi degli eventi e hash SHA-256 dei file.
+- Non considerare l'anteprima del testo come prova dei byte originali.
 
-## 报告安全问题
+## Segnalazione di Problemi di Sicurezza
 
-请创建不含敏感串口数据的最小复现，说明 Windows 构建、硬件、安装方式、准确时间线和相关 `correlationId`。涉及可能被利用的高权限路径、签名、管道身份或卸载所有权问题时，不要先公开会话数据或攻击细节；请在 GitHub 仓库的 **Security → Report a vulnerability** 中提交私密报告。
+Creare una riproduzione minima che non contenga dati seriali sensibili, specificando la build di Windows, l'hardware, il metodo di installazione, la cronologia precisa e il `correlationId` pertinente. Quando si tratta di percorsi ad alto privilegio potenzialmente sfruttabili, firme, identità della pipe o problemi di proprietà della disinstallazione, non divulgare prematuramente i dati di sessione o i dettagli dell'attacco; inviare un rapporto privato in **Security → Report to vulnerability** nel repository GitHub.

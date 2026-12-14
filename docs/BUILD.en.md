@@ -1,6 +1,6 @@
 # Lemon Serial Monitor Build Instructions
 
-[简体中文](BUILD.md) | [English](BUILD.en.md)
+[简体中文](BUILD.zh-CN.md) | [Italiano](BUILD.it.md) | [English](BUILD.en.md)
 
 This document is for developers who need to build, test, and generate the installer from source. Regular users should download the installer from the Release instead.
 
