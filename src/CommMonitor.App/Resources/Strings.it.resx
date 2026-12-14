@@ -72,9 +72,6 @@
   <data name="Timestamp" xml:space="preserve">
     <value>Timestamp</value>
   </data>
-  <data name="Port" xml:space="preserve">
-    <value>Porta</value>
-  </data>
   <data name="Direction" xml:space="preserve">
     <value>Direzione</value>
   </data>
@@ -104,9 +101,6 @@
   </data>
   <data name="ProcessColumn" xml:space="preserve">
     <value>Processo</value>
-  </data>
-  <data name="Port" xml:space="preserve">
-    <value>Porta</value>
   </data>
   <data name="OperationColumn" xml:space="preserve">
     <value>Operazione</value>
