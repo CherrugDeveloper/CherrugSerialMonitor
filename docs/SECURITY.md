@@ -1,6 +1,6 @@
 # Lemon串口监控安全说明
 
-[简体中文](SECURITY.md) | [English](SECURITY.en.md)
+[简体中文](SECURITY.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.it.md)
 
 ## 设计边界
 
