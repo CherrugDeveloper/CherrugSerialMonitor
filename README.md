@@ -12,12 +12,6 @@ Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64. Serv
 
 Versione corrente: `0.1.1`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
 
-## Download
-
-L'applicazione precompilata è disponibile nella pagina [Releases](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) di GitHub.
-
-**Nota: Questo progetto genera eseguibili Windows (.exe) che possono essere creati solo su un sistema Windows con Visual Studio 2022 e gli strumenti necessari. Se stai leggendo questo file su Linux o macOS, consulta le istruzioni per la compilazione qui sotto.**
-
 ## Compilazione dal Codice Sorgente
 
 Per generare l'applicazione e l'installer su Windows, è necessito:

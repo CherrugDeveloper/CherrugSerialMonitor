@@ -8,31 +8,6 @@ Lemon Serial Monitor (Lemon串口监控) is an MIT-licensed, open-source Windows
 
 The current version is `0.1.1` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice.
 
-## Download and installation
-
-The official installer is published on the project's GitHub **Releases** page under this filename:
-
-```text
-LemonSerialMonitor-Setup-x64.exe
-```
-
-You do not need to open PowerShell to install it:
-
-1. Double-click the installer.
-2. Read and accept the **Local Test Certificate Notice** (`本地测试证书使用说明`).
-3. Choose where to install the desktop application.
-4. Click **Install** (`安装`) and grant administrator permission when Windows prompts you.
-5. If setup asks for a restart, save your work and restart as instructed. Open the application after Windows has restarted.
-
-The current driver uses a local test certificate; it is not signed with Microsoft production signing. Setup verifies the installation package, imports the bundled public-key certificate, and may enable Windows `TESTSIGNING` when required. It does not disable Secure Boot or modify BitLocker. Setup stops when Secure Boot is enabled.
-
-The test certificate cannot be imported until setup has administrator permission, so Windows may still show SmartScreen or “Unknown publisher” when you first double-click the installer. The 0.1.1 release files are locally test-signed, but they have no Microsoft trust chain and no RFC 3161 public timestamp. Download them only from this project's Release and verify `SHA256SUMS.txt` first.
-
-Version 0.1.1 does not support overwriting an existing installation made by the current installer. Before updating, stop monitoring and back up your data, perform a full uninstall with the old version, restart if prompted, and then install the new version.
-
-See [Installation and uninstall](docs/INSTALL.en.md) for the complete instructions.
-
-The complete operating manual is available in Simplified Chinese: [PDF manual (Simplified Chinese)](manual/Lemon串口监控-完整操作手册.pdf) and [Word manual (Simplified Chinese)](manual/Lemon串口监控-完整操作手册.docx).
 
 ## Compatibility targets
 
