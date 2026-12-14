@@ -145,6 +145,14 @@ Puoi avviare la disinstallazione completa da "Impostazioni → App → App insta
 
 Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Il software è fornito "come è", senza alcuna garanzia espressa o implicita; vedi [LICENSE](LICENSE) per i termini completi.
 
+## Modifiche Recenti
+
+### Versione 0.1.2
+- Corretti 7 avvisi del compilatore in `TerminalViewModel.cs` e `Strings.cs`
+- Aggiunte parole chiave `new` per esplicitare la nascondenza di metodi ereditati in `EfficientSegmentCollection`
+- Rimozione campo `_tail` non utilizzato in `EfficientSegmentCollection`
+- Migliorata la gestione dei nullable reference per prevenire possibili NullReferenceException
+
 ## Implementazione Indipendente
 
 Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'interfaccia di questo progetto sono implementazioni indipendenti, non includono codice binario, icone, marchi, codice privato o materiali di altri software serial.

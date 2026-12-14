@@ -24,8 +24,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated .NET SDK version requirement from 10.0.301 to 10.0.115+ or 11.0+ in README.md, README.en.md, docs/BUILD.it.md, and docs/BUILD.en.md
 - Added PowerShell execution policy documentation to README files and BUILD instructions (documenting solution for "Script execution is disabled on this system" error)
 
+### Fixed
+- Resolved 7 compiler warnings in `TerminalViewModel.cs` and `Strings.cs`:
+  - Added `new` keyword to `EfficientSegmentCollection.this[int]` to explicitly hide inherited indexer
+  - Added `new` keyword to `EfficientSegmentCollection.Contains()` to explicitly hide inherited method
+  - Removed unused `_tail` field from `EfficientSegmentCollection`
+  - Fixed nullability warnings by properly handling nullable returns from circular buffer
+  - Added null-forgiving operator to `Strings.Localizer` property
+
 ### Changed (internal versions)
-- Bumped project version to 0.1.2 across all projects (CommMonitor.Core, CommMonitor.App, CommMonitor.Service, Lemon.SerialMonitor.AI, Lemon.UninstallHelper)
+- Added nullability annotations to improve null safety
 
 ## [0.1.1] - 2026-12-14
 

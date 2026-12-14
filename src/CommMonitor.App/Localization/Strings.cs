@@ -17,7 +17,7 @@ public static class Strings
     /// <summary>
     /// Ottiene il localizer corrente.
     /// </summary>
-    internal static IStringLocalizer Localizer => _localizer.Value;
+    internal static IStringLocalizer Localizer => _localizer.Value!;
 
     // Window/General
     public static string WindowTitle => Localizer.GetString("WindowTitle");

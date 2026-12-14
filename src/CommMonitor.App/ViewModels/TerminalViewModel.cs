@@ -199,10 +199,13 @@ public sealed class TerminalViewModel : ObservableObject
         while (VisibleTextLength - removedLength > targetLength &&
             removalCount < _segments.Count)
         {
-            TerminalSegment removed = _segments[removalCount];
-            removedLength = checked(
-                removedLength + GetRenderedContentLength(removed));
-            _segmentsBySequence.Remove(removed.Sequence);
+            TerminalSegment? removed = _segments[removalCount];
+            if (removed is not null)
+            {
+                removedLength = checked(
+                    removedLength + GetRenderedContentLength(removed));
+                _segmentsBySequence.Remove(removed.Sequence);
+            }
             removalCount++;
         }
 
@@ -261,7 +264,6 @@ public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
 
     private TerminalSegment?[] _buffer;
     private int _head;
-    private int _tail;
     private int _count;
     private readonly object _lock = new();
 
@@ -269,7 +271,6 @@ public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
     {
         _buffer = new TerminalSegment[capacity];
         _head = 0;
-        _tail = 0;
         _count = 0;
     }
 
@@ -277,7 +278,7 @@ public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
 
     public bool IsEmpty => _count == 0;
 
-    public TerminalSegment? this[int index]
+    public new TerminalSegment? this[int index]
     {
         get
         {
@@ -338,7 +339,6 @@ public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
         {
             Array.Clear(_buffer, 0, _buffer.Length);
             _head = 0;
-            _tail = 0;
             _count = 0;
             
             base.ClearItems();
@@ -355,7 +355,7 @@ public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
             }
 
             int removeCount = Math.Min(count, _count);
-            TerminalSegment[] removedItems = new TerminalSegment[removeCount];
+            TerminalSegment?[] removedItems = new TerminalSegment?[removeCount];
             
             for (int i = 0; i < removeCount; i++)
             {
@@ -373,7 +373,7 @@ public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
         }
     }
 
-    public bool Contains(TerminalSegment item)
+    public new bool Contains(TerminalSegment item)
     {
         lock (_lock)
         {
