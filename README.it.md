@@ -1,6 +1,6 @@
 # Lemon Serial Monitor
 
-[中文](README.zh-CN.md) | [English](README.en.md)
+[English](README.en.md) | [中文](README.zh-CN.md)
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -104,7 +104,7 @@ Controllo rapido da riga di comando:
 
 ```powershell
 & 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' status --json
-& 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' ports --json
+& 'C:\Program Files\Lemon串口监azione\ai\Lemon.SerialMonitor.AI.exe' ports --json
 ```
 
 Esempio di configurazione MCP:

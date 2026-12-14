@@ -1,6 +1,6 @@
 # Note di Sicurezza di Lemon Serial Monitor
 
-[中文](SECURITY.zh-CN.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.md)
+[English](SECURITY.en.md) | [中文](SECURITY.zh-CN.md)
 
 ## Design e Confini
 
@@ -45,7 +45,7 @@ Le chiavi di affitto (lease key) dell'AI sono protette dal DPAPI dell'utente cor
 
 Sessioni, esportazioni, log e stato dell'installazione sono salvati localmente. Il software non carica autonomamente dati. Prima di segnalare problemi pubblicamente, verificare se il carico della porta seriale contiene chiavi, identificativi di dispositivi, account, token, informazioni sul cliente o contenuti del firmware.
 
-La disinstallazione completa elimina per default tutti i dati del software. I dati che devono essere conservati devono essere copiati al di fuori della directory di gestione del software prima della disinstallazione.
+La disinstallazione completa elimina per default tutti i dati del software. I dati che devono essere conservuti devono essere copiati al di fuori della directory di gestione del software prima della disinstallazione.
 
 ## Prove di Integrità
 

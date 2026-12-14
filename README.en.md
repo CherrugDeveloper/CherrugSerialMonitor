@@ -1,13 +1,12 @@
 # Lemon Serial Monitor
 
-[中文](README.zh-CN.md) | [Italiano](README.it.md)
+[Italiano](README.it.md) | [中文](README.zh-CN.md)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#compatibility-targets)
 
-Lemon Serial Monitor (Lemon串口监控) is an MIT-licensed, open-source Windows x64 serial-port monitor, COM-port monitor, and serial sniffer designed for read-only COM-port capture and serial traffic analysis. Commercial use is allowed. The kernel filter driver copies completed read, write, and control events without the desktop application opening or occupying the monitored COM port; the WPF UI, CLI, and MCP support interactive inspection, automation, and AI-assisted hardware/software debugging. Compatibility targets include Windows 10/11 x64 and Windows Server 2019/2022/2025 x64; Server Core installs only non-UI components, and the validation limits are documented below.
+Lemon Serial Monitor (Lemon串口监控) is an MIT-licensed, open-source Windows x64 serial-port monitor, COM-port monitor, and serial sniffer designed for read-only COM-port capture and serial traffic analysis. Commercial use is allowed. The kernel filter driver copies completed read, write, and control events without the desktop application opening or occupying the monitored COM port; the WPF UI, CLI, and MCP functionality support interactive inspection, automation, and AI-assisted hardware/software debugging. Compatibility targets include Windows 10/11 x64 and Windows Server 2019/2022/2025/2026 x64. Server Core installs only non-UI components, and the validation limits are documented below.
 
 The current version is `0.1.1` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice.
-
 
 ## Compatibility targets
 

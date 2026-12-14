@@ -1,12 +1,12 @@
 # Note di Sicurezza di Lemon Serial Monitor
 
-[中文](SECURITY.zh-CN.md) | [English](SECURITY.en.md) | [Italiano](SECURITY.md)
+[English](SECURITY.en.md) | [中文](SECURITY.zh-CN.md)
 
 ## Design e Confini
 
 Le funzionalità di monitoraggio del software sono di sola lettura: non invia, non inietta, non modifica, non blocca e non riproduce dati seriali. L'applicazione desktop e il client AI non aprono direttamente le porte COM monitorate; il driver filtrante a livello kernel si posiziona nello stack di dispositivi di classe Ports e copia gli eventi di lettura, scrittura e controllo già completati.
 
-Il fatto che il software "non occupi la porta COM" non implica che non vi siano driver di sistema coinvolti. Ogni driver filtrante a livello kernel deve essere verificato in un ambiente ripristinabile; per dispositivi critici per l'attività, è necessario conservare log del software originale e pianificare una strategia di ripristino in caso di disinstallazione.
+Il fatto che il software "non occupi la porta COM" non implica che non vi siano driver di sistema coinvolti. Ogni driver filtrante a livello kernel deve essere verificato in un ambiente ripristnabile; per dispositivi critici per l'attività, è necessario conservare log del software originale e pianificare una strategia di ripristino in caso di disinstallazione.
 
 ## Firma di Test Locale
 
@@ -17,7 +17,7 @@ La versione 0.1.1 utilizza un certificato di test locale, non una firma WHQL/Att
 - L'installer verifica le impronte digitali SYS, CAT, EXE, CER e l'hash SHA-256 del payload prima di modificare il sistema.
 - L'installer importa il certificato preciso in `LocalMachine Root` e `TrustedPublisher`.
 - La disinstallazione rimuove solo le voci del certificato effettivamente possedute e registrate durante l'installazione corrente.
-- L'installazione può abilitare `TESTSIGNING`; la disinstallazione ripristina la disabilitazione solo se l'installazione l'ha effettivamente modificata.
+- L'installazione può abilitare `TESTSIGNING`; la disinstallazione ripristara la disabilitazione solo se l'installazione l'ha effettivamente modificata.
 
 L'installazione si interrompe se l'Avvio Sicuro (Secure Boot) è abilitato. Il software non disattiva l'Avvio Sicuro, non modifica BitLocker e non aggira l'integrità del codice.
 
@@ -58,4 +58,4 @@ Il buffer circolare del kernel, la persistenza del servizio e la visualizzazione
 
 ## Segnalazione di Problemi di Sicurezza
 
-Creare una riproduzione minima che non contenga dati seriali sensibili, specificando la build di Windows, l'hardware, il metodo di installazione, la cronologia precisa e il `correlationId` pertinente. Quando si tratta di percorsi ad alto privilegio potenzialmente sfruttabili, firme, identità della pipe o problemi di proprietà della disinstallazione, non divulgare prematuramente i dati di sessione o i dettagli dell'attacco; inviare un rapporto privato in **Security → Report a vulnerability** nel repository GitHub.
+Creare una riproduzione minima che non contenga dati seriali sensibili, specificando la build di Windows, l'hardware, il metodo di installazione, la cronologia precisa e il `correlationId` pertinente. Quando si tratta di percorsi ad alto privilegio potenzialmente sfruttabili, firme, identità della pipe o problemi di proprietà della disinstallazione, non divulgare prematuramente i dati di sessione o i dettagli dell'attacco; inviare un rapporto privato in **Security → Report to vulnerability** nel repository GitHub.
