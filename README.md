@@ -1,113 +1,113 @@
-# Lemon串口监控（Lemon Serial Monitor）
+# Lemon Serial Monitor (Lemon串口监控)
 
-[简体中文](README.md) | [English](README.en.md)
+[简体中文](README.md) | [English](README.en.md) | [Italiano](README.it.md)
 
-[![最新版本](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![总下载量](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT 许可证](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#兼容目标系统)
+[![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#compatibility-targets)
 
-我做 Lemon串口监控（Lemon Serial Monitor），就是想有一款 MIT 开源、允许商业使用的 Windows x64 只读串口监控和 COM 端口监控工具，用来做 COM 端口抓包、串口嗅探和串口通信分析。内核过滤驱动只复制已经发生的读、写和控制事件，桌面程序本身不打开、也不占用被监控的 COM 端口；WPF 界面、CLI 和 MCP 可用于人工查看、自动化和 AI 辅助软硬件调试。兼容目标包括 Windows 10/11 x64 和 Windows Server 2019/2022/2025 x64；Server Core 只安装无界面组件，具体验证边界见下文。
+Ho sviluppato Lemon串口监控 (Lemon Serial Monitor), uno strumento gratuito e open source MIT che permette l'uso commerciale, per il monitoraggio della porta seriale COM e del traffico su porte seriali in modalità solo lettura. Ideale per il catturamento di pacchetti COM, l'intercettazione di comunicazioni seriali e l'analisi dei protocolli. Il driver filtrante a livello di kernel copia solo gli eventi di lettura, scrittura e controllo che già sono avvenuti; l'applicazione desktop non apre né occupa le porte COM monitorate; l'interfaccia WPF, CLI e MCP permettono la visione manuale, l'automazione e l'assistenza AI per il debug hardware/software. Compatibile con Windows 10/11 x64, Windows Server 2019/2022/2025/2026 x64; Server Core installa solo i componenti senza interfaccia grafica. Vedi la sezione seguente per i limiti di validazione.
 
-当前版本为 `0.1.1`，采用 [MIT](LICENSE) 许可证。个人使用、商业使用及盈利，以及修改、再分发、再许可和销售均获允许；分发本软件的副本或实质性部分时，必须保留 `Copyright (c) 2026 qingningmneg` 和 MIT 许可声明。
+Versione corrente: `0.1.1`, rilasciata sotto licenza [MIT](LICENSE). È consentita l'uso personale e commerciale, il profitto, le modifiche, la ridistribuzione, la relicenza e la vendita; la distribuzione di copie o parti substantiali del software richiede il mantinimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
 
-**[直接下载 `LemonSerialMonitor-Setup-x64.exe`](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)**
+**[Scarica direttamente `LemonSerialMonitor-Setup-x64.exe`](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)**
 
-下载后请先根据对应 Release 中的 `SHA256SUMS.txt` 核对安装包。
+Dopo il download, verifica l'installer controllando il file `SHA256SUMS.txt` allegato alla relativa release.
 
-## 下载与安装
+## Download e Installazione
 
-正式安装包发布在 GitHub 的 **Releases** 页面，文件名为：
+L'installer rilasciato è pubblicato nella pagina **Releases** di GitHub con nome file:
 
 ```text
 LemonSerialMonitor-Setup-x64.exe
 ```
 
-安装时不需要打开 PowerShell：
+L'installazione non richiede l'apertura di PowerShell:
 
-1. 双击安装包。
-2. 阅读并接受“本地测试证书使用说明”。
-3. 选择桌面程序安装位置。
-4. 点击“安装”，在 Windows 提示时允许管理员权限。
-5. 如果安装程序提示重启，请先保存工作，再按提示重启；重启后再打开软件。
+1. Fai clic destro sul file e scegli "Esegui".
+2. Leggi e accetta le "Informazioni sull'utilizzo del certificato di test locale".
+3. Scegli la posizione di installazione per l'applicazione desktop.
+4. Clicca "Installa" e, se necessario, concedi i permessi di amministratore.
+5. Se l'installer richiede il riavvio, salva prima il lavoro e segui le indicazioni; riavvía dopo il riavvio e apri l'applicazione.
 
-当前驱动使用本地测试证书，不是微软正式发布签名。安装程序会自动核对安装包、导入随包公钥证书，并在需要时启用 Windows `TESTSIGNING`。它不会关闭安全启动，也不会修改 BitLocker。安全启动处于开启状态时，安装会停止。
+Il driver utilizza un certificato di test locale, non una firma digitale ufficiale Microsoft. L'installer verifica automaticamente l'integrità del package, importa la chiave pubblica allegata e abilita `TESTSIGNING` quando necessario. Non disattiva l'avvio sicuro né modifica BitLocker. L'installazione si ferma se l'avvio sicuro è abilitato.
 
-测试证书要等安装程序取得管理员权限后才能导入，因此第一次双击时，Windows 仍可能显示 SmartScreen 或“未知发布者”。0.1.1 的发布文件有本地测试签名，但没有微软信任链，也没有 RFC 3161 公共时间戳；请只从本项目 Release 下载并先核对 `SHA256SUMS.txt`。
+Il certificato di test richiede i permessi di amministratore per essere importato, quindi alla prima esecuzione Windows potrebbe mostrare SmartScreen o "Publishers sconosciuti". L'installer firmato della versione 0.1.1 ha una firma di test locale ma nessuna catena di fiducia Microsoft né timestamp UTB RFC 3161; scarica solo dalla pagina Release del progetto e verifica `SHA256SUMS.txt`.
 
-0.1.1 不支持覆盖已有的新式安装。更新前先停止监控并备份数据，使用旧版本完整卸载，按提示重启后再安装新版。
+La versione 0.1.1 non supporta aggiornamenti in place. Prima dell'aggiornamento, ferma la monitorizzazione e crea un backup dei dati; utilizza la disinstallazione completa della vecchia versione, riavvia se richiesto, poi installa la nuova versione.
 
-完整说明见 [安装与卸载](docs/INSTALL.md)。
+Vedi [Installazione e Disinstallazione](docs/INSTALL.it.md) per dettagli completi.
 
-完整操作手册可直接查看或保存：[PDF 版](manual/Lemon串口监控-完整操作手册.pdf)、[Word 版](manual/Lemon串口监控-完整操作手册.docx)。
+Il manuale d'uso è disponibile per il download diretto: [PDF](manual/Lemon串口监控-完整操作手册.pdf), [Word](manual/Lemon串口监控-完整操作手册.docx).
 
-## 兼容目标系统
+## Obiettivi di Compatibilità
 
 - Windows 10 x64
-- Windows 11 x64（含 24H2）
-- Windows Server 2019 x64（桌面体验 / Server Core）
-- Windows Server 2022 x64（桌面体验 / Server Core）
-- Windows Server 2025 x64（桌面体验 / Server Core）
-- Windows Server 2026 x64（桌面体验 / Server Core）
+- Windows 11 x64 (incluso 24H2)
+- Windows Server 2019 x64 (Desktop Experience / Server Core)
+- Windows Server 2022 x64 (Desktop Experience / Server Core)
+- Windows Server 2025 x64 (Desktop Experience / Server Core)
+- Windows Server 2026 x64 (Desktop Experience / Server Core)
 
-Server Core 不安装 WPF 桌面程序，只安装驱动、后台服务、AI/命令行接口和文档。x86、ARM64、未知 Windows Server 构建以及安全启动开启的环境会被安装程序拒绝。
+Server Core non installa l'applicazione desktop WPF, solo driver, servizio di back-end, interfaccia AI/righe di comando e documentazione. Vengono rifiutati i build x86, ARM64, build Windows Server sconosciuti e gli ambienti con avvio sicuro abilitato.
 
-0.1.0 历史基线已在 Windows 11 x64 实机完成图形安装、重启、服务冷启动、桌面连接、JSON CLI 和 MCP；当时的候选验证链还完成了前一候选的完整卸载以及该代码候选的干净安装。没有接入串口设备时，后台服务仍会保持运行；点击“刷新端口”后，端口列表为空、驱动显示暂不可用属于正常状态，接入真实设备后再刷新即可。这是 0.1.0 的历史证据，不是 0.1.1 新增验收结果。
+La baseline storica 0.1.0 è stata verificata su Windows 11 x64 con installazione grafica, riavvio, avvio a freddo del servizio, connessione desktop, CLI JSON e MCP; la catena di validazione candidate ha completato anche la disinstallazione pulita del candidato precedente e l'installazione pulita del nuovo candidato. Quando non è presente alcun dispositivo seriale, il servizio rimane in esecuzione; al refresh delle porte, l'elenco vuoto e il driver "temporaneamente non disponibile" è uno stato normale; collegando un dispositivo reale e refreshando, l'elenco si popola correttamente. Questo è un evidenza storica 0.1.0, non un risultato di validazione nuovo per 0.1.1.
 
-0.1.0 历史基线中的 Windows Server 2022/2025 仅在 GitHub 托管桌面 runner 完成平台识别、托管测试和安装契约检查，没有装载内核驱动；Server Core 只有组件布局契约测试，Server 2019 自托管任务未执行。0.1.1 没有新增任何 Server 实机或虚拟机的驱动安装、重启、捕获、AI、卸载端到端验收，所以这些版本是兼容目标，不是已完成硬件认证。具体范围见 [0.1.1 发布说明](docs/RELEASE_NOTES_0.1.1.md)。
+La baseline 0.1.0 su Windows Server 2022/2025 è stata testata solo su runner desktop ospitati da GitHub per la rilevazione della piattaforma, i test ospitati e il controllo degli accordi di installazione; non è stato caricato alcun driver kernel. Server Core ha eseguito solo i test sull'organizzazione dei componenti. Il task su Windows Server 2019 autogestito non è stato eseguito. La versione 0.1.1 non aggiunge test end-to-end su macchine reali o virtuali per driver, riavvio, cattura, AI o disinstallazione, quindi quei target rimangono solo obiettivi di compattibilità, non certificazioni hardware completate. Vedi le [Note di Rilascio 0.1.1](docs/RELEASE_NOTES_0.1.1.md) per i dettagli.
 
-## 与常规串口终端/助手的区别
+## Differenze rispetto a terminali/serial assistant tradizionali
 
-| 方面 | Lemon串口监控 | 常规串口终端/助手的典型方式 |
-| --- | --- | --- |
-| COM 端口关系 | 桌面界面不打开或取得被监控 COM 端口的所有权；内核过滤驱动复制已经发生的读写活动。 | 通常由工具直接打开 COM 端口并参与通信。 |
-| 数据方向 | 只读监控，不主动发送、注入或重放数据。 | 通常可以主动发送数据。 |
-| AI 辅助调试 | 通过受保护的本机 CLI/MCP 分页读取捕获事件，用于 AI 辅助软硬件调试。 | 是否提供本机自动化或分页接口取决于具体工具。 |
+| Aspetto | Lemon串口监控 | Metodo tipico di terminale/serial assistant |
+|---------|---------------|---------------------------------------------|
+| Relazione con COM port | L'interfaccia desktop non apre né detiene il proprietario della porta COM monitorata; il driver kernel filtra le attività di lettura/scrittura già avvenute | Gli strumenti apriranno direttamente la porta COM e parteciperanno alla comunicazione |
+| Direzione dati | Solo monitoraggio in lettura, non invia, inietta né riproduce dati | Solitamente permette l'invio attivo di dati |
+| Debug AI | Attraverso CLI/MCP locale protetto, lettura paginata di eventi catturati per il debug AI hardware/software | L'automazione e le interfacce paginate dipendono dagli strumenti specifici |
 
-## 主要功能
+## Funzionalità Principali
 
-- 不由桌面程序占用 COM 端口，监控一个或多个串口的 Read、Write 和配置控制事件。
-- 列表、Dump、终端三种查看方式。
-- 显示时间、进程、端口、方向、操作码、状态、长度、标志、HEX 和文本。
-- HEX 与文本循环查找；HEX 支持 `??` 单字节通配符。
-- 多行选择后可复制为空格 HEX、紧凑 HEX、文本、C 数组、Python `bytes`、TSV、CSV 或 JSON。
-- `Ctrl+C` 使用当前复制格式；`Ctrl+Shift+C` 只复制连续的空格 HEX 数据。
-- 会话自动写入受保护的本机数据库；停止后可导出 CSV、TXT 或 RAW。
-- 本机 AI 接口支持状态、端口、开始/暂停/继续/停止、会话列表、分页读取、等待新事件、导出和协议描述。
-- AI 接口提供标准 MCP stdio 服务，不开放 HTTP 端口，也不接受发送、注入、重放或任意文件访问。
-- 图形化完整卸载；按受保护安装记录精确移除本软件文件、服务、驱动、过滤器、证书和数据。
+- Non blocca la porta COM con l'applicazione desktop, monitora uno o più serial port per eventi Read, Write e controlli di configurazione
+- Tre modalità di visualizzazione: Lista, Dump, Terminale
+- Mostra timestamp, processo, porta, direzione, opcode, stato, lunghezza, flag, HEX e testo
+- Ricerca ciclica per HEX e testo; HEX supporta wildcard di byte singolo `??`
+- Dopo la selezione multipla, puoi copiare in formato: HEX spazio, HEX compatto, testo, array C, `bytes` Python, TSV, CSV o JSON
+- `Ctrl+C` copia con il formato corrente; `Ctrl+Shift+C` copia solo dati HEX contigui
+- Le sessioni vengono scritte automaticamente in un database locale protetto; dopo la stop, esporta in CSV, TXT o RAW
+- Interfaccia AI locale supporta: stato, porte, start/pause/continue/stop, elenco sessioni, lettura paginata, attesa eventi nuovi, esportazione e descrizione protocollo
+- L'interfaccia AI fornisce servizi stdio MCP standard, senza porte HTTP aperte né invio, iniezione, replay o accesso a file arbitrario
+- Disinstallazione grafica completa; rimuove in modo preciso file, servizi, driver, filtri, certificati e dati secondo i registri di installazione protetti
 
-## 三分钟开始监控
+## Iniziare in 3 Minuti
 
-1. 打开原来使用串口的业务软件，让它正常连接设备。
-2. 打开 Lemon串口监控，点击“刷新端口”。
-3. 勾选要看的 COM 端口，填写一个会话文件名，例如 `board-test.db`。
-4. 点击“开始”。
-5. 让原业务软件真正发送或读取数据。
-6. 在“列表”“Dump”“终端”之间切换查看。
-7. 结束时先点击“停止”，再按需要复制或导出。
+1. Apri il software che utilizza normalmente la porta seriale e connettigli il dispositivo.
+2. Apri Lemon Serial Monitor e clicca "Refresh Ports".
+3. Seleziona le porte da monitorare e imposta un nome file per la sessione, ad esempio `board-test.db`.
+4. Clicca "Start".
+5. Fai inviare o leggere dati dal software originale.
+6. Passa tra "List", "Dump", "Terminal" per visualizzare i dati.
+7. Alla fine, clicca prima "Stop", poi esporta o copia i dati come necessario.
 
-如果列表没有数据，先确认已经点了“开始”，并确认原业务软件在“开始”之后确实对同一个 COM 端口发生了读写。监控工具不会主动向设备发送数据。
+Se l'elenco è vuoto, verifica di aver cliccato "Start" e che il software originale abbia effettivamente effettuato operazioni di lettura/scrittura sulla stessa porta COM dopo l'avvio del monitor. Lo strumento di monitoraggio non invia dati ai dispositivi.
 
-没有连接串口设备时，刷新后看到“服务已连接”、端口列表为空、驱动暂不可用是正常现象，不表示后台服务启动失败。
+Quando non c'è alcun dispositivo seriale connesso, vedere "servizio connesso", elenco porte vuoto e driver "temporaneamente non disponibile" è uno stato corretto, non un fallimento dell'avvio del servizio.
 
-完整界面说明见 [操作指南](docs/USER_GUIDE.md)，问题处理见 [故障排查](docs/TROUBLESHOOTING.md)。
+Vedi la [Guida Utente](docs/USER_GUIDE.it.md) per il manuale dell'interfaccia, [Troubleshooter](docs/TROUBLESHOOTING.it.md) per la risoluzione problemi.
 
-## AI 接入
+## Integrazione AI
 
-安装后的 AI 客户端默认位于：
+Il client AI post-installato si trova per default in:
 
 ```text
 C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe
 ```
 
-如果安装时选择了其他位置，请使用实际路径。
+Se hai scelto una posizione diversa durante l'installazione, usa il percorso effettivo.
 
-命令行快速检查：
+Controllo rapido da righe di comando:
 
 ```powershell
 & 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' status --json
 & 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' ports --json
 ```
 
-MCP 配置示例：
+Esempio di configurazione MCP:
 
 ```json
 {
@@ -120,24 +120,24 @@ MCP 配置示例：
 }
 ```
 
-详细接入步骤见 [AI 接入指南](docs/AI_INTEGRATION.md)，命令、工具、字段和完整性规则见 [AI 接口参考](docs/AI_API_REFERENCE.md)。
+Vedi la [Guida all'integrazione AI](docs/AI_INTEGRATION.it.md) per i passaggi dettagliati, e [Riferimento API AI](docs/AI_API_REFERENCE.md) per comandi, strumenti, campi e regole di integrità.
 
-## 数据与卸载
+## Dati e Disinstallazione
 
-会话和导出文件默认保存在受保护的 `%ProgramData%` 数据目录中。卸载程序会明确提示：**完整卸载会永久删除本软件产生的全部会话、导出、设置、日志和 AI 状态**。需要保留的数据必须先导出或备份。
+Le sessioni e i file di esportazione sono salvate per default nella directory dati protetta `%ProgramData%`. Il programma di disinstallazione avvisa chiaramente: **La disinstallazione completa eliminerà permanentemente tutte le sessioni, esportazioni, impostazioni, log e stato AI generati da questo software**. I dati che devi conservare devono essere esportati o esportati prima della disinstallazione.
 
-可以从“设置 → 应用 → 已安装的应用 → Lemon串口监控 → 卸载”进入完整卸载。卸载程序会先关闭本软件桌面程序、AI 客户端和后台服务；只有 Windows 内核仍在使用驱动、启动策略需要恢复或文件仍被系统锁定时，才会安排重启后继续清理并再次核验残留。
+Puoi avviare la disinstallazione completa da "Impostazioni → App → App installati → Lemon串口监控 → Disinstalla". Il programma di disinstallazione chiude prima l'applicazione desktop, il client AI e il servizio di back-end; continua la pulizia e la verifica finale al riavvio solo se il kernel Windows sta ancora usando il driver, se la policy di avvio richiede il ripristino o se i file sono ancora bloccati dal sistema.
 
-## 从源码构建
+## Compilazione dal Codice Sorgente
 
-仓库已经包含生成安装包所需的已验收 DOCX/PDF 手册。源码构建还需要 Visual Studio 2022、WDK、Spectre 库、.NET SDK、Pester 和 Inno Setup 6.7.3。构建、签名、测试与安装包命令见 [构建说明](docs/BUILD.md)。
+Il repository include la documentazione MANUALE accreditata DOCX/PDF. Per compilare dal codice sorgente serve: Visual Studio 2022, WDK, librerie Spectre, .NET SDK, Pester e Inno Setup 6.7.3. Vedi [Istruzioni di Build](docs/BUILD.it.md) per i comandi di build, firma, test e creazione dell'installer.
 
-安全边界和威胁模型见 [安全说明](docs/SECURITY.md)，版本变化见 [0.1.1 发布说明](docs/RELEASE_NOTES_0.1.1.md)。
+Vedi [Modello di Sicurezza](docs/SECURITY.md) e [Note di Rilascio 0.1.1](docs/RELEASE_NOTES_0.1.1.md) per i dettagli.
 
-## 开源许可证
+## Licenza MIT
 
-Lemon串口监控由 `qingningmneg` 以 [MIT 许可证](LICENSE) 开源。MIT 允许个人使用和商业使用，也允许修改、再分发、再许可和销售；分发本软件的副本或实质性部分时，必须保留 `Copyright (c) 2026 qingningmneg` 和 MIT 许可声明。本软件按“原样”提供，不附带任何明示或默示担保；完整条款以 [LICENSE](LICENSE) 为准。
+Lemon串口监控 è open source da `qingningmneg` sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la relicenza e la vendita; la distribuzione di copie o parti substantiali richiede il mantinimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Il software è fornito "come è", senza alcuna garanzia espressa o implicita; vedi [LICENSE](LICENSE) per i termini completi.
 
-## 独立实现
+## Implementazione Indipendente
 
-本项目的代码、协议、会话格式、安装流程和界面均为独立实现，不包含其他串口软件的二进制、图标、商标、私有代码或素材。
+Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'interfaccia di questo progetto sono implementazioni indipendenti, non includono codice binario, icone, marchi, codice privato o materiali di altri software serial.
