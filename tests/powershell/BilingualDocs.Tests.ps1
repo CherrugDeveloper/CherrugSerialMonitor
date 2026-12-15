@@ -324,16 +324,20 @@ Describe 'Bilingual documentation guard' {
     }
 }
 
-Describe 'Version 0.1.1 bilingual release documentation contract' {
-    It 'pins the exact 0.1.1 heading and reciprocal link in <RelativePath>' `
+Describe 'Version 0.1.5 bilingual release documentation contract' {
+    It 'pins the exact 0.1.5 heading and reciprocal link in <RelativePath>' `
             -TestCases @(
         @{
-            RelativePath = 'docs/RELEASE_NOTES_0.1.1.md'
-            Heading = '# Lemon串口监控 0.1.1 发布说明'
+            RelativePath = 'docs/RELEASE_NOTES_0.1.5.md'
+            Heading = '# Lemon串口监控 0.1.5 发布说明'
         },
         @{
-            RelativePath = 'docs/RELEASE_NOTES_0.1.1.en.md'
-            Heading = '# Lemon Serial Monitor 0.1.1 Release Notes'
+            RelativePath = 'docs/RELEASE_NOTES_0.1.5.en.md'
+            Heading = '# Lemon Serial Monitor 0.1.5 Release Notes'
+        },
+        @{
+            RelativePath = 'docs/RELEASE_NOTES_0.1.5.zh-CN.md'
+            Heading = '# Lemon串口监控 0.1.5 发布说明'
         }
     ) {
         param([string] $RelativePath, [string] $Heading)
@@ -346,22 +350,22 @@ Describe 'Version 0.1.1 bilingual release documentation contract' {
             Should Be $true
         [string]::Equals(
             $lines[2],
-            '[简体中文](RELEASE_NOTES_0.1.1.md) | ' +
-                '[English](RELEASE_NOTES_0.1.1.en.md)',
+            '[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | ' +
+                '[English](RELEASE_NOTES_0.1.5.en.md)',
             [StringComparison]::Ordinal) | Should Be $true
     }
 
-    It 'declares 0.1.1 current and links matching release notes in <RelativePath>' `
+    It 'declares 0.1.5 current and links matching release notes in <RelativePath>' `
             -TestCases @(
         @{
-            RelativePath = 'README.md'
-            CurrentPattern = '当前版本为 `0\.1\.1`'
-            LinkPattern = '\[0\.1\.1 发布说明\]\(docs/RELEASE_NOTES_0\.1\.1\.md\)'
+            RelativePath = 'README.zh-CN.md'
+            CurrentPattern = '当前版本为 `0\.1\.5`'
+            LinkPattern = '\[0\.1\.5 版本发布说明\]\(docs/RELEASE_NOTES_0.1.5.zh-CN.md\)'
         },
         @{
             RelativePath = 'README.en.md'
-            CurrentPattern = 'The current version is `0\.1\.1`'
-            LinkPattern = '\[0\.1\.1 release notes\]\(docs/RELEASE_NOTES_0\.1\.1\.en\.md\)'
+            CurrentPattern = 'The current version is `0\.1\.5`'
+            LinkPattern = '\[0\.1\.5 release notes\]\(docs/RELEASE_NOTES_0\.1\.5\.en\.md\)'
         }
     ) {
         param(
@@ -401,7 +405,7 @@ Describe 'Version 0.1.1 bilingual release documentation contract' {
         $text | Should Not Match $ForbiddenCurrentPattern
     }
 
-    It 'pins the 0.1.1 six-asset and five-hash build contract in <RelativePath>' `
+    It 'pins the 0.1.5 six-asset and five-hash build contract in <RelativePath>' `
             -TestCases @(
         @{
             RelativePath = 'docs/BUILD.md'
@@ -422,29 +426,29 @@ Describe 'Version 0.1.1 bilingual release documentation contract' {
 
         $text = Get-RepositoryDocumentText -RelativePath $RelativePath
 
-        $text | Should Match ([regex]::Escape('artifacts\release\0.1.1'))
-        $text | Should Match ([regex]::Escape('-Version 0.1.1'))
+        $text | Should Match ([regex]::Escape('artifacts\release\0.1.5'))
+        $text | Should Match ([regex]::Escape('-Version 0.1.5'))
         $text | Should Match $SixAssetPattern
         $text | Should Match $FiveHashPattern
     }
 
-    It 'identifies the current 0.1.1 local test-signed release in <RelativePath>' `
+    It 'identifies the current 0.1.5 local test-signed release in <RelativePath>' `
             -TestCases @(
         @{
             RelativePath = 'docs/INSTALL.md'
-            Pattern = '0\.1\.1 的安装文件使用本地测试签名'
+            Pattern = '0\.1\.5 的安装文件使用本地测试签名'
         },
         @{
             RelativePath = 'docs/INSTALL.en.md'
-            Pattern = 'The 0\.1\.1 installation files use local test signing'
+            Pattern = 'The 0\.1\.5 installation files use local test signing'
         },
         @{
             RelativePath = 'docs/SECURITY.md'
-            Pattern = '0\.1\.1 使用本地测试证书'
+            Pattern = '0\.1\.5 使用本地测试证书'
         },
         @{
             RelativePath = 'docs/SECURITY.en.md'
-            Pattern = 'Version 0\.1\.1 uses a local test certificate'
+            Pattern = 'Version 0\.1\.5 uses a local test certificate'
         }
     ) {
         param([string] $RelativePath, [string] $Pattern)
@@ -470,26 +474,26 @@ Describe 'Version 0.1.1 bilingual release documentation contract' {
             Should Match $Pattern
     }
 
-    It 'pins manual metadata, publication date, and 0.1.1 Server evidence boundary' {
+    It 'pins manual metadata, publication date, and 0.1.5 Server evidence boundary' {
         $builder = Get-RepositoryDocumentText `
             -RelativePath 'scripts/docs/build_commmonitor_manual.py'
 
         $builder | Should Match (
             [regex]::Escape(
                 'doc.core_properties.comments = ' +
-                    '"Lemon串口监控 0.1.1 完整操作手册"'))
-        $builder | Should Match ([regex]::Escape('"AppVersion": "0.1.1"'))
-        $builder | Should Match ([regex]::Escape('WINDOWS 串口被动监控  |  0.1.1'))
-        $builder | Should Match ([regex]::Escape('文档版本：0.1.1  |  2026-07-18'))
+                    '"Lemon串口监控 0.1.5 完整操作手册"'))
+        $builder | Should Match ([regex]::Escape('"AppVersion": "0.1.5"'))
+        $builder | Should Match ([regex]::Escape('WINDOWS 串口被动监控  |  0.1.5'))
+        $builder | Should Match ([regex]::Escape('文档版本：0.1.5  |  2026-07-18'))
         $builder | Should Match (
             [regex]::Escape(
                 'doc.core_properties.modified = ' +
                     'datetime(2026, 7, 18, tzinfo=timezone.utc)'))
         $builder | Should Match (
             [regex]::Escape('doc.core_properties.revision = 3'))
-        $builder | Should Match '0\.1\.1 驱动使用本地测试证书'
-        $builder | Should Match '0\.1\.1 不支持在已有新式安装上原地覆盖'
-        $builder | Should Match '0\.1\.1[^\r\n]*没有新增[^\r\n]*Server[^\r\n]*驱动[^\r\n]*端到端验收'
+        $builder | Should Match '0\.1\.5 驱动使用本地测试证书'
+        $builder | Should Match '0\.1\.5 不支持在已有新式安装上原地覆盖'
+        $builder | Should Match '0\.1\.5[^\r\n]*没有新增[^\r\n]*Server[^\r\n]*驱动[^\r\n]*端到端验收'
     }
 
     It 'uses only the stable public installer asset name in the manual setup step' {
@@ -567,33 +571,5 @@ Describe 'Version 0.1.1 bilingual release documentation contract' {
 
         $content.Contains($Intro) | Should Be $true
         $content.Contains($AssetStatement) | Should Be $true
-    }
-}
-
-Describe 'Version 0.1.5 bilingual release documentation contract' {
-    It 'pins the exact 0.1.5 heading and reciprocal link in <RelativePath>' `
-            -TestCases @(
-        @{
-            RelativePath = 'docs/RELEASE_NOTES_0.1.5.md'
-            Heading = '# Lemon串口监控 0.1.5 发布说明'
-        },
-        @{
-            RelativePath = 'docs/RELEASE_NOTES_0.1.5.en.md'
-            Heading = '# Lemon Serial Monitor 0.1.5 Release Notes'
-        }
-    ) {
-        param([string] $RelativePath, [string] $Heading)
-
-        $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
-
-        [string]::Equals($lines[0], $Heading, [StringComparison]::Ordinal) |
-            Should Be $true
-        [string]::Equals($lines[1], '', [StringComparison]::Ordinal) |
-            Should Be $true
-        [string]::Equals(
-            $lines[2],
-            '[简体中文](RELEASE_NOTES_0.1.5.md) | ' +
-                '[English](RELEASE_NOTES_0.1.5.en.md)',
-            [StringComparison]::Ordinal) | Should Be $true
     }
 }

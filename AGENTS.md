@@ -12,6 +12,6 @@ This file provides guidance to agents when working with code in this repository.
 
 **Package Versioning**: Version is stored in `.csproj` files (e.g., `<Version>0.1.5</Version>`), not `package.json`.
 
-**ProductMarker Format**: In `UninstallWorkBuilder.cs`, the ProductMarker must be in format `CommMonitor:X.Y.Z` (three version segments) to match the regex validation pattern `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`. Version `0.1.5` should be formatted as `CommMonitor:0.1.5.0`.
+**ProductMarker Format**: In `UninstallWorkBuilder.cs`, the ProductMarker must use format `CommMonitor:X.Y.Z` (three version segments) to match the regex validation pattern `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`. Version `0.1.5` must be formatted as `CommMonitor:0.1.5`.
 
 **SQLite Test Cleanup Pattern**: Tests that create SQLite databases must use a robust `SafeDeleteDirectory` pattern (5 retries with 50ms-100ms sleep and `SqliteConnection.ClearAllPools()`) to avoid file lock `IOException` on parallel test execution. `CommMonitor.Service.Tests` uses `TestHelpers.SafeDeleteDirectory` or `TestHelpers.SafeDeleteDirectoryWithGC`; `CommMonitor.Core.Tests` uses local implementations of the same pattern to avoid cross-project dependencies.

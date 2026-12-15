@@ -10,7 +10,7 @@ Il fatto che il software "non occupi la porta COM" non implica che non vi siano 
 
 ## Firma di Test Locale
 
-La versione 0.1.1 utilizza un certificato di test locale, non una firma WHQL/Attestation/Produzione Microsoft:
+La versione 0.1.5 utilizza un certificato di test locale, non una firma WHQL/Attestation/Produzione Microsoft:
 
 - Il pacchetto di installazione trasporta solo la chiave pubblica `.cer`, non la chiave privata.
 - La chiave privata del certificato di test della macchina di compilazione è contrassegnata come non esportabile.
@@ -21,7 +21,7 @@ La versione 0.1.1 utilizza un certificato di test locale, non una firma WHQL/Att
 
 L'installazione si interrompe se l'Avvio Sicuro (Secure Boot) è abilitato. Il software non disattiva l'Avvio Sicuro, non modifica BitLocker e non aggira l'integrità del codice.
 
-Il file di rilascio 0.1.1 non possiede una catena di fiducia Microsoft né un timestamp pubblico RFC 3161. Al primo avvio dell'installer, il certificato di test non è ancora stato importato, quindi Windows potrebbe mostrare SmartScreen o "Autore Sconosciuto"; la firma di test locale non sostituisce una firma di rilascio ufficiale. Dopo il download, verificare il file con `SHA256SUMS.txt` presente nella Release; le impronte digitali del certificato corrispondono a quelle contenute nel file `BUILD-INFO.json` della stessa compilazione.
+Il file di rilascio 0.1.5 non possiede una catena di fiducia Microsoft né un timestamp pubblico RFC 3161. Al primo avvio dell'installer, il certificato di test non è ancora stato importato, quindi Windows potrebbe mostrare SmartScreen o "Autore Sconosciuto"; la firma di test locale non sostituisce una firma di rilascio ufficiale. Dopo il download, verificare il file con `SHA256SUMS.txt` presente nella Release; le impronte digitali del certificato corrispondono a quelle contenute nel file `BUILD-INFO.json` della stessa compilazione.
 
 ## File ad Alta Priorità
 
