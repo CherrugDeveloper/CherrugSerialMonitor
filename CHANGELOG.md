@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Resolved Windows file lock contention by adding `SqliteConnection.ClearAllPools()` before `File.Move` in `CaptureAuthority.PublishInitializedSessionAsync` to release pooled SQLite connections before atomic file operations
-- Fixed Chinese localization in `MainWindow.xaml` by replacing hardcoded English strings with `{local:Localization ...}` markup extension:
+- Resolved WPF XAML compilation error MC3074: replaced non-functional `{local:Localization ...}` markup extension (missing `[MarkupExtensionQualify]` support) with standard `{x:Static local:Strings.PropertyName}` syntax in `MainWindow.xaml`
   - Tab headers: "List", "Dump", "Terminal" → localized strings from resource files
   - Copy button: "Copy Data" → "复制数据" (zh-CN)
   - DataGrid column headers: "Index", "Time", "Process", "Port", "Direction", "Operation", "Status", "Length", "Flags" → localized strings
+- Added missing `Dump` property to `Strings.cs` class for Dump tab header localization
+- Removed duplicate `Direction` property from `Strings.cs` column headers section (already existed in checkboxes section)
 
 ## [0.1.4] - 2026-12-14
 

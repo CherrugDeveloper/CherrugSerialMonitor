@@ -46,6 +46,7 @@ public static class Strings
     public static string Session => Localizer.GetString("Session");
     public static string MonitorPorts => Localizer.GetString("SerialPorts");
     public static string List => Localizer.GetString("CaptureList");
+    public static string Dump => Localizer.GetString("Dump");
     public static string Terminal => Localizer.GetString("Terminal");
     public static string Encoding => Localizer.GetString("Encode");
     
@@ -68,13 +69,13 @@ public static class Strings
 
     // Column headers (DataGrid)
     public static string Index => Localizer.GetString("Index");
-    public static string Time => Localizer.GetString("TimeColumn");
-    public static string Process => Localizer.GetString("ProcessColumn");
+    public static string TimeColumn => Localizer.GetString("TimeColumn");
+    public static string ProcessColumn => Localizer.GetString("ProcessColumn");
     public static string PortColumn => Localizer.GetString("Port");
-    public static string Operation => Localizer.GetString("OperationColumn");
-    public static string Status => Localizer.GetString("StatusColumn");
-    public static string Length => Localizer.GetString("LengthColumn");
-    public static string Flags => Localizer.GetString("FlagsColumn");
+    public static string OperationColumn => Localizer.GetString("OperationColumn");
+    public static string StatusColumn => Localizer.GetString("StatusColumn");
+    public static string LengthColumn => Localizer.GetString("LengthColumn");
+    public static string FlagsColumn => Localizer.GetString("FlagsColumn");
     public static string HexColumn => Localizer.GetString("HexColumn");
     public static string TextColumn => Localizer.GetString("TextColumn");
 
