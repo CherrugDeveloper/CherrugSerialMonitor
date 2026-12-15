@@ -15,7 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - DataGrid column headers: "Index", "Time", "Process", "Port", "Direction", "Operation", "Status", "Length", "Flags" → localized strings
 - Added missing `Dump` property to `Strings.cs` class for Dump tab header localization
 - Removed duplicate `Direction` property from `Strings.cs` column headers section (already existed in checkboxes section)
-- Forced Italian UI culture in `MainViewModelTests` to prevent locale-dependent connection status test failures
+- Fixed test `AppArchitectureTests.App_assembly_uses_the_Lemon_publish_identity_without_renaming_its_namespace()` to expect version "0.1.5"
+- Fixed ProductMarker format in `UninstallWorkBuilder.cs` from "CommMonitor:0.1.5" to "CommMonitor:0.1.5.0" (three version segments required by validation regex)
+- Fixed test `UninstallWorkBuilderTests.Builds_a_canonical_authenticated_work_manifest_from_one_owned_root()` to verify the corrected ProductMarker format
 
 ## [0.1.4] - 2026-12-14
 
