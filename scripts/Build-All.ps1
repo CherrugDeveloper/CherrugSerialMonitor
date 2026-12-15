@@ -54,8 +54,11 @@ $publicDocumentNames = @(
     'AI_API_REFERENCE.en.md',
     'BUILD.md',
     'BUILD.en.md',
+    'BUILD.it.md',
     'SECURITY.md',
     'SECURITY.en.md',
+    'SECURITY.it.md',
+    'SECURITY.zh-CN.md',
     $currentReleaseDocumentName,
     $currentReleaseEnglishDocumentName,
     'RELEASE_NOTES_0.1.5.zh-CN.md')
@@ -575,7 +578,8 @@ foreach ($documentName in $publicDocumentNames) {
 }
 foreach ($releaseDocumentName in @(
         $currentReleaseDocumentName,
-        $currentReleaseEnglishDocumentName)) {
+        $currentReleaseEnglishDocumentName,
+        'RELEASE_NOTES_0.1.5.zh-CN.md')) {
     Convert-LemonPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }

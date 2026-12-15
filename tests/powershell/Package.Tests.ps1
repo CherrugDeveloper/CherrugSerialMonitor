@@ -149,12 +149,15 @@ Describe 'CommMonitor package completeness' {
                 'AI_API_REFERENCE.en.md',
                 'BUILD.md',
                 'BUILD.en.md',
+                'BUILD.it.md',
                 'SECURITY.md',
                 'SECURITY.en.md',
+                'SECURITY.it.md',
+                'SECURITY.zh-CN.md',
                 'RELEASE_NOTES_0.1.5.md',
                 'RELEASE_NOTES_0.1.5.en.md')) {
-                           $localBuildText.Contains("'$documentName'") | Should Be $true
-                       }
+                            $localBuildText.Contains("'$documentName'") | Should Be $true
+                        }
         foreach ($rootDocumentName in @(
                 'README.md',
                 'README.en.md')) {
@@ -221,7 +224,7 @@ Describe 'CommMonitor package completeness' {
         }
     }
 
-    It 'applies the package-only license rewrite to both current release notes' {
+    It 'applies the package-only license rewrite to all current release notes' {
         $localBuildText = Get-Content `
             -Raw `
             -LiteralPath $buildScriptPath `
@@ -234,14 +237,15 @@ Describe 'CommMonitor package completeness' {
             Should Be $true
         foreach ($releaseDocumentName in @(
                 'RELEASE_NOTES_0.1.5.md',
-                'RELEASE_NOTES_0.1.5.en.md')) {
-                           $localBuildText.Contains("'$releaseDocumentName'") |
-                               Should Be $true
-                       }
-                   }
-               
-                   It 'keeps the installed bilingual documentation topology self-contained' {
-        foreach ($functionName in @(
+                'RELEASE_NOTES_0.1.5.en.md',
+                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
+                            $localBuildText.Contains("'$releaseDocumentName'") |
+                                Should Be $true
+                        }
+                    }
+                
+                    It 'keeps the installed bilingual documentation topology self-contained' {
+         foreach ($functionName in @(
                 'Test-PackagedMarkdownLinks',
                 'Convert-LemonPackagedRepositoryLicenseLink')) {
             $buildFunctionAsts.ContainsKey($functionName) | Should Be $true
@@ -268,28 +272,32 @@ Describe 'CommMonitor package completeness' {
                 'AI_API_REFERENCE.en.md',
                 'BUILD.md',
                 'BUILD.en.md',
+                'BUILD.it.md',
                 'SECURITY.md',
                 'SECURITY.en.md',
+                'SECURITY.it.md',
+                'SECURITY.zh-CN.md',
                 'RELEASE_NOTES_0.1.5.md',
                 'RELEASE_NOTES_0.1.5.en.md',
                 'RELEASE_NOTES_0.1.5.zh-CN.md')) {
-                           Copy-Item `
-                               -LiteralPath (Join-Path $repoRoot "docs\$documentName") `
-                               -Destination $installedDocs
-                       }
-                       Copy-Item `
-                           -LiteralPath (Join-Path $repoRoot 'LICENSE') `
-                           -Destination (Join-Path $installedDocs 'LICENSE.txt')
-                       Copy-Item `
-                           -Path (Join-Path $repoRoot 'examples\ai\*') `
-                           -Destination $installedExamples `
-                           -Recurse
-                       foreach ($releaseDocumentName in @(
-                               'RELEASE_NOTES_0.1.5.md',
-                               'RELEASE_NOTES_0.1.5.en.md')) {
-                           Convert-LemonPackagedRepositoryLicenseLink `
-                               -Path (Join-Path $installedDocs $releaseDocumentName)
-        }
+                            Copy-Item `
+                                -LiteralPath (Join-Path $repoRoot "docs\$documentName") `
+                                -Destination $installedDocs
+                        }
+                        Copy-Item `
+                            -LiteralPath (Join-Path $repoRoot 'LICENSE') `
+                            -Destination (Join-Path $installedDocs 'LICENSE.txt')
+                        Copy-Item `
+                            -Path (Join-Path $repoRoot 'examples\ai\*') `
+                            -Destination $installedExamples `
+                            -Recurse
+                        foreach ($releaseDocumentName in @(
+                                'RELEASE_NOTES_0.1.5.md',
+                                'RELEASE_NOTES_0.1.5.en.md',
+                                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
+                            Convert-LemonPackagedRepositoryLicenseLink `
+                                -Path (Join-Path $installedDocs $releaseDocumentName)
+         }
 
         { Test-PackagedMarkdownLinks -PackageRoot $installedRoot } |
             Should Not Throw

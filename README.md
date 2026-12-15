@@ -4,7 +4,7 @@
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/download/0.1.5/LemonSerialMonitor-Setup-x64.exe)
+[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/qingningmneg/LemonSerialMonitor/releases/download/0.1.6/LemonSerialMonitor-Setup-x64.exe)
 
 MIT | 商业使用 | Windows x64 | Windows Server 2019/2022/2025 x64 | 串口监控 | COM 端口监控 | COM 端口抓包 | 串口嗅探 | 串口通信分析 | CLI | MCP | AI 辅助软硬件调试 | Copyright (c) 2026 qingningmneg | MIT 许可声明
 
@@ -14,9 +14,9 @@ Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证
 
 内核级过滤驱动仅复制已完成的读写和控制事件，桌面应用程序不直接打开或占用被监控的 COM 端口；WPF界面、CLI和MCP功能支持手动查看、自动化和AI辅助软硬件调试。
 
-当前版本为 `0.1.5`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。
+当前版本为 `0.1.6`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。
 
-详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+详见 [0.1.6 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
 
 ## 3分钟开始监控
 
@@ -54,7 +54,7 @@ Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证
 
 Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure 启动被启用的环境。
 
-详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+详见 [0.1.6 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
 
 ## 与传统串口终端/助手的区别
 
@@ -68,7 +68,7 @@ Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、A
 
 session 和导出文件默认存储在受保护的 `%ProgramData%` 数据目录。卸载器明确警告：**完整卸载将永久删除由此软件生成的全部 session、导出、设置、日志和 AI 状态项**。在卸载前必须导出或备份需要保存的任何数据。
 
-从 **设置 → 应用 → 已安装应用** 中启动完整卸载，选择 **Lemon串口监控** (Lemon Serial Monitor)，并选择 **卸载**。卸载器首先关闭桌面应用程序、AI 客户端和后台服务。清理依赖受保护的安装记录和确切对象身份； 如果身份不匹配，卸载只会停止该删除操作而非猜测所有权。只有当 Windows 内核仍在使用驱动、恢复策略需要复位或文件仍被系统锁定时，卸载才会安排一次重启以继续清理并再次验证剩余对象。
+从 **设置 →应用→ 已安装应用** 中启动完整卸载，选择 **Lemon串口监控** (Lemon Serial Monitor)，并选择 **卸载**。卸载器首先关闭桌面应用程序、AI 客户端和后台服务。清理依赖受保护的安装记录和确切对象身份； 如果身份不匹配，卸载只会停止该删除操作而非猜测所有权。只有当 Windows 内核仍在使用驱动、恢复策略需要复位或文件仍被系统锁定时，卸载才会安排一次重启以继续清理并再次验证剩余对象。
 
 ## 从源码编译
 
@@ -80,7 +80,7 @@ session 和导出文件默认存储在受保护的 `%ProgramData%` 数据目录�
 
 ## 安全许可
 
-MIT 许可声明允许商业使用和营利，修改、再分发、授权和出售； 分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。该软件按需提供，无任何显式或隐含担保；参见 [LICENSE](LICENSE) 查看完整条款。
+MIT 许可声明允许商业使用和营利，修改、再分发、授权和出售； 分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。该软件按需提供，无任何显式或隐含担保证；参见 [LICENSE](LICENSE) 查看完整条款。
 
 ## 独立实现
 

@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Fixed Pester test failures by adding missing bilingual documentation files to package build process:
+  - Added `BUILD.it.md`, `SECURITY.it.md`, and `SECURITY.zh-CN.md` to `$publicDocumentNames` in Build-All.ps1
+  - Added `RELEASE_NOTES_0.1.5.zh-CN.md` to license link conversion loop in Build-All.ps1
+  - Synchronized `Package.Tests.ps1` document lists with build script changes
+
 ## [0.1.5] - 2026-12-15
 
 ### Fixed

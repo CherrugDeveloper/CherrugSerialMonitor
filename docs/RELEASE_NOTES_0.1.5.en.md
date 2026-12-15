@@ -6,7 +6,7 @@ Version 0.1.5 is a maintenance and release-integrity update. It focuses on versi
 
 ## What Changed
 
-- The [Chinese release notes](RELEASE_NOTES_0.1.5.md) and this English edition are maintained in parallel.
+- The [Chinese release notes](RELEASE_NOTES_0.1.5.zh-CN.md) and this English edition are maintained in parallel.
 - The root [MIT License](../LICENSE) is the canonical license text. Individuals and companies may use the software free of charge, including for commercial and for-profit purposes, and may modify, merge, publish, redistribute, sublicense, and sell copies. Any copy or substantial portion of the software must retain the `Copyright (c) 2026 qingningmneg` copyright notice and the MIT license notice.
 - The installed files include `docs\LICENSE.txt`. Setup also retains the third-party source and license notice for the Inno Setup Simplified Chinese translation; a third-party translation helps with understanding but does not replace the corresponding canonical license text.
 - The public Release includes a separate `LICENSE.txt` as its sixth public file.
