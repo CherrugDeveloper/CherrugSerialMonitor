@@ -1,6 +1,6 @@
 # Lemon Serial Monitor Build Instructions
 
-[简体中文](BUILD.zh-CN.md) | [Italiano](BUILD.it.md) | [English](BUILD.en.md)
+[简体中文](BUILD.md) | [Italiano](BUILD.it.md) | [English](BUILD.en.md)
 
 This document is for developers who need to build, test, and generate the installer from source. Regular users should download the installer from the Release instead.
 
@@ -51,7 +51,7 @@ Unsigned development build:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
-  -Configuration Release
+  -Configuration Release -Version 0.1.5
 ```
 
 Generate a payload for a locally test-signed installer:
@@ -60,7 +60,7 @@ Generate a payload for a locally test-signed installer:
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
   -Configuration Release `
-  -TestSignDriver
+  -TestSignDriver -Version 0.1.5
 ```
 
 This command:
@@ -79,7 +79,7 @@ This command:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-Installer.ps1 `
-  -Configuration Release
+  -Configuration Release -Version 0.1.5
 ```
 
 By default, this first invokes the complete payload build. If you already have a verified payload, you can use `-SkipPayloadBuild`. Use `-SkipSigning` only when you explicitly need to retain an unsigned installer for debugging.

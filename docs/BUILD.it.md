@@ -53,7 +53,7 @@ Build di sviluppo non firmata:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
-  -Configuration Release
+  -Configuration Release -Version 0.1.5
 ```
 
 Generare un payload per un installer firmato localmente per test:
@@ -62,7 +62,7 @@ Generare un payload per un installer firmato localmente per test:
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
   -Configuration Release `
-  -TestSignDriver
+  -TestSignDriver -Version 0.1.5
 ```
 
 Questo comando:
@@ -81,7 +81,7 @@ Questo comando:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-Installer.ps1 `
-  -Configuration Release
+  -Configuration Release -Version 0.1.5
 ```
 
 Per impostazione predefinita, questo richiama prima la build completa del payload. Se hai già un payload verificato, puoi usare `-SkipPayloadBuild`. Usa `-SkipSigning` solo quando devi esplicitamente mantenere un installer non firmato per il debug.

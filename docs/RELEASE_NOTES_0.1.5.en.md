@@ -1,11 +1,12 @@
 # Lemon Serial Monitor 0.1.5 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.5.md) | [English](RELEASE_NOTES_0.1.5.en.md)
+[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)
 
 Version 0.1.5 is a maintenance and release-integrity update. It focuses on version consistency verification and test suite optimization; it is not a release of new capture, UI, or AI features.
 
 ## What Changed
 
+- The [Chinese release notes](RELEASE_NOTES_0.1.5.md) and this English edition are maintained in parallel.
 - The root [MIT License](../LICENSE) is the canonical license text. Individuals and companies may use the software free of charge, including for commercial and for-profit purposes, and may modify, merge, publish, redistribute, sublicense, and sell copies. Any copy or substantial portion of the software must retain the `Copyright (c) 2026 qingningmneg` copyright notice and the MIT license notice.
 - The installed files include `docs\LICENSE.txt`. Setup also retains the third-party source and license notice for the Inno Setup Simplified Chinese translation; a third-party translation helps with understanding but does not replace the corresponding canonical license text.
 - The public Release includes a separate `LICENSE.txt` as its sixth public file.
@@ -14,7 +15,7 @@ Version 0.1.5 is a maintenance and release-integrity update. It focuses on versi
 
 ## Release Assets
 
-Each 0.1.5 public release directory contains exactly these six ordinary files:
+Each 0.1.5 public release directory contains only six files that can be uploaded publicly:
 
 1. `LemonSerialMonitor-Setup-x64.exe`
 2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
@@ -23,7 +24,7 @@ Each 0.1.5 public release directory contains exactly these six ordinary files:
 5. `LICENSE.txt`
 6. `SHA256SUMS.txt`
 
-`SHA256SUMS.txt` lists and verifies only the other five files, excluding the manifest itself. Verify the same-version manifest before running Setup.
+The `SHA256SUMS.txt` covers only other five assets besides the manifest itself. Verify the same-version manifest before running Setup.
 
 ## Installation and Security
 

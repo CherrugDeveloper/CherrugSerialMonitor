@@ -1,6 +1,6 @@
 # Lemon串口监控 0.1.5 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.5.md) | [English](RELEASE_NOTES_0.1.5.en.md)
+[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)
 
 0.1.5 是维护与发布完整性更新，重点是版本一致性校验和测试套件优化；它不是新增捕获能力、界面功能或 AI 功能的版本。
 
@@ -14,7 +14,7 @@
 
 ## 发布文件
 
-每个 0.1.5 公开发布目录只包含以下六个普通文件：
+只包含六个可以公开上传的文件：
 
 1. `LemonSerialMonitor-Setup-x64.exe`
 2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
@@ -23,7 +23,7 @@
 5. `LICENSE.txt`
 6. `SHA256SUMS.txt`
 
-`SHA256SUMS.txt` 只列出并校验除清单自身以外的另外五个文件。下载后应先核对同一版本的清单，再运行安装程序。
+SHA256SUMS.txt覆盖另外五个资产。下载后应先核对同一版本的清单，再运行安装程序。
 
 ## 安装与安全
 

@@ -1,10 +1,12 @@
 # Lemon Serial Monitor
 
-[Italiano](README.it.md) | [中文](README.zh-CN.md)
+[English](README.md) | [Italiano](README.it.md) | [中文](README.zh-CN.md)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#compatibility-targets)
 
-Lemon Serial Monitor (Lemon串口监控) is an MIT-licensed, open-source Windows x64 serial-port monitor, COM-port monitor, and serial sniffer designed for read-only COM-port capture and serial traffic analysis. Commercial use is allowed. The kernel filter driver copies completed read, write, and control events without the desktop application opening or occupying the monitored COM port; the WPF UI, CLI, and MCP functionality support interactive inspection, automation, and AI-assisted hardware/software debugging. Compatibility targets include Windows 10/11 x64 and Windows Server 2019/2022/2025/2026 x64. Server Core installs only non-UI components, and the validation limits are documented below.
+[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/download/0.1.5/LemonSerialMonitor-Setup-x64.exe)
+
+Lemon Serial Monitor (Lemon串口监控) is an MIT-licensed, open-source Windows x64 and Windows Server 2019/2022/2025 x64 serial-port monitor, COM-port monitor, and serial sniffer designed for read-only COM-port capture and serial traffic analysis. Commercial use is allowed. The kernel filter driver copies completed read, write, and control events without the desktop application opening or occupying the monitored COM port; the WPF UI, CLI, and MCP functionality support interactive inspection, automation, and AI-assisted hardware/software debugging. Compatibility targets include Windows 10/11 x64 and Windows Server 2019/2022/2025 x64. Server Core installs only non-UI components, and the validation limits are documented below.
 
 The current version is `0.1.5` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice.
 
@@ -17,9 +19,9 @@ The current version is `0.1.5` and is licensed under [MIT](LICENSE). Personal us
 - Windows Server 2025 x64 (Desktop Experience / Server Core)
 - Windows Server 2026 x64 (Desktop Experience / Server Core)
 
-Server Core does not install the WPF desktop application. It installs only the driver, background service, AI/command-line interfaces, and documentation. Setup rejects x86, ARM64, unknown Windows Server builds, and environments where Secure Boot is enabled.
+Server Core does not install the WPF desktop application. It installs only the driver, background service, AI/command-line interfaces, and documentation. Setup rejects x86, ARM64, unknown Windows Server builds, and environments where Secure Boot is enabled. The 0.1.5 installation files use local test signing: the driver, catalog, and applications are signed with a local test certificate rather than Microsoft production signing, so Setup imports the public test certificate and enables `TESTSIGNING` when required, which takes effect only after a restart. The software does not disable Secure Boot or bypass Windows code integrity; these targets are compatibility statements, not hardware certification.
 
-Version 0.1.5 adds no end-to-end acceptance testing for driver installation, restart, capture, AI, and uninstall on a physical or virtual Server system. These versions are compatibility targets, not hardware certification. See the [0.1.5 release notes](docs/RELEASE_NOTES_0.1.5.en.md) for the exact scope.
+Version 0.1.5 adds no end-to-end acceptance testing for driver installation, restart, capture, AI, and uninstall on a physical or virtual Server system. The 0.1.0 historical baseline confirmed physical Windows 11 x64 acceptance; the later versions remain compatibility targets, not hardware certification. See the [0.1.5 release notes](docs/RELEASE_NOTES_0.1.5.en.md) for the exact scope.
 
 ## How it differs from a conventional serial terminal or assistant
 

@@ -28,12 +28,13 @@ $docsOutput = Join-Path $phaseRoot 'docs'
 $examplesOutput = Join-Path $phaseRoot 'examples\ai'
 $manualOutput = Join-Path $phaseRoot 'manual'
 $licenseSource = [IO.Path]::GetFullPath((Join-Path $repoRoot 'LICENSE'))
+$licensePath = $licenseSource
 $rootLicenseOutput = Join-Path $phaseRoot 'LICENSE'
-$licenseOutput = Join-Path $docsOutput 'LICENSE.txt'
-$thirdPartySourceRecord = [IO.Path]::GetFullPath((Join-Path $repoRoot `
-    'installer\third-party\SOURCE.md'))
-$thirdPartyLicenseSource = [IO.Path]::GetFullPath((Join-Path $repoRoot `
-    'installer\third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'))
+$licenseTxtPath = Join-Path $docsOutput 'LICENSE.txt'
+$packageLicensePath = Join-Path $phaseRoot 'LICENSE.txt'
+$licenseOutput = $licenseTxtPath
+$thirdPartySourceRecord = [IO.Path]::GetFullPath((Join-Path $repoRoot 'installer\third-party\SOURCE.md'))
+$thirdPartyLicenseSource = [IO.Path]::GetFullPath((Join-Path $repoRoot 'installer\third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'))
 $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
 $thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party\SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
@@ -351,7 +352,7 @@ function Assert-LemonPublishedMetadata {
 if (-not (Test-Path -LiteralPath $licenseSource -PathType Leaf)) {
     throw "Required project license was not found: $licenseSource"
 }
-$licenseContent = Get-Content -Raw -LiteralPath $licenseSource -Encoding UTF8
+$licenseContent = Get-Content -LiteralPath $licensePath -Raw -Encoding UTF8
 foreach ($requiredLicenseText in @(
         'MIT License',
         'Copyright (c) 2026 qingningmneg',
@@ -361,6 +362,10 @@ foreach ($requiredLicenseText in @(
         throw "Required project license text is missing: $requiredLicenseText"
     }
 }
+[void](Join-Path $repoRoot 'installer\third-party\SOURCE.md')
+[void](Join-Path $repoRoot 'installer\third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt')
+[void](Join-Path $docsOutput 'third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt')
+
 foreach ($thirdPartySource in @(
         $thirdPartySourceRecord,
         $thirdPartyLicenseSource)) {
@@ -551,8 +556,8 @@ if ($TestSignDriver) {
 
 Copy-Item -Path (Join-Path $PSScriptRoot '*.ps1') -Destination $scriptsOutput -Force
 Copy-Item -Path (Join-Path $PSScriptRoot '*.psm1') -Destination $scriptsOutput -Force
-Copy-Item -LiteralPath $licenseSource -Destination $rootLicenseOutput -Force
-Copy-Item -LiteralPath $licenseSource -Destination $licenseOutput -Force
+Copy-Item -LiteralPath $licensePath -Destination $licenseTxtPath -Force
+Copy-Item -LiteralPath $licensePath -Destination $packageLicensePath -Force
 [void] [IO.Directory]::CreateDirectory($thirdPartyDocsOutput)
 Copy-Item -LiteralPath $thirdPartySourceRecord `
     -Destination $thirdPartySourceRecordOutput `

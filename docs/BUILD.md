@@ -4,6 +4,14 @@
 
 本文面向需要从源码构建、测试和生成安装包的开发者。普通使用者请直接下载 Release 安装包。
 
+## PowerShell 执行策略
+
+如果在运行 PowerShell 脚本时遇到 **"无法在此系统上运行脚本"** 错误，请使用本文档中示例的 `-ExecutionPolicy Bypass` 标志，或配置永久策略：
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
 ## 开发机要求
 
 - Windows x64
@@ -38,12 +46,12 @@ Invoke-Pester -Path .\tests\powershell -Output Detailed
 
 ## 构建完整载荷
 
-不签名的开发构建：
+非签名的开发构建：
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
-  -Configuration Release
+  -Configuration Release -Version 0.1.5
 ```
 
 生成可用于本机测试签名安装包的载荷：
@@ -52,7 +60,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
   -Configuration Release `
-  -TestSignDriver
+  -TestSignDriver -Version 0.1.5
 ```
 
 该命令会：
@@ -71,7 +79,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-Installer.ps1 `
-  -Configuration Release
+  -Configuration Release -Version 0.1.5
 ```
 
 默认会先调用完整载荷构建。已有经过验证的载荷时可以使用 `-SkipPayloadBuild`；只有明确要保留未签名安装器用于调试时才使用 `-SkipSigning`。
@@ -85,7 +93,7 @@ artifacts\installer\Lemon串口监控-安装程序-x64.exe
 artifacts\release\0.1.5\
 ```
 
-`artifacts\installer\Lemon串口监控-安装程序-x64.exe` 是本地构建源文件名；`artifacts\release\0.1.5` 中的公开下载名与它分离，只包含六个可以公开上传的文件：
+`artifacts\installer\Lemon串口监控-安装程序-x64.exe` 是本地构建源文件名；`artifacts\release\0.1.5` 中的公开下载名与它分离，目录只包含六个可以公开上传的文件：
 
 1. `LemonSerialMonitor-Setup-x64.exe`
 2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
@@ -94,7 +102,7 @@ artifacts\release\0.1.5\
 5. `LICENSE.txt`
 6. `SHA256SUMS.txt`
 
-`LICENSE.txt` 是安装前就能查看的项目 MIT 许可证；`SHA256SUMS.txt` 覆盖除它自身以外的另外五个资产。构建脚本会核对 Inno Setup 精确版本和官方 Authenticode 发布者，不接受未知编译器替代品；还会签名安装程序并在组装后重新核对六个文件、版本资源、签名证书和清单中五个资产的全部哈希。
+`SHA256SUMS.txt` 覆盖另外五个资产。构建脚本会核对 Inno Setup 精确版本和官方 Authenticode 发布者，不接受未知编译器替代品；还会签名安装程序并在组装后重新核对六个文件、版本资源、签名证书和清单中五个资产的全部哈希。
 
 安装向导使用项目内固定版本的简体中文翻译文件。来源、提交号、SHA-256 和 MIT 许可证分别记录在 `installer\third-party\SOURCE.md` 与同目录许可证文件中。
 

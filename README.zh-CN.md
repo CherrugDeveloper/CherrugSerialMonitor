@@ -53,7 +53,7 @@ LemonSerialMonitor-Setup-x64.exe
 
 Server Core不安装WPF桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure启动被启用的环境。
 
-详见 [0.1.5版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
 
 ## 与传统串口终端/助手的区别
 

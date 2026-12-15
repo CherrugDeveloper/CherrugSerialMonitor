@@ -10,6 +10,8 @@ Il fatto che il software "non occupi la porta COM" non implica che non vi siano 
 
 ## Firma di Test Locale
 
+0.1.5 使用本地测试证书
+
 La versione 0.1.5 utilizza un certificato di test locale, non una firma WHQL/Attestation/Produzione Microsoft:
 
 - Il pacchetto di installazione trasporta solo la chiave pubblica `.cer`, non la chiave privata.
