@@ -271,7 +271,8 @@ Describe 'CommMonitor package completeness' {
                 'SECURITY.md',
                 'SECURITY.en.md',
                 'RELEASE_NOTES_0.1.5.md',
-                'RELEASE_NOTES_0.1.5.en.md')) {
+                'RELEASE_NOTES_0.1.5.en.md',
+                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
                            Copy-Item `
                                -LiteralPath (Join-Path $repoRoot "docs\$documentName") `
                                -Destination $installedDocs

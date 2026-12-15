@@ -57,7 +57,8 @@ $publicDocumentNames = @(
     'SECURITY.md',
     'SECURITY.en.md',
     $currentReleaseDocumentName,
-    $currentReleaseEnglishDocumentName)
+    $currentReleaseEnglishDocumentName,
+    'RELEASE_NOTES_0.1.5.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
