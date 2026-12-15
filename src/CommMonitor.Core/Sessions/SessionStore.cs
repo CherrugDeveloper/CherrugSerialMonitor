@@ -203,6 +203,12 @@ public sealed class SessionStore : ISessionStore
         }
 
         await transaction.CommitAsync(cancellationToken);
+
+        await using (var checkpointCommand = connection.CreateCommand())
+        {
+            checkpointCommand.CommandText = "PRAGMA wal_checkpoint(TRUNCATE);";
+            await checkpointCommand.ExecuteScalarAsync(cancellationToken);
+        }
     }
 
     public async Task<int> GetSchemaVersionAsync(CancellationToken cancellationToken = default)

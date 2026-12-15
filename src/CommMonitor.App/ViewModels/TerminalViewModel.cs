@@ -369,10 +369,18 @@ public class EfficientSegmentCollection : ObservableCollection<TerminalSegment>
             }
             
             _count -= removeCount;
+
+            // Update the base ObservableCollection by calling base.RemoveItem
+            // We need to remove from index 0 for each item since ObservableCollection
+            // maintains its own internal list that must stay in sync
+            for (int i = 0; i < removeCount; i++)
+            {
+                base.RemoveItem(0);
+            }
             
             OnCollectionChanged(new NotifyCollectionChangedEventArgs(
-                NotifyCollectionChangedAction.Remove, 
-                removedItems, 
+                NotifyCollectionChangedAction.Remove,
+                removedItems,
                 0));
         }
     }

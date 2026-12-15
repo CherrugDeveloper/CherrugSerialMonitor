@@ -201,6 +201,7 @@
                     <DataGrid x:Name="CaptureGrid"
                               ItemsSource="{Binding ListViewModel.Events}"
                               SelectedItem="{Binding CurrentEvent, Mode=TwoWay}"
+                              infrastructure:SelectedItemsBehavior.SelectedItems="{Binding SelectedEvents}"
                               AutoGenerateColumns="False"
                               CanUserAddRows="False"
                               CanUserDeleteRows="False"

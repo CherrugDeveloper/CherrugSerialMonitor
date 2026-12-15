@@ -749,6 +749,14 @@ internal sealed class CaptureAuthority : IWpfCaptureController
 
             SqliteConnection.ClearAllPools();
             File.Move(temporaryPath, canonicalPath, overwrite: false);
+            if (File.Exists(temporaryPath + "-wal"))
+            {
+                File.Move(temporaryPath + "-wal", canonicalPath + "-wal", overwrite: true);
+            }
+            if (File.Exists(temporaryPath + "-shm"))
+            {
+                File.Move(temporaryPath + "-shm", canonicalPath + "-shm", overwrite: true);
+            }
             _storageBoundary.VerifySessionPath(canonicalPath);
         }
         finally
