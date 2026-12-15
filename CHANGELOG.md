@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Created missing `docs/RELEASE_NOTES_0.1.0.zh-CN.md` to satisfy bilingual documentation contract tests
-- Fixed reciprocal links in `docs/RELEASE_NOTES_0.1.0.md` and `docs/RELEASE_NOTES_0.1.0.en.md` to point to `.zh-CN.md` instead of `.md` for Simplified Chinese
+- Restored historical 0.1.0 release-note links in `docs/RELEASE_NOTES_0.1.0.md`, `docs/RELEASE_NOTES_0.1.0.en.md`, and `docs/RELEASE_NOTES_0.1.0.zh-CN.md` to point to `.md` per bilingual test contract for historical 0.1.0 release notes (0.1.5 uses `.zh-CN.md` links)
 - Resolved Windows file lock contention by adding `SqliteConnection.ClearAllPools()` before `File.Move` in `CaptureAuthority.PublishInitializedSessionAsync` to release pooled SQLite connections before atomic file operations
 - Resolved WPF XAML compilation error MC3074: replaced non-functional `{local:Localization ...}` markup extension (missing `[MarkupExtensionQualify]` support) with standard `{x:Static local:Strings.PropertyName}` syntax in `MainWindow.xaml`
   - Tab headers: "List", "Dump", "Terminal" → localized strings from resource files

@@ -1,6 +1,6 @@
 # Lemon Serial Monitor 0.1.0 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.0.zh-CN.md) | [English](RELEASE_NOTES_0.1.0.en.md)
+[简体中文](RELEASE_NOTES_0.1.0.md) | [English](RELEASE_NOTES_0.1.0.en.md)
 
 This is the first installable release, intended for personal testing and hardware/software integration.
 
