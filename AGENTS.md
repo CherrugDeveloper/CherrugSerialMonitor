@@ -16,11 +16,15 @@ This file provides guidance to agents when working with code in this repository.
 
 **SQLite Test Cleanup Pattern**: Tests that create SQLite databases must use a robust `SafeDeleteDirectory` pattern (5 retries with 50ms-100ms sleep and `SqliteConnection.ClearAllPools()`) to avoid file lock `IOException` on parallel test execution. `CommMonitor.Service.Tests` uses `TestHelpers.SafeDeleteDirectory` or `TestHelpers.SafeDeleteDirectoryWithGC`; `CommMonitor.Core.Tests` uses local implementations of the same pattern to avoid cross-project dependencies.
 
-**Pester Version Compatibility**: PowerShell 5.1 with Pester 3.4.0 does NOT support `-Output` parameter. Use `-OutputFormat Normal|Detailed|Conventions` instead. Package.Tests.ps1's `Test-PackagedMarkdownLinks` test copies documents using a local list that must be synchronized with `$publicDocumentNames` in Build-All.ps1 - new bilingual docs added to the build script require corresponding updates in tests.
+**Pester Version Compatibility (PowerShell 5.1 / Pester 3.4.0)**:
+- The `-Output` parameter does NOT exist
+- Use `-OutputFormat LegacyNUnitXml` or `-OutputFormat NUnitXml` for JUnit XML output
+- For plain output, run tests without output format parameter
+- Package.Tests.ps1's `Test-PackagedMarkdownLinks` test copies documents using a local list that must be synchronized with `$publicDocumentNames` in Build-All.ps1 - new bilingual docs added to the build script require corresponding updates in tests.
 
 ## Testing Commands
 
-- **PowerShell 5.1 with Pester 3.4.0 (Windows)**: `Invoke-Pester -Path .\tests\powershell -OutputFormat Normal`
+- **PowerShell 5.1 with Pester 3.4.0 (Windows)**: `Invoke-Pester -Path .\tests\powershell` or `Invoke-Pester -Path .\tests\powershell -OutputFormat LegacyNUnitXml`
 - **PowerShell 7+ with Pester 5+**: `Invoke-Pester -Path .\tests\powershell -Output Detailed`
 - **Build Installer**: `.\scripts\Build-Installer.ps1 -Configuration Release`
 - **Full Build**: `.\scripts\Build-All.ps1`
