@@ -151,10 +151,10 @@ Describe 'CommMonitor package completeness' {
                 'BUILD.en.md',
                 'SECURITY.md',
                 'SECURITY.en.md',
-                'RELEASE_NOTES_0.1.1.md',
-                'RELEASE_NOTES_0.1.1.en.md')) {
-            $localBuildText.Contains("'$documentName'") | Should Be $true
-        }
+                'RELEASE_NOTES_0.1.5.md',
+                'RELEASE_NOTES_0.1.5.en.md')) {
+                           $localBuildText.Contains("'$documentName'") | Should Be $true
+                       }
         foreach ($rootDocumentName in @(
                 'README.md',
                 'README.en.md')) {
@@ -233,14 +233,14 @@ Describe 'CommMonitor package completeness' {
             '-Path (Join-Path $docsOutput $releaseDocumentName)') |
             Should Be $true
         foreach ($releaseDocumentName in @(
-                'RELEASE_NOTES_0.1.1.md',
-                'RELEASE_NOTES_0.1.1.en.md')) {
-            $localBuildText.Contains("'$releaseDocumentName'") |
-                Should Be $true
-        }
-    }
-
-    It 'keeps the installed bilingual documentation topology self-contained' {
+                'RELEASE_NOTES_0.1.5.md',
+                'RELEASE_NOTES_0.1.5.en.md')) {
+                           $localBuildText.Contains("'$releaseDocumentName'") |
+                               Should Be $true
+                       }
+                   }
+               
+                   It 'keeps the installed bilingual documentation topology self-contained' {
         foreach ($functionName in @(
                 'Test-PackagedMarkdownLinks',
                 'Convert-LemonPackagedRepositoryLicenseLink')) {
@@ -270,24 +270,24 @@ Describe 'CommMonitor package completeness' {
                 'BUILD.en.md',
                 'SECURITY.md',
                 'SECURITY.en.md',
-                'RELEASE_NOTES_0.1.1.md',
-                'RELEASE_NOTES_0.1.1.en.md')) {
-            Copy-Item `
-                -LiteralPath (Join-Path $repoRoot "docs\$documentName") `
-                -Destination $installedDocs
-        }
-        Copy-Item `
-            -LiteralPath (Join-Path $repoRoot 'LICENSE') `
-            -Destination (Join-Path $installedDocs 'LICENSE.txt')
-        Copy-Item `
-            -Path (Join-Path $repoRoot 'examples\ai\*') `
-            -Destination $installedExamples `
-            -Recurse
-        foreach ($releaseDocumentName in @(
-                'RELEASE_NOTES_0.1.1.md',
-                'RELEASE_NOTES_0.1.1.en.md')) {
-            Convert-LemonPackagedRepositoryLicenseLink `
-                -Path (Join-Path $installedDocs $releaseDocumentName)
+                'RELEASE_NOTES_0.1.5.md',
+                'RELEASE_NOTES_0.1.5.en.md')) {
+                           Copy-Item `
+                               -LiteralPath (Join-Path $repoRoot "docs\$documentName") `
+                               -Destination $installedDocs
+                       }
+                       Copy-Item `
+                           -LiteralPath (Join-Path $repoRoot 'LICENSE') `
+                           -Destination (Join-Path $installedDocs 'LICENSE.txt')
+                       Copy-Item `
+                           -Path (Join-Path $repoRoot 'examples\ai\*') `
+                           -Destination $installedExamples `
+                           -Recurse
+                       foreach ($releaseDocumentName in @(
+                               'RELEASE_NOTES_0.1.5.md',
+                               'RELEASE_NOTES_0.1.5.en.md')) {
+                           Convert-LemonPackagedRepositoryLicenseLink `
+                               -Path (Join-Path $installedDocs $releaseDocumentName)
         }
 
         { Test-PackagedMarkdownLinks -PackageRoot $installedRoot } |

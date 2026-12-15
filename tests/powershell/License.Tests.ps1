@@ -422,7 +422,7 @@ Describe 'MIT license distribution contract' {
         }
     }
 
-    It 'embeds the canonical MIT terms in the standalone manual' {
+It 'embeds the canonical MIT terms in the standalone manual' {
         $builder = Get-RequiredUtf8Content -Path $manualBuilderPath
         if ($null -eq $builder) { return }
         foreach ($requiredText in @(

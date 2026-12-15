@@ -16,6 +16,7 @@ $docPairs = [ordered]@{
     'docs/BUILD.md' = 'docs/BUILD.en.md'
     'docs/RELEASE_NOTES_0.1.0.md' = 'docs/RELEASE_NOTES_0.1.0.en.md'
     'docs/RELEASE_NOTES_0.1.1.md' = 'docs/RELEASE_NOTES_0.1.1.en.md'
+    'docs/RELEASE_NOTES_0.1.5.md' = 'docs/RELEASE_NOTES_0.1.5.en.md'
 }
 
 $safetyTerms = @(
@@ -131,22 +132,24 @@ $missingRealMirrors = @(
 )
 
 Describe 'Bilingual documentation guard' {
-    It 'defines exactly ten pairs including both release-note versions' {
-        $docPairs.Count | Should Be 10
+    It 'defines exactly eleven pairs including both release-note versions' {
+        $docPairs.Count | Should Be 11
         $docPairs['docs/RELEASE_NOTES_0.1.0.md'] |
             Should Be 'docs/RELEASE_NOTES_0.1.0.en.md'
         $docPairs['docs/RELEASE_NOTES_0.1.1.md'] |
             Should Be 'docs/RELEASE_NOTES_0.1.1.en.md'
+        $docPairs['docs/RELEASE_NOTES_0.1.5.md'] |
+            Should Be 'docs/RELEASE_NOTES_0.1.5.en.md'
     }
 
-    It 'accepts all ten complete bilingual document pairs' {
+    It 'accepts all eleven complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
 
         $output = Invoke-TestBilingualGuard -Root $root
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=10'
+            Should Be 'BILINGUAL_DOCS_OK=11'
     }
 
     It 'rejects a missing English mirror' {
@@ -292,7 +295,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& $fixtureGuard)
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=10'
+            Should Be 'BILINGUAL_DOCS_OK=11'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
@@ -317,7 +320,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& $guardPath)
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=10'
+            Should Be 'BILINGUAL_DOCS_OK=11'
     }
 }
 
@@ -564,5 +567,33 @@ Describe 'Version 0.1.1 bilingual release documentation contract' {
 
         $content.Contains($Intro) | Should Be $true
         $content.Contains($AssetStatement) | Should Be $true
+    }
+}
+
+Describe 'Version 0.1.5 bilingual release documentation contract' {
+    It 'pins the exact 0.1.5 heading and reciprocal link in <RelativePath>' `
+            -TestCases @(
+        @{
+            RelativePath = 'docs/RELEASE_NOTES_0.1.5.md'
+            Heading = '# Lemon串口监控 0.1.5 发布说明'
+        },
+        @{
+            RelativePath = 'docs/RELEASE_NOTES_0.1.5.en.md'
+            Heading = '# Lemon Serial Monitor 0.1.5 Release Notes'
+        }
+    ) {
+        param([string] $RelativePath, [string] $Heading)
+
+        $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
+
+        [string]::Equals($lines[0], $Heading, [StringComparison]::Ordinal) |
+            Should Be $true
+        [string]::Equals($lines[1], '', [StringComparison]::Ordinal) |
+            Should Be $true
+        [string]::Equals(
+            $lines[2],
+            '[简体中文](RELEASE_NOTES_0.1.5.md) | ' +
+                '[English](RELEASE_NOTES_0.1.5.en.md)',
+            [StringComparison]::Ordinal) | Should Be $true
     }
 }
