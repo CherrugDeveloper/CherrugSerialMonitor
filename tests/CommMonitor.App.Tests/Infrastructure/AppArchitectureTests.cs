@@ -16,13 +16,13 @@ public sealed class AppArchitectureTests
         Assert.Equal("Lemon.SerialMonitor", assembly.GetName().Name);
         Assert.Equal("CommMonitor.App", appType.Namespace);
         Assert.Equal(
-            "Lemon\u4E32\u53E3\u76D1\u63A7",
+            "Lemon串口监控",
             assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product);
         Assert.Equal(
-            "Lemon\u4E32\u53E3\u76D1\u63A7",
+            "Lemon串口监控",
             assembly.GetCustomAttribute<AssemblyTitleAttribute>()?.Title);
         Assert.Equal(
-            "\u4E0D\u5360\u7528\u4E32\u53E3\u7684\u4E32\u53E3\u901A\u4FE1\u76D1\u63A7\u5DE5\u5177",
+            "不占用串口的串口通信监控工具",
             assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description);
         Assert.Equal(
             "0.1.5",
@@ -30,8 +30,8 @@ public sealed class AppArchitectureTests
                 .InformationalVersion);
 
         FileVersionInfo versionInfo = FileVersionInfo.GetVersionInfo(assembly.Location);
-        Assert.Equal("Lemon\u4E32\u53E3\u76D1\u63A7", versionInfo.ProductName);
-        Assert.Equal("Lemon\u4E32\u53E3\u76D1\u63A7", versionInfo.FileDescription);
+        Assert.Equal("Lemon串口监控", versionInfo.ProductName);
+        Assert.Equal("Lemon串口监控", versionInfo.FileDescription);
         Assert.Equal("0.1.5.0", versionInfo.FileVersion);
         Assert.Equal("0.1.5", versionInfo.ProductVersion);
     }
