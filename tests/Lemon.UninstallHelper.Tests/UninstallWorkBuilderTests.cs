@@ -37,9 +37,9 @@ public sealed class UninstallWorkBuilderTests : IDisposable
         Assert.Contains(root.Objects, item =>
             item.Kind == OwnedObjectKind.Directory && item.RelativePath == "nested");
         Assert.Contains(root.Objects, item =>
-            item.Kind == OwnedObjectKind.ImmutableFile &&
-            item.RelativePath == "nested\\配置.json" &&
-            item.ProductMarker == "CommMonitor:0.1.5.0");
+                    item.Kind == OwnedObjectKind.ImmutableFile &&
+                    item.RelativePath == "nested\\配置.json" &&
+                    item.ProductMarker == "CommMonitor:0.1.5");
     }
 
     [Fact]

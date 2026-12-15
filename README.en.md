@@ -6,7 +6,7 @@
 
 Lemon Serial Monitor (Lemon串口监控) is an MIT-licensed, open-source Windows x64 serial-port monitor, COM-port monitor, and serial sniffer designed for read-only COM-port capture and serial traffic analysis. Commercial use is allowed. The kernel filter driver copies completed read, write, and control events without the desktop application opening or occupying the monitored COM port; the WPF UI, CLI, and MCP functionality support interactive inspection, automation, and AI-assisted hardware/software debugging. Compatibility targets include Windows 10/11 x64 and Windows Server 2019/2022/2025/2026 x64. Server Core installs only non-UI components, and the validation limits are documented below.
 
-The current version is `0.1.1` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice.
+The current version is `0.1.5` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice.
 
 ## Compatibility targets
 
@@ -19,9 +19,7 @@ The current version is `0.1.1` and is licensed under [MIT](LICENSE). Personal us
 
 Server Core does not install the WPF desktop application. It installs only the driver, background service, AI/command-line interfaces, and documentation. Setup rejects x86, ARM64, unknown Windows Server builds, and environments where Secure Boot is enabled.
 
-The 0.1.0 historical baseline on a physical Windows 11 x64 system completed graphical installation, restart, service cold start, desktop connection, JSON CLI, and MCP checks. That candidate validation chain also completed a full uninstall of the previous candidate and a clean installation of the 0.1.0 code candidate. When no serial device is attached, the background service remains running. After you click **Refresh Ports** (`刷新端口`), an empty port list and a temporarily unavailable driver are normal; attach a real device and refresh again. This is historical 0.1.0 evidence, not a new 0.1.1 acceptance result.
-
-In the 0.1.0 historical baseline, GitHub-hosted desktop runners for Windows Server 2022/2025 completed platform detection, managed tests, and installation-contract checks, but did not load the kernel driver. Server Core received component-layout contract tests only, and the Server 2019 self-hosted job was not run. Version 0.1.1 adds no end-to-end acceptance testing for driver installation, restart, capture, AI, and uninstall on a physical or virtual Server system. These versions are compatibility targets, not hardware certification. See the [0.1.1 release notes](docs/RELEASE_NOTES_0.1.1.en.md) for the exact scope.
+Version 0.1.5 adds no end-to-end acceptance testing for driver installation, restart, capture, AI, and uninstall on a physical or virtual Server system. These versions are compatibility targets, not hardware certification. See the [0.1.5 release notes](docs/RELEASE_NOTES_0.1.5.en.md) for the exact scope.
 
 ## How it differs from a conventional serial terminal or assistant
 
@@ -118,7 +116,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 Both methods enable the required PowerShell scripts for the build process.
 
-See [Security](docs/SECURITY.en.md) for the security boundaries and threat model, and the [0.1.1 release notes](docs/RELEASE_NOTES_0.1.1.en.md) for version changes.
+See [Security](docs/SECURITY.en.md) for the security boundaries and threat model, and the [0.1.5 release notes](docs/RELEASE_NOTES_0.1.5.en.md) for version changes.
 
 ## Open-source license
 

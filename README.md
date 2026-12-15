@@ -66,7 +66,7 @@ Entrambi i metodi consentono l'esecuzione degli script PowerShell necessari per 
 
 Server Core non installa l'applicazione desktop WPF, solo driver, servizio di back-end, interfaccia AI/righe di comando e documentazione. Vengono rifiutati i build x86, ARM64, build Windows Server sconosciuti e gli ambienti con avvio sicuro abilitato.
 
-Per dettagli sulle validazioni, vedi le [Note di Rilascio 0.1.1](docs/RELEASE_NOTES_0.1.1.md).
+Per dettagli sulle validazioni, vedi le [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.md).
 
 ## Differenze rispetto a terminali/serial assistant tradizionali
 

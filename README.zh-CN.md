@@ -10,7 +10,7 @@ qingningmneg 开发了 Lemon Serial Monitor，这是一款免费且开源（MIT�
 
 支持 Windows 10/11 x64 和 Windows Server 2019/2022/2025/2026 x64。Server Core仅安装无界面组件。
 
-当前版本为 `0.1.1`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。
+当前版本为 `0.1.5`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。
 
 **[直接下载 `LemonSerialMonitor-Setup-x64.exe`](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)**
 
@@ -34,9 +34,9 @@ LemonSerialMonitor-Setup-x64.exe
 
 驱动使用本地测试证书，不是官方Microsoft签名。安装器自动验证安装包完整性，导入附带的公钥证书，在需要时启用Windows `TESTSIGNING`。不会禁用 secure启动 或修改 BitLocker。启用 secure启动时安装停止。
 
-本地测试证书需要管理员权限才能导入，因此首次双击安装器时，Windows 可能仍显示 SmartScreen 或"未知发布者"。0.1.1版本的 signer文件是本地测试签名，但没有 Microsoft 信任链和 RFC 3161 公共时间戳。仅从项目发布页面下载并先核对 `SHA256SUMS.txt`。
+本地测试证书需要管理员权限才能导入，因此首次双击安装器时，Windows 可能仍显示 SmartScreen 或"未知发布者"。0.1.5版本的 signer文件是本地测试签名，但没有 Microsoft 信任链和 RFC 3161 公共时间戳。仅从项目发布页面下载并先核对 `SHA256SUMS.txt`。
 
-0.1.1版本不支持覆盖现有安装。更新前，请停止监控并备份数据；使用旧版本执行完整卸载，按需重启，然后安装新版本。
+0.1.5版本不支持覆盖现有安装。更新前，请停止监控并备份数据；使用旧版本执行完整卸载，按需重启，然后安装新版本。
 
 参见 [安装与卸载](docs/INSTALL.zh-CN.md) 获取完整说明。
 
@@ -53,7 +53,7 @@ LemonSerialMonitor-Setup-x64.exe
 
 Server Core不安装WPF桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure启动被启用的环境。
 
-详见 [0.1.1版本发布说明](docs/RELEASE_NOTES_0.1.1.zh-CN.md)。
+详见 [0.1.5版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
 
 ## 与传统串口终端/助手的区别
 
@@ -132,7 +132,7 @@ MCP配置示例：
 
 仓库已包含经过验证的 DOCX/PDF 手册。从源码编译还需要：Visual Studio 2022、WDK、Spectre 库、.NET SDK、Pester 和 Inno Setup 6.7.3。参见 [构建说明](docs/BUILD.zh-CN.md) 获取构建、签名、测试和 installer 命令。
 
-参见 [安全模型](docs/SECURITY.zh-CN.md) 和 [0.1.1版本发布说明](docs/RELEASE_NOTES_0.1.1.zh-CN.md) 获取详情。
+参见 [安全模型](docs/SECURITY.zh-CN.md) 和 [0.1.5版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md) 获取详情。
 
 ## 独立实现
 

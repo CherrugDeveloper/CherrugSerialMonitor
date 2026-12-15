@@ -10,7 +10,7 @@ Il driver filtrante a livello kernel copia solo gli eventi di lettura, scrittura
 
 Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64. Server Core installa solo i componenti senza interfaccia grafica.
 
-Versione corrente: `0.1.1`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
+Versione corrente: `0.1.5`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
 
 **[Scarica direttamente `LemonSerialMonitor-Setup-x64.exe`](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)**
 
@@ -34,9 +34,9 @@ L'installazione non richiede l'apertura di PowerShell:
 
 Il driver utilizza un certificato di test locale, non una firma digitale ufficiale Microsoft. L'installer verifica automaticamente l'integrità del package, importa la chiave pubblica allegata e abilita `TESTSIGNING` quando necessario. Non disattiva l'avvio sicuro né modifica BitLocker. L'installazione si ferma se l'avvio sicuro è abilitato.
 
-Il certificato di test richiede i permessi di amministratore per essere importato, quindi alla prima esecuzione Windows potrebbe mostrare SmartScreen o "Publishers sconosciuti". L'installer firmato della versione 0.1.1 ha una firma di test locale ma nessuna catena di fiducia Microsoft né timestamp UTB RFC 3161; scarica solo dalla pagina Release del progetto e verifica `SHA256SUMS.txt`.
+Il certificato di test richiede i permessi di amministratore per essere importato, quindi alla prima esecuzione Windows potrebbe mostrare SmartScreen o "Publishers sconosciuti". L'installer firmato della versione 0.1.5 ha una firma di test locale ma nessuna catena di fiducia Microsoft né timestamp UTB RFC 3161; scarica solo dalla pagina Release del progetto e verifica `SHA256SUMS.txt`.
 
-La versione 0.1.1 non supporta aggiornamenti in place. Prima dell'aggiornamento, ferma la monitorizzazione e crea un backup dei dati; utilizza la disinstallazione completa della vecchia versione, riavvia se richiesto, poi installa la nuova versione.
+La versione 0.1.5 non supporta aggiornamenti in place. Prima dell'aggiornamento, ferma la monitorizzazione e crea un backup dei dati; utilizza la disinstallazione completa della vecchia versione, riavvia se richiesto, poi installa la nuova versione.
 
 Vedi [Installazione e Disinstallazione](docs/INSTALL.it.md) per dettagli completi.
 
@@ -53,7 +53,7 @@ Il manuale d'uso è disponibile per il download diretto: [PDF](manual/Lemon串�
 
 Server Core non installa l'applicazione desktop WPF, solo driver, servizio di back-end, interfaccia AI/righe di comando e documentazione. Vengono rifiutati i build x86, ARM64, build Windows Server sconosciuti e gli ambienti con avvio sicuro abilitato.
 
-Per dettagli sulle validazioni, vedi le [Note di Rilascio 0.1.1](docs/RELEASE_NOTES_0.1.1.md).
+Per dettagli sulle validazioni, vedi le [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.md).
 
 ## Differenze rispetto a terminali/serial assistant tradizionali
 
@@ -148,7 +148,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 Entrambi i metodi consentono l'esecuzione degli script PowerShell necessari per la build.
 
-Vedi [Modello di Sicurezza](docs/SECURITY.it.md) e [Note di Rilascio 0.1.1](docs/RELEASE_NOTES_0.1.1.md) per i dettagli.
+Vedi [Modello di Sicurezza](docs/SECURITY.it.md) e [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.md) per i dettagli.
 
 ## Licenza MIT
 
