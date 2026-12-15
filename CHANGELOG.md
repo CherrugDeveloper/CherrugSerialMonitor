@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - DataGrid column headers: "Index", "Time", "Process", "Port", "Direction", "Operation", "Status", "Length", "Flags" → localized strings
 - Added missing `Dump` property to `Strings.cs` class for Dump tab header localization
 - Removed duplicate `Direction` property from `Strings.cs` column headers section (already existed in checkboxes section)
+- Forced Italian UI culture in `MainViewModelTests` to prevent locale-dependent connection status test failures
 
 ## [0.1.4] - 2026-12-14
 
