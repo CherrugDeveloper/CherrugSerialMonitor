@@ -1,4 +1,7 @@
 using System.Collections.Immutable;
+using System.Globalization;
+using System.Threading;
+using CommMonitor.App.Localization;
 using CommMonitor.App.Services;
 using CommMonitor.App.ViewModels;
 using CommMonitor.Core.Copying;
@@ -324,34 +327,64 @@ public sealed class MainViewModelTests
     [Fact]
     public void Connection_loss_is_exposed_in_the_view_model_state()
     {
-        var context = new RecordingSynchronizationContext();
-        var serviceClient = new FakeServiceClient();
-        var viewModel = new MainViewModel(serviceClient, new FakeClipboardService(), context);
+        CultureInfo originalCulture = Thread.CurrentThread.CurrentCulture;
+        CultureInfo originalUiCulture = Thread.CurrentThread.CurrentUICulture;
+        try
+        {
+            Thread.CurrentThread.CurrentCulture = new CultureInfo("it-IT");
+            Thread.CurrentThread.CurrentUICulture = new CultureInfo("it-IT");
+            Strings.SetCulture(new CultureInfo("it-IT"));
 
-        serviceClient.PublishConnectionLost(new IOException("subscription disconnected"));
+            var context = new RecordingSynchronizationContext();
+            var serviceClient = new FakeServiceClient();
+            var viewModel = new MainViewModel(serviceClient, new FakeClipboardService(), context);
 
-        Assert.Null(viewModel.Error);
-        context.RunPostedCallback();
-        Assert.Equal("subscription disconnected", viewModel.Error);
-        Assert.Equal("Non connesso", viewModel.ServiceState);
+            serviceClient.PublishConnectionLost(new IOException("subscription disconnected"));
+
+            Assert.Null(viewModel.Error);
+            context.RunPostedCallback();
+            Assert.Equal("subscription disconnected", viewModel.Error);
+            Assert.Equal("Non connesso", viewModel.ServiceState);
+        }
+        finally
+        {
+            Thread.CurrentThread.CurrentCulture = originalCulture;
+            Thread.CurrentThread.CurrentUICulture = originalUiCulture;
+            Strings.SetCulture(originalUiCulture);
+        }
     }
 
     [Fact]
     public async Task Connection_callback_queued_before_disposal_is_ignored()
     {
-        var context = new RecordingSynchronizationContext();
-        var serviceClient = new FakeServiceClient();
-        var viewModel = new MainViewModel(
-            serviceClient,
-            new FakeClipboardService(),
-            context);
-        serviceClient.PublishConnectionLost(new IOException("subscription disconnected"));
+        CultureInfo originalCulture = Thread.CurrentThread.CurrentCulture;
+        CultureInfo originalUiCulture = Thread.CurrentThread.CurrentUICulture;
+        try
+        {
+            Thread.CurrentThread.CurrentCulture = new CultureInfo("it-IT");
+            Thread.CurrentThread.CurrentUICulture = new CultureInfo("it-IT");
+            Strings.SetCulture(new CultureInfo("it-IT"));
 
-        await viewModel.DisposeAsync();
-        context.RunPostedCallback();
+            var context = new RecordingSynchronizationContext();
+            var serviceClient = new FakeServiceClient();
+            var viewModel = new MainViewModel(
+                serviceClient,
+                new FakeClipboardService(),
+                context);
+            serviceClient.PublishConnectionLost(new IOException("subscription disconnected"));
 
-        Assert.Null(viewModel.Error);
-        Assert.Equal("Non connesso", viewModel.ServiceState);
+            await viewModel.DisposeAsync();
+            context.RunPostedCallback();
+
+            Assert.Null(viewModel.Error);
+            Assert.Equal("Non connesso", viewModel.ServiceState);
+        }
+        finally
+        {
+            Thread.CurrentThread.CurrentCulture = originalCulture;
+            Thread.CurrentThread.CurrentUICulture = originalUiCulture;
+            Strings.SetCulture(originalUiCulture);
+        }
     }
 
     [Fact]
