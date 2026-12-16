@@ -4,19 +4,19 @@
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/qingningmneg/LemonSerialMonitor/releases/download/0.1.6/LemonSerialMonitor-Setup-x64.exe)
+[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
 
 MIT | 商业使用 | Windows x64 | Windows Server 2019/2022/2025 x64 | 串口监控 | COM 端口监控 | COM 端口抓包 | 串口嗅探 | 串口通信分析 | CLI | MCP | AI 辅助软硬件调试 | Copyright (c) 2026 qingningmneg | MIT 许可声明
 
 0.1.0 历史基线：physical Windows 11 x64 实机验收
 
-Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证）的串口监控工具，支持只读模式监控 COM 端口，允许商业使用。适合 COM 端口监控、串口抓包、串口通信分析。支持 Windows Server 2019/2022/2025/2026 x64。
+Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证）的串口监控工具，支持只读模式监控 COM 端口，允许商业使用。适合 COM 端口监控、串口抓包、串口通信分析。支持 Windows Server 2019/2022/2025 x64。
 
 内核级过滤驱动仅复制已完成的读写和控制事件，桌面应用程序不直接打开或占用被监控的 COM 端口；WPF界面、CLI和MCP功能支持手动查看、自动化和AI辅助软硬件调试。
 
-当前版本为 `0.1.6`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。
+当前版本为 `0.1.5`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。本项目为 `qingningmneg` 原项目的 `CherrugDeveloper` 分支。
 
-详见 [0.1.6 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
 
 ## 3分钟开始监控
 
@@ -50,11 +50,10 @@ Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证
 - Windows Server 2019 x64（桌面体验 / Server Core）
 - Windows Server 2022 x64（桌面体验 / Server Core）
 - Windows Server 2025 x64（桌面体验 / Server Core）
-- Windows Server 2026 x64（桌面体验 / Server Core）
 
 Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure 启动被启用的环境。
 
-详见 [0.1.6 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
 
 ## 与传统串口终端/助手的区别
 
@@ -86,4 +85,4 @@ MIT 许可声明允许商业使用和营利，修改、再分发、授权和出�
 
 ## 独立实现
 
-本项目的代码、协议、 session 格式、安装流程和界面都是独立实现的。包含来自其他串口软件的二进制文件、图标、商标、私有代码或其他资产。
+本项目的代码、协议、 session 格式、安装流程和界面都是独立实现的。包含来自其他串口软件的二进制文件、图标、商标、私有代码或其他资产。项目由 `CherrugDeveloper` 维护。

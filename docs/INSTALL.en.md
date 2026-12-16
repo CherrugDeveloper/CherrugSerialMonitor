@@ -21,7 +21,7 @@ Installation requires local administrator privileges. The driver currently uses 
 
 Setup does not disable Secure Boot, suspend or modify BitLocker, or use `nointegritychecks` to bypass Windows security mechanisms.
 
-The 0.1.5 installation files use local test signing and have no Microsoft trust chain and no RFC 3161 public timestamp. The test certificate cannot be imported until setup has obtained administrator privileges, so the first run may still show SmartScreen or **Unknown publisher** (**`Unknown Publisher`**); this is not production code signing. Download only from this project's Release and verify the SHA-256.
+The 0.1.5 installation files use local test signing and have no Microsoft trust chain and no RFC 3161 public timestamp. The test certificate cannot be imported until setup has obtained administrator privileges, so the first run may still show SmartScreen or **Unknown Publisher** (**`Unknown Publisher`**); this is not production code signing. Download only from this project's Release and verify the SHA-256.
 
 ## Verify After Downloading
 
@@ -35,9 +35,9 @@ The displayed SHA-256 must match the value on the release page for the same vers
 
 ## One-Click Installation
 
-1. Double-click `Lemon Serial Monitor Installer - x64.exe`.
+1. Double-click `Lemon-Serial-Monitor-Installer-x64.exe`.
 2. If Windows shows SmartScreen or **User Account Control** (**`User Account Control`**), continue only after confirming that the download source and SHA-256 match the same-version Release.
-3. Read the **Local Test Certificate Notice** (**`Local Test Certificate Usage Instructions`**) in full, select the acceptance checkbox, and continue.
+3. Read the **Local Test Certificate Usage Instructions** (**`Local Test Certificate Usage Instructions`**) in full, select the acceptance checkbox, and continue.
 4. Choose the desktop application installation location. The default is:
 
    ```text

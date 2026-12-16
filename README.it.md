@@ -12,9 +12,9 @@ MIT | Uso commerciale | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | M
 
 Lemon Serial Monitor (Lemon串口监控) è uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. Ideale per il monitoraggio di porte COM, il catturamento di pacchetti seriali e l'analisi dei protocolli di comunicazione. Supportato su Windows Server 2019/2022/2025/2026 x64.
 
-Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025 x64.
+Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
-La versione corrente è `0.1.6`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
+La versione corrente è `0.1.6`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork di `CherrugDeveloper` del progetto originale `qingningmneg`.
 
 Vedi [Note di Rilascio 0.1.6](docs/RELEASE_NOTES_0.1.5.it.md).
 
@@ -140,7 +140,7 @@ Vedi [Modello di Sicurezza](docs/SECURITY.it.md) per i limiti di sicurezza e il 
 
 ## Licenza MIT
 
-Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Il software è fornito "come è", senza garanzie espresse o implicite; vedi [LICENSE](LICENSE) per i termini completi.
+Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork di `CherrugDeveloper` del progetto originale `qingningmneg`. Il software è fornito "come è", senza garanzie espresse o implicite; vedi [LICENSE](LICENSE) per i termini completi.
 
 ## Implementazione Indipendente
 

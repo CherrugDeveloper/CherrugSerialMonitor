@@ -126,7 +126,7 @@ artifacts\release\0.1.5\
 `artifacts\installer\Lemon-Serial-Monitor-Installer-x64.exe` is the local build-source filename. Public download names in `artifacts\release\0.1.5` are separate; the directory contains only six files that can be uploaded publicly:
 
 1. `LemonSerialMonitor-Setup-x64.exe`
-2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
+2. `Lemon Serial Monitor - User Manual.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

@@ -4,11 +4,11 @@
 
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#compatibility-targets)
 
-[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/download/0.1.5/LemonSerialMonitor-Setup-x64.exe)
+[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
 
 Lemon Serial Monitor (Lemon串口监控) is an MIT-licensed, open-source Windows x64 and Windows Server 2019/2022/2025 x64 serial-port monitor, COM-port monitor, and serial sniffer designed for read-only COM-port capture and serial traffic analysis. Commercial use is allowed. The kernel filter driver copies completed read, write, and control events without the desktop application opening or occupying the monitored COM port; the WPF UI, CLI, and MCP functionality support interactive inspection, automation, and AI-assisted hardware/software debugging. Compatibility targets include Windows 10/11 x64 and Windows Server 2019/2022/2025 x64. Server Core installs only non-UI components, and the validation limits are documented below.
 
-The current version is `0.1.5` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice.
+The current version is `0.1.5` and is licensed under [MIT](LICENSE). Personal use, commercial use (including for-profit use and sale), modification, redistribution, and sublicensing are permitted. If you distribute copies or substantial portions of the software, you must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice. This project is a `CherrugDeveloper` fork of the original `qingningmneg` project.
 
 ## Compatibility targets
 
@@ -17,7 +17,6 @@ The current version is `0.1.5` and is licensed under [MIT](LICENSE). Personal us
 - Windows Server 2019 x64 (Desktop Experience / Server Core)
 - Windows Server 2022 x64 (Desktop Experience / Server Core)
 - Windows Server 2025 x64 (Desktop Experience / Server Core)
-- Windows Server 2026 x64 (Desktop Experience / Server Core)
 
 Server Core does not install the WPF desktop application. It installs only the driver, background service, AI/command-line interfaces, and documentation. Setup rejects x86, ARM64, unknown Windows Server builds, and environments where Secure Boot is enabled. The 0.1.5 installation files use local test signing: the driver, catalog, and applications are signed with a local test certificate rather than Microsoft production signing, so Setup imports the public test certificate and enables `TESTSIGNING` when required, which takes effect only after a restart. The software does not disable Secure Boot or bypass Windows code integrity; these targets are compatibility statements, not hardware certification.
 
@@ -38,7 +37,7 @@ Version 0.1.5 adds no end-to-end acceptance testing for driver installation, res
 - Display time, process, port, direction, operation code, status, length, flags, HEX, and text.
 - Wrap-around HEX and text search; HEX accepts `??` as a single-byte wildcard.
 - Copy multiple selected rows as spaced HEX, compact HEX, text, a C array, Python `bytes`, TSV, CSV, or JSON.
-- `Ctrl+C` uses the currently selected copy format; `Ctrl+Shift+C` copies only the continuous spaced HEX data.
+- `Ctrl+C` uses the currently selected copy format;`Ctrl+Shift+C` copies only the continuous spaced HEX data.
 - Automatically persist sessions to a protected local database, then export CSV, TXT, or RAW after stopping.
 - Use the local AI interface for status, ports, start/pause/resume/stop, session lists, paginated reads, waiting for new events, export, and protocol descriptions.
 - Use a standard MCP stdio server. The AI interface does not expose an HTTP port and does not accept sending, injection, replay, or arbitrary file access.
@@ -124,7 +123,7 @@ See [Security](docs/SECURITY.en.md) for the security boundaries and threat model
 
 ## Open-source license
 
-Lemon Serial Monitor is open sourced by `qingningmneg` under the [MIT License](LICENSE). MIT permits personal and commercial use, modification, redistribution, sublicensing, and sale. Copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice. The software is provided "as is," without express or implied warranties; see [LICENSE](LICENSE) for the complete terms.
+Lemon Serial Monitor is open sourced by `qingningmneg` under the [MIT License](LICENSE). MIT permits personal and commercial use, modification, redistribution, sublicensing, and sale. Copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT permission notice. This project is a `CherrugDeveloper` fork of the original `qingningmneg` project. The software is provided "as is," without express or implied warranties; see [LICENSE](LICENSE) for the complete terms.
 
 ## Independent implementation
 

@@ -7,13 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.6] - 2026-12-16
 
-### Added
-- Fixed Pester test failures by adding missing bilingual documentation files to package build process:
+### Fixed
+- Resolved README test failures by updating README files with correct installer asset names and version references
+- Added fork attribution to README files: project forked from qingningmneg/LemonSerialMonitor, maintained by CherrugDeveloper
+- Updated README.md front matter to include "Windows Server 2019/2022/2025 x64" requirement
+
+### Changed
+- Updated README.zh-CN.md with corrected download links pointing to CherrugDeveloper repository
+- Added LemonSerialMonitor-Setup-x64.exe download badge to README.md and README.zh-CN.md
+
+## [0.1.5] - 2026-12-15
+
+### Fixed
+- Resolved Pester test failures by completing bilingual documentation setup:
   - Added `BUILD.it.md`, `SECURITY.it.md`, and `SECURITY.zh-CN.md` to `$publicDocumentNames` in Build-All.ps1
   - Added `RELEASE_NOTES_0.1.5.zh-CN.md` to license link conversion loop in Build-All.ps1
   - Synchronized `Package.Tests.ps1` document lists with build script changes
-
-## [0.1.5] - 2026-12-15
+  - Added missing `docs/RELEASE_NOTES_0.1.0.zh-CN.md`
+  - Restored historical 0.1.0 release-note links in bilingual files
 
 ### Fixed
 - Created missing `docs/RELEASE_NOTES_0.1.0.zh-CN.md` to satisfy bilingual documentation contract tests
