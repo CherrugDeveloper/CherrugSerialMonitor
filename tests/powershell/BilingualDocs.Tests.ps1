@@ -31,7 +31,7 @@ $safetyTerms = @(
 
 $installerAssetName = 'LemonSerialMonitor-Setup-x64.exe'
 $installerDownloadPaths = @(
-    'README.md',
+    'README.it.md',
     'README.en.md',
     'docs/INSTALL.md',
     'docs/INSTALL.en.md'
@@ -179,12 +179,12 @@ Describe 'Bilingual documentation guard' {
         $root = Join-Path $TestDrive 'missing-english-link'
         New-BilingualDocsFixture -Root $root
         Write-TestUtf8File `
-            -Path (Join-Path $root 'README.md') `
+            -Path (Join-Path $root 'README.it.md') `
             -Content "# Chinese fixture`nLemonSerialMonitor-Setup-x64.exe`n"
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match 'README\.md'
+        $message | Should Match 'README\.it\.md'
         $message | Should Match 'README\.en\.md'
     }
 
@@ -198,7 +198,7 @@ Describe 'Bilingual documentation guard' {
         $message = Get-BilingualGuardError -Root $root
 
         $message | Should Match 'README\.en\.md'
-        $message | Should Match 'README\.md'
+        $message | Should Match 'README\.it\.md'
     }
 
     It 'rejects invalid UTF-8' {
@@ -215,7 +215,7 @@ Describe 'Bilingual documentation guard' {
     }
 
     It 'rejects the wrong installer asset name in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'README.md' },
+        @{ RelativePath = 'README.it.md' },
         @{ RelativePath = 'README.en.md' },
         @{ RelativePath = 'docs/INSTALL.md' },
         @{ RelativePath = 'docs/INSTALL.en.md' }

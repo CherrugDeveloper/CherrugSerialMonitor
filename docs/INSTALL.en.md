@@ -35,13 +35,13 @@ The displayed SHA-256 must match the value on the release page for the same vers
 
 ## One-Click Installation
 
-1. Double-click `Lemon-Serial-Monitor-Installer-x64.exe`.
+1. Double-click `LemonSerialMonitor-Setup-x64.exe`.
 2. If Windows shows SmartScreen or **User Account Control** (**`User Account Control`**), continue only after confirming that the download source and SHA-256 match the same-version Release.
 3. Read the **Local Test Certificate Usage Instructions** (**`Local Test Certificate Usage Instructions`**) in full, select the acceptance checkbox, and continue.
 4. Choose the desktop application installation location. The default is:
 
    ```text
-   C:\Program Files\Lemon Serial Monitor
+   C:\Program Files\Lemon串口监控
    ```
 
 5. Choose whether to create a desktop shortcut.

@@ -600,7 +600,7 @@ foreach ($manualName in @(
     }
     Copy-Item -LiteralPath $manualPath -Destination $manualOutput -Force
 }
-foreach ($rootDocumentName in @('README.md', 'README.en.md')) {
+foreach ($rootDocumentName in @('README.md', 'README.en.md', 'README.it.md', 'README.zh-CN.md')) {
     Copy-Item -LiteralPath (Join-Path $repoRoot $rootDocumentName) `
         -Destination $phaseRoot `
         -Force
@@ -632,6 +632,8 @@ $requiredPackageOutputs = @(
     $thirdPartyLicenseOutput,
     (Join-Path $phaseRoot 'README.md'),
     (Join-Path $phaseRoot 'README.en.md'),
+    (Join-Path $phaseRoot 'README.it.md'),
+    (Join-Path $phaseRoot 'README.zh-CN.md'),
     (Join-Path $examplesOutput 'mcp-config.json'),
     (Join-Path $manualOutput 'Lemon串口监控-完整操作手册.docx'),
     (Join-Path $manualOutput 'Lemon串口监控-完整操作手册.pdf'),

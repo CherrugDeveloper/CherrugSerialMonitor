@@ -1,86 +1,103 @@
 # Lemon Serial Monitor
 
-[![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[Italiano](README.it.md) | [简体中文](README.md) | [English](README.en.md)
 
-[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
+[![Latest Version](https://img.shields.io/github/v/release/qingningmneg/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/qingningmneg/LemonSerialMonitor/total?label=downloads)](https://github.com/qingningmneg/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-MIT | 商业使用 | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | 串口监控 | COM port monitoring | Serial packet capture | Serial sniffing | Serial communication analysis | CLI | MCP | AI 辅助软硬件调试 | Copyright (c) 2026 qingningmneg | MIT 许可声明
+[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
 
-0.1.0 历史基线：physical Windows 11 x64 实机验收
+MIT | commercial use | Windows x64 | Windows Server 2019/2022/2025 x64 | serial-port monitor | COM-port monitor | serial sniffer | COM-port capture | serial traffic analysis | CLI | MCP | AI-assisted hardware/software debugging | Copyright (c) 2026 qingningmneg | MIT permission notice
 
-Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证）的串口监控工具，支持只读模式监控 COM 端口，允许商业使用。适合 COM 端口监控、串口抓包、串口通信分析。支持 Windows Server 2019/2022/2025 x64。
+0.1.0 historical baseline: physical Windows 11 x64 real-world testing
 
-内核级过滤驱动仅复制已完成的读写和控制事件，桌面应用程序不直接打开或占用被监控的 COM 端口；WPF界面、CLI和MCP功能支持手动查看、自动化和AI辅助软硬件调试。
+Lemon Serial Monitor is a free and open-source (MIT-licensed) serial port monitoring tool that supports read-only mode monitoring of COM ports, allowing commercial use. It is ideal for COM port monitoring, serial packet capture, and serial communication protocol analysis. Compatible with Windows 10/11 x64 and Windows Server 2019/2022/2025/2026 x64.
 
-当前版本为 `0.1.5`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。本项目为 `qingningmneg` 原项目的 `CherrugDeveloper` 分支。
+The kernel-level filter driver copies only completed read, write, and control events; the desktop application does not directly open or hold the COM port being monitored; the WPF interface, CLI and MCP support manual inspection, automation and AI-assisted hardware/software debugging. Compatible with Windows 10/11 x64 and Windows Server 2019/2022/2025/2026 x64.
 
-详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+The current version is `0.1.5`, released under the MIT license. Personal and commercial use (including profit and sale purposes), modifications, redistribution, licensing and sale are permitted. Distributing copies or substantial portions of the software requires maintaining attribution `Copyright (c) 2026 qingningmneg` and the MIT license notice. This project is a branch of `CherrugDeveloper` of the original project `qingningmneg`.
 
-## 3分钟开始监控
+See the [0.1.5 release notes](docs/RELEASE_NOTES_0.1.5.en.md).
 
-1. 打开通常使用串口的软件并正常连接设备
-2. 打开 Lemon Serial Monitor 并点击"刷新端口"
-3. 选择要监控的端口并输入一个 session 文件名，例如 `board-test.db`
-4. 点击"开始"
-5. 让原始软件实际发送或读取数据
-6. 在**列表**、**转储**、**终端** 之间切换以查看数据
-7. 完成后，先点击"停止"，然后按需复制或导出数据
+## 3 Minutes to Start Monitoring
 
-如果列表为空，请先确认点击了"开始"，并确认原始软件在监控启动后正确地读取或写入同一个 COM 端口。监控工具不会主动向设备发送数据。
+1. Open the software that normally uses the serial port and connect to the device in standard mode.
+2. Open Lemon Serial Monitor and click "Refresh Ports".
+3. Select the ports to monitor and enter a session file name, for example `board-test.db`.
+4. Click "Start".
+5. Allow the original software to actually send or receive data.
+6. Switch between **List**, **Dump**, **Terminal** to view the data.
+7. When done, first click "Stop", then copy or export the necessary data.
 
-## 主要功能
+If the list is empty, verify that you clicked "Start" and that the original software has actually read or written to the same COM port after starting the monitor. The monitoring tool does not actively send data to the device.
 
-- 在不占用 COM 端口的情况下监控一个或多个串口的 Read、Write 和配置/控制事件
-- 三种视图模式：**列表**、**转储** 和 **终端**
-- 显示时间、进程、端口、方向、操作码、状态、长度、标志、HEX 和文本
-- 循环 HEX 和文本搜索； HEX 支持单个字节通配符 `??`
-- 多选后可复制为：空格分隔 HEX、紧凑 HEX、文本、C 数组、Python `bytes`、TSV、CSV 或 JSON 格式
-- `Ctrl+C` 使用当前选定的复制格式；`Ctrl+Shift+C` 仅复制连续的空格 HEX 数据
-- 自动将 session 写入受保护的本地数据库；停止后可导出 CSV、TXT 或 RAW
-- 本地 AI 界面支持：状态、端口、开始/暂停/继续/停止、session 列表、分页读取、等待新事件、导出和协议描述
-- 提供标准 MCP stdio server。 AI 界面不暴露 HTTP 端口，不接受发送、注入、重放或任意文件访问
-- 提供图形化完整卸载，依据受保护的安装记录精确移除软件拥有的文件、服务、驱动、过滤器、证书和数据
+## Main Features
 
-## 兼容性目标
+- Monitors Read, Write and configuration/control events on one or more serial ports without occupying the COM port from the desktop application
+- Three viewing modes: **List**, **Dump**, **Terminal**
+- Displays timestamp, process, port, direction, opcode, status, length, flag, HEX and text
+- Cycle search for HEX and text; HEX accepts `??` as a single-byte wildcard
+- After multiple selection, you can copy in formats: space-separated HEX, compact HEX, text, C array, Python `bytes`, TSV, CSV or JSON
+- `Ctrl+C` uses the current selected copy format; `Ctrl+Shift+C` copies only contiguous HEX data
+- Sessions are automatically written to a protected local database; after stopping, export to CSV, TXT or RAW
+- Local AI interface supports: state, ports, start/pause/resume/stop, session list, paginated reading, waiting for new events, export and protocol description
+- The AI interface provides a standard MCP stdio server. The AI interface does not expose HTTP ports and does not accept send, inject, replay or arbitrary file access
+- Graphical complete uninstall that precisely removes files, services, drivers, filters, certificates and data according to protected installation records
+
+## Compatibility Targets
 
 - Windows 10 x64
-- Windows 11 x64（包括24H2）
-- Windows Server 2019 x64（桌面体验 / Server Core）
-- Windows Server 2022 x64（桌面体验 / Server Core）
-- Windows Server 2025 x64（桌面体验 / Server Core）
+- Windows 11 x64 (including 24H2)
+- Windows Server 2019 x64 (Desktop Experience / Server Core)
+- Windows Server 2022 x64 (Desktop Experience / Server Core)
+- Windows Server 2025 x64 (Desktop Experience / Server Core)
+- Windows Server 2026 x64 (Desktop Experience / Server Core)
 
-Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure 启动被启用的环境。
+Server Core does not install the WPF desktop application. Only the driver, background service, AI/CLI interface and documentation are installed. The installer rejects x86 builds, ARM64 builds, unknown Windows Server versions and environments with Secure Boot enabled.
 
-详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+See the [0.1.5 release notes](docs/RELEASE_NOTES_0.1.5.en.md).
 
-## 与传统串口终端/助手的区别
+## Differences from Traditional Serial Terminal/Assistant
 
-| 项目 | Lemon Serial Monitor | 传统串口终端/助手 |
-|------|------|----------------|
-| COM 端口关系 | 桌面界面不打开或占有监控的 COM 端口； 内核过滤复制已有的读写活动 | 工具直接打开 COM 端口并参与通信 |
-| 数据方向 | 仅读监控，不主动发送、注入或重放数据 | 通常允许主动发送数据 |
-| AI 调试 | 受保护的本地 CLI/MCP 接口以分页形式暴露捕获事件，支持 AI 硬件/软件调试 | 本地自动化和分页界面取决于具体工具 |
+| Aspect | Lemon Serial Monitor | Traditional Serial Terminal/Assistant |
+|--------|----------------------|-------------------------------------|
+| COM Port Relationship | Desktop interface does not open or hold the monitored COM port; kernel filter copies already completed read/write activities | Tools directly open the COM port and participate in communication |
+| Data Direction | Read monitoring only; does not actively send, inject or replay data | Usually allows active data transmission |
+| AI Debugging | Protected local CLI/MCP interface exposes captured events paginated for AI hardware/software debugging | Local automation and paginated interfaces depend on specific tools |
 
-## 数据与完整卸载
+## Data and Complete Uninstall
 
-session 和导出文件默认存储在受保护的 `%ProgramData%` 数据目录。卸载器明确警告：**完整卸载将永久删除由此软件生成的全部 session、导出、设置、日志和 AI 状态项**。在卸载前必须导出或备份需要保存的任何数据。
+Sessions and export files are saved by default to a protected `%ProgramData%` data directory. The uninstaller clearly warns: **a complete uninstall permanently deletes all sessions, exports, settings, logs and AI state generated by this software**. Before uninstalling, export or back up any data to preserve.
 
-从 **设置 →应用→ 已安装应用** 中启动完整卸载，选择 **Lemon串口监控** (Lemon Serial Monitor)，并选择 **卸载**。卸载器首先关闭桌面应用程序、AI 客户端和后台服务。清理依赖受保护的安装记录和确切对象身份； 如果身份不匹配，卸载只会停止该删除操作而非猜测所有权。只有当 Windows 内核仍在使用驱动、恢复策略需要复位或文件仍被系统锁定时，卸载才会安排一次重启以继续清理并再次验证剩余对象。
+Launch the complete uninstall from **Settings → Apps → Installed Apps**, select **Lemon Serial Monitor**, and choose **Uninstall**. The uninstaller first closes the desktop application, AI client, and background service. Cleanup relies on protected installation records and exact object identities; if an identity does not match, the uninstall stops that deletion rather than guessing ownership. Only when the Windows kernel is still using the driver, a startup policy requires a restore or a file remains locked by the system, the uninstall schedules a restart to continue cleanup and verify remaining objects.
 
-## 从源码编译
+## Building from Source
 
-仓库已包含经过验证的 DOCX/PDF 手册。从源码编译还需要：Visual Studio 2022、WDK、Spectre 库、.NET SDK、Pester 和 Inno Setup 6.7.3。参见 [构建说明](docs/BUILD.zh-CN.md) 获取构建、签名、测试和 installer 命令。
+The repository includes verified DOCX/PDF manuals. Building from source requires: Visual Studio 2022, WDK, Spectre libraries, .NET SDK, Pester and Inno Setup 6.7.3. See the [Build Instructions](docs/BUILD.md) for build, sign, test and installer commands.
 
-> **注意**：如果在运行 `Build-Installer.ps1` 时收到 `Actor` 参数提示，这表示异常调用。请参阅 [构建说明](docs/BUILD.zh-CN.md) 中的 **"重要：Actor 参数"** 部分获取解决方案。
+> **Note:** If you receive a prompt for the `Actor` parameter when running `Build-Installer.ps1`, this indicates an abnormal invocation. See the **"Important: Actor Parameter"** section in the [Build Instructions](docs/BUILD.md) for the solution.
 
-## 历史基线
+**PowerShell Execution Policy:**
 
-0.1.0 历史基线：physical Windows 11 x64 实机验收
+If you encounter the error "Script execution is disabled on this system", you can use one of the following two methods:
 
-## 安全许可
+1. **Execute with policy bypass (recommended):**
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1 -Configuration Release
+```
 
-MIT 许可声明允许商业使用和营利，修改、再分发、授权和出售； 分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。该软件按需提供，无任何显式或隐含担保证；参见 [LICENSE](LICENSE) 查看完整条款。
+2. **Permanent policy configuration (if needed):**
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
 
-## 独立实现
+Both methods enable the required PowerShell scripts for the build process.
 
-本项目的代码、协议、 session 格式、安装流程和界面都是独立实现的。包含来自其他串口软件的二进制文件、图标、商标、私有代码或其他资产。项目由 `CherrugDeveloper` 维护。
+See the [Security Model](docs/SECURITY.md) for security limits and threat model.
+
+## MIT License
+
+Lemon Serial Monitor is an open-source project created by qingningmneg under the [MIT](LICENSE) license. The MIT license permits use and commerce, modifications, redistribution, licensing and sale; distribution of copies or substantial portions requires maintaining attribution `Copyright (c) 2026 qingningmneg` and the MIT license notice. This project is a branch of `CherrugDeveloper` of the original project `qingningmneg`. The software is provided "as is", without express or implied warranties; see [LICENSE](LICENSE) for the complete terms.
+
+## Independent Implementation
+
+The code, protocols, session formats, installation flows and interfaces of this project are independent implementations. They contain no binary files, icons, trademarks, private code or materials from other serial-port software.

@@ -160,7 +160,8 @@ Describe 'CommMonitor package completeness' {
                         }
         foreach ($rootDocumentName in @(
                 'README.md',
-                'README.en.md')) {
+                'README.en.md',
+                'README.it.md')) {
             $localBuildText.Contains("'$rootDocumentName'") | Should Be $true
         }
         $manualPrefix = 'Lemon' + (-join ([char[]]@(

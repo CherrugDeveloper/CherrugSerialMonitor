@@ -2,9 +2,9 @@
 
 [Italiano](README.md) | [English](README.en.md) | [中文](README.zh-CN.md)
 
-[![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Latest Version](https://img.shields.io/github/v/release/qingningmneg/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/qingningmneg/LemonSerialMonitor/total?label=downloads)](https://github.com/qingningmneg/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
+[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
 
 MIT | Uso commerciale | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | Monitoraggio porta seriale | COM port monitoring | Serial packet capture | Serial sniffing | Serial communication analysis | CLI | MCP | AI-assisted hardware/software debugging | Copyright (c) 2026 qingningmneg | MIT License Statement
 
@@ -14,9 +14,9 @@ Lemon Serial Monitor è uno strumento gratuito e open source (licenza MIT) per i
 
 Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
-La versione corrente è `0.1.6`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork di `CherrugDeveloper` del progetto originale `qingningmneg`.
+La versione corrente è `0.1.5`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork di `CherrugDeveloper` del progetto originale `qingningmneg`.
 
-Vedi [Note di Rilascio 0.1.6](docs/RELEASE_NOTES_0.1.5.it.md).
+Vedi [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.it.md).
 
 ## 3 Minuti per Iniziare il Monitoraggio
 
@@ -54,7 +54,7 @@ Se l'elenco è vuoto, verificare di aver cliccato "Avvia" e che il software orig
 
 Server Core non installa l'applicazione desktop WPF. Installa solo il driver, il servizio in background, le interfacce AI/righe di comando e la documentazione. L'installer rifiuta build x86, ARM64, build Windows Server sconosciute e ambienti con Secure Boot abilitato.
 
-Vedi [Note di Rilascio 0.1.6](docs/RELEASE_NOTES_0.1.5.it.md).
+Vedi [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.it.md).
 
 ## Differenze rispetto a terminali/serial assistant tradizionali
 
