@@ -21,7 +21,7 @@ Installation requires local administrator privileges. The driver currently uses 
 
 Setup does not disable Secure Boot, suspend or modify BitLocker, or use `nointegritychecks` to bypass Windows security mechanisms.
 
-The 0.1.5 installation files use local test signing and have no Microsoft trust chain and no RFC 3161 public timestamp. The test certificate cannot be imported until setup has obtained administrator privileges, so the first run may still show SmartScreen or **Unknown publisher** (`未知发布者`); this is not production code signing. Download only from this project's Release and verify the SHA-256.
+The 0.1.5 installation files use local test signing and have no Microsoft trust chain and no RFC 3161 public timestamp. The test certificate cannot be imported until setup has obtained administrator privileges, so the first run may still show SmartScreen or **Unknown publisher** (**`Unknown Publisher`**); this is not production code signing. Download only from this project's Release and verify the SHA-256.
 
 ## Verify After Downloading
 
@@ -35,21 +35,21 @@ The displayed SHA-256 must match the value on the release page for the same vers
 
 ## One-Click Installation
 
-1. Double-click `LemonSerialMonitor-Setup-x64.exe`.
-2. If Windows shows SmartScreen or **User Account Control** (`用户账户控制`), continue only after confirming that the download source and SHA-256 match the same-version Release.
-3. Read the **Local Test Certificate Notice** (`本地测试证书使用说明`) in full, select the acceptance checkbox, and continue.
+1. Double-click `Lemon Serial Monitor Installer - x64.exe`.
+2. If Windows shows SmartScreen or **User Account Control** (**`User Account Control`**), continue only after confirming that the download source and SHA-256 match the same-version Release.
+3. Read the **Local Test Certificate Notice** (**`Local Test Certificate Usage Instructions`**) in full, select the acceptance checkbox, and continue.
 4. Choose the desktop application installation location. The default is:
 
    ```text
-   C:\Program Files\Lemon串口监控
+   C:\Program Files\Lemon Serial Monitor
    ```
 
 5. Choose whether to create a desktop shortcut.
-6. On the **Ready to Install** (`准备安装`) page, verify the installation mode, target location, and test-signing notice.
-7. Click **Install** (`安装`). Setup automatically validates the payload, certificate, system, directories, and existing installation state.
+6. On the **Ready to Install** (**`Ready to Install`**) page, verify the installation mode, target location, and test-signing notice.
+7. Click **Install** (**`Install`**). Setup automatically validates the payload, certificate, system, directories, and existing installation state.
 8. After installation, reboot when prompted. If a reboot is required, do not assess driver availability before rebooting.
 
-If a Windows certificate confirmation window appears during installation, compare the displayed certificate fingerprint with `BUILD-INFO.json` from the same Release. If they do not match, select **No** (`否`) and cancel installation.
+If a Windows certificate confirmation window appears during installation, compare the displayed certificate fingerprint with `BUILD-INFO.json` from the same Release. If they do not match, select **No** (**`No`**) and cancel installation.
 
 The installation process automatically performs the following actions:
 
@@ -93,7 +93,7 @@ Hosted desktop-runner checks on Windows Server 2022/2025 covered platform detect
 
 ## Migrating from an Older Manual Installation
 
-If the computer has an earlier version installed by this project's scripts, setup displays **Migration** (`迁移`) mode. Migration runs only when the old installation record, backups, service path, driver package, filter, and certificate can all be verified against one another.
+If the computer has an earlier version installed by this project's scripts, setup displays **Migration** (**`Migration`**) mode. Migration runs only when the old installation record, backups, service path, driver package, filter, and certificate can all be verified against one another.
 
 Migration first creates a protected backup, then stops the old service, moves the old files, and installs the new version. If it fails midway, it restores the old service and files according to the transaction record. If setup detects an ambiguous identity, multiple candidate driver packages, or modified old files, migration refuses to continue; do not delete records manually and force an overwrite.
 
@@ -101,13 +101,13 @@ Migration first creates a protected backup, then stops the old service, moves th
 
 On desktop systems:
 
-1. Open `Lemon串口监控` (Lemon Serial Monitor).
-2. Click **Refresh Ports** (`刷新端口`).
-3. The status bar should show **Service Connected** (`服务已连接`), and the driver status should not indicate a development fake-data source.
-4. Select a port, click **Start** (`开始`), and let the original business application complete an actual send-and-receive operation.
-5. Read, Write, or Ioctl events should appear in the **List** (`列表`).
+1. Open `Lemon Serial Monitor` (**Lemon Serial Monitor**).
+2. Click **Refresh Ports** (**`Refresh Ports`**).
+3. The status bar should show **Service Connected** (**`Service Connected`**), and the driver status should not indicate a development fake-data source.
+4. Select a port, click **Start** (**`Start`**), and let the original business application complete an actual send-and-receive operation.
+5. Read, Write, or Ioctl events should appear in the **List** (**`List`**).
 
-If the computer currently has no serial-port device, the background service should still remain running. After clicking **Refresh Ports**, a **Service Connected** status, an empty port list, and a **Driver Temporarily Unavailable** (`驱动暂不可用`) status are normal. Connect a real serial-port device and refresh again; there is no need to reinstall repeatedly because of this state.
+If the computer currently has no serial-port device, the background service should still remain running. After clicking **Refresh Ports**, a **Service Connected** status, an empty port list, and a **Driver Temporarily Unavailable** (**`Driver Temporarily Unavailable`**) status are normal. Connect a real serial-port device and refresh again; there is no need to reinstall repeatedly because of this state.
 
 Administrators can also run the read-only status script supplied with the installation:
 
@@ -122,7 +122,7 @@ Pay particular attention to the platform, Secure Boot, `TESTSIGNING`, test certi
 
 The current 0.1.5 installer does not perform an in-place overwrite of an existing modern installation. When a new version is released:
 
-1. **Stop** (`停止`) monitoring.
+1. **Stop** (**`Stop`**) monitoring.
 2. Export or back up the data you need to retain.
 3. Perform a full uninstall with the old version's uninstaller.
 4. Reboot when prompted and wait for cleanup to finish.
@@ -134,10 +134,10 @@ Do not directly overwrite a running service, driver, or installation-state file.
 
 Recommended entry point:
 
-1. Open Windows **Settings** (`设置`).
-2. Go to **Apps** (`应用`) → **Installed apps** (`已安装的应用`).
-3. Find `Lemon串口监控` (Lemon Serial Monitor).
-4. Click **Uninstall** (`卸载`).
+1. Open Windows **Settings** (**`Settings`**).
+2. Go to **Apps** (**`Apps`**) → **Installed apps** (**`Installed apps`**).
+3. Find `Lemon Serial Monitor` (**Lemon Serial Monitor**).
+4. Click **Uninstall** (**`Uninstall`**).
 5. Read and confirm the data-deletion warning.
 6. Allow administrator privileges.
 7. If prompted to reboot, save your work and restart the computer; after reboot, the uninstaller automatically continues and verifies the result.

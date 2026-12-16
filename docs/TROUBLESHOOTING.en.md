@@ -6,13 +6,13 @@
 
 Check in this order:
 
-1. Click **Refresh Ports** (`刷新端口`) and confirm that the target COM port is present.
+1. Click **Refresh Ports** and confirm that the target COM port is present.
 2. Select the target port.
-3. Click **Start** (`开始`) and confirm that the button state has changed.
+3. Click **Start** and confirm that the button state has changed.
 4. After starting, have the original business application actually send or read data.
 5. Confirm that the COM number used by the original business application matches the selected port.
 6. Check the red status-bar error and the driver status.
-7. If the **List** (`列表`) contains only Ioctl events while the **Terminal** (`终端`) is empty, only configuration operations have occurred; there is no actual Read/Write payload.
+7. If the **List** contains only Ioctl events while the **Terminal** is empty, only configuration operations have occurred; there is no actual Read/Write payload.
 
 The software does not actively send data for testing. When the original business application is not communicating, an empty monitoring view is normal.
 
@@ -20,7 +20,7 @@ The software does not actively send data for testing. When the original business
 
 - If Device Manager also shows no currently available serial port, an empty list is normal. The background service should remain running; a temporarily unavailable driver in the status does not mean that the service failed to start.
 - Confirm that the port is visible in Device Manager.
-- After unplugging and reconnecting a USB-to-serial adapter, click **Refresh Ports** (`刷新端口`) again.
+- After unplugging and reconnecting a USB-to-serial adapter, click **Refresh Ports** again.
 - Confirm that the background service has started. With no serial device, it is normal for the demand-start filter driver to remain stopped. If a device is present and still cannot become ready, then check the driver service and device events.
 - If the computer has not been restarted since installation, restart it first.
 - Bluetooth, virtual serial ports, or vendor-specific device stacks may differ from the standard Ports class. Retain the hardware information and validate them separately.
@@ -45,7 +45,7 @@ If it stops again immediately, inspect the Application and System logs in Window
 
 ## Driver Not Ready
 
-First confirm whether the computer actually has a currently available serial device. With no device, the filter driver has no device stack to attach to, so a temporarily unavailable driver in the UI is normal. Connect a device, click **Refresh Ports** (`刷新端口`), and check again.
+First confirm whether the computer actually has a currently available serial device. With no device, the filter driver has no device stack to attach to, so a temporarily unavailable driver in the UI is normal. Connect a device, click **Refresh Ports**, and check again.
 
 Common causes:
 
@@ -83,7 +83,7 @@ A restart is required when the filter driver, Ports class device stack, or `TEST
 
 - Select ANSI, UTF-8, UTF-16LE, or UTF-16BE according to the device protocol.
 - Changing the encoding affects only data that arrives afterward; clearing the UI or starting a new test makes comparisons easier.
-- Binary protocols are not suitable for terminal text in the first place; use HEX in the **List** (`列表`) or **Dump** (`Dump`) instead.
+- Binary protocols are not suitable for terminal text in the first place; use HEX in the **List** or **Dump** instead.
 - For GBK or a local code page, ANSI is usually the appropriate choice, but the device protocol documentation remains authoritative.
 
 ## HEX Search Reports an Error
@@ -113,9 +113,9 @@ HEX, text, C array, and Python bytes are payload-only formats. When multiple row
 
 ## The Export Button Is Disabled
 
-Export is enabled only while stopped. First click **Stop** (`停止`), then check that the export file name and format have been filled in.
+Export is enabled only while stopped. First click **Stop**, then check that the export file name and format have been filled in.
 
-Export processes the full persisted session, not only the selected rows. To copy only selected content, use **Copy Data** (`复制数据`).
+Export processes the full persisted session, not only the selected rows. To copy only selected content, use **Copy Data**.
 
 ## AI Client Cannot Connect
 
@@ -154,7 +154,7 @@ Only when `completeForReturnedRange` is `true` may you declare the returned rang
 
 Restore the business operation first:
 
-1. Click **Stop** (`停止`) in the desktop application, if it is still operable.
+1. Click **Stop** in the desktop application, if it is still operable.
 2. Close the desktop application.
 3. Record the exact time, COM number, device model, and business-application error.
 4. Perform a full uninstall of Lemon Serial Monitor.
