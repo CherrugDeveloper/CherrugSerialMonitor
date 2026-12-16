@@ -1,6 +1,6 @@
-# Lemon串口监控
+# Lemon Serial Monitor
 
-[Italiano](README.it.md) | [English](README.en.md) | [中文](README.zh-CN.md)
+[Italiano](README.md) | [English](README.en.md) | [中文](README.zh-CN.md)
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -10,7 +10,7 @@ MIT | Uso commerciale | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | M
 
 0.1.0 storia baseline: prova fisica su Windows 11 x64
 
-Lemon Serial Monitor (Lemon串口监控) è uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. Ideale per il monitoraggio di porte COM, il catturamento di pacchetti seriali e l'analisi dei protocolli di comunicazione. Supportato su Windows Server 2019/2022/2025/2026 x64.
+Lemon Serial Monitor (Lemon Serial Monitor) è uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. Ideale per il monitoraggio di porte COM, il catturamento di pacchetti seriali e l'analisi dei protocolli di comunicazione. Supportato su Windows Server 2019/2022/2025/2026 x64.
 
 Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
@@ -20,7 +20,7 @@ Vedi [Note di Rilascio 0.1.6](docs/RELEASE_NOTES_0.1.5.it.md).
 
 ## 3 Minuti per Iniziare il Monitoraggio
 
-1. Aprire il software che normalmente utilizza la porta seriale e conettersi al dispositivo in modo standard.
+1. Aprire il software che normalmente utilizza la porta seriale e connettersi al dispositivo in modo standard.
 2. Aprire Lemon Serial Monitor e cliccare "Aggiorna porte".
 3. Selezionare le porte da monitorare e inserire un nome file per la sessione, ad esempio `board-test.db`.
 4. Cliccare "Avvia".
@@ -68,53 +68,9 @@ Vedi [Note di Rilascio 0.1.6](docs/RELEASE_NOTES_0.1.5.it.md).
 
 Le sessioni e i file di esportazione vengono salvati per default in una directory dati protetta `%ProgramData%`. Il programma di disinstallazione avvisa chiaramente: **una disinstallazione completa elimina permanentemente tutte le sessioni, esportazioni, impostazioni, log e stato AI generati da questo software**. Prima della disinstallazione, esportare o eseguire backup di qualsiasi dato da conservare.
 
-Si può avviare la disinstallazione completa da **Impostazioni → App → App installate**, selezionare **Lemon串口监控** (Lemon Serial Monitor) e scegliere **Disinstalla**. Il programma di disinstallazione chiude prima l'applicazione desktop, il client AI e il servizio in background. La pulizia si basa sui registri di installazione protetti e sull'identità esatta degli oggetti; se un'identità non corrisponde, la disinstallazione ferma quella cancellazione anziché indovinare la proprietà. Solo quando il kernel Windows sta ancora utilizzando il driver, una policy di avvio richiede il ripristino o un file resta bloccato dal sistema, la disinstallazione pianifica un riavvio per completare la pulizia e verificare nuovamente gli oggetti rimanenti.
+Si può avviare la disinstallazione completa da **Impostazioni → App → App installate**, selezionare **Lemon Serial Monitor** e scegliere **Disinstalla**. Il programma di disinstallazione chiude prima l'applicazione desktop, il client AI e il servizio in background. La pulizia si basa sui registri di installazione protetti e sull'identità esatta degli oggetti; se un'identità non corrisponde, la disinstallazione ferma quella cancellazione anziché indovinare la proprietà. Solo quando il kernel Windows sta ancora utilizzando il driver, una policy di avvio richiede il ripristino o un file resta bloccato dal sistema, la disinstallazione pianifica un riavvio per completare la pulizia e verificare nuovamente gli oggetti rimanenti.
 
-## Guida All'Installazione
-
-Vedi [Installazione e Disinstallazione](docs/INSTALL.it.md) per dettagli completi.
-
-## Guida Utente
-
-Vedi [Guida Utente](docs/USER_GUIDE.it.md) per le istruzioni complete dell'interfaccia.
-
-## Risoluzione Problemi
-
-Vedi [Risoluzione Problemi](docs/TROUBLESHOOTING.it.md) per la risoluzione dei problemi.
-
-## Integrazione AI
-
-Il client AI installato si trova per default in:
-
-```text
-C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe
-```
-
-Se hai scelto una posizione diversa durante l'installazione, usa il percorso effettivo.
-
-Controlli rapidi da riga di comando:
-
-```powershell
-& 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' status --json
-& 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' ports --json
-```
-
-Esempio di configurazione MCP:
-
-```json
-{
-  "mcpServers": {
-    "lemon-serial-monitor": {
-      "command": "C:\\Program Files\\Lemon串口监控\\ai\\Lemon.SerialMonitor.AI.exe",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-Vedi [Guida all'Integrazione AI](docs/AI_INTEGRATION.it.md) per i passaggi dettagliati, e [Riferimento API AI](docs/AI_API_REFERENCE.it.md) per comandi, strumenti, campi e regole di integrità.
-
-## Compilazione dal Codice Sorgente
+## Dal Codice Sorgente
 
 Il repository include la documentazione MANUALE accreditata DOCX/PDF. Per compilare dal codice sorgente serve: Visual Studio 2022, WDK, librerie Spectre, .NET SDK, Pester e Inno Setup 6.7.3. Vedi [Istruzioni di Build](docs/BUILD.it.md) per i comandi di build, firma, test e creazione dell'installer.
 
