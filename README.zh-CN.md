@@ -1,6 +1,6 @@
 # Lemon串口监控
 
-[Italiano](README.md) | [English](README.en.md) | [中文](README.zh-CN.md)
+[Italiano](README.it.md) | [English](README.en.md) | [中文](README.md)
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 

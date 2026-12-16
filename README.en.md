@@ -1,6 +1,6 @@
 # Lemon Serial Monitor
 
-[English](README.md) | [Italiano](README.it.md) | [中文](README.zh-CN.md)
+[English](README.en.md) | [中文](README.md)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?logo=windows&logoColor=white)](#compatibility-targets)
 

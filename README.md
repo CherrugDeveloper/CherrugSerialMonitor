@@ -1,6 +1,6 @@
 # Lemon串口监控
 
-[English](README.en.md) | [中文](README.zh-CN.md)
+[Italiano](README.it.md) | [English](README.en.md) | [中文](README.zh-CN.md)
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -50,7 +50,6 @@ Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证
 - Windows Server 2019 x64（桌面体验 / Server Core）
 - Windows Server 2022 x64（桌面体验 / Server Core）
 - Windows Server 2025 x64（桌面体验 / Server Core）
-- Windows Server 2026 x64（桌面体验 / Server Core）
 
 Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure 启动被启用的环境。
 
@@ -74,30 +73,16 @@ session 和导出文件默认存储在受保护的 `%ProgramData%` 数据目录�
 
 仓库已包含经过验证的 DOCX/PDF 手册。从源码编译还需要：Visual Studio 2022、WDK、Spectre 库、.NET SDK、Pester 和 Inno Setup 6.7.3。参见 [构建说明](docs/BUILD.md) 获取构建、签名、测试和 installer 命令。
 
-> **注意**：如果在运行 `Build-Installer.ps1` 时收到 `Actor` 参数提示，这表示异常调用。请参阅 [构建说明](docs/BUILD.md) 中的 **"重要：Actor参数"** 部分获取解决方案。
+> **注意**：如果在运行 `Build-Installer.ps1` 时收到 `Actor` 参数提示，这表示异常调用。请参阅 [构建说明](docs/BUILD.md) 中的 **"重要： Actor 参数"** 部分获取解决方案。
 
-**PowerShell 执行策略注意事项：**
+## 历史基线
 
-如果遇到 "Script execution is disabled on this system" 错误，可以使用这两种方法之一：
+0.1.0 历史基线：physical Windows 11 x64 实机验收
 
-1. **使用策略绕过执行**（推荐）：
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1 -Configuration Release
-```
+## 安全许可
 
-2. **设置永久执行策略**（如需）：
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-这两种方法都能启用构建过程中所需的 PowerShell 脚本。
-
-参见 [安全模型](docs/SECURITY.md) 获取安全边界和威胁模型，以及 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md) 获取版本变更。
-
-## MIT 许可证
-
-Lemon Serial Monitor 在 [MIT许可证](LICENSE) 下由 qingningmneg 开源。MIT 许可证允许个人和商业使用，修改，重新分发，授权和出售；分发软件的副本或 substantial portion 需要保留 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。该项目是 qingningmneg 原项目的 CherrugDeveloper 分支。软件按需提供，无任何显式或隐含担保证；参见 [LICENSE](LICENSE) 查看完整条款。
+MIT 许可声明允许商业使用和营利，修改、再分发、授权和出售； 分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。该软件按需提供，无任何显式或隐含担保证；参见 [LICENSE](LICENSE) 查看完整条款。
 
 ## 独立实现
 
-本项目的代码、协议、 session 格式、安装流程和界面都是独立实现的。不包含其他串口软件的二进制文件、图标、商标、私有代码或其他资产。项目由 CherrugDeveloper 维护。
+本项目的代码、协议、 session 格式、安装流程和界面都是独立实现的。包含来自其他串口软件的二进制文件、图标、商标、私有代码或其他资产。项目由 `CherrugDeveloper` 维护。
