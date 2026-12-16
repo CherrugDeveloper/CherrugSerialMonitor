@@ -39,3 +39,11 @@ INSTALLATION_LOG.md
 *2pvalsym*.csproj.user
 *_wpftmp.csproj
 *_wpftmp.csproj.user
+
+# Avoid committing chmod permission changes on script files
+*.ps1.orig
+*.sh.orig
+
+# AI agent guidance files (generated/transient)
+AGENTS.md
+🛡️ AGENTS.md

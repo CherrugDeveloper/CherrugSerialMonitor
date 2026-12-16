@@ -1,37 +1,38 @@
 # AGENTS.md
 
-This file provides guidance to agents when working with code in this repository.
+Questo file fornisce indicazioni agli agenti quando si lavora con il codice in questo repository.
 
-## Project-Specific Non-Obvious Details
+## Dettagli Non-Ovvios Specifici al Progetto
 
-**Platform**: Windows-only .NET 10.0 C# project with kernel driver component. Running tests on Linux will fail for Service tests (PlatformNotSupportedException) and App tests (WindowsDesktop.App framework not available).
+**Piattaforma**: Progetto C# .NET 10.0 Windows-only con componente driver kernel. L'esecuzione dei test su Linux fallirà per i test Service (PlatformNotSupportedException) e i test App (WindowsDesktop.App framework non disponibile).
 
-**SQLite Security**: `SQLitePCLRaw.bundle_e_sqlite3` version **3.0.5+** is required to avoid CVE-2025-6965 (GHSA-2m69-gcr7-jv3q). Microsoft.Data.Sqlite 10.x uses the vulnerable bundle 2.1.11 transitively; upgrade to 11.x for secure versions.
+**Sicurezza SQLite**: `SQLitePCLRaw.bundle_e_sqlite3` versione **3.0.5+** è richiesta per evitare la CVE-2025-6965 (GHSA-2m69-gcr7-jv3q). Microsoft.Data.Sqlite 10.x utilizza il bundle vulnerabile 2.1.11 transitivamente; aggiornare a 11.x per versioni sicure.
 
-**Driver Builds**: Require Windows Driver Kit (WDK) - see `scripts/Build-Driver.ps1`.
+**Build Driver**: Richiedono Windows Driver Kit (WDK) - vedi `scripts/Build-Driver.ps1`.
 
-**Package Versioning**: Version is stored in `.csproj` files (e.g., `<Version>0.1.5</Version>`), not `package.json`.
+**Versioning Pacchetto**: La versione è memorizzata nei file `.csproj` (es. `<Version>0.1.5</Version>`), non in `package.json`.
+- La stringa versione richiede tre segmenti: `<Version>0.1.6</Version>`, `<FileVersion>0.1.6.0</FileVersion>`, `<InformationalVersion>0.1.6</InformationalVersion>` in tutti i file .csproj.
 
-**ProductMarker Format**: In `src/Lemon.UninstallHelper/Manifest/UninstallWorkBuilder.cs`, the ProductMarker must use format `CommMonitor:X.Y.Z` (three version segments) to match the regex validation pattern `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`. Version `0.1.5` must be formatted as `CommMonitor:0.1.5`.
+**Formato ProductMarker**: In `src/Lemon.UninstallHelper/Manifest/UninstallWorkBuilder.cs`, il ProductMarker deve usare il formato `CommMonitor:X.Y.Z` (tre segmenti di versione) per corrispondere al pattern di validazione Regex `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`. La versione `0.1.5` deve essere formattata come `CommMonitor:0.1.5`.
 
-**SQLite Test Cleanup Pattern**: Tests that create SQLite databases must use a robust `SafeDeleteDirectory` pattern (5 retries with 50ms-100ms sleep and `SqliteConnection.ClearAllPools()`) to avoid file lock `IOException` on parallel test execution. `CommMonitor.Service.Tests` uses `TestHelpers.SafeDeleteDirectory` or `TestHelpers.SafeDeleteDirectoryWithGC`; `CommMonitor.Core.Tests` uses local implementations of the same pattern to avoid cross-project dependencies.
+**Pattern Pulizia Test SQLite**: I test che creano database SQLite devono usare un modello robusto `SafeDeleteDirectory` (5 retry con sleep 50ms-100ms e `SqliteConnection.ClearAllPools()`) per evitare `IOException` dovuti a lock file durante l'esecuzione parallela dei test. `CommMonitor.Service.Tests` usa `TestHelpers.SafeDeleteDirectory` o `TestHelpers.SafeDeleteDirectoryWithGC`; `CommMonitor.Core.Tests` usa implementazioni locali dello stesso pattern per evitare dipendenze cross-project.
 
-**Pester Version Compatibility (PowerShell 5.1 / Pester 3.4.0)**:
-- The `-Output` parameter does NOT exist
-- Use `-OutputFormat LegacyNUnitXml` or `-OutputFormat NUnitXml` for JUnit XML output
-- For plain output, run tests without output format parameter
-- Package.Tests.ps1's `Test-PackagedMarkdownLinks` test copies documents using a local list that must be synchronized with `$publicDocumentNames` in Build-All.ps1 - new bilingual docs added to the build script require corresponding updates in tests.
+**Compatibilità Pester Versione (PowerShell 5.1 / Pester 3.4.0)**:
+- Il parametro `-Output` NON esiste
+- Usare `-OutputFormat LegacyNUnitXml` o `-OutputFormat NUnitXml` per output JUnit XML
+- Per output plain, eseguire i test senza parametro di formato output
+- Il test `Test-PackagedMarkdownLinks` in Package.Tests.ps1 copia documenti usando una lista locale che deve essere sincronizzata con `$publicDocumentNames` in Build-All.ps1 - nuovi documenti bilingue aggiunti allo script di build richiedono aggiornamenti corrispondenti nei test.
 
-## Testing Commands
+## Comandi di Testing
 
-- **PowerShell 5.1 with Pester 3.4.0 (Windows)**: `Invoke-Pester -Path .\tests\powershell` or `Invoke-Pester -Path .\tests\powershell -OutputFormat LegacyNUnitXml`
-- **PowerShell 7+ with Pester 5+**: `Invoke-Pester -Path .\tests\powershell -Output Detailed`
+- **PowerShell 5.1 con Pester 3.4.0 (Windows)**: `Invoke-Pester -Path .\tests\powershell` o `Invoke-Pester -Path .\tests\powershell -OutputFormat LegacyNUnitXml`
+- **PowerShell 7+ con Pester 5+**: `Invoke-Pester -Path .\tests\powershell -Output Detailed`
 - **Build Installer**: `.\scripts\Build-Installer.ps1 -Configuration Release`
 - **Full Build**: `.\scripts\Build-All.ps1`
 
-## Critical Document Synchronization
+## Sincronizzazione Documenti Critica
 
-When adding bilingual documentation files (BUILD.it.md, SECURITY.it.md, SECURITY.zh-CN.md, etc.):
-1. Update `$publicDocumentNames` in `scripts/Build-All.ps1`
-2. Update the document list in `tests/powershell/Package.Tests.ps1` (two locations)
-3. Update `Convert-LemonPackagedRepositoryLicenseLink` loop if the file contains `../LICENSE` links
+Quando si aggiungono file di documentazione bilingue (BUILD.it.md, SECURITY.it.md, SECURITY.zh-CN.md, ecc.):
+1. Aggiornare `$publicDocumentNames` in `scripts/Build-All.ps1`
+2. Aggiornare l'elenco dei documenti in `tests/powershell/Package.Tests.ps1` (due location)
+3. Aggiornare il loop `Convert-LemonPackagedRepositoryLicenseLink` se il file contiene link `../LICENSE`
