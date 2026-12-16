@@ -1,6 +1,6 @@
 # Lemon Serial Monitor
 
-[Italiano](README.md) | [English](README.en.md) | [中文](README.zh-CN.md)
+[Chinese](README.md) | [English](README.en.md)
 
 [![Latest Version](https://img.shields.io/github/v/release/qingningmneg/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/qingningmneg/LemonSerialMonitor/total?label=downloads)](https://github.com/qingningmneg/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -16,7 +16,7 @@ Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura
 
 La versione corrente è `0.1.5`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork di `CherrugDeveloper` del progetto originale `qingningmneg`.
 
-Vedi [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.it.md).
+Vedi [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.en.md).
 
 ## 3 Minuti per Iniziare il Monitoraggio
 
@@ -54,7 +54,7 @@ Se l'elenco è vuoto, verificare di aver cliccato "Avvia" e che il software orig
 
 Server Core non installa l'applicazione desktop WPF. Installa solo il driver, il servizio in background, le interfacce AI/righe di comando e la documentazione. L'installer rifiuta build x86, ARM64, build Windows Server sconosciute e ambienti con Secure Boot abilitato.
 
-Vedi [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.it.md).
+Vedi [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.en.md).
 
 ## Differenze rispetto a terminali/serial assistant tradizionali
 

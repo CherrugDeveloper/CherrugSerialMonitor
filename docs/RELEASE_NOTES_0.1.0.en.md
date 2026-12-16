@@ -1,6 +1,6 @@
 # Lemon Serial Monitor 0.1.0 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.0.zh-CN.md) | [English](RELEASE_NOTES_0.1.0.en.md)
+[简体中文](RELEASE_NOTES_0.1.0.zh-CN.md) | [English](RELEASE_NOTES_0.1.0.en.md) | [中文简体](RELEASE_NOTES_0.1.0.md)
 
 This is the first installable release, intended for personal testing and hardware/software integration.
 
@@ -46,7 +46,7 @@ The installation file is locally test-signed but has no Microsoft trust chain an
 - No-device interface checks: `status --json`, `ports --json`, `schema --json`, and `sessions list --json` all succeeded. MCP completed protocol initialization, listed 11 tools and 4 resources, and actually called the status and port tools. The current port result is an empty array because no physical serial port was connected during acceptance testing.
 - Physical serial-port evidence: during hardware integration of an earlier candidate on the same machine, 3653 events were recorded, with UI and service drop counts of 0. AI pagination covered all 3653 events, and the integrity result found no driver drops, service drops, or sequence gaps. Because the device was not present for the current code candidate, hot-plugging and sustained capture were not repeated.
 - Automated gates: 615 managed tests, 919 PowerShell installation safety tests, 5 native C/C++ test groups, kernel protocol compilation, a WDK Release driver build and code analysis (0 diagnostics), INF validation, and a public-name audit.
-- Windows Server 2022/2025 hosted GitHub desktop runners completed platform detection, managed tests, and installation-contract checks, but did not load the kernel driver. Server Core received component-layout contract tests only; the Server 2019 self-hosted job was not run. This release received no end-to-end acceptance testing for driver installation, restart, capture, AI, and uninstall on a physical or virtual Server system. The Desktop Experience and Server Core variants of 2019/2022/2025 are therefore compatibility targets, not hardware certification.
+- Windows Server 2022/2025 hosted GitHub desktop runners completed platform detection, managed tests, and installation-contract checks, but did not load the kernel driver. Server Core had component-layout contract tests only; the Server 2019 self-hosted job was not run. This release received no end-to-end acceptance testing for driver installation, restart, capture, AI, and uninstall on a physical or virtual Server system. The Desktop Experience and Server Core variants of 2019/2022/2025 are therefore compatibility targets, not hardware certification.
 
 ## Uninstall
 
