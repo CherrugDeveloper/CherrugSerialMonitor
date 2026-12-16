@@ -130,7 +130,9 @@ Puoi avviare la disinstallazione completa da "Impostazioni → App → App insta
 
 ## Compilazione dal Codice Sorgente
 
-Il repository include la documentazione MANUALE accreditata DOCX/PDF. Per compilare dal codice sorgente serve: Visual Studio 2022, WDK, librerie Spectre, .NET SDK, Pester e Inno Setup 6.7.3. Vedi [Istruzioni di Build](docs/BUILD.md) per i comandi di build, firma, test e creazione dell'installer.
+Il repository include la documentazione MANUALE accreditata DOCX/PDF. Per compilare dal codice sorgente serve: Visual Studio 2022, WDK, librerie Spectre, .NET SDK, Pester e Inno Setup 6.7.3. Vedi [Istruzioni di Build](docs/BUILD.it.md) per i comandi di build, firma, test e creazione dell'installer.
+
+> **Nota:** Se ricevi un prompt per il parametro `Actor` durante l'esecuzione di `Build-Installer.ps1`, questo indica un'invocazione anomala. Vedi la sezione **"Importante: Il parametro Actor"** nelle [Istruzioni di Build](docs/BUILD.it.md) per la soluzione.
 
 **Nota sulla policy di esecuzione PowerShell:**
 

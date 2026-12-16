@@ -72,7 +72,9 @@ session 和导出文件默认存储在受保护的 `%ProgramData%` 数据目录�
 
 ## 从源码编译
 
-仓库已包含经过验证的 DOCX/PDF 手册。从源码编译还需要：Visual Studio 2022、WDK、Spectre 库、.NET SDK、Pester 和 Inno Setup 6.7.3。参见 [构建说明](docs/BUILD.zh-CN.md) 获取构建、签名、测试和 installer 命令。
+仓库已包含经过验证的 DOCX/PDF 手册。从源码编译还需要：Visual Studio 2022、WDK、Spectre 库、.NET SDK、Pester 和 Inno Setup 6.7.3。参见 [构建说明](docs/BUILD.md) 获取构建、签名、测试和 installer 命令。
+
+> **注意**：如果在运行 `Build-Installer.ps1` 时收到 `Actor` 参数提示，这表示异常调用。请参阅 [构建说明](docs/BUILD.md) 中的 **"重要： Actor 参数"** 部分获取解决方案。
 
 ## 历史基线
 

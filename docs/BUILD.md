@@ -76,15 +76,45 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 
 ## 生成单文件图形安装包
 
+### 可用参数
+
+`Build-Installer.ps1` 脚本接受以下参数：
+
+| 参数 | 类型 | 值 | 默认值 | 说明 |
+|------|------|----|--------|------|
+| `Configuration` |  string | `Debug`, `Release` | `Release` | 构建类型 |
+| `SkipPayloadBuild` | 开关 | — | `false` | 跳过载荷构建 |
+| `SkipSigning` | 开关 | — | `false` | 生成未签名的安装器（仅限调试） |
+| `TimestampUrl` | string | RFC 3161 HTTPS 地址 | 无 | 签名的公共时间戳 |
+
+> **重要提示**：此脚本**不需要** `-Version` 参数。版本值在内部硬编码为 `0.1.5` 与主项目匹配。某些之前的文档可能错误地显示 `-Version 0.1.5`。
+
+### 生成安装器
+
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-Installer.ps1 `
-  -Configuration Release -Version 0.1.5
+  -Configuration Release
 ```
 
 默认会先调用完整载荷构建。已有经过验证的载荷时可以使用 `-SkipPayloadBuild`；只有明确要保留未签名安装器用于调试时才使用 `-SkipSigning`。
 
 默认测试签名构建不请求公共时间戳。只有拥有可用的 RFC 3161 HTTPS 服务并明确需要时，才传入 `-TimestampUrl`；发布记录必须准确说明文件是否真的带时间戳，不能把普通 Authenticode 签名写成带公共时间戳的正式签名。
+
+### 重要："Actor" 参数
+
+`Update-CommMonitorOwnershipManifestCas` 函数位于安装模块 (`CommMonitor.InstallHelpers.psm1`) 中，需要 `Actor` 参数，允许值为 `Task5` 或 `Helper`。**但此参数不被 `Build-Installer.ps1` 使用**或任何标准构建脚本。
+
+如果在运行 `Build-Installer.ps1` 时收到 `Actor` 参数的提示，这表明：
+
+1. **正在运行的不是正确的脚本** - `Build-Installer.ps1` 从未调用 `Update-CommMonitorOwnershipManifestCas`
+2. 可能已加载之前的 PowerShell 模块
+3. 可能在误操作的测试环境中
+
+**解决方案**：在生成安装器前，请确保模块未加载：
+```powershell
+Remove-Module CommMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
+```
 
 输出：
 

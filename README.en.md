@@ -102,6 +102,8 @@ Start a full uninstall from **Settings → Apps → Installed apps**, select **L
 
 The repository already contains the validated DOCX/PDF manuals required to build the installer. Building from source also requires Visual Studio 2022, the WDK, Spectre libraries, the .NET SDK (10.0.115+ or 11.0+), Pester, and Inno Setup 6.7.3. See [Build instructions](docs/BUILD.en.md) for the build, signing, test, and installer commands.
 
+> **Note:** If you receive a prompt for the `Actor` parameter when running `Build-Installer.ps1`, this indicates an abnormal invocation. See the **"Important: The 'Actor' Parameter"** section in the [Build instructions](docs/BUILD.en.md) for the solution.
+
 **PowerShell execution policy note:**
 
 If you encounter "Script execution is disabled on this system" error, use one of these two methods:

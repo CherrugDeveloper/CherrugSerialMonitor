@@ -78,15 +78,45 @@ Questo comando:
 
 ## Generare l'Installer Grafico a File Singolo
 
+### Parametri disponibili
+
+Lo script `Build-Installer.ps1` accetta i seguenti parametri:
+
+| Parametro | Tipo | Valori | Default | Note |
+|-----------|------|--------|---------|------|
+| `Configuration` | Stringa | `Debug`, `Release` | `Release` | Tipo di build |
+| `SkipPayloadBuild` | Switch | — | `false` | Salta la costruzione del payload |
+| `SkipSigning` | Switch | — | `false` | Genera l'installer non firmato (solo debug) |
+| `TimestampUrl` | Stringa | URL HTTPS RFC 3161 | Nessuno | Per timestamp di firma pubblico |
+
+> **Nota importante**: Questo script **non richiede** il parametro `-Version`. Il valore della versione è internamente hardcoded a `0.1.5` per corrispondere al progetto principale. Alcune guide precedenti potrebbero mostrare `-Version 0.1.5` come esempio errato.
+
+### Generazione dell'installer
+
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-Installer.ps1 `
-  -Configuration Release -Version 0.1.5
+  -Configuration Release
 ```
 
 Per impostazione predefinita, questo richiama prima la build completa del payload. Se hai già un payload verificato, puoi usare `-SkipPayloadBuild`. Usa `-SkipSigning` solo quando devi esplicitamente mantenere un installer non firmato per il debug.
 
 La build di firma di test predefinita non richiede un timestamp pubblico. Passa `-TimestampUrl` solo quando hai un servizio HTTPS RFC 3161 disponibile ed è esplicitamente richiesto. I record di rilascio devono indicare accuratamente se i file portano effettivamente un timestamp; non descrivere una firma Authenticode ordinaria come una firma di produzione con timestamp pubblico.
+
+### Importante: il parametro "Actor"
+
+La funzione `Update-CommMonitorOwnershipManifestCas` nel modulo di installazione (`CommMonitor.InstallHelpers.psm1`) richiede un parametro `Actor` con valori consentiti `Task5` o `Helper`. **Tuttavia, questo parametro NON è usato da `Build-Installer.ps1`** né da nessuno degli script di build standard.
+
+Se durante l'esecuzione di `Build-Installer.ps1` ricevi un prompt per il parametro `Actor`, indica che:
+
+1. **Non stai eseguendo lo script corretto** - `Build-Installer.ps1` non chiama mai `Update-CommMonitorOwnershipManifestCas`
+2. Potresti avere un modulo PowerShell precedente caricato globalmente
+3. Potresti essere in un ambiente di test accidentale
+
+**Risoluzione**: Prima di generare l'installer, assicurati che il modulo non sia caricato:
+```powershell
+Remove-Module CommMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
+```
 
 ## Costruire il Manuale d'Uso
 
