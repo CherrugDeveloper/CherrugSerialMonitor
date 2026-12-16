@@ -139,29 +139,50 @@ Describe 'CommMonitor package completeness' {
         foreach ($documentName in @(
                 'INSTALL.md',
                 'INSTALL.en.md',
+                'INSTALL.it.md',
+                'INSTALL.zh-CN.md',
                 'USER_GUIDE.md',
                 'USER_GUIDE.en.md',
+                'USER_GUIDE.it.md',
+                'USER_GUIDE.zh-CN.md',
                 'TROUBLESHOOTING.md',
                 'TROUBLESHOOTING.en.md',
+                'TROUBLESHOOTING.it.md',
+                'TROUBLESHOOTING.zh-CN.md',
                 'AI_INTEGRATION.md',
                 'AI_INTEGRATION.en.md',
+                'AI_INTEGRATION.it.md',
+                'AI_INTEGRATION.zh-CN.md',
                 'AI_API_REFERENCE.md',
                 'AI_API_REFERENCE.en.md',
+                'AI_API_REFERENCE.it.md',
+                'AI_API_REFERENCE.zh-CN.md',
                 'BUILD.md',
                 'BUILD.en.md',
                 'BUILD.it.md',
+                'BUILD.zh-CN.md',
                 'SECURITY.md',
                 'SECURITY.en.md',
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
                 'RELEASE_NOTES_0.1.5.md',
-                'RELEASE_NOTES_0.1.5.en.md')) {
-                            $localBuildText.Contains("'$documentName'") | Should Be $true
-                        }
+                'RELEASE_NOTES_0.1.5.en.md',
+                'RELEASE_NOTES_0.1.5.it.md',
+                'RELEASE_NOTES_0.1.5.zh-CN.md',
+                $currentReleaseDocumentName, $currentReleaseEnglishDocumentName,
+                'RELEASE_NOTES_0.1.0.md',
+                'RELEASE_NOTES_0.1.0.en.md',
+                'RELEASE_NOTES_0.1.0.zh-CN.md',
+                'RELEASE_NOTES_0.1.1.md',
+                'RELEASE_NOTES_0.1.1.en.md',
+                'RELEASE_NOTES_0.1.1.zh-CN.md')) {
+            $localBuildText.Contains("'$documentName'") | Should Be $true
+        }
         foreach ($rootDocumentName in @(
                 'README.md',
                 'README.en.md',
-                'README.it.md')) {
+                'README.it.md',
+                'README.zh-CN.md')) {
             $localBuildText.Contains("'$rootDocumentName'") | Should Be $true
         }
         $manualPrefix = 'Lemon' + (-join ([char[]]@(
@@ -237,16 +258,19 @@ Describe 'CommMonitor package completeness' {
             '-Path (Join-Path $docsOutput $releaseDocumentName)') |
             Should Be $true
         foreach ($releaseDocumentName in @(
+                'RELEASE_NOTES_0.1.0.zh-CN.md',
+                'RELEASE_NOTES_0.1.1.zh-CN.md',
                 'RELEASE_NOTES_0.1.5.md',
                 'RELEASE_NOTES_0.1.5.en.md',
+                'RELEASE_NOTES_0.1.5.it.md',
                 'RELEASE_NOTES_0.1.5.zh-CN.md')) {
-                            $localBuildText.Contains("'$releaseDocumentName'") |
-                                Should Be $true
-                        }
-                    }
-                
-                    It 'keeps the installed bilingual documentation topology self-contained' {
-         foreach ($functionName in @(
+            $localBuildText.Contains("'$releaseDocumentName'") |
+                Should Be $true
+        }
+    }
+
+    It 'keeps the installed bilingual documentation topology self-contained' {
+     foreach ($functionName in @(
                 'Test-PackagedMarkdownLinks',
                 'Convert-LemonPackagedRepositoryLicenseLink')) {
             $buildFunctionAsts.ContainsKey($functionName) | Should Be $true
@@ -263,43 +287,55 @@ Describe 'CommMonitor package completeness' {
         foreach ($documentName in @(
                 'INSTALL.md',
                 'INSTALL.en.md',
+                'INSTALL.it.md',
+                'INSTALL.zh-CN.md',
                 'USER_GUIDE.md',
                 'USER_GUIDE.en.md',
+                'USER_GUIDE.it.md',
+                'USER_GUIDE.zh-CN.md',
                 'TROUBLESHOOTING.md',
                 'TROUBLESHOOTING.en.md',
+                'TROUBLESHOOTING.it.md',
+                'TROUBLESHOOTING.zh-CN.md',
                 'AI_INTEGRATION.md',
                 'AI_INTEGRATION.en.md',
+                'AI_INTEGRATION.it.md',
+                'AI_INTEGRATION.zh-CN.md',
                 'AI_API_REFERENCE.md',
                 'AI_API_REFERENCE.en.md',
+                'AI_API_REFERENCE.it.md',
+                'AI_API_REFERENCE.zh-CN.md',
                 'BUILD.md',
                 'BUILD.en.md',
                 'BUILD.it.md',
+                'BUILD.zh-CN.md',
                 'SECURITY.md',
                 'SECURITY.en.md',
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
                 'RELEASE_NOTES_0.1.5.md',
                 'RELEASE_NOTES_0.1.5.en.md',
+                'RELEASE_NOTES_0.1.5.it.md',
                 'RELEASE_NOTES_0.1.5.zh-CN.md')) {
-                            Copy-Item `
-                                -LiteralPath (Join-Path $repoRoot "docs\$documentName") `
-                                -Destination $installedDocs
-                        }
-                        Copy-Item `
-                            -LiteralPath (Join-Path $repoRoot 'LICENSE') `
-                            -Destination (Join-Path $installedDocs 'LICENSE.txt')
-                        Copy-Item `
-                            -Path (Join-Path $repoRoot 'examples\ai\*') `
-                            -Destination $installedExamples `
-                            -Recurse
-                        foreach ($releaseDocumentName in @(
-                                'RELEASE_NOTES_0.1.5.md',
-                                'RELEASE_NOTES_0.1.5.en.md',
-                                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
-                            Convert-LemonPackagedRepositoryLicenseLink `
-                                -Path (Join-Path $installedDocs $releaseDocumentName)
-         }
-
+            Copy-Item `
+                -LiteralPath (Join-Path $repoRoot "docs\$documentName") `
+                -Destination $installedDocs
+        }
+        Copy-Item `
+            -LiteralPath (Join-Path $repoRoot 'LICENSE') `
+            -Destination (Join-Path $installedDocs 'LICENSE.txt')
+        Copy-Item `
+            -Path (Join-Path $repoRoot 'examples\ai\*') `
+            -Destination $installedExamples `
+            -Recurse
+        foreach ($releaseDocumentName in @(
+                'RELEASE_NOTES_0.1.5.md',
+                'RELEASE_NOTES_0.1.5.en.md',
+                'RELEASE_NOTES_0.1.5.it.md',
+                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
+            Convert-LemonPackagedRepositoryLicenseLink `
+                -Path (Join-Path $installedDocs $releaseDocumentName)
+        }
         { Test-PackagedMarkdownLinks -PackageRoot $installedRoot } |
             Should Not Throw
     }
