@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string] $RepositoryRoot
 )
@@ -44,7 +44,7 @@ function Read-StrictUtf8Document {
 
     try {
         $bytes = [IO.File]::ReadAllBytes($FullPath)
-        return $script:strictUtf8.GetString($bytes)
+        return $strictUtf8.GetString($bytes)
     } catch [Text.DecoderFallbackException] {
         throw "Invalid UTF-8 in $RelativePath`: $($_.Exception.Message)"
     }

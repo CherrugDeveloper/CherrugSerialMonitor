@@ -1,6 +1,6 @@
 # Lemon串口监控 0.1.1 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.1.md) | [English](RELEASE_NOTES_0.1.1.en.md)
+[简体中文](RELEASE_NOTES_0.1.1.zh-CN.md) | [English](RELEASE_NOTES_0.1.1.en.md)
 
 0.1.1 是相对 0.1.0 的维护与发布完整性更新，重点是许可证分发、双语公开文档和版本一致性；它不是新增捕获能力、界面功能或 AI 功能的版本。
 

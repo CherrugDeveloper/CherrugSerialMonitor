@@ -1,6 +1,6 @@
 # Lemon串口监控安装与卸载
 
-[简体中文](INSTALL.md) | [English](INSTALL.en.md)
+[简体中文](INSTALL.zh-CN.md) | [English](INSTALL.en.md)
 
 本文说明正式安装包的安装、重启、验证、迁移和完整卸载。普通使用者只需要双击安装包，不需要打开控制台。
 

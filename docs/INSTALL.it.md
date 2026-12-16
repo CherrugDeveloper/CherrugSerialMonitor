@@ -1,6 +1,6 @@
 # Installazione e Disinstallazione di Lemon串口监控
 
-[中文版](INSTALL.md) | [English](INSTALL.en.md)
+[简体中文](INSTALL.zh-CN.md) | [English](INSTALL.en.md) | [Italiano](INSTALL.it.md)
 
 Questo documento spiega l'installazione, il riavvio, la verifica, la migrazione e la disinstallazione completa del pacchetto di installazione ufficiale. Gli utenti normali non hanno bisogno di aprire la console, basta fare doppio clic sull'installer.
 

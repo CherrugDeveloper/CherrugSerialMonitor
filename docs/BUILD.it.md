@@ -1,6 +1,6 @@
 # Istruzioni di Build di Lemon Serial Monitor
 
-[English](BUILD.en.md) | [简体中文](BUILD.md)
+[Italiano](BUILD.it.md) | [English](BUILD.en.md) | [简体中文](BUILD.zh-CN.md)
 
 Questo documento è destinato agli sviluppatori che necessitano di compilare, testare e generare il pacchetto di installazione dai sorgenti. Gli utenti normali dovrebbero scaricare direttamente l'installer dalla pagina delle Releases.
 
