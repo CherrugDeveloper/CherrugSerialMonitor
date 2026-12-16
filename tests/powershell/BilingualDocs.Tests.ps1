@@ -16,16 +16,16 @@ Describe 'Bilingual documentation guard' {
                 $pairCount++
             }
         }
-        $pairCount | Should -Be 11
+        $pairCount | Should Be 11
         
         # Verify specific mappings - use direct access pattern since ExportedVariables may not work in Pester 6 on Linux
         $docPairsRef = Get-Variable -Name DocPairs -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         if ($null -ne $docPairsRef) {
             # Updated mappings: README.it.md -> README.en.md
-            $docPairsRef['README.it.md'] | Should -Be 'README.en.md'
-            $docPairsRef['docs/RELEASE_NOTES_0.1.0.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.0.en.md'
-            $docPairsRef['docs/RELEASE_NOTES_0.1.1.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.1.en.md'
-            $docPairsRef['docs/RELEASE_NOTES_0.1.5.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.5.en.md'
+            $docPairsRef['README.it.md'] | Should Be 'README.en.md'
+            $docPairsRef['docs/RELEASE_NOTES_0.1.0.md'] | Should Be 'docs/RELEASE_NOTES_0.1.0.en.md'
+            $docPairsRef['docs/RELEASE_NOTES_0.1.1.md'] | Should Be 'docs/RELEASE_NOTES_0.1.1.en.md'
+            $docPairsRef['docs/RELEASE_NOTES_0.1.5.md'] | Should Be 'docs/RELEASE_NOTES_0.1.5.en.md'
         }
     }
 
@@ -36,7 +36,7 @@ Describe 'Bilingual documentation guard' {
         $output = Invoke-TestBilingualGuard -Root $root
 
         ($output -join [Environment]::NewLine) |
-            Should -Be 'BILINGUAL_DOCS_OK=11'
+            Should Be 'BILINGUAL_DOCS_OK=11'
     }
 
     It 'rejects a missing English mirror' {
@@ -46,8 +46,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.en\.md'
-        $message | Should -Match 'not found'
+        $message | Should Match 'README\.en\.md'
+        $message | Should Match 'not found'
     }
 
     It 'rejects a missing 0.1.1 English release-note mirror by exact path' {
@@ -58,8 +58,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'docs[\\/]RELEASE_NOTES_0\.1\.1\.en\.md'
-        $message | Should -Match 'not found'
+        $message | Should Match 'docs[\\/]RELEASE_NOTES_0\.1\.1\.en\.md'
+        $message | Should Match 'not found'
     }
 
     It 'rejects a Chinese document without its English link' {
@@ -71,8 +71,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.it\.md'
-        $message | Should -Match 'README\.en\.md'
+        $message | Should Match 'README\.it\.md'
+        $message | Should Match 'README\.en\.md'
     }
 
     It 'rejects an English document without its Chinese link' {
@@ -85,8 +85,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.en\.md'
-        $message | Should -Match 'README\.it\.md'
+        $message | Should Match 'README\.en\.md'
+        $message | Should Match 'README\.it\.md'
     }
 
     It 'rejects invalid UTF-8' {
@@ -98,8 +98,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.en\.md'
-        $message | Should -Match 'UTF-8'
+        $message | Should Match 'README\.en\.md'
+        $message | Should Match 'UTF-8'
     }
 
     It 'rejects the wrong installer asset name in <RelativePath>' -TestCases @(
@@ -123,8 +123,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match ([regex]::Escape($RelativePath))
-        $message | Should -Match 'LemonSerialMonitor-Setup-x64\.exe'
+        $message | Should Match ([regex]::Escape($RelativePath))
+        $message | Should Match 'LemonSerialMonitor-Setup-x64\.exe'
     }
 
     It 'rejects a missing English safety term: <Term>' -TestCases @(
@@ -148,7 +148,7 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match ([regex]::Escape($Term))
+        $message | Should Match ([regex]::Escape($Term))
     }
 
     It 'rejects a placeholder marker: <Marker>' -TestCases @(
@@ -168,8 +168,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match $Marker
-        $message | Should -Match 'docs[\\/]INSTALL\.en\.md'
+        $message | Should Match $Marker
+        $message | Should Match 'docs[\\/]INSTALL\.en\.md'
     }
 
     It 'uses the parent of scripts as the default repository root' {
@@ -183,7 +183,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& $fixtureGuard)
 
         ($output -join [Environment]::NewLine) |
-            Should -Be 'BILINGUAL_DOCS_OK=11'
+            Should Be 'BILINGUAL_DOCS_OK=11'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
@@ -196,9 +196,9 @@ Describe 'Bilingual documentation guard' {
             '- name: Check bilingual documentation',
             [StringComparison]::Ordinal)
 
-        ($visibleBrandIndex -ge 0) | Should -Be $true
-        ($bilingualIndex -gt $visibleBrandIndex) | Should -Be $true
-        $workflowText | Should -Match (
+        ($visibleBrandIndex -ge 0) | Should Be $true
+        ($bilingualIndex -gt $visibleBrandIndex) | Should Be $true
+        $workflowText | Should Match (
             '(?ms)- name: Check bilingual documentation\s+' +
             'shell: pwsh\s+' +
             'run: \.\/scripts\/Test-BilingualDocs\.ps1')
@@ -209,7 +209,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& (Join-Path $RepoRoot 'scripts\Test-BilingualDocs.ps1'))
 
         ($output -join [Environment]::NewLine) |
-            Should -Be 'BILINGUAL_DOCS_OK=11'
+            Should Be 'BILINGUAL_DOCS_OK=11'
     }
 }
 

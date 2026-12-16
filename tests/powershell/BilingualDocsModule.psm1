@@ -114,7 +114,12 @@ function Get-RepositoryDocumentText {
     return [IO.File]::ReadAllText((Join-Path $repoRoot $RelativePath))
 }
 
-function Get-RepositoryDocumentLines {
+    param([Parameter(Mandatory)][string] $RelativePath)
+
+    $fullPath = Join-Path $repoRoot $RelativePath
+    (Test-Path -LiteralPath $fullPath -PathType Leaf) | Should -Be $true
+    return @([IO.File]::ReadAllLines($fullPath))
+}
     param([Parameter(Mandatory)][string] $RelativePath)
 
     $fullPath = Join-Path $repoRoot $RelativePath
