@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Resolved README test failures by updating README files with correct installer asset names and version references
+- Fixed self-referencing link in README.md: changed `[Italiano](README.md)` to `[Italiano](README.it.md)`
 - Added fork attribution to README files: project forked from qingningmneg/LemonSerialMonitor, maintained by CherrugDeveloper
 - Updated README.md front matter to include "Windows Server 2019/2022/2025 x64" requirement
 
