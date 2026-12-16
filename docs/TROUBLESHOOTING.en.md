@@ -1,6 +1,6 @@
 # Lemon Serial Monitor Troubleshooting
 
-[简体中文](TROUBLESHOOTING.md) | [English](TROUBLESHOOTING.en.md)
+[Italiano](TROUBLESHOOTING.it.md) | [简体中文](TROUBLESHOOTING.md) | [English](TROUBLESHOOTING.en.md)
 
 ## No Data Is Visible
 

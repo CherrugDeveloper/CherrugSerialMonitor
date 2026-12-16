@@ -1,6 +1,6 @@
 # Lemon串口监控操作指南
 
-[简体中文](USER_GUIDE.md) | [English](USER_GUIDE.en.md)
+[Italiano](USER_GUIDE.it.md) | [简体中文](USER_GUIDE.md) | [English](USER_GUIDE.en.md)
 
 ## 先记住四件事
 

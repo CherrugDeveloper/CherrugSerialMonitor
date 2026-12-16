@@ -1,6 +1,6 @@
 # Lemon串口监控 AI 接入指南
 
-[简体中文](AI_INTEGRATION.md) | [English](AI_INTEGRATION.en.md)
+[Italiano](AI_INTEGRATION.it.md) | [简体中文](AI_INTEGRATION.md) | [English](AI_INTEGRATION.en.md)
 
 Lemon串口监控提供两个面向自动化的入口：标准 MCP stdio 服务和 JSON 命令行。两者都通过安装在本机的受信任客户端连接后台服务，不直接打开 COM 端口，也不开放网络监听。
 
@@ -181,4 +181,4 @@ warnings
 - [Python：调用 JSON CLI](../examples/ai/read_events.py)
 - [MCP 配置](../examples/ai/mcp-config.json)
 
-完整工具参数、资源 URI、退出码和稳定错误码见 [AI 接口参考](AI_API_REFERENCE.md)。
+完整工具参数、资源 URI、退出码和稳定错误码见 [AI 接口参考](AI_API_REFERENCE.it.md)。

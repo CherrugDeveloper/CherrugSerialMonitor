@@ -1,6 +1,6 @@
 # Lemon串口监控故障排查
 
-[简体中文](TROUBLESHOOTING.md) | [English](TROUBLESHOOTING.en.md)
+[Italiano](TROUBLESHOOTING.it.md) | [简体中文](TROUBLESHOOTING.md) | [English](TROUBLESHOOTING.en.md)
 
 ## 看不到任何数据
 

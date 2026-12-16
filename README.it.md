@@ -1,46 +1,47 @@
-# Lemon Serial Monitor
+# Lemon串口监控
 
 [English](README.en.md) | [中文](README.zh-CN.md)
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Lemon Serial Monitor è un programma gratuito e open source (licenza MIT) sviluppato da qingningmneg per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. Ideale per la cattura di pacchetti COM, l'intercettazione di comunicazioni seriali e l'analisi dei protocolli.
+[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
 
-Il driver filtrante a livello kernel copia solo gli eventi di lettura, scrittura e controllo già avvenuti; l'applicazione desktop non apre né occupa le porte COM monitorate. L'interfaccia WPF, la CLI e le funzionalità MCP permettono la visualizzazione manuale, l'automazione e l'assistenza AI per il debug hardware/software.
+MIT | Uso commerciale | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | Monitoraggio porta seriale | COM port monitoring | Serial packet capture | Serial sniffing | Serial communication analysis | CLI | MCP | AI-assisted hardware/software debugging | Copyright (c) 2026 qingningmneg | MIT License Statement
 
-Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64. Server Core installa solo i componenti senza interfaccia grafica.
+0.1.0 storia baseline: prova fisica su Windows 11 x64
 
-Versione corrente: `0.1.5`, rilasciata sotto licenza [MIT](LICENSE). È consentito l'uso personale e commerciale, il profitto, la modifica, la ridistribuzione, la concessione in licenza e la vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
+Lemon Serial Monitor (Lemon串口监控) è uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. Ideale per il monitoraggio di porte COM, il catturamento di pacchetti seriali e l'analisi dei protocolli di comunicazione. Supportato su Windows Server 2019/2022/2025/2026 x64.
 
-**[Scarica direttamente `LemonSerialMonitor-Setup-x64.exe`](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)**
+Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025 x64.
 
-Dopo il download, verifica l'installer controllando il file `SHA256SUMS.txt` allegato alla relativa release.
+La versione corrente è `0.1.6`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT.
 
-## Download e Installazione
+Vedi [Note di Rilascio 0.1.6](docs/RELEASE_NOTES_0.1.5.it.md).
 
-L'installer rilasciato è pubblicato nella pagina **Releases** di GitHub con nome file:
+## 3 Minuti per Iniziare il Monitoraggio
 
-```text
-LemonSerialMonitor-Setup-x64.exe
-```
+1. Aprire il software che normalmente utilizza la porta seriale e connettersi al dispositivo in modo standard.
+2. Aprire Lemon Serial Monitor e cliccare "Aggiorna porte".
+3. Selezionare le porte da monitorare e inserire un nome file per la sessione, ad esempio `board-test.db`.
+4. Cliccare "Avvia".
+5. Far sì che il software originale invi o riceva dati realmente.
+6. Passare tra **Elenco**, **Dump**, **Terminale** per visualizzare i dati.
+7. Al termine, prima cliccare "Ferma", quindi copiare o esportare i dati necessari.
 
-L'installazione non richiede l'apertura di PowerShell:
+Se l'elenco è vuoto, verificare di aver cliccato "Avvia" e che il software originale abbia effettivamente letto o scritto nella stessa porta COM dopo l'avvio del monitor. Lo strumento di monitoraggio non invia dati attivamente verso il dispositivo.
 
-1. Fai clic destro sul file e scegli "Esegui".
-2. Leggi e accetta le "Informazioni sull'utilizzo del certificato di test locale".
-3. Scegli la posizione di installazione per l'applicazione desktop.
-4. Clicca "Installa" e, se necessario, concedi i permessi di amministratore.
-5. Se l'installer richiede il riavvio, salva prima il lavoro e segui le indicazioni; riavvia dopo il riavvio e apri l'applicazione.
+## Funzionalità Principali
 
-Il driver utilizza un certificato di test locale, non una firma digitale ufficiale Microsoft. L'installer verifica automaticamente l'integrità del package, importa la chiave pubblica allegata e abilita `TESTSIGNING` quando necessario. Non disattiva l'avvio sicuro né modifica BitLocker. L'installazione si ferma se l'avvio sicuro è abilitato.
-
-Il certificato di test richiede i permessi di amministratore per essere importato, quindi alla prima esecuzione Windows potrebbe mostrare SmartScreen o "Publishers sconosciuti". L'installer firmato della versione 0.1.5 ha una firma di test locale ma nessuna catena di fiducia Microsoft né timestamp UTB RFC 3161; scarica solo dalla pagina Release del progetto e verifica `SHA256SUMS.txt`.
-
-La versione 0.1.5 non supporta aggiornamenti in place. Prima dell'aggiornamento, ferma la monitorizzazione e crea un backup dei dati; utilizza la disinstallazione completa della vecchia versione, riavvia se richiesto, poi installa la nuova versione.
-
-Vedi [Installazione e Disinstallazione](docs/INSTALL.it.md) per dettagli completi.
-
-Il manuale d'uso è disponibile per il download diretto: [PDF](manual/Lemon串口监控-完整操作手册.pdf), [Word](manual/Lemon串口监控-完整操作手册.docx).
+- Monitora eventi Read, Write e controlli di configurazione su uno o più porte seriali senza occupare la porta COM dall'applicazione desktop
+- Tre modalità di visualizzazione: **Elenco**, **Dump**, **Terminale**
+- Visualizza timestamp, processo, porta, direzione, opcode, stato, lunghezza, flag, HEX e testo
+- Ricerca ciclica per HEX e testo; HEX accetta `??` come wildcard di un singolo byte
+- Dopo la selezione multipla, puoi copiare in formato: HEX spazio, HEX compatto, testo, array C, `bytes` Python, TSV, CSV o JSON
+- `Ctrl+C` usa il formato di copia selezionato corrente; `Ctrl+Shift+C` copia solo i dati HEX contigui
+- Le sessioni vengono scritte automaticamente in un database locale protetto; dopo lo stop, esporta in CSV, TXT o RAW
+- L'interfaccia AI locale supporta: stato, porte, inizio/pausa/riavvio/ferma, elenco sessioni, lettura paginata, attesa eventi nuovi, esportazione e descrizione protocollo
+- L'interfaccia AI fornisce un server MCP stdio standard. L'interfaccia AI non espone porte HTTP e non accetta invio, iniezione, replay o accesso a file arbitrario
+- Disinstallazione grafica completa che rimuove in modo preciso file, servizi, driver, filtri, certificati e dati secondo i registri di installazione protetti
 
 ## Obiettivi di Compatibilità
 
@@ -51,48 +52,39 @@ Il manuale d'uso è disponibile per il download diretto: [PDF](manual/Lemon串�
 - Windows Server 2025 x64 (Desktop Experience / Server Core)
 - Windows Server 2026 x64 (Desktop Experience / Server Core)
 
-Server Core non installa l'applicazione desktop WPF, solo driver, servizio di back-end, interfaccia AI/righe di comando e documentazione. Vengono rifiutati i build x86, ARM64, build Windows Server sconosciuti e gli ambienti con avvio sicuro abilitato.
+Server Core non installa l'applicazione desktop WPF. Installa solo il driver, il servizio in background, le interfacce AI/righe di comando e la documentazione. L'installer rifiuta build x86, ARM64, build Windows Server sconosciute e ambienti con Secure Boot abilitato.
 
-Per dettagli sulle validazioni, vedi le [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.md).
+Vedi [Note di Rilascio 0.1.6](docs/RELEASE_NOTES_0.1.5.it.md).
 
 ## Differenze rispetto a terminali/serial assistant tradizionali
 
-| Aspetto | Lemon Serial Monitor | Metodo tipico di terminale/serial assistant |
-|---------|---------------|---------------------------------------------|
-| Relazione con porta COM | L'interfaccia desktop non apre né detiene il controllo della porta COM monitorata; il driver kernel filtra le attività di lettura/scrittura già avvenute | Gli strumenti aprono direttamente la porta COM e partecipano alla comunicazione |
-| Direzione dati | Solo monitoraggio in lettura, non invia, inietta né riproduce dati | Solitamente permette l'invio attivo di dati |
-| Debug AI | Attraverso CLI/MCP locale protetto, lettura paginata di eventi catturati per il debug AI hardware/software | L'automazione e le interfacce paginate dipendono dagli strumenti specifici |
+| Aspetto | Lemon Serial Monitor | Comportamento tipico di terminale/serial assistant |
+|--------|----------------------|-----------------------------------------------------|
+| Relazione con COM port | L'interfaccia desktop non apre né detiene il controllo della porta COM monitorata; il driver kernel filtra le attività di lettura/scrittura già avvenute | Gli strumenti aprono direttamente la porta COM e partecipano alla comunicazione |
+| Direzione dati | Solo monitoraggio in lettura; non invia, inietta né riproduce dati | Solitamente permette l'invio attivo di dati |
+| Debug AI | Attraverso CLI/MCP locale protetto, ispezione paginata degli eventi catturati per il debug AI hardware/software | L'automazione e le interfacce paginate dipendono dagli strumenti specifici |
 
-## Funzionalità Principali
+## Dati e Disinstallazione Completa
 
-- Non blocca la porta COM con l'applicazione desktop, monitora uno o più porte seriali per eventi Read, Write e controlli di configurazione
-- Tre modalità di visualizzazione: Lista, Dump, Terminale
-- Mostra timestamp, processo, porta, direzione, opcode, stato, lunghezza, flag, HEX e testo
-- Ricerca ciclica per HEX e testo; HEX supporta wildcard di byte singolo `??`
-- Dopo la selezione multipla, puoi copiare in formato: HEX spazio, HEX compatto, testo, array C, `bytes` Python, TSV, CSV o JSON
-- `Ctrl+C` copia con il formato corrente; `Ctrl+Shift+C` copia solo dati HEX contigui
-- Le sessioni vengono scritte automaticamente in un database locale protetto; dopo lo stop, esporta in CSV, TXT o RAW
-- Interfaccia AI locale supporta: stato, porte, start/pause/continue/stop, elenco sessioni, lettura paginata, attesa eventi nuovi, esportazione e descrizione protocollo
-- L'interfaccia AI fornisce servizi stdio MCP standard, senza porte HTTP aperte né invio, iniezione, replay o accesso a file arbitrario
-- Disinstallazione grafica completa; rimuove in modo preciso file, servizi, driver, filtri, certificati e dati secondo i registri di installazione protetti
+Le sessioni e i file di esportazione vengono salvati per default in una directory dati protetta `%ProgramData%`. Il programma di disinstallazione avvisa chiaramente: **una disinstallazione completa elimina permanentemente tutte le sessioni, esportazioni, impostazioni, log e stato AI generati da questo software**. Prima della disinstallazione, esportare o eseguire backup di qualsiasi dato da conservare.
 
-## Iniziare in 3 Minuti
+Si può avviare la disinstallazione completa da **Impostazioni → App → App installate**, selezionare **Lemon串口监控** (Lemon Serial Monitor) e scegliere **Disinstalla**. Il programma di disinstallazione chiude prima l'applicazione desktop, il client AI e il servizio in background. La pulizia si basa sui registri di installazione protetti e sull'identità esatta degli oggetti; se un'identità non corrisponde, la disinstallazione ferma quella cancellazione anziché indovinare la proprietà. Solo quando il kernel Windows sta ancora utilizzando il driver, una policy di avvio richiede il ripristino o un file resta bloccato dal sistema, la disinstallazione pianifica un riavvio per completare la pulizia e verificare nuovamente gli oggetti rimanenti.
 
-1. Apri il software che utilizza normalmente la porta seriale e connettigli il dispositivo.
-2. Apri Lemon Serial Monitor e clicca "Refresh Ports".
-3. Seleziona le porte da monitorare e imposta un nome file per la sessione, ad esempio `board-test.db`.
-4. Clicca "Start".
-5. Fai inviare o leggere dati dal software originale.
-6. Passa tra "List", "Dump", "Terminal" per visualizzare i dati.
-7. Alla fine, clicca prima "Stop", poi esporta o copia i dati come necessario.
+## Guida All'Installazione
 
-Se l'elenco è vuoto, verifica di aver cliccato "Start" e che il software originale abbia effettivamente effettuato operazioni di lettura/scrittura sulla stessa porta COM dopo l'avvio del monitor. Lo strumento di monitoraggio non invia dati ai dispositivi.
+Vedi [Installazione e Disinstallazione](docs/INSTALL.it.md) per dettagli completi.
 
-Vedi la [Guida Utente](docs/USER_GUIDE.it.md) per il manuale dell'interfaccia, e [Troubleshooting](docs/TROUBLESHOOTING.it.md) per la risoluzione dei problemi.
+## Guida Utente
+
+Vedi [Guida Utente](docs/USER_GUIDE.it.md) per le istruzioni complete dell'interfaccia.
+
+## Risoluzione Problemi
+
+Vedi [Risoluzione Problemi](docs/TROUBLESHOOTING.it.md) per la risoluzione dei problemi.
 
 ## Integrazione AI
 
-Il client AI post-installato si trova per default in:
+Il client AI installato si trova per default in:
 
 ```text
 C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe
@@ -100,11 +92,11 @@ C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe
 
 Se hai scelto una posizione diversa durante l'installazione, usa il percorso effettivo.
 
-Controllo rapido da riga di comando:
+Controlli rapidi da riga di comando:
 
 ```powershell
 & 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' status --json
-& 'C:\Program Files\Lemon串口监azione\ai\Lemon.SerialMonitor.AI.exe' ports --json
+& 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe' ports --json
 ```
 
 Esempio di configurazione MCP:
@@ -120,13 +112,7 @@ Esempio di configurazione MCP:
 }
 ```
 
-Vedi la [Guida all'integrazione AI](docs/AI_INTEGRATION.md) per i passaggi dettagliati, e [Riferimento API AI](docs/AI_API_REFERENCE.md) per comandi, strumenti, campi e regole di integrità.
-
-## Dati e Disinstallazione
-
-Le sessioni e i file di esportazione sono salvati per default nella directory dati protetta `%ProgramData%`. Il programma di disinstallazione avvisa chiaramente: **La disinstallazione completa eliminerà permanentemente tutte le sessioni, esportazioni, impostazioni, log e stato AI generati da questo software**. I dati che devi conservare devono essere esportati o salvati prima della disinstallazione.
-
-Puoi avviare la disinstallazione completa da "Impostazioni → App → App installate → Lemon串口监控 → Disinstalla". Il programma di disinstallazione chiude prima l'applicazione desktop, il client AI e il servizio di back-end; continua la pulizia e la verifica finale al riavvio solo se il kernel Windows sta ancora usando il driver, se la policy di avvio richiede il ripristino o se i file sono ancora bloccati dal sistema.
+Vedi [Guida all'Integrazione AI](docs/AI_INTEGRATION.it.md) per i passaggi dettagliati, e [Riferimento API AI](docs/AI_API_REFERENCE.it.md) per comandi, strumenti, campi e regole di integrità.
 
 ## Compilazione dal Codice Sorgente
 
@@ -136,7 +122,7 @@ Il repository include la documentazione MANUALE accreditata DOCX/PDF. Per compil
 
 **Nota sulla policy di esecuzione PowerShell:**
 
-Se ricevi l'errore "Script execution is disabled on this system", puoi utilizzare una di queste due soluzioni:
+Se incontri l'errore "Script execution is disabled on this system", puoi utilizzare uno di questi due metodi:
 
 1. **Esecuzione con bypass della policy** (consigliata):
 ```powershell
@@ -148,14 +134,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Installe
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-Entrambi i metodi consentono l'esecuzione degli script PowerShell necessari per la build.
+Entrambi i metodi abilitano gli script PowerShell necessari per il processo di build.
 
-Vedi [Modello di Sicurezza](docs/SECURITY.it.md) e [Note di Rilascio 0.1.5](docs/RELEASE_NOTES_0.1.5.md) per i dettagli.
+Vedi [Modello di Sicurezza](docs/SECURITY.it.md) per i limiti di sicurezza e il modello di minaccia.
 
 ## Licenza MIT
 
-Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Il software è fornito "come è", senza alcuna garanzia espressa o implicita; vedi [LICENSE](LICENSE) per i termini completi.
+Lemon Serial Monitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Il software è fornito "come è", senza garanzie espresse o implicite; vedi [LICENSE](LICENSE) per i termini completi.
 
 ## Implementazione Indipendente
 
-Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'interfaccia di questo progetto sono implementazioni indipendenti, non includono codice binario, icone, marchi, codice privato o materiali di altri software serial.
+Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'interfaccia di questo progetto sono implementazioni indipendenti. Non contiene codice binario, icone, marchi, codice privato o materiali da altri software serial-port.

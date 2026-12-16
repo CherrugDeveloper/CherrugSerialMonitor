@@ -1,6 +1,6 @@
 # Lemon Serial Monitor Installation and Uninstallation
 
-[简体中文](INSTALL.md) | [English](INSTALL.en.md)
+[Italiano](INSTALL.it.md) | [简体中文](INSTALL.md) | [English](INSTALL.en.md)
 
 This document explains how to install, reboot, verify, migrate, and fully uninstall the official installer package. Regular users only need to double-click the installer; they do not need to open a console.
 

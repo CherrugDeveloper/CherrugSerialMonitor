@@ -1,6 +1,6 @@
 # Lemon串口监控构建说明
 
-[English](BUILD.en.md) | [简体中文](BUILD.md)
+[Italiano](BUILD.it.md) | [English](BUILD.en.md) | [简体中文](BUILD.md)
 
 本文面向需要从源码构建、测试和生成安装包的开发者。普通使用者请直接下载 Release 安装包。
 

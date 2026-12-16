@@ -1,6 +1,6 @@
 # Note di Sicurezza di Lemon Serial Monitor
 
-[English](SECURITY.en.md) | [中文](SECURITY.zh-CN.md)
+[Italiano](SECURITY.md) | [English](SECURITY.en.md) | [中文](SECURITY.zh-CN.md)
 
 ## Design e Confini
 

@@ -1,6 +1,6 @@
 # Lemon Serial Monitor AI Integration Guide
 
-[简体中文](AI_INTEGRATION.md) | [English](AI_INTEGRATION.en.md)
+[Italiano](AI_INTEGRATION.it.md) | [简体中文](AI_INTEGRATION.md) | [English](AI_INTEGRATION.en.md)
 
 Lemon Serial Monitor provides two automation entry points: a standard MCP stdio server and a JSON command-line interface. Both connect to the background service through the trusted client installed on the local machine. They do not directly open COM ports or expose a network listener.
 
@@ -181,4 +181,4 @@ Hardware-protocol analysis should rely on the Base64/HEX raw bytes and the proto
 - [Python: Call the JSON CLI](../examples/ai/read_events.py)
 - [MCP Configuration](../examples/ai/mcp-config.json)
 
-For complete tool parameters, resource URIs, exit codes, and stable error codes, see the [AI API Reference](AI_API_REFERENCE.en.md).
+For complete tool parameters, resource URIs, exit codes, and stable error codes, see the [AI API Reference](AI_API_REFERENCE.it.md).

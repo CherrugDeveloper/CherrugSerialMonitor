@@ -1,6 +1,6 @@
 # Lemon串口监控 AI 接口参考
 
-[简体中文](AI_API_REFERENCE.md) | [English](AI_API_REFERENCE.en.md)
+[Italiano](AI_API_REFERENCE.it.md) | [简体中文](AI_API_REFERENCE.md) | [English](AI_API_REFERENCE.en.md)
 
 ## 传输与版本
 
