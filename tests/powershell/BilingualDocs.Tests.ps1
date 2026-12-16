@@ -6,7 +6,7 @@ $workflowPath = Join-Path $repoRoot '.github\workflows\brand-guard.yml'
 $utf8NoBom = [Text.UTF8Encoding]::new($false)
 
 $docPairs = [ordered]@{
-    'README.md' = 'README.en.md'
+    'README.it.md' = 'README.en.md'
     'docs/INSTALL.md' = 'docs/INSTALL.en.md'
     'docs/USER_GUIDE.md' = 'docs/USER_GUIDE.en.md'
     'docs/AI_INTEGRATION.md' = 'docs/AI_INTEGRATION.en.md'

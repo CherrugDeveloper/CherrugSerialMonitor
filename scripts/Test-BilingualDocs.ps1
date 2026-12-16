@@ -11,7 +11,7 @@ if ([string]::IsNullOrWhiteSpace($RepositoryRoot)) {
 }
 
 $pairs = [ordered]@{
-    'README.md' = 'README.en.md'
+    'README.it.md' = 'README.en.md'
     'docs/INSTALL.md' = 'docs/INSTALL.en.md'
     'docs/USER_GUIDE.md' = 'docs/USER_GUIDE.en.md'
     'docs/AI_INTEGRATION.md' = 'docs/AI_INTEGRATION.en.md'
@@ -119,7 +119,7 @@ foreach ($relativePath in $documents.Keys) {
 
 $installerAssetName = 'LemonSerialMonitor-Setup-x64.exe'
 $installerDownloadPaths = @(
-    'README.md',
+    'README.it.md',
     'README.en.md',
     'docs/INSTALL.md',
     'docs/INSTALL.en.md'
