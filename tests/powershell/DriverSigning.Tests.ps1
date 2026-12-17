@@ -10,22 +10,22 @@ Describe 'CommMonitor driver signing verification' {
 
     It 'uses the PnP Authenticode policy for test-signed SYS and CAT verification' {
         ($signingText -match '(?s)''verify'',\s*''/pa''.*?\$sysPath') |
-            Should -Be $true
+            Should Be $true
         ($signingText -match '(?s)''verify'',\s*''/pa''.*?\$catPath') |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'does not apply release-signing kernel policy to a local test certificate' {
         ($signingText -match "(?s)'verify',\s*'/kp'") |
-            Should -Be $false
+            Should Be $false
     }
 
     It 'verifies both INF and SYS membership in the generated catalog' {
         $signingText.Contains(
             'foreach ($catalogMember in @($infPath, $sysPath))') |
-            Should -Be $true
+            Should Be $true
         ($signingText -match '(?s)''verify'',\s*''/pa''.*?''/c'',\s*\$catPath,\s*\$catalogMember') |
-            Should -Be $true
+            Should Be $true
     }
 }
 
@@ -42,61 +42,61 @@ Describe 'Lemon visible Windows metadata' {
     It 'uses the Lemon name in the certificate confirmation dialog' {
         $signingText.Contains(
             "`$subject = 'CN=Lemon Serial Monitor Local Test Driver'") |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'uses the Lemon name in driver package descriptions' {
         $driverInfText.Contains(
             'ProviderName = "Lemon Serial Monitor"') |
-            Should -Be $true
+            Should Be $true
         $driverInfText.Contains(
             'ServiceName = "Lemon Serial Monitor Port Filter"') |
-            Should -Be $true
+            Should Be $true
         $driverInfText.Contains(
             'DiskName = "Lemon Serial Monitor Driver Installation Media"') |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'uses the Lemon name for the Windows service host' {
         $serviceProgramText.Contains(
             'options.ServiceName = "Lemon Serial Monitor Capture Service";') |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'uses Lemon product metadata for the service executable' {
         $serviceProjectText.Contains("<Product>$serviceProductName</Product>") |
-            Should -Be $true
+            Should Be $true
         $serviceProjectText.Contains("<Title>$serviceProductName</Title>") |
-            Should -Be $true
+            Should Be $true
         $serviceProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
-            Should -Be $true
+            Should Be $true
         $serviceProjectText.Contains("<Description>$serviceDescription</Description>") |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'uses Lemon product metadata for every managed Windows component' {
         $coreProjectText.Contains("<Product>$publicProductName</Product>") |
-            Should -Be $true
+            Should Be $true
         $coreProjectText.Contains("<AssemblyTitle>$coreTitle</AssemblyTitle>") |
-            Should -Be $true
+            Should Be $true
         $coreProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
-            Should -Be $true
+            Should Be $true
         $appProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
-            Should -Be $true
+            Should Be $true
         $aiProjectText.Contains("<AssemblyTitle>$aiTitle</AssemblyTitle>") |
-            Should -Be $true
+            Should Be $true
         $aiProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
-            Should -Be $true
-        $aiProjectText.Contains('<FileVersion>0.1.5.0</FileVersion>') |
-            Should -Be $true
+            Should Be $true
+        $aiProjectText.Contains('<FileVersion>0.1.6.0</FileVersion>') |
+            Should Be $true
         $helperProjectText.Contains("<Product>$helperTitle</Product>") |
-            Should -Be $true
+            Should Be $true
         $helperProjectText.Contains("<AssemblyTitle>$helperTitle</AssemblyTitle>") |
-            Should -Be $true
+            Should Be $true
         $helperProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
-            Should -Be $true
-        $helperProjectText.Contains('<FileVersion>0.1.5.0</FileVersion>') |
-            Should -Be $true
+            Should Be $true
+        $helperProjectText.Contains('<FileVersion>0.1.6.0</FileVersion>') |
+            Should Be $true
     }
 }
 
@@ -117,6 +117,6 @@ Describe 'Windows PowerShell source encoding' {
             }
         }
 
-        ($invalidFiles -join ', ') | Should -Be ''
+        ($invalidFiles -join ', ') | Should Be ''
     }
 }

@@ -26,7 +26,7 @@ Describe 'Lemon payload manifest validation' {
 
         $result = Assert-LemonPayloadManifest -PackageRoot $root
 
-        $result.FileCount | Should -Be 1
+        $result.FileCount | Should Be 1
     }
 
     It 'rejects a payload file changed after manifest creation' {
@@ -34,7 +34,7 @@ Describe 'Lemon payload manifest validation' {
         New-TestPayload -Root $root
         Add-Content -LiteralPath (Join-Path $root 'app/sample.bin') -Value 'x'
 
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
     }
 
     It 'rejects unlisted and missing payload files' {
@@ -45,7 +45,7 @@ Describe 'Lemon payload manifest validation' {
             'extra',
             [Text.UTF8Encoding]::new($false))
 
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
     }
 
     It 'rejects traversal and duplicate manifest paths' {
@@ -56,7 +56,7 @@ Describe 'Lemon payload manifest validation' {
             (Join-Path $root 'SHA256SUMS.txt'),
             "$hash  ../outside.bin`n",
             [Text.UTF8Encoding]::new($false))
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
 
         New-TestPayload -Root $root
         $validHash = (Get-FileHash `
@@ -66,6 +66,6 @@ Describe 'Lemon payload manifest validation' {
             (Join-Path $root 'SHA256SUMS.txt'),
             "$validHash  app/sample.bin`n$validHash  APP/SAMPLE.BIN`n",
             [Text.UTF8Encoding]::new($false))
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
     }
 }

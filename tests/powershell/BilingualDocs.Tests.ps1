@@ -6,7 +6,7 @@ Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force
 Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' {
-    It 'defines exactly eleven pairs including both release-note versions' {
+    It 'defines exactly twelve pairs including both release-note versions' {
         # Read directly from the module file to ensure it's available
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot\BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         # Simplified counting approach - use simple line matching
@@ -16,7 +16,7 @@ Describe 'Bilingual documentation guard' {
                 $pairCount++
             }
         }
-        $pairCount | Should -Be 11
+        $pairCount | Should Be 12
         
         # Verify specific mappings - access from imported module
         $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
@@ -25,21 +25,21 @@ Describe 'Bilingual documentation guard' {
         }
         if ($null -ne $docPairs) {
             # Updated mappings: README.it.md -> README.en.md
-            $docPairs['README.it.md'] | Should -Be 'README.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.0.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.0.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.1.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.1.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.5.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.5.en.md'
+            $docPairs['README.it.md'] | Should Be 'README.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.0.md'] | Should Be 'docs/RELEASE_NOTES_0.1.0.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.1.md'] | Should Be 'docs/RELEASE_NOTES_0.1.1.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.5.md'] | Should Be 'docs/RELEASE_NOTES_0.1.5.en.md'
         }
     }
 
-    It 'accepts all eleven complete bilingual document pairs' {
+    It 'accepts all twelve complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
 
         $output = Invoke-TestBilingualGuard -Root $root
 
         ($output -join [Environment]::NewLine) |
-            Should -Be 'BILINGUAL_DOCS_OK=11'
+            Should Be 'BILINGUAL_DOCS_OK=12'
     }
 
     It 'rejects a missing English mirror' {
@@ -49,8 +49,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.en\.md'
-        $message | Should -Match 'not found'
+        $message | Should Match 'README\.en\.md'
+        $message | Should Match 'not found'
     }
 
     It 'rejects a missing 0.1.1 English release-note mirror by exact path' {
@@ -61,8 +61,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'docs[\\/]RELEASE_NOTES_0\.1\.1\.en\.md'
-        $message | Should -Match 'not found'
+        $message | Should Match 'docs[\\/]RELEASE_NOTES_0\.1\.1\.en\.md'
+        $message | Should Match 'not found'
     }
 
     It 'rejects a Chinese document without its English link' {
@@ -74,8 +74,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.it\.md'
-        $message | Should -Match 'README\.en\.md'
+        $message | Should Match 'README\.it\.md'
+        $message | Should Match 'README\.en\.md'
     }
 
     It 'rejects an English document without its Chinese link' {
@@ -88,8 +88,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.en\.md'
-        $message | Should -Match 'README\.it\.md'
+        $message | Should Match 'README\.en\.md'
+        $message | Should Match 'README\.it\.md'
     }
 
     It 'rejects invalid UTF-8' {
@@ -101,8 +101,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match 'README\.en\.md'
-        $message | Should -Match 'UTF-8'
+        $message | Should Match 'README\.en\.md'
+        $message | Should Match 'UTF-8'
     }
 
     It 'rejects the wrong installer asset name in <RelativePath>' -TestCases @(
@@ -126,8 +126,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match ([regex]::Escape($RelativePath))
-        $message | Should -Match 'LemonSerialMonitor-Setup-x64\.exe'
+        $message | Should Match ([regex]::Escape($RelativePath))
+        $message | Should Match 'LemonSerialMonitor-Setup-x64\.exe'
     }
 
     It 'rejects a missing English safety term: <Term>' -TestCases @(
@@ -151,7 +151,7 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match ([regex]::Escape($Term))
+        $message | Should Match ([regex]::Escape($Term))
     }
 
     It 'rejects a placeholder marker: <Marker>' -TestCases @(
@@ -171,8 +171,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should -Match $Marker
-        $message | Should -Match 'docs[\\/]INSTALL\.en\.md'
+        $message | Should Match $Marker
+        $message | Should Match 'docs[\\/]INSTALL\.en\.md'
     }
 
     It 'uses the parent of scripts as the default repository root' {
@@ -186,7 +186,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& $fixtureGuard)
 
         ($output -join [Environment]::NewLine) |
-            Should -Be 'BILINGUAL_DOCS_OK=11'
+            Should Be 'BILINGUAL_DOCS_OK=12'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
@@ -199,9 +199,9 @@ Describe 'Bilingual documentation guard' {
             '- name: Check bilingual documentation',
             [StringComparison]::Ordinal)
 
-        ($visibleBrandIndex -ge 0) | Should -Be $true
-        ($bilingualIndex -gt $visibleBrandIndex) | Should -Be $true
-        $workflowText | Should -Match (
+        ($visibleBrandIndex -ge 0) | Should Be $true
+        ($bilingualIndex -gt $visibleBrandIndex) | Should Be $true
+        $workflowText | Should Match (
             '(?ms)- name: Check bilingual documentation\s+' +
             'shell: pwsh\s+' +
             'run: \.\/scripts\/Test-BilingualDocs\.ps1')
@@ -212,7 +212,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1'))
 
         ($output -join [Environment]::NewLine) |
-            Should -Be 'BILINGUAL_DOCS_OK=11'
+            Should Be 'BILINGUAL_DOCS_OK=12'
     }
 }
 
@@ -236,12 +236,12 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
 
         $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
 
-        [string]::Equals($lines[0], $Heading) | Should -Be $true
-        [string]::Equals($lines[1], '') | Should -Be $true
+        [string]::Equals($lines[0], $Heading) | Should Be $true
+        [string]::Equals($lines[1], '') | Should Be $true
         [string]::Equals(
             $lines[2],
             '[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | ' +
-                '[English](RELEASE_NOTES_0.1.5.en.md)') | Should -Be $true
+                '[English](RELEASE_NOTES_0.1.5.en.md)') | Should Be $true
     }
 
     It 'declares 0.1.5 current and links matching release notes in <RelativePath>' `
@@ -265,8 +265,8 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
 
         $text = Get-RepositoryDocumentText -RelativePath $RelativePath
 
-        $text | Should -Match $CurrentPattern
-        $text | Should -Match $LinkPattern
+        $text | Should Match $CurrentPattern
+        $text | Should Match $LinkPattern
     }
 
     It 'labels Windows 11 physical acceptance as historical 0.1.0 evidence in <RelativePath>' `
@@ -287,7 +287,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
 
         $text = Get-RepositoryDocumentText -RelativePath $RelativePath
 
-        $text | Should -Match $HistoricalPattern
+        $text | Should Match $HistoricalPattern
     }
 
     It 'identifies the current 0.1.5 local test-signed release in <RelativePath>' `
@@ -312,7 +312,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         param([string] $RelativePath, [string] $Pattern)
 
         Get-RepositoryDocumentText -RelativePath $RelativePath |
-            Should -Match $Pattern
+            Should Match $Pattern
     }
 
     It 'preserves the historical 0.1.0 Server evidence in <RelativePath>' `
@@ -329,38 +329,38 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         param([string] $RelativePath, [string] $Pattern)
 
         Get-RepositoryDocumentText -RelativePath $RelativePath |
-            Should -Match $Pattern
+            Should Match $Pattern
     }
 
     It 'pins manual metadata, publication date, and 0.1.5 Server evidence boundary' {
         $builder = Get-RepositoryDocumentText `
             -RelativePath 'scripts/docs/build_commmonitor_manual.py'
 
-        $builder | Should -Match (
+        $builder | Should Match (
             [regex]::Escape(
                 'doc.core_properties.comments = ' +
                     '"Lemon串口监控 0.1.5 完整操作手册"'))
-        $builder | Should -Match ([regex]::Escape('"AppVersion": "0.1.5"'))
-        $builder | Should -Match ([regex]::Escape('WINDOWS 串口被动监控  |  0.1.5'))
-        $builder | Should -Match ([regex]::Escape('文档版本：0.1.5  |  2026-07-18'))
-        $builder | Should -Match (
+        $builder | Should Match ([regex]::Escape('"AppVersion": "0.1.5"'))
+        $builder | Should Match ([regex]::Escape('WINDOWS 串口被动监控  |  0.1.5'))
+        $builder | Should Match ([regex]::Escape('文档版本：0.1.5  |  2026-07-18'))
+        $builder | Should Match (
             [regex]::Escape(
                 'doc.core_properties.modified = ' +
                     'datetime(2026, 7, 18, tzinfo=timezone.utc)'))
-        $builder | Should -Match (
+        $builder | Should Match (
             [regex]::Escape('doc.core_properties.revision = 3'))
-        $builder | Should -Match '0\.1\.5 驱动使用本地测试证书'
-        $builder | Should -Match '0\.1\.5 不支持在已有新式安装上原地覆盖'
-        $builder | Should -Match '0\.1\.5[^\r\n]*没有新增[^\r\n]*Server[^\r\n]*驱动[^\r\n]*端到端验收'
+        $builder | Should Match '0\.1\.5 驱动使用本地测试证书'
+        $builder | Should Match '0\.1\.5 不支持在已有新式安装上原地覆盖'
+        $builder | Should Match '0\.1\.5[^\r\n]*没有新增[^\r\n]*Server[^\r\n]*驱动[^\r\n]*端到端验收'
     }
 
     It 'prevents manual table data rows from splitting across pages' {
         $builder = Get-RepositoryDocumentText `
             -RelativePath 'scripts/docs/build_commmonitor_manual.py'
 
-        $builder | Should -Match 'def set_cant_split\(row\)'
-        $builder | Should -Match ([regex]::Escape('OxmlElement("w:cantSplit")'))
-        $builder | Should -Match ([regex]::Escape('set_cant_split(row)'))
+        $builder | Should Match 'def set_cant_split\(row\)'
+        $builder | Should Match ([regex]::Escape('OxmlElement("w:cantSplit")'))
+        $builder | Should Match ([regex]::Escape('set_cant_split(row)'))
     }
 
     It 'preserves the exact historical 0.1.0 heading and links all mirrors in <RelativePath>' `
@@ -375,16 +375,16 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         }
     ) {
         param([string] $RelativePath, [string] $Heading)
+$lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
 
-        $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
+[string]::Equals($lines[0], $Heading) | Should Be $true
+# Check that the second line is blank
+[string]::Equals($lines[1], '') | Should Be $true
+# Check that the third line contains links to all language variants
+$lines[2] -match '\[English\]\(RELEASE_NOTES_0\.1\.0\.en\.md\)' | Should Be $true
+$lines[2] -match '\[简体中文\]\(RELEASE_NOTES_0\.1\.0\.zh-CN\.md\)' | Should Be $true
+}
 
-        [string]::Equals($lines[0], $Heading) | Should -Be $true
-        # Check that the second line is blank
-        [string]::Equals($lines[1], '') | Should -Be $true
-        # Check that the third line contains links to all language variants
-        $lines[2] -match '\[English\]\(RELEASE_NOTES_0\.1\.0\.en\.md\)' | Should -Be $true
-        $lines[2] -match '\[简体中文\]\(RELEASE_NOTES_0\.1\.0\.zh-CN\.md\)' | Should -Be $true
-    }
 
     It 'keeps the historical 0.1.0 public asset set accurate in <RelativePath>' `
             -TestCases @(
@@ -413,10 +413,9 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
             [string] $Intro,
             [string] $AssetStatement
         )
+$content = Get-RepositoryDocumentText -RelativePath $RelativePath
 
-        $content = Get-RepositoryDocumentText -RelativePath $RelativePath
-
-        $content.Contains($Intro) | Should -Be $true
-        $content.Contains($AssetStatement) | Should -Be $true
-    }
+$content.Contains($Intro) | Should Be $true
+$content.Contains($AssetStatement) | Should Be $true
+}
 }

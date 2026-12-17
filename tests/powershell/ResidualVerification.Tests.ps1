@@ -14,7 +14,7 @@ function Assert-LemonResidualThrowsLike {
         & $Action
     }
     catch {
-        $_.Exception.Message | Should -Match $MessagePattern
+        $_.Exception.Message | Should Match $MessagePattern
         return
     }
     throw 'Expected the action to throw.'
@@ -54,8 +54,8 @@ Describe 'Lemon exact residual assessment' {
             -Observation (New-EmptyLemonResidualObservation) `
             -AllowedPendingObjectIds @()
 
-        $assessment.Status | Should -Be 'Completed'
-        @($assessment.ResidualObjectIds).Count | Should -Be 0
+        $assessment.Status | Should Be 'Completed'
+        @($assessment.ResidualObjectIds).Count | Should Be 0
     }
 
     It 'lists exact residual IDs without treating unrelated filter entries as owned' {
@@ -70,11 +70,11 @@ Describe 'Lemon exact residual assessment' {
             -Observation $observation `
             -AllowedPendingObjectIds @()
 
-        $assessment.Status | Should -Be 'Failed'
+        $assessment.Status | Should Be 'Failed'
         (@($assessment.ResidualObjectIds) -join '|') |
-            Should -Be 'user-service|upper-filter|app-root|control-pipe|coexistence-baseline'
-        @($assessment.ResidualObjectIds) -contains 'VendorA' | Should -Be $false
-        @($assessment.ResidualObjectIds) -contains 'VendorB' | Should -Be $false
+            Should Be 'user-service|upper-filter|app-root|control-pipe|coexistence-baseline'
+        @($assessment.ResidualObjectIds) -contains 'VendorA' | Should Be $false
+        @($assessment.ResidualObjectIds) -contains 'VendorB' | Should Be $false
     }
 
     It 'reports the owned AI namespace parent as an exact residual' {
@@ -85,8 +85,8 @@ Describe 'Lemon exact residual assessment' {
             -Observation $observation `
             -AllowedPendingObjectIds @()
 
-        $assessment.Status | Should -Be 'Failed'
-        (@($assessment.ResidualObjectIds) -join '|') | Should -Be 'ai-parent'
+        $assessment.Status | Should Be 'Failed'
+        (@($assessment.ResidualObjectIds) -join '|') | Should Be 'ai-parent'
     }
 
     It 'reports PendingReboot only when every exact residual has authenticated pending authority' {
@@ -103,8 +103,8 @@ Describe 'Lemon exact residual assessment' {
             -Observation $observation `
             -AllowedPendingObjectIds @('kernel-service')
 
-        $pending.Status | Should -Be 'PendingReboot'
-        $failed.Status | Should -Be 'Failed'
+        $pending.Status | Should Be 'PendingReboot'
+        $failed.Status | Should Be 'Failed'
     }
 
     It 'rejects stale duplicate unknown and case-confused pending authority IDs' {

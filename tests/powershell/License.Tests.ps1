@@ -26,7 +26,7 @@ Describe 'MIT license distribution contract' {
                 'Copyright (c) 2026 qingningmneg',
                 'to use, copy, modify, merge, publish, distribute, sublicense, and/or sell',
                 'The above copyright notice and this permission notice shall be included')) {
-            $license.Contains($requiredText) | Should -Be $true
+            $license.Contains($requiredText) | Should Be $true
         }
     }
 
@@ -41,7 +41,7 @@ Describe 'MIT license distribution contract' {
                 '附录：MIT License',
                 'license_text = LICENSE_PATH.read_text(encoding="utf-8")',
                 'The above copyright notice and this permission notice shall be included')) {
-            $builder.Contains($requiredText) | Should -Be $true
+            $builder.Contains($requiredText) | Should Be $true
         }
     }
 
@@ -70,7 +70,7 @@ Describe 'MIT license distribution contract' {
                     -SourceVariable $sourceVariable
             })
 
-        ($readCommands.Count -gt 0) | Should -Be $true
+        ($readCommands.Count -gt 0) | Should Be $true
     }
 
     It 'targets LICENSE.txt in the package documentation directory' {
@@ -97,7 +97,7 @@ Describe 'MIT license distribution contract' {
         (Test-LicenseTransfer `
                 -Ast $ast `
                 -SourceVariable $sourceVariable `
-                -TargetVariable $targetVariable) | Should -Be $true
+                -TargetVariable $targetVariable) | Should Be $true
     }
 
     It 'copies the canonical license to the package root for Markdown links' {
@@ -123,7 +123,7 @@ Describe 'MIT license distribution contract' {
         (Test-LicenseTransfer `
                 -Ast $ast `
                 -SourceVariable $sourceVariable `
-                -TargetVariable $targetVariable) | Should -Be $true
+                -TargetVariable $targetVariable) | Should Be $true
     }
 
     It 'requires the package-root license output' {
@@ -143,7 +143,7 @@ Describe 'MIT license distribution contract' {
 
         (Test-RequiredPackageOutputReference `
                 -Ast $ast `
-                -TargetVariable $targetVariable) | Should -Be $true
+                -TargetVariable $targetVariable) | Should Be $true
     }
 
     It 'requires the packaged license output' {
@@ -176,7 +176,7 @@ Describe 'MIT license distribution contract' {
                     -Ast $_.Right `
                     -VariableName $targetVariable
             }).Count -gt 0
-        $targetIsRequired | Should -Be $true
+        $targetIsRequired | Should Be $true
     }
 
     It 'copies the third-party source record into the package documentation tree' {
@@ -202,7 +202,7 @@ Describe 'MIT license distribution contract' {
         (Test-LicenseTransfer `
                 -Ast $ast `
                 -SourceVariable $sourceVariable `
-                -TargetVariable $targetVariable) | Should -Be $true
+                -TargetVariable $targetVariable) | Should Be $true
     }
 
     It 'copies the third-party translation license into the package documentation tree' {
@@ -228,7 +228,7 @@ Describe 'MIT license distribution contract' {
         (Test-LicenseTransfer `
                 -Ast $ast `
                 -SourceVariable $sourceVariable `
-                -TargetVariable $targetVariable) | Should -Be $true
+                -TargetVariable $targetVariable) | Should Be $true
     }
 
     It 'requires the packaged third-party source record output' {
@@ -248,7 +248,7 @@ Describe 'MIT license distribution contract' {
 
         (Test-RequiredPackageOutputReference `
                 -Ast $ast `
-                -TargetVariable $targetVariable) | Should -Be $true
+                -TargetVariable $targetVariable) | Should Be $true
     }
 
     It 'requires the packaged third-party translation license output' {
@@ -268,7 +268,7 @@ Describe 'MIT license distribution contract' {
 
         (Test-RequiredPackageOutputReference `
                 -Ast $ast `
-                -TargetVariable $targetVariable) | Should -Be $true
+                -TargetVariable $targetVariable) | Should Be $true
     }
 
     It 'requires the project license in the installer payload' {
@@ -281,7 +281,7 @@ Describe 'MIT license distribution contract' {
         (Test-VariableAssignmentContainsExactString `
                 -Ast $ast `
                 -VariableName 'requiredPayload' `
-                -ExpectedValue 'docs/LICENSE.txt') | Should -Be $true
+                -ExpectedValue 'docs/LICENSE.txt') | Should Be $true
     }
 
     It 'requires the package-root project license in the installer payload' {
@@ -294,7 +294,7 @@ Describe 'MIT license distribution contract' {
         (Test-VariableAssignmentContainsExactString `
                 -Ast $ast `
                 -VariableName 'requiredPayload' `
-                -ExpectedValue 'LICENSE') | Should -Be $true
+                -ExpectedValue 'LICENSE') | Should Be $true
     }
 
     It 'requires the third-party source record in the installer payload' {
@@ -307,7 +307,7 @@ Describe 'MIT license distribution contract' {
         (Test-VariableAssignmentContainsExactString `
                 -Ast $ast `
                 -VariableName 'requiredPayload' `
-                -ExpectedValue 'docs/third-party/SOURCE.md') | Should -Be $true
+                -ExpectedValue 'docs/third-party/SOURCE.md') | Should Be $true
     }
 
     It 'requires the third-party translation license in the installer payload' {
@@ -321,7 +321,7 @@ Describe 'MIT license distribution contract' {
                 -Ast $ast `
                 -VariableName 'requiredPayload' `
                 -ExpectedValue 'docs/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt') |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'states the MIT commercial-use terms in the Chinese README' {
@@ -335,7 +335,7 @@ Describe 'MIT license distribution contract' {
                 '商业使用',
                 'Copyright (c) 2026 qingningmneg',
                 'MIT 许可声明')) {
-            $readme.Contains($requiredText) | Should -Be $true
+            $readme.Contains($requiredText) | Should Be $true
         }
     }
 
@@ -350,7 +350,7 @@ Describe 'MIT license distribution contract' {
                 'commercial use',
                 'Copyright (c) 2026 qingningmneg',
                 'MIT permission notice')) {
-            $readme.Contains($requiredText) | Should -Be $true
+            $readme.Contains($requiredText) | Should Be $true
         }
     }
 
@@ -376,13 +376,13 @@ Describe 'MIT license distribution contract' {
                 'AI 辅助软硬件调试',
                 'Copyright (c) 2026 qingningmneg',
                 'MIT 许可声明')) {
-            $frontMatter.Contains($requiredText) | Should -Be $true
+            $frontMatter.Contains($requiredText) | Should Be $true
         }
         foreach ($forbiddenText in @(
                 '个人使用免费',
                 '仅限个人使用',
                 '非商业')) {
-            $readme.Contains($forbiddenText) | Should -Be $false
+            $readme.Contains($forbiddenText) | Should Be $false
         }
     }
 
@@ -409,14 +409,14 @@ Describe 'MIT license distribution contract' {
                 'AI-assisted hardware/software debugging',
                 'Copyright (c) 2026 qingningmneg',
                 'MIT permission notice')) {
-            $frontMatter.Contains($requiredText) | Should -Be $true
+            $frontMatter.Contains($requiredText) | Should Be $true
         }
         foreach ($forbiddenText in @(
                 'free for personal use',
                 'personal use only',
                 'noncommercial')) {
             $readme.ToLowerInvariant().Contains($forbiddenText) |
-                Should -Be $false
+                Should Be $false
         }
     }
 
@@ -430,7 +430,7 @@ Describe 'MIT license distribution contract' {
                 'MIT',
                 'Copyright (c) 2026 qingningmneg',
                 '保留版权声明和本许可声明')) {
-            $disclosure.Contains($requiredText) | Should -Be $true
+            $disclosure.Contains($requiredText) | Should Be $true
         }
     }
 }

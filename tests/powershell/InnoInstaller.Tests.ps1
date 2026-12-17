@@ -32,7 +32,7 @@ Describe 'Lemon graphical installer contract' {
                 $resolverPath,
                 $chineseLanguagePath,
                 $chineseLanguageLicensePath)) {
-            Test-Path -LiteralPath $path -PathType Leaf | Should -Be $true
+            Test-Path -LiteralPath $path -PathType Leaf | Should Be $true
         }
 
         foreach ($path in @($buildPath, $resolverPath)) {
@@ -42,15 +42,15 @@ Describe 'Lemon graphical installer contract' {
                 $path,
                 [ref]$tokens,
                 [ref]$errors)
-            @($errors).Count | Should -Be 0
+            @($errors).Count | Should Be 0
         }
     }
 
     It 'vendors the pinned MIT-licensed Simplified Chinese translation' {
         Test-Path -LiteralPath $chineseLanguagePath -PathType Leaf |
-            Should -Be $true
+            Should Be $true
         Test-Path -LiteralPath $chineseLanguageLicensePath -PathType Leaf |
-            Should -Be $true
+            Should Be $true
         if (-not (Test-Path -LiteralPath $chineseLanguagePath -PathType Leaf) -or
             -not (Test-Path `
                 -LiteralPath $chineseLanguageLicensePath `
@@ -59,17 +59,17 @@ Describe 'Lemon graphical installer contract' {
         }
         (Get-FileHash `
                 -LiteralPath $chineseLanguagePath `
-                -Algorithm SHA256).Hash | Should -Be `
+                -Algorithm SHA256).Hash | Should Be `
             '6753BE2C5E2740D859900FD902824DB2EC568DA5C5B52486524C9762D778B0B0'
         $licenseText = Get-Content `
             -Raw `
             -LiteralPath $chineseLanguageLicensePath `
             -Encoding UTF8
-        $licenseText.Contains('MIT License') | Should -Be $true
+        $licenseText.Contains('MIT License') | Should Be $true
         $innoText = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
         $innoText.Contains(
             'MessagesFile: "third-party\ChineseSimplified.isl"') |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'uses the exact product identity x64 mode and selectable application directory' {
@@ -88,7 +88,7 @@ Describe 'Lemon graphical installer contract' {
                 'UninstallFilesDir={commonappdata}\LemonSerialMonitor\Installer',
                 'ChineseSimplified.isl',
                 'LicenseFile=')) {
-            $text.Contains($required) | Should -Be $true
+            $text.Contains($required) | Should Be $true
         }
     }
 
@@ -104,21 +104,21 @@ Describe 'Lemon graphical installer contract' {
                 'docs',
                 'examples',
                 'manual')) {
-            $text | Should -Match ([regex]::Escape((
+            $text | Should Match ([regex]::Escape((
                         'DestDir: "LemonPayload\{0}"' -f $directory)))
         }
-        $text | Should -Not -Match 'LemonPayload\\tests'
-        $text | Should -Not -Match '\{#PayloadRoot\}\\tests\\\*'
-        $text | Should -Match 'Flags: dontcopy noencryption recursesubdirs'
-        $text | Should -Match 'ExtractTemporaryFiles\(''LemonPayload\\\*''\)'
-        $text | Should -Match '\{sys\}\\WindowsPowerShell\\v1\.0\\powershell\.exe'
-        $text | Should -Match '-NoProfile'
-        $text | Should -Match '-NonInteractive'
-        $text | Should -Match '-File'
-        $text | Should -Match 'SW_HIDE'
-        $text | Should -Match 'ewWaitUntilTerminated'
-        $text | Should -Not -Match '(?i)(^|[\s''"])powershell\.exe'
-        $text | Should -Not -Match '(?i)-Command'
+        $text | Should Not Match 'LemonPayload\\tests'
+        $text | Should Not Match '\{#PayloadRoot\}\\tests\\\*'
+        $text | Should Match 'Flags: dontcopy noencryption recursesubdirs'
+        $text | Should Match 'ExtractTemporaryFiles\(''LemonPayload\\\*''\)'
+        $text | Should Match '\{sys\}\\WindowsPowerShell\\v1\.0\\powershell\.exe'
+        $text | Should Match '-NoProfile'
+        $text | Should Match '-NonInteractive'
+        $text | Should Match '-File'
+        $text | Should Match 'SW_HIDE'
+        $text | Should Match 'ewWaitUntilTerminated'
+        $text | Should Not Match '(?i)(^|[\s''"])powershell\.exe'
+        $text | Should Not Match '(?i)-Command'
     }
 
     It 'embeds every root document required by the bilingual Markdown topology' {
@@ -127,11 +127,11 @@ Describe 'Lemon graphical installer contract' {
 
         foreach ($documentName in @('README.md', 'README.en.md', 'LICENSE')) {
             $escapedName = [regex]::Escape($documentName)
-            $innoText | Should -Match (
+            $innoText | Should Match (
                 'Source: "\{#PayloadRoot\}\\' + $escapedName +
                 '"; DestDir: "LemonPayload"; Flags: dontcopy noencryption')
             if ($documentName -ne 'LICENSE') {
-                $buildText.Contains("'$documentName'") | Should -Be $true
+                $buildText.Contains("'$documentName'") | Should Be $true
             }
         }
     }
@@ -146,7 +146,7 @@ Describe 'Lemon graphical installer contract' {
                 'PendingReboot',
                 'UninstallNeedRestart',
                 'ExitProcess(3010)')) {
-            $text.Contains($required) | Should -Be $true
+            $text.Contains($required) | Should Be $true
         }
     }
 
@@ -164,8 +164,8 @@ Describe 'Lemon graphical installer contract' {
             0x0020, 0x0057, 0x0069, 0x006e, 0x0064, 0x006f,
             0x0077, 0x0073, 0x0020, 0x5360, 0x7528)
 
-        $text.Contains($accurateNotice) | Should -Be $true
-        $text.Contains($misleadingNotice) | Should -Be $false
+        $text.Contains($accurateNotice) | Should Be $true
+        $text.Contains($misleadingNotice) | Should Be $false
     }
 
     It 'removes only empty protected installer directories after final uninstall' {
@@ -178,7 +178,7 @@ Describe 'Lemon graphical installer contract' {
         $match = [regex]::Match(
             $text,
             '(?ms)^\[UninstallDelete\]\s*\r?\n(?<body>.*?)(?=^\[[^\r\n]+\]|\z)')
-        $match.Success | Should -Be $true
+        $match.Success | Should Be $true
         if (-not $match.Success) {
             return
         }
@@ -189,12 +189,12 @@ Describe 'Lemon graphical installer contract' {
                     -not $_.TrimStart().StartsWith(';')
                 } |
                 ForEach-Object { $_.Trim() })
-        $actual.Count | Should -Be $expected.Count
+        $actual.Count | Should Be $expected.Count
         for ($index = 0; $index -lt $expected.Count; $index++) {
-            $actual[$index] | Should -Be $expected[$index]
+            $actual[$index] | Should Be $expected[$index]
         }
         $match.Groups['body'].Value |
-            Should -Not -Match '(?i)\b(files|filesandordirs)\b|[*?]'
+            Should Not Match '(?i)\b(files|filesandordirs)\b|[*?]'
     }
 
     It 'deletes the empty Task Scheduler folder only after deleting its task' {
@@ -211,7 +211,7 @@ Describe 'Lemon graphical installer contract' {
                 'FolderTasks.Count = 0',
                 'FolderChildren.Count = 0',
                 'DeleteFolder(''LemonSerialMonitor'', 0)')) {
-            $text.Contains($required) | Should -Be $true
+            $text.Contains($required) | Should Be $true
         }
         $deleteTask = $text.IndexOf(
             '  DeleteUninstallContinuation;',
@@ -219,8 +219,8 @@ Describe 'Lemon graphical installer contract' {
         $deleteFolder = $text.IndexOf(
             '  if not DeleteEmptyUninstallTaskFolder then',
             [StringComparison]::Ordinal)
-        $deleteTask | Should -BeGreaterThan -1
-        $deleteFolder | Should -BeGreaterThan $deleteTask
+        $deleteTask | Should BeGreaterThan -1
+        $deleteFolder | Should BeGreaterThan $deleteTask
     }
 
     It 'surfaces the protected install transaction failure message' {
@@ -228,7 +228,7 @@ Describe 'Lemon graphical installer contract' {
         $functionMatch = [regex]::Match(
             $text,
             '(?s)function RunInstallTransaction\b.*?\r?\nend;')
-        $functionMatch.Success | Should -Be $true
+        $functionMatch.Success | Should Be $true
         if (-not $functionMatch.Success) {
             return
         }
@@ -246,12 +246,12 @@ Describe 'Lemon graphical installer contract' {
         $exitCodePosition = $body.IndexOf(
             'if (ResultCode <> 0) and (ResultCode <> 3010) then',
             [StringComparison]::Ordinal)
-        $deletePosition | Should -BeGreaterThan -1
-        $executePosition | Should -BeGreaterThan $deletePosition
-        $loadPosition | Should -BeGreaterThan $executePosition
-        $exitCodePosition | Should -BeGreaterThan $loadPosition
+        $deletePosition | Should BeGreaterThan -1
+        $executePosition | Should BeGreaterThan $deletePosition
+        $loadPosition | Should BeGreaterThan $executePosition
+        $exitCodePosition | Should BeGreaterThan $loadPosition
         $body.Contains(
-            "JsonStringValue(ResultJson, 'Message')") | Should -Be $true
+            "JsonStringValue(ResultJson, 'Message')") | Should Be $true
         $failurePrefix = ConvertFrom-TestCodePoints @(
             0x5e95, 0x5c42, 0x5b89, 0x88c5, 0x4e8b,
             0x52a1, 0x5931, 0x8d25, 0xff1a)
@@ -262,10 +262,10 @@ Describe 'Lemon graphical installer contract' {
             0x5fd7, 0x540e, 0x91cd, 0x8bd5, 0x3002)
         $body.Contains(
             ("ErrorText := '{0}' + TransactionMessage" -f $failurePrefix)) |
-            Should -Be $true
+            Should Be $true
         $body.Contains(
             ("ErrorText := '{0}';" -f $genericFailure)) |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'discloses certificate trust test-signing reboot and complete data deletion' {
@@ -289,7 +289,7 @@ Describe 'Lemon graphical installer contract' {
                     @(0x5bfc, 0x51fa, 0x6587, 0x4ef6)),
                 (ConvertFrom-TestCodePoints `
                     @(0x4e0d, 0x53ef, 0x6062, 0x590d)))) {
-            $text.Contains($required) | Should -Be $true
+            $text.Contains($required) | Should Be $true
         }
     }
 
@@ -305,7 +305,7 @@ Describe 'Lemon graphical installer contract' {
                 '$installerFileName = $productName +',
                 '0x4e32',
                 '0x5b89')) {
-            $text.Contains($required) | Should -Be $true
+            $text.Contains($required) | Should Be $true
         }
     }
 }

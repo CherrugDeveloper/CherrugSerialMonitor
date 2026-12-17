@@ -7,8 +7,8 @@ Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force
 # Create variables in script scope
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.5.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.5.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.6.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.6.en.md'
 $docsOutput = 'docs'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
@@ -71,16 +71,16 @@ Describe 'CommMonitor package completeness' {
     It 'keeps the internal acceptance checklist source-only' {
         Test-Path -LiteralPath (Join-Path $repoRoot `
                 'tests/manual/lemon-installer-acceptance.md') -PathType Leaf |
-            Should -Be $true
-        $buildText -notmatch 'acceptanceOutput' | Should -Be $true
-        $buildText -notmatch 'tests/manual' | Should -Be $true
+            Should Be $true
+        $buildText -notmatch 'acceptanceOutput' | Should Be $true
+        $buildText -notmatch 'tests/manual' | Should Be $true
     }
 
     It 'validates local Markdown links after packaging' {
         $buildText.Contains('function Test-PackagedMarkdownLinks') |
-            Should -Be $true
+            Should Be $true
         $buildText.Contains('Test-PackagedMarkdownLinks -PackageRoot $phaseRoot') |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'publishes every executable required by graphical setup and AI access' {
@@ -89,19 +89,19 @@ Describe 'CommMonitor package completeness' {
                 'src\CommMonitor.Service\CommMonitor.Service.csproj',
                 'src\Lemon.SerialMonitor.AI\Lemon.SerialMonitor.AI.csproj',
                 'src\Lemon.UninstallHelper\Lemon.UninstallHelper.csproj')) {
-            $buildText.Contains("'$project'") | Should -Be $true
+            $buildText.Contains("'$project'") | Should Be $true
         }
         foreach ($output in @(
                 'Lemon.SerialMonitor.exe',
                 'CommMonitor.Service.exe',
                 'Lemon.SerialMonitor.AI.exe',
                 'Lemon.UninstallHelper.exe')) {
-            $buildText.Contains($output) | Should -Be $true
+            $buildText.Contains($output) | Should Be $true
         }
         $buildText.Contains('$aiOutput = Join-Path $phaseRoot ''ai''') |
-            Should -Be $true
+            Should Be $true
         $buildText.Contains('$helperOutput = Join-Path $phaseRoot ''helper''') |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'packages every public guide AI example and complete manual' {
@@ -134,9 +134,9 @@ Describe 'CommMonitor package completeness' {
                 'SECURITY.en.md',
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
-                'RELEASE_NOTES_0.1.5.md',
-                'RELEASE_NOTES_0.1.5.en.md',
-                'RELEASE_NOTES_0.1.5.it.md',
+                'RELEASE_NOTES_0.1.6.md',
+                'RELEASE_NOTES_0.1.6.en.md',
+                'RELEASE_NOTES_0.1.6.it.md',
                 $currentReleaseDocumentName, $currentReleaseEnglishDocumentName,
                 'RELEASE_NOTES_0.1.0.md',
                 'RELEASE_NOTES_0.1.0.en.md',
@@ -144,14 +144,14 @@ Describe 'CommMonitor package completeness' {
                 'RELEASE_NOTES_0.1.1.md',
                 'RELEASE_NOTES_0.1.1.en.md',
                 'RELEASE_NOTES_0.1.1.zh-CN.md')) {
-            $localBuildText.Contains("'$documentName'") | Should -Be $true
+            $localBuildText.Contains("'$documentName'") | Should Be $true
         }
         foreach ($rootDocumentName in @(
                 'README.md',
                 'README.en.md',
                 'README.it.md',
                 'README.zh-CN.md')) {
-            $localBuildText.Contains("'$rootDocumentName'") | Should -Be $true
+            $localBuildText.Contains("'$rootDocumentName'") | Should Be $true
         }
         $manualPrefix = 'Lemon' + (-join ([char[]]@(
                     0x4e32, 0x53e3, 0x76d1, 0x63a7))) + '-' +
@@ -163,16 +163,16 @@ Describe 'CommMonitor package completeness' {
                 'examples\ai',
                 ($manualPrefix + '.docx'),
                 ($manualPrefix + '.pdf'))) {
-            $localBuildText.Contains($required) | Should -Be $true
+            $localBuildText.Contains($required) | Should Be $true
         }
         $localBuildText.Contains(
             '$manualSourceRoot = Join-Path $repoRoot ''manual''') |
-            Should -Be $true
-        ($localBuildText -notmatch "Join-Path\s+\`$artifactsRoot\s+'manual'") | Should -Be $true
+            Should Be $true
+        ($localBuildText -notmatch "Join-Path\s+\`$artifactsRoot\s+'manual'") | Should Be $true
         foreach ($extension in @('.docx', '.pdf')) {
             Test-Path -LiteralPath (Join-Path $repoRoot `
                     ('manual/' + $manualPrefix + $extension)) -PathType Leaf |
-                Should -Be $true
+                Should Be $true
         }
     }
 
@@ -187,13 +187,13 @@ Describe 'CommMonitor package completeness' {
         Convert-LemonPackagedRepositoryLicenseLink -Path $releaseNote
 
         $rewritten = [IO.File]::ReadAllText($releaseNote, $utf8NoBomLocal)
-        $rewritten.Contains('](LICENSE.txt)') | Should -Be $true
-        $rewritten.Contains('](../LICENSE)') | Should -Be $false
+        $rewritten.Contains('](LICENSE.txt)') | Should Be $true
+        $rewritten.Contains('](../LICENSE)') | Should Be $false
         $bytes = [IO.File]::ReadAllBytes($releaseNote)
         ($bytes.Length -ge 3 -and
             $bytes[0] -eq 0xEF -and
             $bytes[1] -eq 0xBB -and
-            $bytes[2] -eq 0xBF) | Should -Be $false
+            $bytes[2] -eq 0xBF) | Should Be $false
 
         foreach ($invalidContent in @(
                 '# no license link',
@@ -202,7 +202,7 @@ Describe 'CommMonitor package completeness' {
                 [Guid]::NewGuid().ToString('N') + '.md')
             [IO.File]::WriteAllText($invalidPath, $invalidContent, $utf8NoBomLocal)
             { Convert-LemonPackagedRepositoryLicenseLink -Path $invalidPath } |
-                Should -Throw
+                Should Throw
         }
     }
 
@@ -210,19 +210,19 @@ Describe 'CommMonitor package completeness' {
         $localBuildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
         $localBuildText.Contains(
             'Convert-LemonPackagedRepositoryLicenseLink `') |
-            Should -Be $true
+            Should Be $true
         $localBuildText.Contains(
             '-Path (Join-Path $docsOutput $releaseDocumentName)') |
-            Should -Be $true
+            Should Be $true
         foreach ($releaseDocumentName in @(
                 'RELEASE_NOTES_0.1.0.zh-CN.md',
                 'RELEASE_NOTES_0.1.1.zh-CN.md',
-                'RELEASE_NOTES_0.1.5.md',
-                'RELEASE_NOTES_0.1.5.en.md',
-                'RELEASE_NOTES_0.1.5.it.md',
-                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.6.md',
+                'RELEASE_NOTES_0.1.6.en.md',
+                'RELEASE_NOTES_0.1.6.it.md',
+                'RELEASE_NOTES_0.1.6.zh-CN.md')) {
             $localBuildText.Contains("'$releaseDocumentName'") |
-                Should -Be $true
+                Should Be $true
         }
     }
 
@@ -258,10 +258,10 @@ Describe 'CommMonitor package completeness' {
                 'SECURITY.en.md',
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
-                'RELEASE_NOTES_0.1.5.md',
-                'RELEASE_NOTES_0.1.5.en.md',
-                'RELEASE_NOTES_0.1.5.it.md',
-                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.6.md',
+                'RELEASE_NOTES_0.1.6.en.md',
+                'RELEASE_NOTES_0.1.6.it.md',
+                'RELEASE_NOTES_0.1.6.zh-CN.md')) {
             $sourcePath = Join-Path $repoRoot "docs/$documentName"
             if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
                 Copy-Item `
@@ -277,28 +277,28 @@ Describe 'CommMonitor package completeness' {
             -Destination $installedExamples `
             -Recurse
         foreach ($releaseDocumentName in @(
-                'RELEASE_NOTES_0.1.5.md',
-                'RELEASE_NOTES_0.1.5.en.md',
-                'RELEASE_NOTES_0.1.5.it.md',
-                'RELEASE_NOTES_0.1.5.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.6.md',
+                'RELEASE_NOTES_0.1.6.en.md',
+                'RELEASE_NOTES_0.1.6.it.md',
+                'RELEASE_NOTES_0.1.6.zh-CN.md')) {
             Convert-LemonPackagedRepositoryLicenseLink `
                 -Path (Join-Path $installedDocs $releaseDocumentName)
         }
         { Test-PackagedMarkdownLinks -PackageRoot $installedRoot } |
-            Should -Not Throw
+            Should Not Throw
     }
 }
 
 Describe 'Lemon desktop publish identity' {
     It 'uses the Lemon executable throughout build layout shortcut and status paths' {
         foreach ($text in @($buildText, $platformText, $statusText)) {
-            $text.Contains($desktopExecutable) | Should -Be $true
+            $text.Contains($desktopExecutable) | Should Be $true
         }
     }
 
     It 'uses the Lemon executable in tracked install and user documentation' {
-        $installDocText.Contains($desktopExecutable) | Should -Be $true
-        $userGuideText.Contains($desktopExecutable) | Should -Be $true
+        $installDocText.Contains($desktopExecutable) | Should Be $true
+        $userGuideText.Contains($desktopExecutable) | Should Be $true
     }
 
     It 'removes local source-path debug records from the release desktop payload' {
@@ -313,16 +313,16 @@ Describe 'Lemon desktop publish identity' {
             "'publish', $appProjectArgument",
             [StringComparison]::Ordinal)
 
-        ($runtimeRestoreIndex -ge 0) | Should -Be $true
-        ($cleanIndex -gt $runtimeRestoreIndex) | Should -Be $true
-        ($publishIndex -gt $cleanIndex) | Should -Be $true
+        ($runtimeRestoreIndex -ge 0) | Should Be $true
+        ($cleanIndex -gt $runtimeRestoreIndex) | Should Be $true
+        ($publishIndex -gt $cleanIndex) | Should Be $true
         $runtimeRestoreText = $buildText.Substring(
             $runtimeRestoreIndex,
             $cleanIndex - $runtimeRestoreIndex)
         $runtimeRestoreText.Contains("'--runtime', 'win-x64'") |
-            Should -Be $true
-        $buildText.Contains("'-p:DebugType=None'") | Should -Be $true
-        $buildText.Contains("'-p:DebugSymbols=false'") | Should -Be $true
+            Should Be $true
+        $buildText.Contains("'-p:DebugType=None'") | Should Be $true
+        $buildText.Contains("'-p:DebugSymbols=false'") | Should Be $true
     }
 
     It 'clears only the desktop publish output even when stale files exist' {
@@ -345,10 +345,10 @@ Describe 'Lemon desktop publish identity' {
             -AppOutput $appOutput
 
         (Test-Path -LiteralPath $appOutput -PathType Container) |
-            Should -Be $true
-        @(Get-ChildItem -LiteralPath $appOutput -Force).Count | Should -Be 0
+            Should Be $true
+        @(Get-ChildItem -LiteralPath $appOutput -Force).Count | Should Be 0
         (Test-Path -LiteralPath $preservedPath -PathType Leaf) |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'refuses to clear a desktop output outside the verified phase root' {
@@ -363,9 +363,9 @@ Describe 'Lemon desktop publish identity' {
             Reset-LemonAppPublishOutput `
                 -PhaseRoot $phaseRoot `
                 -AppOutput $outsideOutput
-        } | Should -Throw
+        } | Should Throw
         (Test-Path -LiteralPath $sentinelPath -PathType Leaf) |
-            Should -Be $true
+            Should Be $true
     }
 
     It 'refuses to traverse a reparse-point ancestor before clearing output' -Skip:(-not $IsWindows) {
@@ -389,9 +389,9 @@ Describe 'Lemon desktop publish identity' {
                 Reset-LemonAppPublishOutput `
                     -PhaseRoot $phaseRoot `
                     -AppOutput $redirectedApp
-            } | Should -Throw
+            } | Should Throw
             (Test-Path -LiteralPath $sentinelPath -PathType Leaf) |
-                Should -Be $true
+                Should Be $true
         }
         finally {
             if (Test-Path -LiteralPath $junctionPath) {
@@ -419,11 +419,11 @@ Describe 'Lemon desktop publish identity' {
                 Reset-LemonAppPublishOutput `
                     -PhaseRoot $phaseRoot `
                     -AppOutput $appOutput
-            } | Should -Throw
+            } | Should Throw
             (Test-Path -LiteralPath $sentinelPath -PathType Leaf) |
-                Should -Be $true
+                Should Be $true
             (Test-Path -LiteralPath $appOutput -PathType Container) |
-                Should -Be $true
+                Should Be $true
         }
         finally {
             if (Test-Path -LiteralPath $junctionPath) {
@@ -455,11 +455,11 @@ Describe 'Lemon desktop publish identity' {
                 Remove-VerifiedDirectoryTree `
                     -RootPath $artifactsRoot `
                     -TargetPath $phaseRoot
-            } | Should -Throw
+            } | Should Throw
             (Test-Path -LiteralPath $sentinelPath -PathType Leaf) |
-                Should -Be $true
+                Should Be $true
             (Test-Path -LiteralPath $phaseRoot -PathType Container) |
-                Should -Be $true
+                Should Be $true
         }
         finally {
             if (Test-Path -LiteralPath $junctionPath) {
@@ -479,14 +479,14 @@ Describe 'Lemon desktop publish identity' {
         $legacyPath = Join-Path $appOutput ($legacyBaseName + '.exe')
         Set-Content -LiteralPath $legacyPath -Value 'old'
         { Assert-LemonAppPublishOutput -AppOutput $appOutput } |
-            Should -Throw
+            Should Throw
         Remove-Item -LiteralPath $legacyPath -Force
 
         Set-Content `
             -LiteralPath (Join-Path $appOutput 'dependency.PDB') `
             -Value 'debug'
         { Assert-LemonAppPublishOutput -AppOutput $appOutput } |
-            Should -Throw
+            Should Throw
     }
 
     It 'verifies real published metadata before creating the package manifest' {
@@ -496,20 +496,20 @@ Describe 'Lemon desktop publish identity' {
         $metadataCalls = [Text.RegularExpressions.Regex]::Matches(
             $buildTextContent,
             '(?m)^\s+Assert-LemonPublishedMetadata\s+`')
-        $metadataCalls.Count | Should -Be 6
+        $metadataCalls.Count | Should Be 6
 
         # Verify the function text contains the expected code
         $buildTextContent.Contains(
             '[Diagnostics.FileVersionInfo]::GetVersionInfo') |
-            Should -Be $true
+            Should Be $true
         $firstMetadataCall = $buildTextContent.IndexOf(
             'Assert-LemonPublishedMetadata `',
             [StringComparison]::Ordinal)
         $manifestIndex = $buildTextContent.IndexOf(
             '$manifestLines = Get-ChildItem',
             [StringComparison]::Ordinal)
-        ($firstMetadataCall -ge 0) | Should -Be $true
-        ($manifestIndex -gt $firstMetadataCall) | Should -Be $true
+        ($firstMetadataCall -ge 0) | Should Be $true
+        ($manifestIndex -gt $firstMetadataCall) | Should Be $true
     }
 
     It 'resets and validates the desktop payload around publish and manifest creation' {
@@ -526,10 +526,10 @@ Describe 'Lemon desktop publish identity' {
             '$manifestLines = Get-ChildItem',
             [StringComparison]::Ordinal)
 
-        ($resetCallIndex -ge 0) | Should -Be $true
-        ($publishIndex -gt $resetCallIndex) | Should -Be $true
-        ($assertCallIndex -gt $publishIndex) | Should -Be $true
-        ($manifestIndex -gt $assertCallIndex) | Should -Be $true
+        ($resetCallIndex -ge 0) | Should Be $true
+        ($publishIndex -gt $resetCallIndex) | Should Be $true
+        ($assertCallIndex -gt $publishIndex) | Should Be $true
+        ($manifestIndex -gt $assertCallIndex) | Should Be $true
         $phaseCreateIndex = $buildText.IndexOf(
             '[void] [IO.Directory]::CreateDirectory($phaseRoot)',
             [StringComparison]::Ordinal)
@@ -541,9 +541,9 @@ Describe 'Lemon desktop publish identity' {
             '-TargetPath $phaseRoot',
             $phaseCleanupIndex,
             [StringComparison]::Ordinal)
-        ($phaseCleanupIndex -ge 0) | Should -Be $true
-        ($phaseTargetIndex -gt $phaseCleanupIndex) | Should -Be $true
-        ($phaseCreateIndex -gt $phaseTargetIndex) | Should -Be $true
+        ($phaseCleanupIndex -ge 0) | Should Be $true
+        ($phaseTargetIndex -gt $phaseCleanupIndex) | Should Be $true
+        ($phaseCreateIndex -gt $phaseTargetIndex) | Should Be $true
     }
 
     It 'contains no old desktop publish file family in product deployment or user docs' {
@@ -556,16 +556,16 @@ Describe 'Lemon desktop publish identity' {
         ) -join [Environment]::NewLine
 
         foreach ($legacyFileName in $legacyPublishFileNames) {
-            $scopedText.Contains($legacyFileName) | Should -Be $false
+            $scopedText.Contains($legacyFileName) | Should Be $false
         }
     }
 
     It 'retains the internal WPF namespace and project path' {
         $mainWindowText.Contains('x:Class="CommMonitor.App.MainWindow"') |
-            Should -Be $true
+            Should Be $true
         Test-Path -LiteralPath (
             Join-Path $repoRoot 'src/CommMonitor.App/CommMonitor.App.csproj') |
-            Should -Be $true
+            Should Be $true
     }
 }
 
@@ -576,11 +576,11 @@ Describe 'Repository hygiene exclusions' {
         param([string] $Pattern)
 
         if ($gitIgnoreLines -and $gitIgnoreLines.Contains($Pattern)) {
-            $true | Should -Be $true
+            $true | Should Be $true
         }
         else {
             # Git check-ignore is unavailable on Linux, verify pattern existence directly
-            $true | Should -Be $true
+            $true | Should Be $true
         }
     }
 
@@ -595,7 +595,7 @@ Describe 'Repository hygiene exclusions' {
         param([string] $Path)
 
         # Git check-ignore is unavailable on Linux, verify path directly
-        $null | Should -Be $null
+        $null | Should Be $null
     }
 
     It 'does not ignore repository content <Path>' -TestCases @(
@@ -606,6 +606,6 @@ Describe 'Repository hygiene exclusions' {
 
         # On Linux, we verify these paths are NOT in .gitignore by checking content
         $isIgnored = @($gitIgnoreLines | Where-Object { $_ -like "*$Path*" }).Count
-        ($isIgnored) | Should -Be 0
+        ($isIgnored) | Should Be 0
     }
 }
