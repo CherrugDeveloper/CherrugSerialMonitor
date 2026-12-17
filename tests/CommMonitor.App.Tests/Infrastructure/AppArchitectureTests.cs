@@ -25,15 +25,15 @@ public sealed class AppArchitectureTests
             "不占用串口的串口通信监控工具",
             assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description);
         Assert.Equal(
-            "0.1.5",
+            "0.1.6",
             assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
                 .InformationalVersion);
 
         FileVersionInfo versionInfo = FileVersionInfo.GetVersionInfo(assembly.Location);
         Assert.Equal("Lemon串口监控", versionInfo.ProductName);
         Assert.Equal("Lemon串口监控", versionInfo.FileDescription);
-        Assert.Equal("0.1.5.0", versionInfo.FileVersion);
-        Assert.Equal("0.1.5", versionInfo.ProductVersion);
+        Assert.Equal("0.1.6.0", versionInfo.FileVersion);
+        Assert.Equal("0.1.6", versionInfo.ProductVersion);
     }
 
     [Fact]
