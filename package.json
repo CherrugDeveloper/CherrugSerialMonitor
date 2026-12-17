@@ -1,18 +1,18 @@
 {
-  "name": "lemonserialmonitor",
-  "version": "0.1.6",
-  "description": "Lemon Serial Monitor - Serial port communication monitoring tool",
-  "productName": "Lemon串口监控",
-  "author": "Lemon Serial Monitor",
+  "name": "cherrugserialmonitor",
+  "version": "0.1.7",
+  "description": "Cherrug Serial Monitor - Serial port communication monitoring tool",
+  "productName": "Cherrug串口监控",
+  "author": "Cherrug Serial Monitor",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/qingningmneg/LemonSerialMonitor.git"
+    "url": "https://github.com/CherrugDeveloper/CherrugSerialMonitor.git"
   },
   "bugs": {
-    "url": "https://github.com/qingningmneg/LemonSerialMonitor/issues"
+    "url": "https://github.com/CherrugDeveloper/CherrugSerialMonitor/issues"
   },
-  "homepage": "https://github.com/qingningmneg/LemonSerialMonitor#readme",
+  "homepage": "https://github.com/CherrugDeveloper/CherrugSerialMonitor#readme",
   "keywords": [
     "serial-port",
     "serial-monitor",

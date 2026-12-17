@@ -1,4 +1,4 @@
-# Lemon串口监控操作指南
+# Cherrug串口监控操作指南
 
 [Italiano](USER_GUIDE.it.md) | [简体中文](USER_GUIDE.md) | [English](USER_GUIDE.en.md)
 
@@ -12,7 +12,7 @@
 ## 第一次使用
 
 1. 启动原来使用串口的业务软件，按原来的方式连接设备。
-2. 启动 Lemon串口监控（主程序文件名为 `Lemon.SerialMonitor.exe`）。
+2. 启动 Cherrug串口监控（主程序文件名为 `Lemon.SerialMonitor.exe`）。
 3. 点击“刷新端口”。左侧会列出当前检测到的 COM 端口。
 4. 勾选一个或多个要监控的端口。
 5. 在“会话”框填写文件名，例如 `board-test.db`。这里只填文件名，不填任意目录。

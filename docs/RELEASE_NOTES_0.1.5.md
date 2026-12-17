@@ -1,4 +1,4 @@
-# Lemon串口监控 0.1.5 发布说明
+# Cherrug串口监控 0.1.5 发布说明
 
 [简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)
 
@@ -16,8 +16,8 @@
 
 只包含六个可以公开上传的文件：
 
-1. `LemonSerialMonitor-Setup-x64.exe`
-2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
+1. `CherrugSerialMonitor-Setup-x64.exe`
+2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

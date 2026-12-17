@@ -1,4 +1,4 @@
-# Lemon串口监控 0.1.0 发布说明
+# Cherrug串口监控 0.1.0 发布说明
 
 [Italiano](RELEASE_NOTES_0.1.0.md) | [English](RELEASE_NOTES_0.1.0.en.md) | [简体中文](RELEASE_NOTES_0.1.0.zh-CN.md)
 

@@ -10,8 +10,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$subject = 'CN=Lemon Serial Monitor Local Test Driver'
-$certificateFileName = 'CommMonitor.LocalTestDriver.cer'
+$subject = 'CN=Cherrug Serial Monitor Local Test Driver'
+$certificateFileName = 'CherrugMonitor.LocalTestDriver.cer'
 if ([string]::IsNullOrWhiteSpace($DriverDirectory)) {
     $scriptParent = Split-Path -Parent $PSScriptRoot
     $packagedDriverDirectory = Join-Path $scriptParent 'driver'
@@ -23,9 +23,9 @@ if ([string]::IsNullOrWhiteSpace($DriverDirectory)) {
     }
 }
 $resolvedDriverDirectory = [IO.Path]::GetFullPath($DriverDirectory)
-$sysPath = Join-Path $resolvedDriverDirectory 'CommMonitor.Driver.sys'
-$infPath = Join-Path $resolvedDriverDirectory 'CommMonitor.Driver.inf'
-$catPath = Join-Path $resolvedDriverDirectory 'CommMonitor.Driver.cat'
+$sysPath = Join-Path $resolvedDriverDirectory 'CherrugMonitor.Driver.sys'
+$infPath = Join-Path $resolvedDriverDirectory 'CherrugMonitor.Driver.inf'
+$catPath = Join-Path $resolvedDriverDirectory 'CherrugMonitor.Driver.cat'
 $certificatePath = Join-Path $resolvedDriverDirectory $certificateFileName
 
 foreach ($requiredFile in @($sysPath, $infPath)) {
@@ -110,17 +110,17 @@ if ($null -eq $certificate) {
 $privateKey = [Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey(
     $certificate)
 if ($null -eq $privateKey) {
-    throw 'The selected Lemon serial monitor signing certificate has no accessible RSA private key.'
+    throw 'The selected Cherrug serial monitor signing certificate has no accessible RSA private key.'
 }
 try {
     if ($privateKey -is [Security.Cryptography.RSACng] -and
         $privateKey.Key.ExportPolicy -ne
             [Security.Cryptography.CngExportPolicies]::None) {
-        throw 'The selected Lemon serial monitor signing certificate has an exportable private key.'
+        throw 'The selected Cherrug serial monitor signing certificate has an exportable private key.'
     }
     if ($privateKey -is [Security.Cryptography.RSACryptoServiceProvider] -and
         $privateKey.CspKeyContainerInfo.Exportable) {
-        throw 'The selected Lemon serial monitor signing certificate has an exportable private key.'
+        throw 'The selected Cherrug serial monitor signing certificate has an exportable private key.'
     }
 }
 finally {

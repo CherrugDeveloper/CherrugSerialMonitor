@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$innoPath = Join-Path $repoRoot 'installer/LemonSerialMonitor.iss'
+$innoPath = Join-Path $repoRoot 'installer/cherrug-installer.iss'
 $licensePath = Join-Path $repoRoot `
     'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
 $buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
@@ -85,7 +85,7 @@ Describe 'Lemon graphical installer contract' {
                 'DisableDirPage=no',
                 ('OutputBaseFilename=' + $productName + '-' +
                     $installerWord + '-x64'),
-                'UninstallFilesDir={commonappdata}\LemonSerialMonitor\Installer',
+                'UninstallFilesDir={commonappdata}\CherrugSerialMonitor\Installer',
                 'ChineseSimplified.isl',
                 'LicenseFile=')) {
             $text.Contains($required) | Should Be $true
@@ -171,10 +171,10 @@ Describe 'Lemon graphical installer contract' {
     It 'removes only empty protected installer directories after final uninstall' {
         $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
         $expected = @(
-                'Type: dirifempty; Name: "{commonappdata}\LemonSerialMonitor\Installer\bin"',
-                'Type: dirifempty; Name: "{commonappdata}\LemonSerialMonitor\Installer\scripts"',
-                'Type: dirifempty; Name: "{commonappdata}\LemonSerialMonitor\Installer"',
-                'Type: dirifempty; Name: "{commonappdata}\LemonSerialMonitor"')
+                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\bin"',
+                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"',
+                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer"',
+                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor"')
         $match = [regex]::Match(
             $text,
             '(?ms)^\[UninstallDelete\]\s*\r?\n(?<body>.*?)(?=^\[[^\r\n]+\]|\z)')
@@ -205,12 +205,12 @@ Describe 'Lemon graphical installer contract' {
                 'GetFolder(''\'')',
                 'RootFolder.GetFolders(0)',
                 'RootFolders.Item(Index)',
-                'CompareText(ProductFolder.Name, ''LemonSerialMonitor'')',
+                'CompareText(ProductFolder.Name, ''CherrugSerialMonitor'')',
                 'FolderTasks := ProductFolder.GetTasks(TaskEnumHidden)',
                 'FolderChildren := ProductFolder.GetFolders(0)',
                 'FolderTasks.Count = 0',
                 'FolderChildren.Count = 0',
-                'DeleteFolder(''LemonSerialMonitor'', 0)')) {
+                'DeleteFolder(''CherrugSerialMonitor'', 0)')) {
             $text.Contains($required) | Should Be $true
         }
         $deleteTask = $text.IndexOf(

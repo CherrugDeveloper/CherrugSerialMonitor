@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- 公共产名称只能使用 `Lemon串口监控`。
+- 公共产名称只能使用 `Cherrug串口监控`。
 - 不改变卸载结果 JSON、退出码、续办任务、驱动删除命令或数据删除规则。
 - 不强制重启或禁用其他串口设备。
 - 新提示必须是：`Windows 正在完成驱动或设备栈的安全清理。请重新启动计算机，卸载会自动继续。`
@@ -22,10 +22,10 @@
 
 **Files:**
 - Modify: `tests/powershell/InnoInstaller.Tests.ps1`
-- Modify: `installer/LemonSerialMonitor.iss:593`
+- Modify: `installer/CherrugSerialMonitor.iss:593`
 
 **Interfaces:**
-- Consumes: `ConvertFrom-TestCodePoints` 测试辅助函数和 `LemonSerialMonitor.iss` 文本契约。
+- Consumes: `ConvertFrom-TestCodePoints` 测试辅助函数和 `CherrugSerialMonitor.iss` 文本契约。
 - Produces: Pester 契约，要求新提示存在且旧提示不存在。
 
 - [ ] **Step 1: 写入失败的回归测试**
@@ -66,7 +66,7 @@ Expected: 新测试失败；失败原因同时显示新提示不存在或旧提�
 
 - [ ] **Step 3: 写入最小实现**
 
-把 `installer/LemonSerialMonitor.iss` 中的旧提示替换为：
+把 `installer/CherrugSerialMonitor.iss` 中的旧提示替换为：
 
 ```pascal
       MsgBox('Windows 正在完成驱动或设备栈的安全清理。' +
@@ -89,7 +89,7 @@ Expected: `InnoInstaller.Tests.ps1` 全部通过，失败数为 0。
 - [ ] **Step 5: 提交提示修复**
 
 ```powershell
-git add -- tests/powershell/InnoInstaller.Tests.ps1 installer/LemonSerialMonitor.iss
+git add -- tests/powershell/InnoInstaller.Tests.ps1 installer/CherrugSerialMonitor.iss
 git commit -m "fix: 准确说明卸载重启原因"
 ```
 
@@ -127,7 +127,7 @@ git commit -m "fix: 准确说明卸载重启原因"
 将 `README.md` 的卸载说明写为：
 
 ```markdown
-可以从“设置 → 应用 → 已安装的应用 → Lemon串口监控 → 卸载”进入完整卸载。Windows 需要完成内核驱动、Driver Store 或串口设备栈切换时，卸载程序会安排重启后继续清理并再次核验残留；这不表示应用进程仍在占用文件。
+可以从“设置 → 应用 → 已安装的应用 → Cherrug串口监控 → 卸载”进入完整卸载。Windows 需要完成内核驱动、Driver Store 或串口设备栈切换时，卸载程序会安排重启后继续清理并再次核验残留；这不表示应用进程仍在占用文件。
 ```
 
 - [ ] **Step 4: 运行完整验证**

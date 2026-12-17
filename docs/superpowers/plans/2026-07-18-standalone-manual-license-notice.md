@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Public product names are only `Lemon串口监控` and `Lemon Serial Monitor`.
+- Public product names are only `Cherrug串口监控` and `Lemon Serial Monitor`.
 - License text comes from repository-root `LICENSE`; no second handwritten legal-text source is allowed.
 - Commercial and for-profit use is allowed, but copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT license notice.
 - Preserve the sixteen existing operating sections, installation steps, AI guidance, page geometry, and visual system.
@@ -125,8 +125,8 @@ git commit -m "docs: embed MIT license in standalone manual"
 **Files:**
 - Modify: `scripts/docs/build_commmonitor_manual.py`
 - Modify: `docs/superpowers/plans/2026-07-18-standalone-manual-license-notice.md`
-- Modify: `manual/Lemon串口监控-完整操作手册.docx`
-- Modify: `manual/Lemon串口监控-完整操作手册.pdf`
+- Modify: `manual/Cherrug串口监控-完整操作手册.docx`
+- Modify: `manual/Cherrug串口监控-完整操作手册.pdf`
 - Generated QA only: `artifacts/manual/`, `artifacts/manual-render/`
 
 **Interfaces:**
@@ -149,7 +149,7 @@ Set `EXPECTED_RENDERED_PAGE_COUNT = 16`, regenerate, and require the structural 
 $renderer = 'C:\Users\Admin\.codex\plugins\cache\openai-primary-runtime\documents\26.715.12143\skills\documents\render_docx.py'
 $renderRoot = '.\artifacts\manual-render'
 Remove-Item -LiteralPath $renderRoot -Recurse -Force -ErrorAction SilentlyContinue
-& $python $renderer '.\artifacts\manual\Lemon串口监控-完整操作手册.docx' --output_dir $renderRoot --emit_pdf
+& $python $renderer '.\artifacts\manual\Cherrug串口监控-完整操作手册.docx' --output_dir $renderRoot --emit_pdf
 if ($LASTEXITCODE) { throw 'DOCX render failed.' }
 ```
 

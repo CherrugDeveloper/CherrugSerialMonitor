@@ -21,8 +21,8 @@ $releaseNotesPath = Join-Path $repoRoot `
     "docs\RELEASE_NOTES_$productVersion.md"
 $payloadRoot = Join-Path $repoRoot 'artifacts\phase1'
 $outputRoot = Join-Path $repoRoot 'artifacts\installer'
-$innoScript = Join-Path $repoRoot 'installer\LemonSerialMonitor.iss'
-$productName = 'Lemon' + (-join ([char[]]@(
+$innoScript = Join-Path $repoRoot 'installer\CherrugSerialMonitor.iss'
+$productName = 'Cherrug' + (-join ([char[]]@(
             0x4e32, 0x53e3, 0x76d1, 0x63a7)))
 $installerWord = -join ([char[]]@(
         0x5b89, 0x88c5, 0x7a0b, 0x5e8f))
@@ -80,7 +80,7 @@ function Get-OfficialInnoCompiler {
     return $resolvedCompilerPath
 }
 
-function Add-LemonBuildCertificateToStore {
+function Add-CherrugBuildCertificateToStore {
     param(
         [Parameter(Mandatory)][string] $StoreName,
         [Parameter(Mandatory)]
@@ -100,7 +100,7 @@ function Add-LemonBuildCertificateToStore {
     }
 }
 
-function Remove-LemonBuildCertificateFromStore {
+function Remove-CherrugBuildCertificateFromStore {
     param(
         [Parameter(Mandatory)][string] $StoreName,
         [Parameter(Mandatory)]
@@ -120,7 +120,7 @@ function Remove-LemonBuildCertificateFromStore {
     }
 }
 
-function Get-LemonBuildGitValue {
+function Get-CherrugBuildGitValue {
     param([Parameter(Mandatory)][string[]] $Arguments)
 
     $lines = @(& git -C $repoRoot @Arguments 2>$null)
@@ -130,17 +130,17 @@ function Get-LemonBuildGitValue {
     return (($lines | ForEach-Object { [string]$_ }) -join "`n").Trim()
 }
 
-function Assert-LemonBuildSourceRevision {
+function Assert-CherrugBuildSourceRevision {
     param([Parameter(Mandatory)][string] $ExpectedRevision)
 
-    $actualRevision = Get-LemonBuildGitValue -Arguments @(
+    $actualRevision = Get-CherrugBuildGitValue -Arguments @(
         'rev-parse', '--verify', 'HEAD')
     if ($actualRevision -notmatch '^[0-9A-Fa-f]{40,64}$' -or
         $actualRevision.ToLowerInvariant() -cne
             $ExpectedRevision.ToLowerInvariant()) {
         throw 'The source revision changed during the installer build.'
     }
-    $status = Get-LemonBuildGitValue -Arguments @(
+    $status = Get-CherrugBuildGitValue -Arguments @(
         'status', '--porcelain=v1', '--untracked-files=all')
     if (-not [string]::IsNullOrWhiteSpace($status)) {
         throw "The installer release source tree is not clean:`n$status"
@@ -151,13 +151,13 @@ if (-not (Test-Path -LiteralPath $innoScript -PathType Leaf)) {
     throw "Inno installer source was not found: $innoScript"
 }
 
-$expectedSourceRevision = Get-LemonBuildGitValue -Arguments @(
+$expectedSourceRevision = Get-CherrugBuildGitValue -Arguments @(
     'rev-parse', '--verify', 'HEAD')
 if ($expectedSourceRevision -notmatch '^[0-9A-Fa-f]{40,64}$') {
     throw 'Unable to capture a valid source revision before the installer build.'
 }
 $expectedSourceRevision = $expectedSourceRevision.ToLowerInvariant()
-Assert-LemonBuildSourceRevision -ExpectedRevision $expectedSourceRevision
+Assert-CherrugBuildSourceRevision -ExpectedRevision $expectedSourceRevision
 
 if (-not $SkipPayloadBuild) {
     & (Join-Path $PSScriptRoot 'Build-All.ps1') `
@@ -172,17 +172,17 @@ $requiredPayload = @(
     'README.md',
     'README.en.md',
     'LICENSE',
-    'app\Lemon.SerialMonitor.exe',
-    'service\CommMonitor.Service.exe',
-    'ai\Lemon.SerialMonitor.AI.exe',
-    'helper\Lemon.UninstallHelper.exe',
-    'driver\CommMonitor.Driver.sys',
-    'driver\CommMonitor.Driver.inf',
-    'driver\CommMonitor.Driver.cat',
-    'driver\CommMonitor.LocalTestDriver.cer',
-    'scripts\Install-CommMonitor.ps1',
-    'scripts\Uninstall-CommMonitor.ps1',
-    'scripts\Resolve-LemonInteractiveUserSid.ps1',
+    'app\Cherrug.SerialMonitor.exe',
+    'service\CherrugMonitor.Service.exe',
+    'ai\Cherrug.SerialMonitor.AI.exe',
+    'helper\Cherrug.UninstallHelper.exe',
+    'driver\CherrugMonitor.Driver.sys',
+    'driver\CherrugMonitor.Driver.inf',
+    'driver\CherrugMonitor.Driver.cat',
+    'driver\CherrugMonitor.LocalTestDriver.cer',
+    'scripts\Install-CherrugMonitor.ps1',
+    'scripts\Uninstall-CherrugMonitor.ps1',
+    'scripts\Resolve-CherrugInteractiveUserSid.ps1',
     'docs\LICENSE.txt',
     'docs\third-party\SOURCE.md',
     'docs\third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt',
@@ -203,8 +203,8 @@ $requiredPayload = @(
     "docs\RELEASE_NOTES_$productVersion.md",
     "docs\RELEASE_NOTES_$productVersion.en.md",
     'examples\ai\mcp-config.json',
-    'manual\Lemon串口监控-完整操作手册.docx',
-    'manual\Lemon串口监控-完整操作手册.pdf',
+    'manual\Cherrug串口监控-完整操作手册.docx',
+    'manual\Cherrug串口监控-完整操作手册.pdf',
     'SHA256SUMS.txt')
 foreach ($relativePath in $requiredPayload) {
     $path = Join-Path $payloadRoot $relativePath
@@ -233,7 +233,7 @@ if (-not (Test-Path -LiteralPath $installerPath -PathType Leaf)) {
 $releaseBundlePath = $null
 if (-not $SkipSigning) {
     $certificatePath = Join-Path $payloadRoot `
-        'driver\CommMonitor.LocalTestDriver.cer'
+        'driver\CherrugMonitor.LocalTestDriver.cer'
     $certificate = [Security.Cryptography.X509Certificates.X509Certificate2]::new(
         $certificatePath)
     try {
@@ -247,13 +247,13 @@ if (-not $SkipSigning) {
         $publisherAdded = $false
         try {
             if (-not $rootWasPresent) {
-                Add-LemonBuildCertificateToStore `
+                Add-CherrugBuildCertificateToStore `
                     -StoreName Root `
                     -Certificate $certificate
                 $rootAdded = $true
             }
             if (-not $publisherWasPresent) {
-                Add-LemonBuildCertificateToStore `
+                Add-CherrugBuildCertificateToStore `
                     -StoreName TrustedPublisher `
                     -Certificate $certificate
                 $publisherAdded = $true
@@ -272,7 +272,7 @@ if (-not $SkipSigning) {
                 -Create `
                 -InstallerPath $installerPath `
                 -ManualPath (Join-Path $payloadRoot `
-                    'manual\Lemon串口监控-完整操作手册.pdf') `
+                    'manual\Cherrug串口监控-完整操作手册.pdf') `
                 -ReleaseNotesPath $releaseNotesPath `
                 -InnoCompilerPath $compiler `
                 -ExpectedSignerThumbprint $thumbprint `
@@ -286,12 +286,12 @@ if (-not $SkipSigning) {
         }
         finally {
             if ($publisherAdded) {
-                Remove-LemonBuildCertificateFromStore `
+                Remove-CherrugBuildCertificateFromStore `
                     -StoreName TrustedPublisher `
                     -Certificate $certificate
             }
             if ($rootAdded) {
-                Remove-LemonBuildCertificateFromStore `
+                Remove-CherrugBuildCertificateFromStore `
                     -StoreName Root `
                     -Certificate $certificate
             }
@@ -302,7 +302,7 @@ if (-not $SkipSigning) {
     }
 }
 
-Assert-LemonBuildSourceRevision -ExpectedRevision $expectedSourceRevision
+Assert-CherrugBuildSourceRevision -ExpectedRevision $expectedSourceRevision
 $hash = (Get-FileHash -LiteralPath $installerPath -Algorithm SHA256).Hash.ToLowerInvariant()
 Write-Output "INNO_COMPILER=$compiler"
 Write-Output "INNO_VERSION=$requiredInnoVersion"

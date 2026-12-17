@@ -1,4 +1,4 @@
-# Riferimento API AI di Lemon Serial Monitor
+# Riferimento API AI di Cherrug Serial Monitor
 
 [Italiano](AI_API_REFERENCE.it.md) | [简体中文](AI_API_REFERENCE.md) | [English](AI_API_REFERENCE.en.md)
 

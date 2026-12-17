@@ -16,24 +16,24 @@ public sealed class AppArchitectureTests
         Assert.Equal("Lemon.SerialMonitor", assembly.GetName().Name);
         Assert.Equal("CommMonitor.App", appType.Namespace);
         Assert.Equal(
-            "Lemon串口监控",
+            "Cherrug串口监控",
             assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product);
         Assert.Equal(
-            "Lemon串口监控",
+            "Cherrug串口监控",
             assembly.GetCustomAttribute<AssemblyTitleAttribute>()?.Title);
         Assert.Equal(
             "不占用串口的串口通信监控工具",
             assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description);
         Assert.Equal(
-            "0.1.6",
+            "0.1.7",
             assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
                 .InformationalVersion);
 
         FileVersionInfo versionInfo = FileVersionInfo.GetVersionInfo(assembly.Location);
-        Assert.Equal("Lemon串口监控", versionInfo.ProductName);
-        Assert.Equal("Lemon串口监控", versionInfo.FileDescription);
-        Assert.Equal("0.1.6.0", versionInfo.FileVersion);
-        Assert.Equal("0.1.6", versionInfo.ProductVersion);
+        Assert.Equal("Cherrug串口监控", versionInfo.ProductName);
+        Assert.Equal("Cherrug串口监控", versionInfo.FileDescription);
+        Assert.Equal("0.1.7.0", versionInfo.FileVersion);
+        Assert.Equal("0.1.7", versionInfo.ProductVersion);
     }
 
     [Fact]

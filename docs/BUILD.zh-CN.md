@@ -1,4 +1,4 @@
-# Lemon串口监控构建说明
+# Cherrug串口监控构建说明
 
 [Italiano](BUILD.it.md) | [English](BUILD.en.md) | [简体中文](BUILD.zh-CN.md)
 
@@ -119,14 +119,14 @@ Remove-Module CommMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
 输出：
 
 ```text
-artifacts\installer\Lemon串口监控-安装程序-x64.exe
+artifacts\installer\Cherrug串口监控-安装程序-x64.exe
 artifacts\release\0.1.5\
 ```
 
-`artifacts\installer\Lemon串口监控-安装程序-x64.exe` 是本地构建源文件名；`artifacts\release\0.1.5` 中的公开下载名与它分离，目录只包含六个可以公开上传的文件：
+`artifacts\installer\Cherrug串口监控-安装程序-x64.exe` 是本地构建源文件名；`artifacts\release\0.1.5` 中的公开下载名与它分离，目录只包含六个可以公开上传的文件：
 
-1. `LemonSerialMonitor-Setup-x64.exe`
-2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
+1. `CherrugSerialMonitor-Setup-x64.exe`
+2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`
@@ -168,7 +168,7 @@ $manualInput = Join-Path $manualStage "input"
 $manualOutput = Join-Path $manualStage "output"
 $manualProfile = Join-Path $manualStage "profile"
 New-Item -ItemType Directory -Path $manualInput, $manualOutput, $manualProfile | Out-Null
-Copy-Item .\artifacts\manual\Lemon串口监控-完整操作手册.docx `
+Copy-Item .\artifacts\manual\Cherrug串口监控-完整操作手册.docx `
   (Join-Path $manualInput "manual.docx")
 
 $profileUri = [uri]::new($manualProfile).AbsoluteUri
@@ -179,11 +179,11 @@ $profileUri = [uri]::new($manualProfile).AbsoluteUri
   (Join-Path $manualInput "manual.docx")
 
 Copy-Item (Join-Path $manualOutput "manual.pdf") `
-  .\artifacts\manual\Lemon串口监控-完整操作手册.pdf
+  .\artifacts\manual\Cherrug串口监控-完整操作手册.pdf
 
 & .\.venv-docs\Scripts\python.exe `
   .\scripts\docs\render_pdf_pages.py `
-  .\artifacts\manual\Lemon串口监控-完整操作手册.pdf `
+  .\artifacts\manual\Cherrug串口监控-完整操作手册.pdf `
   --output-dir .\tmp\manual-render
 ```
 

@@ -1,4 +1,4 @@
-# Lemon Serial Monitor User Guide
+# Cherrug Serial Monitor User Guide
 
 [Italiano](USER_GUIDE.it.md) | [简体中文](USER_GUIDE.md) | [English](USER_GUIDE.en.md)
 
@@ -12,7 +12,7 @@
 ## First Use
 
 1. Start the business application that normally uses the serial port and connect the device in the usual way.
-2. Start Lemon Serial Monitor (the main executable is `Lemon.SerialMonitor.exe`).
+2. Start Cherrug Serial Monitor (the main executable is `Lemon.SerialMonitor.exe`).
 3. Click **Refresh Ports** (`刷新端口`). The currently detected COM ports appear on the left.
 4. Select one or more ports to monitor.
 5. Enter a file name in the **Session** (`会话`) box, for example `board-test.db`. Enter only a file name here, not an arbitrary directory.

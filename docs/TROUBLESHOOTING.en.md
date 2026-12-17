@@ -1,4 +1,4 @@
-# Lemon Serial Monitor Troubleshooting
+# Cherrug Serial Monitor Troubleshooting
 
 [Italiano](TROUBLESHOOTING.it.md) | [简体中文](TROUBLESHOOTING.md) | [English](TROUBLESHOOTING.en.md)
 
@@ -157,7 +157,7 @@ Restore the business operation first:
 1. Click **Stop** in the desktop application, if it is still operable.
 2. Close the desktop application.
 3. Record the exact time, COM number, device model, and business-application error.
-4. Perform a full uninstall of Lemon Serial Monitor.
+4. Perform a full uninstall of Cherrug Serial Monitor.
 5. Restart when prompted.
 6. Verify whether the original business application recovers without this tool installed.
 

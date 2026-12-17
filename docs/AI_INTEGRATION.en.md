@@ -1,8 +1,8 @@
-# Lemon Serial Monitor AI Integration Guide
+# Cherrug Serial Monitor AI Integration Guide
 
 [Italiano](AI_INTEGRATION.it.md) | [简体中文](AI_INTEGRATION.md) | [English](AI_INTEGRATION.en.md)
 
-Lemon Serial Monitor provides two automation entry points: a standard MCP stdio server and a JSON command-line interface. Both connect to the background service through the trusted client installed on the local machine. They do not directly open COM ports or expose a network listener.
+Cherrug Serial Monitor provides two automation entry points: a standard MCP stdio server and a JSON command-line interface. Both connect to the background service through the trusted client installed on the local machine. They do not directly open COM ports or expose a network listener.
 
 ## What You Can Do
 
@@ -35,10 +35,10 @@ The lease secret is protected by DPAPI for the current Windows user and is never
 Default path:
 
 ```text
-C:\Program Files\Lemon Serial Monitor\ai\Lemon.SerialMonitor.AI.exe
+C:\Program Files\Cherrug Serial Monitor\ai\Lemon.SerialMonitor.AI.exe
 ```
 
-If you selected another directory during installation, replace the path in the following examples with the actual installation location. On Server Core, you can first run `%ProgramData%\LemonSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1` and obtain the core directory from `CoreRoot` in its output. The AI client is at `ai\Lemon.SerialMonitor.AI.exe` under that directory.
+If you selected another directory during installation, replace the path in the following examples with the actual installation location. On Server Core, you can first run `%ProgramData%\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1` and obtain the core directory from `CoreRoot` in its output. The AI client is at `ai\Lemon.SerialMonitor.AI.exe` under that directory.
 
 ## MCP Configuration
 
@@ -48,7 +48,7 @@ Change the absolute path in [mcp-config.json](../examples/ai/mcp-config.json) to
 {
   "mcpServers": {
     "lemon-serial-monitor": {
-      "command": "C:\\Program Files\\Lemon Serial Monitor\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\Cherrug Serial Monitor\\ai\\Lemon.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }
@@ -78,7 +78,7 @@ Recommended AI workflow:
 PowerShell:
 
 ```powershell
-$lemon = 'C:\Program Files\Lemon Serial Monitor\ai\Lemon.SerialMonitor.AI.exe'
+$lemon = 'C:\Program Files\Cherrug Serial Monitor\ai\Lemon.SerialMonitor.AI.exe'
 & $lemon status --json
 & $lemon ports --json
 & $lemon schema --json

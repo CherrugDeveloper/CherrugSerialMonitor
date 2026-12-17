@@ -1,27 +1,29 @@
-# Lemon串口监控
+# CommMonitor串口监控
 
-[Italiano](README.md) | [English](README.en.md) | [中文](README.zh-CN.md)
+[Italiano](README.it.md) | [English](README.en.md) | [中文](README.zh-CN.md)
 
-[![Latest Version](https://img.shields.io/github/v/release/qingningmneg/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/qingningmneg/LemonSerialMonitor/total?label=downloads)](https://github.com/qingningmneg/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Latest Version](https://img.shields.io/github/v/release/CommMonitorDeveloper/CommMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CommMonitorDeveloper/CommMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CommMonitorDeveloper/CommMonitor/total?label=downloads)](https://github.com/CommMonitorDeveloper/CommMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Download LemonSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-LemonSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/qingningmneg/LemonSerialMonitor/releases/latest/download/LemonSerialMonitor-Setup-x64.exe)
+[![Download CommMonitor-Setup-x64.exe](https://img.shields.io/badge/download-CommMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CommMonitorDeveloper/CommMonitor/releases/latest/download/CommMonitor-Setup-x64.exe)
 
-MIT | 商业使用 | Windows x64 | Windows Server 2019/2022/2025 x64 | 串口监控 | COM 端口监控 | COM 端口抓包 | 串口嗅探 | 串口通信分析 | CLI | MCP | AI 辅助软硬件调试 | Copyright (c) 2026 qingningmneg | MIT 许可声明
+MIT | 商业使用 | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | 串口监控 | COM 端口监控 | COM 端口抓包 | 串口嗅探 | 串口通信分析 | CLI | MCP | AI 辅助硬件/软件调试 | Copyright (c) 2026 qingningmneg | MIT 许可声明
 
 0.1.0 历史基线：physical Windows 11 x64 实机验收
 
-Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证）的串口监控工具，支持只读模式监控 COM 端口，允许商业使用。适合 COM 端口监控、串口抓包、串口通信分析。支持 Windows Server 2019/2022/2025 x64。
+0.1.7 版本：完成命名标准化 (Cherrug -> CommMonitor) 与项目 GUID 路径引用更新
+
+CommMonitor (CommMonitor串口监控) 是一款免费且开源（MIT许可证）的串口监控工具，支持只读模式监控 COM 端口，允许商业使用。适合 COM 端口监控、串口抓包、串口通信分析。支持 Windows Server 2019/2022/2025/2026 x64。
 
 内核级过滤驱动仅复制已完成的读写和控制事件，桌面应用程序不直接打开或占用被监控的 COM 端口；WPF界面、CLI和MCP功能支持手动查看、自动化和AI辅助软硬件调试。
 
-当前版本为 `0.1.5`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。本项目为 `qingningmneg` 原项目的 `CherrugDeveloper` 分支。
+当前版本为 `0.1.7`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。
 
-详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+详见 [0.1.7 版本发布说明](docs/RELEASE_NOTES_0.1.7.zh-CN.md)。
 
 ## 3分钟开始监控
 
 1. 打开通常使用串口的软件并正常连接设备
-2. 打开 Lemon Serial Monitor 并点击"刷新端口"
+2. 打开 CommMonitor 并点击"刷新端口"
 3. 选择要监控的端口并输入一个 session 文件名，例如 `board-test.db`
 4. 点击"开始"
 5. 让原始软件实际发送或读取数据
@@ -50,14 +52,15 @@ Lemon Serial Monitor (Lemon串口监控) 是一款免费且开源（MIT许可证
 - Windows Server 2019 x64（桌面体验 / Server Core）
 - Windows Server 2022 x64（桌面体验 / Server Core）
 - Windows Server 2025 x64（桌面体验 / Server Core）
+- Windows Server 2026 x64（桌面体验 / Server Core）
 
 Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure 启动被启用的环境。
 
-详见 [0.1.5 版本发布说明](docs/RELEASE_NOTES_0.1.5.zh-CN.md)。
+详见 [0.1.7 版本发布说明](docs/RELEASE_NOTES_0.1.7.zh-CN.md)。
 
 ## 与传统串口终端/助手的区别
 
-| 项目 | Lemon Serial Monitor | 传统串口终端/助手 |
+| 项目 | CommMonitor | 传统串口终端/助手 |
 |------|------|----------------|
 | COM 端口关系 | 桌面界面不打开或占有监控的 COM 端口； 内核过滤复制已有的读写活动 | 工具直接打开 COM 端口并参与通信 |
 | 数据方向 | 仅读监控，不主动发送、注入或重放数据 | 通常允许主动发送数据 |
@@ -67,7 +70,7 @@ Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、A
 
 session 和导出文件默认存储在受保护的 `%ProgramData%` 数据目录。卸载器明确警告：**完整卸载将永久删除由此软件生成的全部 session、导出、设置、日志和 AI 状态项**。在卸载前必须导出或备份需要保存的任何数据。
 
-从 **设置 →应用→ 已安装应用** 中启动完整卸载，选择 **Lemon串口监控** (Lemon Serial Monitor)，并选择 **卸载**。卸载器首先关闭桌面应用程序、AI 客户端和后台服务。清理依赖受保护的安装记录和确切对象身份； 如果身份不匹配，卸载只会停止该删除操作而非猜测所有权。只有当 Windows 内核仍在使用驱动、恢复策略需要复位或文件仍被系统锁定时，卸载才会安排一次重启以继续清理并再次验证剩余对象。
+从 **设置 →应用→ 已安装应用** 中启动完整卸载，选择 **CommMonitor串口监控** (CommMonitor)，并选择 **卸载**。卸载器首先关闭桌面应用程序、AI 客户端和后台服务。清理依赖受保护的安装记录和确切对象身份； 如果身份不匹配，卸载只会停止该删除操作而非猜测所有权。只有当 Windows 内核仍在使用驱动、恢复策略需要复位或文件仍被系统锁定时，卸载才会安排一次重启以继续清理并再次验证剩余对象。
 
 ## 从源码编译
 
@@ -85,4 +88,3 @@ MIT 许可声明允许商业使用和营利，修改、再分发、授权和出�
 
 ## 独立实现
 
-本项目的代码、协议、 session 格式、安装流程和界面都是独立实现的。包含来自其他串口软件的二进制文件、图标、商标、私有代码或其他资产。项目由 `CherrugDeveloper` 维护。

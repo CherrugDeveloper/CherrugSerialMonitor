@@ -1,4 +1,4 @@
-# Note di Sicurezza di Lemon Serial Monitor
+# Note di Sicurezza di Cherrug Serial Monitor
 
 [Italiano](SECURITY.it.md) | [English](SECURITY.en.md) | [简体中文](SECURITY.zh-CN.md)
 

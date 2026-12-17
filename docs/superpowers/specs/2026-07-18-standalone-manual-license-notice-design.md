@@ -6,7 +6,7 @@ The version 0.1.1 PDF manual is a standalone GitHub Release asset. The repositor
 
 ## Goal
 
-Make the standalone Chinese manual accurately explain that Lemon串口监控 is MIT-licensed, that commercial and for-profit use is allowed, and that copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT license notice.
+Make the standalone Chinese manual accurately explain that Cherrug串口监控 is MIT-licensed, that commercial and for-profit use is allowed, and that copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT license notice.
 
 ## Approaches Considered
 

@@ -1,4 +1,4 @@
-# Lemon串口监控无串口设备启动 Implementation Plan
+# Cherrug串口监控无串口设备启动 Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- 公开产品名只能是 `Lemon串口监控`。
+- 公开产品名只能是 `Cherrug串口监控`。
 - 内部兼容标识 `CommMonitorService`、`CommMonitorFilter` 和内部存储路径不得在本任务中重命名。
 - 未知驱动状态不得被视为已停止，不得在无法协调内核状态时开始捕获。
 - WPF 的 Start、Pause、Resume、Stop 必须经过 `CaptureAuthority`；不得直接从管道调用 `CaptureCoordinator` 的同名状态变更。

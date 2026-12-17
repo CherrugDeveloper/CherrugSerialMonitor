@@ -1,4 +1,4 @@
-# Lemon Serial Monitor 0.1.6 Release Notes
+# Cherrug Serial Monitor 0.1.6 Release Notes
 
 [简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.md)
 
@@ -9,19 +9,19 @@ Version 0.1.6 is a maintenance and release-integrity update. It focuses on versi
 ### Fixed
 - Resolved README test failures by updating README files with correct installer asset names and version references
 - Fixed self-referencing link in README.md: changed `[Italiano](README.md)` to `[Italiano](README.it.md)`
-- Added fork attribution to README files: project forked from qingningmneg/LemonSerialMonitor, maintained by CherrugDeveloper
+- Added fork attribution to README files: project forked from qingningmneg/CherrugSerialMonitor, maintained by CherrugDeveloper
 - Updated README.md front matter to include "Windows Server 2019/2022/2025 x64" requirement
 
 ### Changed
 - Updated README.zh-CN.md with corrected download links pointing to CherrugDeveloper repository
-- Added LemonSerialMonitor-Setup-x64.exe download badge to README.md and README.zh-CN.md
+- Added CherrugSerialMonitor-Setup-x64.exe download badge to README.md and README.zh-CN.md
 
 ## Release Assets
 
 Each 0.1.6 public release directory contains only six files that can be uploaded publicly:
 
-1. `LemonSerialMonitor-Setup-x64.exe`
-2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
+1. `CherrugSerialMonitor-Setup-x64.exe`
+2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

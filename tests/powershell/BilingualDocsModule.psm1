@@ -30,7 +30,7 @@ $safetyTerms = @(
     'not hardware certification'
 )
 
-$installerAssetName = 'LemonSerialMonitor-Setup-x64.exe'
+$installerAssetName = 'CherrugSerialMonitor-Setup-x64.exe'
 $installerDownloadPaths = @(
     'README.it.md',
     'README.en.md',

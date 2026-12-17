@@ -102,7 +102,7 @@ function Get-LemonCommandParameterArguments {
     return $arguments
 }
 
-Describe 'Lemon 0.1.6 version consistency' {
+Describe 'Lemon 0.1.7 version consistency' {
     It 'pins every product project to the exact current product and file versions' {
         $projects = @(
             'src/CommMonitor.App/CommMonitor.App.csproj',
@@ -111,9 +111,9 @@ Describe 'Lemon 0.1.6 version consistency' {
             'src/Lemon.SerialMonitor.AI/Lemon.SerialMonitor.AI.csproj',
             'src/Lemon.UninstallHelper/Lemon.UninstallHelper.csproj')
         $expectedProperties = [ordered]@{
-            Version = '0.1.6'
-            FileVersion = '0.1.6.0'
-            InformationalVersion = '0.1.6'
+            Version = '0.1.7'
+            FileVersion = '0.1.7.0'
+            InformationalVersion = '0.1.7'
             IncludeSourceRevisionInInformationalVersion = 'false'
         }
 
@@ -130,13 +130,13 @@ Describe 'Lemon 0.1.6 version consistency' {
     }
 
     It 'uses one Inno product-version define for every version directive' {
-        $path = Join-Path $repoRoot 'installer/LemonSerialMonitor.iss'
+        $path = Join-Path $repoRoot 'installer/cherrug-installer.iss'
         $text = Get-Content -Raw -LiteralPath $path -Encoding UTF8
         $defines = [regex]::Matches(
             $text,
             '(?m)^\s*#define\s+ProductVersion\s+"(?<value>[^"]+)"\s*$')
         $defines.Count | Should Be 1
-        $defines[0].Groups['value'].Value | Should Be '0.1.6'
+        $defines[0].Groups['value'].Value | Should Be '0.1.7'
 
         $expectedDirectives = [ordered]@{
             AppVersion = '{#ProductVersion}'
@@ -154,7 +154,7 @@ Describe 'Lemon 0.1.6 version consistency' {
                 Should Be $expectedDirectives[$directiveName]
         }
 
-        [regex]::Matches($text, '(?<!\d)0\.1\.6(?!\d)').Count | Should Be 1
+        [regex]::Matches($text, '(?<!\d)0\.1\.7(?!\d)').Count | Should Be 1
         $text | Should Not Match '(?<!\d)0\.1\.0(?:\.0)?(?!\d)'
     }
 
@@ -166,7 +166,7 @@ Describe 'Lemon 0.1.6 version consistency' {
                 -VariableName 'productVersion')
         $assignments.Count | Should Be 1
         (Get-LemonAssignmentStringValue -Assignment $assignments[0]) |
-            Should Be '0.1.6'
+            Should Be '0.1.7'
     }
 
     It 'uses the current immutable-file marker in uninstall work' {
@@ -178,7 +178,7 @@ Describe 'Lemon 0.1.6 version consistency' {
             '(?m)^\s*private\s+const\s+string\s+ProductMarker\s*=\s*' +
                 '"(?<value>[^"]+)"\s*;\s*$')
         $matches.Count | Should Be 1
-        $matches[0].Groups['value'].Value | Should Be 'CommMonitor:0.1.6'
+        $matches[0].Groups['value'].Value | Should Be 'CommMonitor:0.1.7'
         [regex]::Matches($text, '\bProductMarker\b').Count | Should Be 2
     }
 
@@ -191,8 +191,8 @@ Describe 'Lemon 0.1.6 version consistency' {
         $functions.Count | Should Be 1
 
         $expectedDefaults = [ordered]@{
-            FileVersion = '0.1.6.0'
-            ProductVersion = '0.1.6'
+            FileVersion = '0.1.7.0'
+            ProductVersion = '0.1.7'
         }
         foreach ($parameterName in $expectedDefaults.Keys) {
             $parameters = @($functions[0].Body.ParamBlock.Parameters |
@@ -215,7 +215,7 @@ Describe 'Lemon 0.1.6 version consistency' {
 
                     $node -is
                         [Management.Automation.Language.StringConstantExpressionAst] -and
-                    $node.Value -ceq 'RELEASE_NOTES_0.1.6.md'
+                    $node.Value -ceq 'RELEASE_NOTES_0.1.7.md'
                 }, $true))
         $releaseNotes.Count | Should Be 1
         (Get-Content -Raw -LiteralPath $path -Encoding UTF8) |
@@ -231,7 +231,7 @@ Describe 'Lemon 0.1.6 version consistency' {
                 -VariableName 'productVersion')
         $versionAssignments.Count | Should Be 1
         (Get-LemonAssignmentStringValue `
-            -Assignment $versionAssignments[0]) | Should Be '0.1.6'
+            -Assignment $versionAssignments[0]) | Should Be '0.1.7'
 
         $releaseNotesAssignments = @(Get-LemonVariableAssignments `
                 -Ast $ast `
@@ -293,7 +293,7 @@ Describe 'Lemon 0.1.6 version consistency' {
         $versionParameters[0].DefaultValue -is
             [Management.Automation.Language.StringConstantExpressionAst] |
             Should Be $true
-        $versionParameters[0].DefaultValue.Value | Should Be '0.1.6'
+        $versionParameters[0].DefaultValue.Value | Should Be '0.1.7'
 
         $notesAssignments = @(Get-LemonVariableAssignments `
                 -Ast $ast `

@@ -1,0 +1,45 @@
+[Version]
+Signature = "$WINDOWS NT$"
+Class = System
+ClassGuid = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider = %ProviderName%
+DriverVer = 07/10/2026,1.0.0.0
+CatalogFile = CherrugMonitor.Driver.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+CherrugMonitorFilter.CopyFiles = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+CherrugMonitor.Driver.sys = 1
+
+[DefaultInstall.NTamd64]
+CopyFiles = CherrugMonitorFilter.CopyFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService = CherrugMonitorFilter,,CherrugMonitorFilter.Service
+
+[DefaultInstall.NTamd64.Wdf]
+KmdfService = CherrugMonitorFilter,CherrugMonitorFilter.Wdf
+
+[CherrugMonitorFilter.CopyFiles]
+CherrugMonitor.Driver.sys
+
+[CherrugMonitorFilter.Service]
+DisplayName = %ServiceName%
+ServiceType = 1
+StartType = 3
+ErrorControl = 1
+ServiceBinary = %13%\CherrugMonitor.Driver.sys
+
+[CherrugMonitorFilter.Wdf]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Stringss]
+ProviderName = "Cherrug Serial Monitor"
+ServiceName = "Cherrug Serial Monitor Port Filter"
+DiskName = "Cherrug Serial Monitor Driver Installation Media"

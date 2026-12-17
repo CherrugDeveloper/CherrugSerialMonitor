@@ -35,7 +35,7 @@ SAFETY_TERMS = [
     'not hardware certification',
 ]
 
-INSTALLER_ASSET = 'LemonSerialMonitor-Setup-x64.exe'
+INSTALLER_ASSET = 'CherrugSerialMonitor-Setup-x64.exe'
 INSTALLER_PATHS = [
     'README.md',
     'README.en.md',
@@ -125,10 +125,10 @@ def verify_brand_guard_workflow():
 def verify_release_notes_contract():
     print('--- RELEASE_NOTES 0.1.5 contract ---')
     cases = [
-        ('docs/RELEASE_NOTES_0.1.5.md', '# Lemon串口监控 0.1.5 发布说明'),
+        ('docs/RELEASE_NOTES_0.1.5.md', '# Cherrug串口监控 0.1.5 发布说明'),
         ('docs/RELEASE_NOTES_0.1.5.en.md',
          '# Lemon Serial Monitor 0.1.5 Release Notes'),
-        ('docs/RELEASE_NOTES_0.1.5.zh-CN.md', '# Lemon串口监控 0.1.5 发布说明'),
+        ('docs/RELEASE_NOTES_0.1.5.zh-CN.md', '# Cherrug串口监控 0.1.5 发布说明'),
     ]
     for rel, heading in cases:
         lines = read_lines(rel)
@@ -231,13 +231,13 @@ def verify_manual_builder():
     print('--- Manual builder 0.1.5 contract ---')
     builder = read_rel('scripts/docs/build_commmonitor_manual.py')
     exact = [
-        'doc.core_properties.comments = "Lemon串口监控 0.1.5 完整操作手册"',
+        'doc.core_properties.comments = "Cherrug串口监控 0.1.5 完整操作手册"',
         '"AppVersion": "0.1.5"',
         'WINDOWS 串口被动监控  |  0.1.5',
         '文档版本：0.1.5  |  2026-07-18',
         'doc.core_properties.modified = datetime(2026, 7, 18, tzinfo=timezone.utc)',
         'doc.core_properties.revision = 3',
-        '双击“LemonSerialMonitor-Setup-x64.exe”。',
+        '双击“CherrugSerialMonitor-Setup-x64.exe”。',
         'def set_cant_split(row)',
         'OxmlElement("w:cantSplit")',
         'set_cant_split(row)',
@@ -255,7 +255,7 @@ def verify_manual_builder():
               bool(re.search(pattern, builder)))
 
     check('builder omits legacy installer name',
-          'Lemon串口监控-安装程序-x64.exe' not in builder)
+          'Cherrug串口监控-安装程序-x64.exe' not in builder)
 
 
 def verify_license_contract():

@@ -1,4 +1,4 @@
-# Lemon串口监控安装与卸载
+# Cherrug串口监控安装与卸载
 
 [English](INSTALL.en.md) | [Italiano](INSTALL.it.md)
 
@@ -28,20 +28,20 @@
 只从本项目 GitHub Releases 页面下载安装包。发布页同时提供 `SHA256SUMS.txt`，可选地用 PowerShell 核对：
 
 ```powershell
-Get-FileHash '.\LemonSerialMonitor-Setup-x64.exe' -Algorithm SHA256
+Get-FileHash '.\CherrugSerialMonitor-Setup-x64.exe' -Algorithm SHA256
 ```
 
 显示的 SHA-256 应与同一版本发布页一致。文件来源或哈希不一致时不要运行。
 
 ## 一键安装
 
-1. 双击 `LemonSerialMonitor-Setup-x64.exe`。
+1. 双击 `CherrugSerialMonitor-Setup-x64.exe`。
 2. Windows 显示 SmartScreen 或“用户账户控制”时，只在下载来源和 SHA-256 与同版 Release 一致后继续。
 3. 完整阅读“本地测试证书使用说明”，勾选接受后继续。
 4. 选择桌面程序安装位置。默认是：
 
    ```text
-   C:\Program Files\Lemon串口监控
+   C:\Program Files\Cherrug串口监控
    ```
 
 5. 选择是否创建桌面快捷方式。
@@ -70,8 +70,8 @@ Get-FileHash '.\LemonSerialMonitor-Setup-x64.exe' -Algorithm SHA256
 
 - 后台服务和驱动文件：`%ProgramFiles%` 下的内部核心目录
 - 会话、导出和日志：`%ProgramData%` 下的内部数据目录
-- 安装状态和卸载助手：`%ProgramData%\LemonSerialMonitor\Installer`
-- 当前授权用户的 AI 租约：该用户 `%LocalAppData%\LemonSerialMonitor\AI`
+- 安装状态和卸载助手：`%ProgramData%\CherrugSerialMonitor\Installer`
+- 当前授权用户的 AI 租约：该用户 `%LocalAppData%\CherrugSerialMonitor\AI`
 
 这些内部目录不需要手工修改。桌面主程序文件名为 `Lemon.SerialMonitor.exe`。桌面版安装结束后，可从开始菜单或桌面快捷方式启动，也可以从开始菜单直接打开完整 PDF 操作手册。
 
@@ -101,7 +101,7 @@ Windows Server 2022/2025 已在 GitHub 托管桌面 runner 完成平台识别、
 
 桌面系统：
 
-1. 打开 Lemon串口监控。
+1. 打开 Cherrug串口监控。
 2. 点击“刷新端口”。
 3. 状态栏应显示服务已连接，驱动状态不应显示开发假数据源。
 4. 勾选一个端口，点击“开始”，让原业务软件完成一次实际收发。
@@ -113,7 +113,7 @@ Windows Server 2022/2025 已在 GitHub 托管桌面 runner 完成平台识别、
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File "$env:ProgramData\LemonSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1"
+  -File "$env:ProgramData\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1"
 ```
 
 状态应重点检查：平台、Secure Boot、TESTSIGNING、测试证书、Ports 类过滤器、驱动服务、后台服务、控制设备和是否需要重启。
@@ -136,7 +136,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 
 1. 打开 Windows“设置”。
 2. 进入“应用”→“已安装的应用”。
-3. 找到“Lemon串口监控”。
+3. 找到“Cherrug串口监控”。
 4. 点击“卸载”。
 5. 阅读数据删除警告并确认。
 6. 允许管理员权限。
@@ -145,7 +145,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 管理员排查 Windows 设置入口异常时，也可以在提升权限后运行受保护安装器目录中的卸载程序：
 
 ```text
-%ProgramData%\LemonSerialMonitor\Installer\unins000.exe
+%ProgramData%\CherrugSerialMonitor\Installer\unins000.exe
 ```
 
 普通用户无法直接浏览该受保护目录是正常现象；日常卸载请始终使用上面的 Windows 设置入口。

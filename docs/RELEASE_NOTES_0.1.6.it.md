@@ -1,4 +1,4 @@
-# Lemon串口监控 0.1.6 Nota di Rilascio
+# Cherrug串口监控 0.1.6 Nota di Rilascio
 
 [简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.en.md)
 
@@ -9,19 +9,19 @@
 ### Correzioni
 - Risolti i problemi dei test del README aggiornando i file README con i nomi corretti degli asset dell'installer e i riferimenti di versione
 - Corretto il collegamento auto-referenziante in README.md: cambiato `[Italiano](README.md)` in `[Italiano](README.it.md)`
-- Aggiunta l'attribuzione del fork ai file README: progetto forkato da qingningmneg/LemonSerialMonitor, mantenuto da CherrugDeveloper
+- Aggiunta l'attribuzione del fork ai file README: progetto forkato da qingningmneg/CherrugSerialMonitor, mantenuto da CherrugDeveloper
 - Aggiornato il front matter di README.md per includere il requisito "Windows Server 2019/2022/2025 x64"
 
 ### Cambiamenti
 - Aggiornato README.zh-CN.md con collegamenti di download corretti che puntano al repository CherrugDeveloper
-- Aggiunto il badge di download LemonSerialMonitor-Setup-x64.exe a README.md e README.zh-CN.md
+- Aggiunto il badge di download CherrugSerialMonitor-Setup-x64.exe a README.md e README.zh-CN.md
 
 ## File di rilascio
 
 Solo sei file che possono essere caricati pubblicamente:
 
-1. `LemonSerialMonitor-Setup-x64.exe`
-2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
+1. `CherrugSerialMonitor-Setup-x64.exe`
+2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

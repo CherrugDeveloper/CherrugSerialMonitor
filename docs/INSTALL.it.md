@@ -1,4 +1,4 @@
-# Installazione e Disinstallazione di Lemon串口监控
+# Installazione e Disinstallazione di Cherrug串口监控
 
 [简体中文](INSTALL.zh-CN.md) | [English](INSTALL.en.md) | [Italiano](INSTALL.it.md)
 
@@ -28,20 +28,20 @@ I file di installazione versione 0.1.5 utilizzano firma digitale locale di test,
 Scaricare l'installazione solo dalla pagina GitHub Releases del progetto. La pagina di rilascio fornisce anche `SHA256SUMS.txt` per la verifica opzionale con PowerShell:
 
 ```powershell
-Get-FileHash '.\LemonSerialMonitor-Setup-x64.exe' -Algorithm SHA256
+Get-FileHash '.\CherrugSerialMonitor-Setup-x64.exe' -Algorithm SHA256
 ```
 
 Lo SHA-256 mostrato deve corrispondere a quello della stessa pagina di rilascio. Non eseguire il file se l'origine o l'hash non coincidono.
 
 ## Installazione Rapida
 
-1. Fare doppio clic su `LemonSerialMonitor-Setup-x64.exe`.
+1. Fare doppio clic su `CherrugSerialMonitor-Setup-x64.exe`.
 2. Se Windows mostra SmartScreen o "Controllo Account Utente", continuare solo se l'origine del download e lo SHA-256 coincidono con il rilascio corrente.
 3. Leggere attentamente le informazioni sul certificato di test, accettare e continuare.
 4. Selezionare la posizione di installazione del programma desktop. Predefinito:
 
    ```text
-   C:\Program Files\Lemon串口监控
+   C:\Program Files\Cherrug串口监控
    ```
 
 5. Selezionare se creare un collegamento desktop.
@@ -70,8 +70,8 @@ La finestra di selezione dell'installer indica la posizione del programma deskto
 
 - File di servizio e driver: directory core interna sotto `%ProgramFiles%`
 - Sessioni, esportazioni e log: directory dati interna sotto `%ProgramData%`
-- Stato di installazione e helper di disinstallazione: `%ProgramData%\LemonSerialMonitor\Installer`
-- Lease AI dell'utente autorizzato corrente: `%LocalAppData%\LemonSerialMonitor\AI`
+- Stato di installazione e helper di disinstallazione: `%ProgramData%\CherrugSerialMonitor\Installer`
+- Lease AI dell'utente autorizzato corrente: `%LocalAppData%\CherrugSerialMonitor\AI`
 
 Queste directory interne non vanno modificate manualmente. Il file principale del programma desktop è `Lemon.SerialMonitor.exe`. Dopo l'installazione della versione desktop, avviare dal collegamento Start Menu o Desktop, oppure aprire direttamente il manuale PDF completo dal menu Start.
 
@@ -101,7 +101,7 @@ Il processo di migrazione crea prima un backup protetto, ferma il servizio esist
 
  sistema desktop:
 
-1. Aprire Lemon串口监控.
+1. Aprire Cherrug串口监控.
 2. Cliccare "Aggiorna porte".
 3. La barra di stato deve mostrare che il servizio è connesso e lo stato del driver non deve mostrare fonte dati di test in sviluppo.
 4. Selezionare una porta e cliccare "Avvia", lasciando che il software business originale completi una reale operazione di invio/ricezione.
@@ -113,7 +113,7 @@ Gli amministratori possono eseguire lo script di stato fornito con l'installazio
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File "$env:ProgramData\LemonSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1"
+  -File "$env:ProgramData\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1"
 ```
 
 Lo stato deve essere verificato attentamente: piattaforma, Secure Boot, TESTSIGNING, certificati di test, filtri di classe Ports, driver e servizio, dispositivi di controllo e se necessario riavvio.
@@ -136,7 +136,7 @@ Ingresso consigliato:
 
 1. Aprire le "Impostazioni" di Windows.
 2. Vai su "Applicazioni" → "Applicazioni installate".
-3. Trovare "Lemon串口监控".
+3. Trovare "Cherrug串口监控".
 4. Cliccare "Disinstalla".
 5. Leggere l'avviso di cancellura dati e confermare.
 6. Consentire i permessi di amministratore.
@@ -145,7 +145,7 @@ Ingresso consigliato:
 Gli amministratori che riscontrano problemi con l'ingresso delle impostazioni possono eseguire il programma di disinstallazione nella directory protetta degli installer con privilegi elevati:
 
 ```text
-%ProgramData%\LemonSerialMonitor\Installer\unins000.exe
+%ProgramData%\CherrugSerialMonitor\Installer\unins000.exe
 ```
 
 È normale che gli utenti normali non possano navigare in quella directory protetta; la disinstallazione quotidiana deve sempre usare l'ingresso Windows Impostazioni.

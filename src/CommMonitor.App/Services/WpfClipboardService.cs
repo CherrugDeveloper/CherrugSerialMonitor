@@ -41,7 +41,7 @@ public sealed class WpfClipboardService : IClipboardService
         })
         {
             IsBackground = true,
-            Name = "Lemon串口监控剪贴板",
+            Name = "Cherrug串口监控剪贴板",
         };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();

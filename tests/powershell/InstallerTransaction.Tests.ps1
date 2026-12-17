@@ -585,14 +585,14 @@ function New-CommMonitorTestDesktopOwnedObjects {
             type = 'Shortcut'
             component = 'StartMenuShortcut'
             root = 'StartMenu'
-            relativePath = 'Lemon串口监控.lnk'
+            relativePath = 'Cherrug串口监控.lnk'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 10
             identity = [ordered]@{
-                target = 'C:\Program Files\Lemon串口监控\CommMonitor.App.exe'
+                target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
                 arguments = ''
-                workingDirectory = 'C:\Program Files\Lemon串口监控'
+                workingDirectory = 'C:\Program Files\Cherrug串口监控'
                 fileSha256 = ('c' * 64)
                 created = $true
             }
@@ -651,7 +651,7 @@ function New-CommMonitorTestOwnershipRoots {
     $roots = [ordered]@{
         AppRoot = New-CommMonitorTestOwnershipRootRecord `
             -Role AppRoot `
-            -CanonicalPath 'C:\Program Files\Lemon串口监控'
+            -CanonicalPath 'C:\Program Files\Cherrug串口监控'
         CoreRoot = New-CommMonitorTestOwnershipRootRecord `
             -Role CoreRoot `
             -CanonicalPath 'C:\Program Files\CommMonitor'
@@ -661,10 +661,10 @@ function New-CommMonitorTestOwnershipRoots {
             -ContentPolicy ProtectedManagedTree
         InstallerRoot = New-CommMonitorTestOwnershipRootRecord `
             -Role InstallerRoot `
-            -CanonicalPath 'C:\ProgramData\LemonSerialMonitor\Installer'
+            -CanonicalPath 'C:\ProgramData\CherrugSerialMonitor\Installer'
         AiStateRoot = New-CommMonitorTestOwnershipRootRecord `
             -Role AiStateRoot `
-            -CanonicalPath 'C:\Users\测试 用户\AppData\Local\LemonSerialMonitor\AI'
+            -CanonicalPath 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     }
     $roots.AiStateRoot.AclProfile.AllowedFullControlSids = @(
         'S-1-5-18',
@@ -686,7 +686,7 @@ function New-CommMonitorTestManifestAuthorizedUser {
         KnownFolderId = '{f1b32785-6fba-4fcf-9d55-7b8e7f157091}'
         KnownFolderSid = 'S-1-5-21-111-222-333-1001'
         LocalAppDataPath = 'C:\Users\测试 用户\AppData\Local'
-        AiRoot = 'C:\Users\测试 用户\AppData\Local\LemonSerialMonitor\AI'
+        AiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     }
 }
 
@@ -755,7 +755,7 @@ function New-CommMonitorTestOwnershipPayloadArguments {
 function New-CommMonitorTestInactiveAppRootRecord {
     return [ordered]@{
         Role = 'AppRoot'
-        CanonicalPath = 'C:\Program Files\Lemon串口监控'
+        CanonicalPath = 'C:\Program Files\Cherrug串口监控'
         Active = $false
         Present = $false
         CreatedByInstall = $false
@@ -902,7 +902,7 @@ function Add-CommMonitorTestRegistryValueObject {
         identity = [ordered]@{
             hive = 'HKLM'
             view = 'Registry64'
-            key = 'Software\LemonSerialMonitor'
+            key = 'Software\CherrugSerialMonitor'
             name = 'I5AValue'
             kind = 'String'
             value = $Value
@@ -975,14 +975,14 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 type = 'Shortcut'
                 component = 'StartMenuShortcut'
                 root = 'StartMenu'
-                relativePath = 'Lemon串口监控-语义.lnk'
+                relativePath = 'Cherrug串口监控-语义.lnk'
                 ownershipProof = 'CreatedThisInstall'
                 removeOnUninstall = $true
                 deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Lemon串口监控\CommMonitor.App.exe'
+                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
                     arguments = ''
-                    workingDirectory = 'C:\Program Files\Lemon串口监控'
+                    workingDirectory = 'C:\Program Files\Cherrug串口监控'
                     fileSha256 = ('5' * 64)
                     created = $true
                 }
@@ -1000,7 +1000,7 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 identity = [ordered]@{
                     hive = 'HKLM'
                     view = 'Registry64'
-                    key = 'Software\LemonSerialMonitor\Semantic'
+                    key = 'Software\CherrugSerialMonitor\Semantic'
                     name = 'Value'
                     kind = 'String'
                     value = 'data'
@@ -1020,7 +1020,7 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 identity = [ordered]@{
                     hive = 'HKLM'
                     view = 'Registry64'
-                    key = 'Software\LemonSerialMonitor\Semantic'
+                    key = 'Software\CherrugSerialMonitor\Semantic'
                     created = $true
                 }
             }
@@ -1108,11 +1108,11 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 removeOnUninstall = $true
                 deletePhase = 95
                 identity = [ordered]@{
-                    name = 'LemonSerialMonitor-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
+                    name = 'CherrugSerialMonitor-bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
                     identitySid = 'S-1-5-18'
                     trigger = 'AtStartup'
                     finalizerPath =
-                        'C:\ProgramData\LemonSerialMonitor\Installer\finalizer.exe'
+                        'C:\ProgramData\CherrugSerialMonitor\Installer\finalizer.exe'
                     arguments = '--continue'
                     xmlSha256 = ('9' * 64)
                 }
@@ -1270,7 +1270,7 @@ function New-CommMonitorTestCanonicalFixtureMaterial {
         -Payload $payload `
         -PayloadSha256 $envelope.integrity.payloadSha256 `
         -ManifestPath (
-            'C:\ProgramData\LemonSerialMonitor\Installer\state\' +
+            'C:\ProgramData\CherrugSerialMonitor\Installer\state\' +
             'ownership-manifest.v3.json') `
         -Key $key `
         -KeyId $keyId
@@ -1422,7 +1422,7 @@ function New-CommMonitorTestManifestTransitionContext {
     $key = [byte[]](0..31)
     $keyId = Get-CommMonitorSha256Hex -Bytes $key
     $manifestPath =
-        'C:\ProgramData\LemonSerialMonitor\Installer\state\ownership-manifest.v3.json'
+        'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
     $manifest = New-CommMonitorOwnershipManifest `
         -Payload $CurrentPayload `
         -Key $key `
@@ -1498,10 +1498,10 @@ function New-CommMonitorTestContinuationRecoveryMaterial {
         SuccessorPayloadSha256 =
             $successorContext.Envelope.integrity.payloadSha256
         HelperRelativePath =
-            'bin\LemonSerialMonitor.UninstallHelper.exe'
+            'bin\CherrugSerialMonitor.UninstallHelper.exe'
         HelperSha256 = ('2' * 64)
         FinalizerRelativePath =
-            'bin\LemonSerialMonitor.UninstallFinalizer.exe'
+            'bin\CherrugSerialMonitor.UninstallFinalizer.exe'
         FinalizerSha256 = ('8' * 64)
         CreatedUtc = [DateTimeOffset]::Parse(
             '2026-07-14T02:06:30.0000000Z')
@@ -1641,7 +1641,7 @@ function New-CommMonitorTestTerminalCleanupMaterial {
     $cleanupId = '55555555-5555-5555-5555-555555555555'
     $nonce = ('a' * 64)
     $finalizer = [ordered]@{
-        relativePath = 'bin\LemonSerialMonitor.UninstallFinalizer.exe'
+        relativePath = 'bin\CherrugSerialMonitor.UninstallFinalizer.exe'
         sha256 = ('8' * 64)
     }
     $deletePlan = [object[]]@(
@@ -1843,7 +1843,7 @@ function New-CommMonitorTestPostTerminalDirectoryObservations {
         [ordered]@{
             role = 'StateDirectory'
             canonicalPath =
-                'C:\ProgramData\LemonSerialMonitor\Installer\state'
+                'C:\ProgramData\CherrugSerialMonitor\Installer\state'
             exists = $true
             empty = $true
             reparsePoint = $false
@@ -1853,7 +1853,7 @@ function New-CommMonitorTestPostTerminalDirectoryObservations {
         [ordered]@{
             role = 'InstallerRoot'
             canonicalPath =
-                'C:\ProgramData\LemonSerialMonitor\Installer'
+                'C:\ProgramData\CherrugSerialMonitor\Installer'
             exists = $true
             empty = $true
             reparsePoint = $false
@@ -2029,7 +2029,7 @@ function New-CommMonitorTestRootDirectoryDefinition {
 function New-CommMonitorTestDesktopShortcutDefinition {
     param(
         [string] $ObjectId = 'desktop-shortcut-test',
-        [string] $RelativePath = 'Lemon串口监控.lnk'
+        [string] $RelativePath = 'Cherrug串口监控.lnk'
     )
 
     return [ordered]@{
@@ -2042,9 +2042,9 @@ function New-CommMonitorTestDesktopShortcutDefinition {
         removeOnUninstall = $true
         deletePhase = 10
         identity = [ordered]@{
-            target = 'C:\Program Files\Lemon串口监控\CommMonitor.App.exe'
+            target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
             arguments = ''
-            workingDirectory = 'C:\Program Files\Lemon串口监控'
+            workingDirectory = 'C:\Program Files\Cherrug串口监控'
             fileSha256 = ('d' * 64)
             created = $true
         }
@@ -2114,7 +2114,7 @@ function New-CommMonitorTestAuthorizedUserBinding {
             }) `
         -KnownFolderProbe $knownFolderProbe `
         -InteractiveSessionProbe $interactiveSessionProbe `
-        -AiRelativePath 'LemonSerialMonitor\AI' `
+        -AiRelativePath 'CherrugSerialMonitor\AI' `
         -LegacyMarkerProbe $LegacyMarkerProbe
 }
 
@@ -2178,7 +2178,7 @@ function New-CommMonitorTestAuthorizedUserArguments {
             $capturedKnownFolder
         }.GetNewClosure()
         ProfilePathExpansionProbe = $ProfilePathExpansionProbe
-        AiRelativePath = 'LemonSerialMonitor\AI'
+        AiRelativePath = 'CherrugSerialMonitor\AI'
     }
 }
 
@@ -2371,7 +2371,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
                     IdentityVerified = $true
                 }
             }.GetNewClosure() `
-            -AiRelativePath 'LemonSerialMonitor\AI'
+            -AiRelativePath 'CherrugSerialMonitor\AI'
 
         $binding.Source | Should Be 'ProfileList+WindowsTokenSession+KnownFolder'
         $binding.ProfileListKeyPath | Should Be $profileKey
@@ -2390,7 +2390,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
             -Action { Resolve-CommMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $clone `
-                    -AiRelativePath 'LemonSerialMonitor\AI' } `
+                    -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
     }
 
@@ -2401,7 +2401,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
             -Action { Resolve-CommMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $reimported `
-                    -AiRelativePath 'LemonSerialMonitor\AI' } `
+                    -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
     }
 
@@ -2415,7 +2415,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
             -Action { Resolve-CommMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $capability `
-                    -AiRelativePath 'LemonSerialMonitor\AI' } `
+                    -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
     }
 
@@ -2492,7 +2492,7 @@ Describe 'CommMonitor ownership root resolution' {
     $programData = 'C:\ProgramData'
     $profile = 'C:\Users\测试 用户'
     $localAppData = 'C:\Users\测试 用户\AppData\Local'
-    $aiRoot = 'C:\Users\测试 用户\AppData\Local\LemonSerialMonitor\AI'
+    $aiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     $authorizedSid = 'S-1-5-21-111-222-333-1001'
     $authorizedBinding = New-CommMonitorTestAuthorizedUserBinding
 
@@ -2506,10 +2506,10 @@ Describe 'CommMonitor ownership root resolution' {
             -AuthorizedUserBinding $authorizedBinding `
             -PathProbe (New-CommMonitorTestPathProbe)
 
-        $roots.AppRoot.CanonicalPath | Should Be 'C:\Program Files\Lemon串口监控'
+        $roots.AppRoot.CanonicalPath | Should Be 'C:\Program Files\Cherrug串口监控'
         $roots.CoreRoot.CanonicalPath | Should Be 'C:\Program Files\CommMonitor'
         $roots.DataRoot.CanonicalPath | Should Be 'C:\ProgramData\CommMonitor'
-        $roots.InstallerRoot.CanonicalPath | Should Be 'C:\ProgramData\LemonSerialMonitor\Installer'
+        $roots.InstallerRoot.CanonicalPath | Should Be 'C:\ProgramData\CherrugSerialMonitor\Installer'
         $roots.AuthorizedUser.Sid | Should Be $authorizedSid
         $roots.AuthorizedUser.ProfileImagePath | Should Be $profile
         $roots.AuthorizedUser.LocalAppDataPath | Should Be $localAppData
@@ -2546,7 +2546,7 @@ Describe 'CommMonitor ownership root resolution' {
         foreach ($path in @(
                 'C:\Program Files\CommMonitor',
                 'C:\ProgramData\CommMonitor',
-                'C:\ProgramData\LemonSerialMonitor\Installer')) {
+                'C:\ProgramData\CherrugSerialMonitor\Installer')) {
             $overrides[$path] = [pscustomobject]@{
                 Exists = $false
                 AclProfile = $ordinaryParentAcl
@@ -3175,7 +3175,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -AiRoot $aiRoot } | Should Throw
 
         $tampered = New-CommMonitorTestAuthorizedUserBinding
-        $tampered.AiRoot = 'C:\Users\测试 用户\AppData\Local\LemonSerialMonitor\Other'
+        $tampered.AiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\Other'
         { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
                 -AuthorizedUserBinding $tampered } | Should Throw
 
@@ -3202,7 +3202,7 @@ Describe 'CommMonitor ownership root resolution' {
         $binding.OriginalInteractiveSid = $binding.Sid
         $binding.ProfileImagePath = 'D:\Users\Other'
         $binding.LocalAppDataPath = 'D:\Users\Other\AppData\Local'
-        $binding.AiRoot = 'D:\Users\Other\AppData\Local\LemonSerialMonitor\AI'
+        $binding.AiRoot = 'D:\Users\Other\AppData\Local\CherrugSerialMonitor\AI'
         { Resolve-CommMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
@@ -3215,7 +3215,7 @@ Describe 'CommMonitor ownership root resolution' {
         $binding = New-CommMonitorTestAuthorizedUserBinding
         $binding.ProfileImagePath = 'D:\Users\Moved'
         $binding.LocalAppDataPath = 'D:\Users\Moved\AppData\Local'
-        $binding.AiRoot = 'D:\Users\Moved\AppData\Local\LemonSerialMonitor\AI'
+        $binding.AiRoot = 'D:\Users\Moved\AppData\Local\CherrugSerialMonitor\AI'
         { Resolve-CommMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
@@ -3405,7 +3405,7 @@ Describe 'CommMonitor trusted probe invariants' {
             -Action { Resolve-CommMonitorAuthorizedUserForTest `
                     -AuthorizedUserSid $sid -ProfileListRecords @($record) `
                     -KnownFolderProbe $knownFolderProbe -InteractiveSessionProbe $sessionProbe `
-                    -AiRelativePath 'LemonSerialMonitor\AI' } `
+                    -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'case-confused field'
     }
 
@@ -3430,7 +3430,7 @@ Describe 'CommMonitor trusted probe invariants' {
                     -AuthorizedUserSid $sid `
                     -ProfileListRecords @([pscustomobject]@{ Sid = $sid; ProfileImagePath = $profile }) `
                     -KnownFolderProbe $knownFolderProbe -InteractiveSessionProbe $sessionProbe `
-                    -AiRelativePath 'LemonSerialMonitor\AI' } `
+                    -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -ParameterName 'ProfileListRecords' `
             -CommandName 'Resolve-CommMonitorAuthorizedUser'
     }
@@ -3841,7 +3841,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
 
     It 'rejects valid DataRoot proof when another ownership root is nonempty' {
         $dataRoot = 'C:\ProgramData\CommMonitor'
-        $appRoot = 'C:\Program Files\Lemon串口监控'
+        $appRoot = 'C:\Program Files\Cherrug串口监控'
         $bundle = New-CommMonitorTestLegacyAdoptionEvidence
         $overrides = @{
             $dataRoot = [pscustomobject]@{
@@ -3961,7 +3961,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects a users-writable InstallerRoot ACL even when the root is empty' {
-        $installerRoot = 'C:\ProgramData\LemonSerialMonitor\Installer'
+        $installerRoot = 'C:\ProgramData\CherrugSerialMonitor\Installer'
         $usersWritableAcl = [pscustomobject][ordered]@{
             OwnerSid = 'S-1-5-32-545'; AreAccessRulesProtected = $false
             AllowedFullControlSids = @('S-1-5-32-545'); DenyRuleCount = 0
@@ -4033,12 +4033,12 @@ Describe 'CommMonitor authorized interactive user binding' {
             -ProfileListRecords $records `
             -KnownFolderProbe $knownFolderProbe `
             -InteractiveSessionProbe $interactiveSessionProbe `
-            -AiRelativePath 'LemonSerialMonitor\AI'
+            -AiRelativePath 'CherrugSerialMonitor\AI'
 
         $bound.Sid | Should Be $originalSid
         $bound.ProfileImagePath | Should Be 'C:\Users\测试 用户'
         $bound.LocalAppDataPath | Should Be 'C:\Users\测试 用户\AppData\Local'
-        $bound.AiRoot | Should Be 'C:\Users\测试 用户\AppData\Local\LemonSerialMonitor\AI'
+        $bound.AiRoot | Should Be 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     }
 
     It 'rejects a missing ProfileListKeyPath audit field' {
@@ -4109,7 +4109,7 @@ Describe 'CommMonitor authorized interactive user binding' {
             -KnownFolderOverrides @{ Path = 'D:\Redirected Local App Data' }
         $binding = Resolve-CommMonitorAuthorizedUserForTest @arguments
         $binding.LocalAppDataPath | Should Be 'D:\Redirected Local App Data'
-        $binding.AiRoot | Should Be 'D:\Redirected Local App Data\LemonSerialMonitor\AI'
+        $binding.AiRoot | Should Be 'D:\Redirected Local App Data\CherrugSerialMonitor\AI'
     }
 
     It 'rejects an unverified redirected LocalAppData Known Folder path' {
@@ -4296,7 +4296,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                 }) `
             -KnownFolderProbe $knownFolderProbe `
             -InteractiveSessionProbe $sessionProbe `
-            -AiRelativePath 'LemonSerialMonitor\AI'
+            -AiRelativePath 'CherrugSerialMonitor\AI'
         $binding.Sid | Should Be $sid
         $binding.LocalAppDataPath | Should Be 'D:\Azure LocalAppData'
     }
@@ -4455,7 +4455,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                         })
                     KnownFolderProbe = $trustedProbe
                     InteractiveSessionProbe = $sessionProbe
-                    AiRelativePath = 'LemonSerialMonitor\AI'
+                    AiRelativePath = 'CherrugSerialMonitor\AI'
                 }
             },
             @{
@@ -4465,7 +4465,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                     ProfileListRecords = @()
                     KnownFolderProbe = $trustedProbe
                     InteractiveSessionProbe = $sessionProbe
-                    AiRelativePath = 'LemonSerialMonitor\AI'
+                    AiRelativePath = 'CherrugSerialMonitor\AI'
                 }
             },
             @{
@@ -4475,7 +4475,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                     ProfileListRecords = @($record, $record.PSObject.Copy())
                     KnownFolderProbe = $trustedProbe
                     InteractiveSessionProbe = $sessionProbe
-                    AiRelativePath = 'LemonSerialMonitor\AI'
+                    AiRelativePath = 'CherrugSerialMonitor\AI'
                 }
             },
             @{
@@ -4494,7 +4494,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                         }
                     }
                     InteractiveSessionProbe = $sessionProbe
-                    AiRelativePath = 'LemonSerialMonitor\AI'
+                    AiRelativePath = 'CherrugSerialMonitor\AI'
                 }
             },
             @{
@@ -4513,7 +4513,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                         }
                     }
                     InteractiveSessionProbe = $sessionProbe
-                    AiRelativePath = 'LemonSerialMonitor\AI'
+                    AiRelativePath = 'CherrugSerialMonitor\AI'
                 }
             },
             @{
@@ -4523,7 +4523,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                     ProfileListRecords = @($record)
                     KnownFolderProbe = $trustedProbe
                     InteractiveSessionProbe = $sessionProbe
-                    AiRelativePath = 'LemonSerialMonitor\AI\Other'
+                    AiRelativePath = 'CherrugSerialMonitor\AI\Other'
                 }
             },
             @{
@@ -4539,7 +4539,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                             IdentityVerified = $false
                         }
                     }.GetNewClosure()
-                    AiRelativePath = 'LemonSerialMonitor\AI'
+                    AiRelativePath = 'CherrugSerialMonitor\AI'
                 }
             },
             @{
@@ -4556,7 +4556,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                             ElevatedSid = 'S-1-5-21-111-222-333-500'
                         }
                     }.GetNewClosure()
-                    AiRelativePath = 'LemonSerialMonitor\AI'
+                    AiRelativePath = 'CherrugSerialMonitor\AI'
                 }
             })
 
@@ -4896,14 +4896,14 @@ Describe 'CommMonitor canonical ownership schema' {
                 type = 'Shortcut'
                 component = 'StartMenuShortcut'
                 root = 'StartMenu'
-                relativePath = 'Lemon串口监控.lnk'
+                relativePath = 'Cherrug串口监控.lnk'
                 ownershipProof = 'CreatedThisInstall'
                 removeOnUninstall = $true
                 deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Lemon串口监控\CommMonitor.App.exe'
+                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
                     arguments = ''
-                    workingDirectory = 'C:\Program Files\Lemon串口监控'
+                    workingDirectory = 'C:\Program Files\Cherrug串口监控'
                     fileSha256 = ('b' * 64)
                     created = $true
                 }
@@ -4919,10 +4919,10 @@ Describe 'CommMonitor canonical ownership schema' {
                 identity = [ordered]@{
                     hive = 'HKLM'
                     view = 'Registry64'
-                    key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\LemonSerialMonitor'
+                    key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\CherrugSerialMonitor'
                     name = 'DisplayName'
                     kind = 'String'
-                    value = 'Lemon串口监控'
+                    value = 'Cherrug串口监控'
                     created = $true
                 }
             },
@@ -4937,7 +4937,7 @@ Describe 'CommMonitor canonical ownership schema' {
                 identity = [ordered]@{
                     hive = 'HKLM'
                     view = 'Registry64'
-                    key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\LemonSerialMonitor'
+                    key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\CherrugSerialMonitor'
                     created = $true
                 }
             },
@@ -5013,10 +5013,10 @@ Describe 'CommMonitor canonical ownership schema' {
                 removeOnUninstall = $true
                 deletePhase = 95
                 identity = [ordered]@{
-                    name = 'LemonSerialMonitor-11111111-1111-1111-1111-111111111111'
+                    name = 'CherrugSerialMonitor-11111111-1111-1111-1111-111111111111'
                     identitySid = 'S-1-5-18'
                     trigger = 'AtStartup'
-                    finalizerPath = 'C:\ProgramData\LemonSerialMonitor\Installer\finalizer.exe'
+                    finalizerPath = 'C:\ProgramData\CherrugSerialMonitor\Installer\finalizer.exe'
                     arguments = '--continue'
                     xmlSha256 = ('f' * 64)
                 }
@@ -5274,11 +5274,11 @@ Describe 'CommMonitor canonical ownership schema' {
             })),
             (New-CommMonitorOwnedObject -Definition ([ordered]@{
                 objectId = 'start-menu'; type = 'Shortcut'; component = 'StartMenuShortcut'
-                root = 'StartMenu'; relativePath = 'Lemon串口监控.lnk'
+                root = 'StartMenu'; relativePath = 'Cherrug串口监控.lnk'
                 ownershipProof = 'CreatedThisInstall'; removeOnUninstall = $true; deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Lemon串口监控\CommMonitor.App.exe'; arguments = ''
-                    workingDirectory = 'C:\Program Files\Lemon串口监控'; fileSha256 = ('c' * 64); created = $true
+                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'; arguments = ''
+                    workingDirectory = 'C:\Program Files\Cherrug串口监控'; fileSha256 = ('c' * 64); created = $true
                 }
             }))
         )
@@ -5519,7 +5519,7 @@ Describe 'CommMonitor canonical ownership schema' {
         $arguments.OperationState.operationId = '22222222-2222-2222-2222-222222222222'
 
         $payload.roots.appRoot.canonicalPath |
-            Should Be 'C:\Program Files\Lemon串口监控'
+            Should Be 'C:\Program Files\Cherrug串口监控'
         $payload.roots.appRoot.aclProfile.allowedFullControlSids[0] |
             Should Be 'S-1-5-18'
         $payload.authorizedUser.sid | Should Be 'S-1-5-21-111-222-333-1001'
@@ -5827,7 +5827,7 @@ Describe 'CommMonitor canonical ownership schema' {
         $key = [byte[]](0..31)
         $keyId = Get-CommMonitorSha256Hex -Bytes $key
         $manifestPath =
-            'C:\ProgramData\LemonSerialMonitor\Installer\state\ownership-manifest.v3.json'
+            'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
 
         foreach ($case in $invalidCases) {
             $arguments = New-CommMonitorTestOwnershipPayloadArguments
@@ -5943,7 +5943,7 @@ Describe 'CommMonitor canonical ownership schema' {
         $key = [byte[]](0..31)
         $keyId = Get-CommMonitorSha256Hex -Bytes $key
         $manifestPath =
-            'C:\ProgramData\LemonSerialMonitor\Installer\state\ownership-manifest.v3.json'
+            'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
 
         switch ($Authority) {
             'NewEnvelope' {
@@ -6542,13 +6542,13 @@ Describe 'CommMonitor extended platform ownership policy' {
                 [ordered]@{
                     objectId = 'policy-shortcut'
                     type = 'Shortcut'; component = $Component; root = $Root
-                    relativePath = 'Lemon串口监控.lnk'
+                    relativePath = 'Cherrug串口监控.lnk'
                     ownershipProof = 'CreatedThisInstall'
                     removeOnUninstall = $true; deletePhase = 10
                     identity = [ordered]@{
-                        target = 'C:\Program Files\Lemon串口监控\CommMonitor.App.exe'
+                        target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
                         arguments = ''
-                        workingDirectory = 'C:\Program Files\Lemon串口监控'
+                        workingDirectory = 'C:\Program Files\Cherrug串口监控'
                         fileSha256 = ('2' * 64); created = $true
                     }
                 }
@@ -6588,8 +6588,8 @@ Describe 'CommMonitor extended platform ownership policy' {
                 relativePath = 'bad.lnk'; ownershipProof = 'CreatedThisInstall'
                 removeOnUninstall = $true; deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Lemon串口监控\CommMonitor.App.exe'
-                    arguments = ''; workingDirectory = 'C:\Program Files\Lemon串口监控'
+                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
+                    arguments = ''; workingDirectory = 'C:\Program Files\Cherrug串口监控'
                     fileSha256 = ('3' * 64); created = $true
                 }
             }
@@ -6808,7 +6808,7 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
                 $duplicate = Copy-CommMonitorTestOrdinalDictionary -InputObject @(
                     $payload.ownedObjects | Where-Object objectId -eq 'start-menu')[0]
                 $duplicate.objectId = 'start-menu-duplicate'
-                $duplicate.relativePath = 'Lemon串口监控-重复.lnk'
+                $duplicate.relativePath = 'Cherrug串口监控-重复.lnk'
                 Add-CommMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
                     -Definition $duplicate
@@ -7483,7 +7483,7 @@ Describe 'CommMonitor cross-object ownership semantics' {
             $payload.ownedObjects |
                 Where-Object type -eq 'Shortcut')[0]
         $shortcut.identity.target =
-            'C:\Program Files\Lemon串口监控\missing.exe'
+            'C:\Program Files\Cherrug串口监控\missing.exe'
         Assert-CommMonitorTestThrowsLike `
             -Action {
                 New-CommMonitorOwnershipEnvelope `
@@ -7574,7 +7574,7 @@ Describe 'CommMonitor cross-object ownership semantics' {
         $payload = New-CommMonitorTestOwnershipPayloadForPlatform
         $bundle = Add-CommMonitorTestContinuationSemanticBundle -Payload $payload
         $bundle.TaskObject.identity.name =
-            'LemonSerialMonitor-cccccccc-cccc-cccc-cccc-cccccccccccc'
+            'CherrugSerialMonitor-cccccccc-cccc-cccc-cccc-cccccccccccc'
         Assert-CommMonitorTestThrowsLike `
             -Action {
                 New-CommMonitorOwnershipEnvelope `
@@ -7589,7 +7589,7 @@ Describe 'CommMonitor cross-object ownership semantics' {
         $payload = New-CommMonitorTestOwnershipPayloadForPlatform
         $bundle = Add-CommMonitorTestContinuationSemanticBundle -Payload $payload
         $bundle.TaskObject.identity.finalizerPath =
-            'C:\ProgramData\LemonSerialMonitor\Installer\missing.exe'
+            'C:\ProgramData\CherrugSerialMonitor\Installer\missing.exe'
         Assert-CommMonitorTestThrowsLike `
             -Action {
                 New-CommMonitorOwnershipEnvelope `
@@ -8157,7 +8157,7 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
             }
             'event-message' { $definition.identity.messageFile = 'service.exe' }
             'event-proof' { $definition.identity.creationProof = 'PreExistingShared' }
-            'task-name' { $definition.identity.name = 'LemonSerialMonitor' }
+            'task-name' { $definition.identity.name = 'CherrugSerialMonitor' }
             'task-sid' { $definition.identity.identitySid = 'S-1-5-19' }
             'task-trigger' { $definition.identity.trigger = 'AtLogon' }
             'task-path' { $definition.identity.finalizerPath = 'finalizer.exe' }
@@ -8244,7 +8244,7 @@ Describe 'CommMonitor ownership root semantic truth table' {
         $rootTestKey = [byte[]](0..31)
         $rootKeyId = Get-CommMonitorSha256Hex -Bytes $rootTestKey
         $rootManifestPath =
-            'C:\ProgramData\LemonSerialMonitor\Installer\state\ownership-manifest.v3.json'
+            'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
     }
 
     $positiveRootSemanticCases = @(
@@ -8579,7 +8579,7 @@ Describe 'CommMonitor ownership root semantic truth table' {
             'AssertEnvelope' {
                 $candidate = New-CommMonitorTestOwnershipPayloadForPlatform
                 $candidate.roots.aiStateRoot.canonicalPath =
-                    'C:\Users\测试 用户\AppData\Local\LemonSerialMonitor\AI-Other'
+                    'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI-Other'
                 $unchecked = New-CommMonitorTestSignedEnvelopeUnchecked `
                     -Payload $candidate `
                     -Key $rootTestKey
@@ -9074,7 +9074,7 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         $envelope.payload.task.runAsSid | Should Be 'S-1-5-18'
         $envelope.payload.task.trigger | Should Be 'AtStartup'
         $envelope.payload.task.name | Should Be (
-            '\LemonSerialMonitor\Uninstall-' +
+            '\CherrugSerialMonitor\Uninstall-' +
             $continuationMaterial.CurrentPayload.installId)
         (Assert-CommMonitorContinuationEnvelope `
                 -Envelope $envelope `
@@ -10055,7 +10055,7 @@ Describe 'CommMonitor terminal cleanup execution planning' {
         $directories[0] = [ordered]@{
             role = 'StateDirectory'
             canonicalPath =
-                'C:\ProgramData\LemonSerialMonitor\Installer\state'
+                'C:\ProgramData\CherrugSerialMonitor\Installer\state'
             exists = $false
         }
         $actions = Get-CommMonitorPostTerminalDirectoryCleanupActions `
@@ -10646,7 +10646,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
         $dualSlotKey = [byte[]](0..31)
         $dualSlotKeyId = Get-CommMonitorSha256Hex -Bytes $dualSlotKey
         $dualSlotManifestPath =
-            'C:\ProgramData\LemonSerialMonitor\Installer\state\ownership-manifest.v3.json'
+            'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
         $dualSlotPayload = New-CommMonitorTestOwnershipPayloadForPlatform
         $dualSlotManifest = New-CommMonitorOwnershipManifest `
             -Payload $dualSlotPayload `
@@ -10977,7 +10977,7 @@ Describe 'CommMonitor authenticated ownership state' {
     BeforeEach {
         $testKey = [byte[]](0..31)
         $keyId = '630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abC1b8581bd710dd'.ToLowerInvariant()
-        $manifestPath = 'C:\ProgramData\LemonSerialMonitor\Installer\state\ownership-manifest.v3.json'
+        $manifestPath = 'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
         $payloadArguments = New-CommMonitorTestOwnershipPayloadArguments
         $payload = New-CommMonitorOwnershipPayload @payloadArguments
     }
@@ -11507,7 +11507,7 @@ Describe 'CommMonitor authenticated ownership state' {
                 -Envelope $envelope `
                 -Anchor $anchor `
                 -Key $testKey `
-                -ExpectedManifestPath 'C:\Program Files\Lemon串口监控\ownership-manifest.v3.json' `
+                -ExpectedManifestPath 'C:\Program Files\Cherrug串口监控\ownership-manifest.v3.json' `
                 -ExpectedAppId $payload.appId `
                 -ExpectedInstallId $payload.installId } | Should Throw
         { Assert-CommMonitorOwnershipState `
@@ -11601,7 +11601,7 @@ Describe 'CommMonitor ownership capability module epochs' {
             -Action { Resolve-CommMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $oldCapability `
-                    -AiRelativePath 'LemonSerialMonitor\AI' } `
+                    -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
     }
 

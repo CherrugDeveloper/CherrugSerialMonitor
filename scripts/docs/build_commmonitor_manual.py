@@ -17,7 +17,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = ROOT / "artifacts" / "manual"
-OUTPUT_PATH = OUTPUT_DIR / "Lemon串口监控-完整操作手册.docx"
+OUTPUT_PATH = OUTPUT_DIR / "Cherrug串口监控-完整操作手册.docx"
 LICENSE_PATH = ROOT / "LICENSE"
 
 PAGE_WIDTH = Inches(8.5)
@@ -158,7 +158,7 @@ def configure_document(doc: Document) -> None:
     hp = header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     hp.paragraph_format.space_after = Pt(0)
-    set_run_font(hp.add_run("Lemon串口监控  |  完整操作手册"), size=8.5, color=MUTED)
+    set_run_font(hp.add_run("Cherrug串口监控  |  完整操作手册"), size=8.5, color=MUTED)
 
     footer = section.footer
     footer.is_linked_to_previous = False
@@ -167,16 +167,16 @@ def configure_document(doc: Document) -> None:
     fp.paragraph_format.space_before = Pt(0)
     add_page_number(fp)
 
-    doc.core_properties.title = "Lemon串口监控完整操作手册"
+    doc.core_properties.title = "Cherrug串口监控完整操作手册"
     doc.core_properties.subject = "安装、串口监控、复制、导出、AI 接入与完整卸载"
-    doc.core_properties.author = "Lemon串口监控"
-    doc.core_properties.last_modified_by = "Lemon串口监控"
-    doc.core_properties.comments = "Lemon串口监控 0.1.5 完整操作手册"
+    doc.core_properties.author = "Cherrug串口监控"
+    doc.core_properties.last_modified_by = "Cherrug串口监控"
+    doc.core_properties.comments = "Cherrug串口监控 0.1.5 完整操作手册"
     doc.core_properties.created = datetime(2026, 7, 15, tzinfo=timezone.utc)
     doc.core_properties.modified = datetime(2026, 7, 18, tzinfo=timezone.utc)
     doc.core_properties.revision = 3
     doc.core_properties.keywords = (
-        "串口,监控,Windows,AI,MCP,Lemon Serial Monitor,serial monitor,COM port,"
+        "串口,监控,Windows,AI,MCP,Cherrug Serial Monitor,serial monitor,COM port,"
         "serial sniffer,open source,MIT"
     )
 
@@ -197,9 +197,9 @@ def normalize_extended_properties(path: Path, page_count: int) -> None:
             if info.filename == "docProps/app.xml":
                 root = ET.fromstring(data)
                 values = {
-                    "Application": "Lemon串口监控",
-                    "AppVersion": "0.1.5",
-                    "Company": "Lemon串口监控",
+                    "Application": "Cherrug串口监控",
+                    "AppVersion": "0.1.6",
+                    "Company": "Cherrug串口监控",
                     "Pages": str(page_count),
                 }
                 for name, value in values.items():
@@ -539,8 +539,8 @@ def add_cover(doc: Document) -> None:
     kicker = doc.add_paragraph()
     kicker.alignment = WD_ALIGN_PARAGRAPH.CENTER
     kicker.paragraph_format.space_after = Pt(18)
-    set_run_font(kicker.add_run("WINDOWS 串口被动监控  |  0.1.5"), size=10, bold=True, color=BLUE)
-    doc.add_paragraph("Lemon串口监控", style="Title")
+    set_run_font(kicker.add_run("WINDOWS 串口被动监控  |  0.1.6"), size=10, bold=True, color=BLUE)
+    doc.add_paragraph("Cherrug串口监控", style="Title")
     doc.add_paragraph("完整操作手册", style="Subtitle")
     description = doc.add_paragraph()
     description.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -557,7 +557,7 @@ def add_cover(doc: Document) -> None:
     set_run_font(metadata.add_run("兼容目标：Windows 10/11 x64，Windows Server 2019/2022/2025 x64"), size=9.5, color=MUTED)
     metadata2 = doc.add_paragraph()
     metadata2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_run_font(metadata2.add_run("文档版本：0.1.5  |  2026-07-18"), size=9.5, color=MUTED)
+    set_run_font(metadata2.add_run("文档版本：0.1.6  |  2026-07-18"), size=9.5, color=MUTED)
 
 
 def build_document() -> Document:
@@ -598,7 +598,7 @@ def build_document() -> Document:
     lists.numbered(
         [
             "打开原来使用串口的业务软件，让它按原方式连接设备。",
-            "打开 Lemon串口监控，点击“刷新端口”，勾选目标 COM 端口。",
+            "打开 Cherrug串口监控，点击“刷新端口”，勾选目标 COM 端口。",
             "填写会话文件名并点击“开始”，再让原业务软件完成一次真实收发。",
             "看到事件后按需要查看、查找、复制；结束时先“停止”，再导出或关闭。",
         ]
@@ -662,10 +662,10 @@ def build_document() -> Document:
     add_heading(doc, "3. 图形化安装", 1)
     lists.numbered(
         [
-            "双击“LemonSerialMonitor-Setup-x64.exe”。",
+            "双击“CherrugSerialMonitor-Setup-x64.exe”。",
             "遇到 SmartScreen 或 UAC 时核对下载来源和 SHA-256，再按 Windows 提示继续。",
             "阅读本地测试证书说明并勾选接受。",
-            "选择桌面程序安装位置，默认是 C:\\Program Files\\Lemon串口监控。",
+            "选择桌面程序安装位置，默认是 C:\\Program Files\\Cherrug串口监控。",
             "选择是否创建桌面快捷方式，在准备页核对安装模式和目标位置。",
             "点击“安装”；不要在运行过程中手工移动临时文件或结束 PowerShell 子进程。",
             "提示重启时先保存工作，再按提示重启；重启后再判断驱动是否可用。",
@@ -685,8 +685,8 @@ def build_document() -> Document:
             ["桌面程序", "向导中选择的位置"],
             ["后台核心", "%ProgramFiles% 下受保护内部目录，普通用户不可写"],
             ["会话与导出", "%ProgramData% 下受保护内部数据目录"],
-            ["安装记录", "%ProgramData%\\LemonSerialMonitor\\Installer"],
-            ["AI 租约", "授权用户 %LocalAppData%\\LemonSerialMonitor\\AI"],
+            ["安装记录", "%ProgramData%\\CherrugSerialMonitor\\Installer"],
+            ["AI 租约", "授权用户 %LocalAppData%\\CherrugSerialMonitor\\AI"],
         ],
         [2100, 7260],
     )
@@ -699,7 +699,7 @@ def build_document() -> Document:
     add_heading(doc, "3.3 重启后验证", 2)
     lists.numbered(
         [
-            "打开 Lemon串口监控并点击“刷新端口”。",
+            "打开 Cherrug串口监控并点击“刷新端口”。",
             "确认状态栏显示服务已连接，驱动不是 development fake source。",
             "勾选一个端口并点击“开始”。",
             "让原业务软件收发一次，确认列表出现 Read、Write 或 Ioctl。",
@@ -884,10 +884,14 @@ def build_document() -> Document:
         doc,
         "AI 接口使用本机命名管道，不监听 HTTP/TCP。服务校验 Windows 用户、登录会话、客户端绝对路径和 SHA-256。接口不直接打开 COM 端口。",
     )
-    add_heading(doc, "10.1 MCP 配置", 2)
     add_code(
         doc,
-        '{\n  "mcpServers": {\n    "lemon-serial-monitor": {\n      "command": "C:\\\\Program Files\\\\Lemon串口监控\\\\ai\\\\Lemon.SerialMonitor.AI.exe",\n      "args": ["mcp"]\n    }\n  }\n}',
+        '{\n  "mcpServers": {\n    "lemon-serial-monitor": {\n      "command": "C:\\\\Program Files\\\\Cherrug串口监控\\\\ai\\\\Lemon.SerialMonitor.AI.exe",\n      "args": ["mcp"]\n    }\n  }\n}',
+    )
+    add_paragraph(doc, "安装到其他位置时必须改成实际绝对路径。连接成功应列出 11 个工具和 4 个资源。")
+    add_code(
+        doc,
+        '{\n  "mcpServers": {\n    "lemon-serial-monitor": {\n      "command": "C:\\\\Program Files\\\\Cherrug串口监控\\\\ai\\\\Lemon.SerialMonitor.AI.exe",\n      "args": ["mcp"]\n    }\n  }\n}',
     )
     add_paragraph(doc, "安装到其他位置时必须改成实际绝对路径。连接成功应列出 11 个工具和 4 个资源。")
     add_paragraph(
@@ -910,7 +914,7 @@ def build_document() -> Document:
     add_heading(doc, "10.3 CLI 快速命令", 2)
     add_code(
         doc,
-        "$lemon = 'C:\\Program Files\\Lemon串口监控\\ai\\Lemon.SerialMonitor.AI.exe'\n"
+        "$lemon = 'C:\\Program Files\\Cherrug串口监控\\ai\\Lemon.SerialMonitor.AI.exe'\n"
         "& $lemon status --json\n"
         "& $lemon ports --json\n"
         "& $lemon sessions list --limit 100 --json\n"
@@ -1047,7 +1051,7 @@ def build_document() -> Document:
     lists.numbered(
         [
             "打开 Windows 设置 → 应用 → 已安装的应用。",
-            "找到 Lemon串口监控并点击卸载。",
+            "找到 Cherrug串口监控并点击卸载。",
             "阅读数据删除警告并确认，允许管理员权限。",
             "卸载程序会先关闭本软件桌面程序、AI 客户端和后台服务，再清理驱动、过滤器、证书、文件和数据。",
             "提示重启时先保存工作，再按提示重启；卸载程序会自动继续并核验残留。",
@@ -1155,7 +1159,7 @@ def audit_document(path: Path) -> dict[str, object]:
                 )
 
     title = next((p for p in reopened.paragraphs if p.style.name == "Title"), None)
-    if title is None or title.text != "Lemon串口监控":
+    if title is None or title.text != "Cherrug串口监控":
         raise RuntimeError("title is missing or incorrect")
     if title._p.get_or_add_pPr().find(qn("w:pBdr")) is not None:
         raise RuntimeError("title paragraph unexpectedly contains a border")
@@ -1170,7 +1174,7 @@ def audit_document(path: Path) -> dict[str, object]:
             if name.endswith((".xml", ".rels"))
         )
     required = (
-        "Lemon串口监控",
+        "Cherrug串口监控",
         "开源与署名",
         "允许商业使用和盈利",
         "MIT License",
@@ -1201,7 +1205,7 @@ def audit_document(path: Path) -> dict[str, object]:
     application = extended_root.find(f"{{{extended_namespace}}}Application")
     if pages is None or pages.text != str(EXPECTED_RENDERED_PAGE_COUNT):
         raise RuntimeError("extended page count does not match the verified render")
-    if application is None or application.text != "Lemon串口监控":
+    if application is None or application.text != "Cherrug串口监控":
         raise RuntimeError("extended application metadata is incorrect")
     if "w:numFmt w:val=\"bullet\"" not in numbering_xml:
         raise RuntimeError("real bullet numbering definition is missing")

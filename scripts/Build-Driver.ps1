@@ -12,7 +12,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$projectPath = Join-Path $repoRoot 'src\CommMonitor.Driver\CommMonitor.Driver.vcxproj'
+$projectPath = Join-Path $repoRoot 'src\CherrugMonitor.Driver\CherrugMonitor.Driver.vcxproj'
 $kernelGateProjectPath = Join-Path $repoRoot 'tests\driver\KernelProtocolCompileTests.vcxproj'
 $outputDir = Join-Path $repoRoot "artifacts\driver\$Configuration\x64"
 $kernelGateOutputDir = Join-Path $repoRoot "artifacts\driver\kernel-gate\$Configuration\x64"
@@ -20,15 +20,15 @@ $nativeOutputDir = Join-Path $repoRoot "artifacts\native-tests\$Configuration\x6
 $protocolLayoutTest = Join-Path $repoRoot 'tests\driver\ProtocolLayoutTests.cpp'
 $ringModelTest = Join-Path $repoRoot 'tests\driver\RingModelTests.cpp'
 $transportCoreTest = Join-Path $repoRoot 'tests\driver\TransportCoreTests.cpp'
-$transportCoreSource = Join-Path $repoRoot 'src\CommMonitor.Driver\TransportCore.c'
+$transportCoreSource = Join-Path $repoRoot 'src\CherrugMonitor.Driver\TransportCore.c'
 $deviceIdHashTest = Join-Path $repoRoot 'tests\driver\DeviceIdHashTests.cpp'
 $captureCoreTest = Join-Path $repoRoot 'tests\driver\CaptureCoreTests.cpp'
-$captureCoreSource = Join-Path $repoRoot 'src\CommMonitor.Driver\CaptureCore.c'
+$captureCoreSource = Join-Path $repoRoot 'src\CherrugMonitor.Driver\CaptureCore.c'
 $packagesDir = if ($PackagesDirectory) {
     [IO.Path]::GetFullPath($PackagesDirectory)
 }
 elseif ($RunCodeAnalysis) {
-    Join-Path ([IO.Path]::GetTempPath()) 'CommMonitor-WdkPackages-CodeAnalysis'
+    Join-Path ([IO.Path]::GetTempPath()) 'CherrugMonitor-WdkPackages-CodeAnalysis'
 }
 else {
     Join-Path $repoRoot 'artifacts\driver\packages'
@@ -206,7 +206,7 @@ try {
         -BinaryLogPath $kernelGateBinaryLog
     Invoke-WdkBuild `
         -Path $projectPath `
-        -Label 'CommMonitor.Driver' `
+        -Label 'CherrugMonitor.Driver' `
         -LogPath $buildLog `
         -BinaryLogPath $binaryLog `
         -EnableCodeAnalysis:$RunCodeAnalysis
@@ -288,8 +288,8 @@ if ($RunCodeAnalysis) {
     Write-Output "CODE_ANALYSIS_REQUIRED_MARKER_COUNT=$($requiredAnalysisMarkers.Count)"
 }
 
-$sysPath = Join-Path $outputDir 'CommMonitor.Driver.sys'
-$infPath = Join-Path $outputDir 'CommMonitor.Driver.inf'
+$sysPath = Join-Path $outputDir 'CherrugMonitor.Driver.sys'
+$infPath = Join-Path $outputDir 'CherrugMonitor.Driver.inf'
 foreach ($buildOutput in @($sysPath, $infPath)) {
     if (-not (Test-Path -LiteralPath $buildOutput)) {
         throw "Expected driver output was not produced: $buildOutput"

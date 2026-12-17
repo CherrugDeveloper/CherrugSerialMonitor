@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string] $ClientPath = 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe',
+    [string] $ClientPath = 'C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe',
     [string] $OutputPath = (Join-Path $PWD 'lemon-events.jsonl'),
     [ValidateRange(1, 1000)][int] $PageSize = 500
 )

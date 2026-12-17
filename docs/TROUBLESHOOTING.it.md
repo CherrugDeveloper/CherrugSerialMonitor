@@ -1,4 +1,4 @@
-# Risoluzione Problemi di Lemon串口监控
+# Risoluzione Problemi di Cherrug串口监控
 
 [中文版](TROUBLESHOOTING.md) | [English](TROUBLESHOOTING.en.md)
 
@@ -157,7 +157,7 @@ Prima ripristinare il business:
 1. Cliccare "Ferma" nel programma desktop (se ancora operabile).
 2. Chiudere il programma desktop.
 3. Registrare tempo esatto, numero COM, modelo dispositivo e errore del software business.
-4. Disinstallare completamente Lemon串口监控.
+4. Disinstallare completamente Cherrug串口监控.
 5. Riavviare e verificare.
 6. Verificare che il software business originale funzioni senza questo strumento.
 

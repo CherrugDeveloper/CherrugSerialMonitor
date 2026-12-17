@@ -1,4 +1,4 @@
-# Lemon Serial Monitor 0.1.1 Release Notes
+# Cherrug Serial Monitor 0.1.1 Release Notes
 
 [简体中文](RELEASE_NOTES_0.1.1.md) | [English](RELEASE_NOTES_0.1.1.en.md)
 
@@ -16,8 +16,8 @@ Version 0.1.1 is a maintenance and release-integrity update relative to 0.1.0. I
 
 Each 0.1.1 public release directory contains exactly these six ordinary files:
 
-1. `LemonSerialMonitor-Setup-x64.exe`
-2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
+1. `CherrugSerialMonitor-Setup-x64.exe`
+2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

@@ -1,8 +1,8 @@
-# Lemon串口监控 AI 接入指南
+# Cherrug串口监控 AI 接入指南
 
 [Italiano](AI_INTEGRATION.it.md) | [简体中文](AI_INTEGRATION.md) | [English](AI_INTEGRATION.en.md)
 
-Lemon串口监控提供两个面向自动化的入口：标准 MCP stdio 服务和 JSON 命令行。两者都通过安装在本机的受信任客户端连接后台服务，不直接打开 COM 端口，也不开放网络监听。
+Cherrug串口监控提供两个面向自动化的入口：标准 MCP stdio 服务和 JSON 命令行。两者都通过安装在本机的受信任客户端连接后台服务，不直接打开 COM 端口，也不开放网络监听。
 
 ## 能做什么
 
@@ -35,10 +35,10 @@ AI 接口只使用本机命名管道。后台服务在接受请求前会核验�
 默认路径：
 
 ```text
-C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe
+C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe
 ```
 
-安装时选择了其他目录，就把以下示例中的路径换成实际安装位置。Server Core 可先运行 `%ProgramData%\LemonSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1`，从输出的 `CoreRoot` 取得核心目录；AI 客户端位于该目录的 `ai\Lemon.SerialMonitor.AI.exe`。
+安装时选择了其他目录，就把以下示例中的路径换成实际安装位置。Server Core 可先运行 `%ProgramData%\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1`，从输出的 `CoreRoot` 取得核心目录；AI 客户端位于该目录的 `ai\Lemon.SerialMonitor.AI.exe`。
 
 ## MCP 配置
 
@@ -48,7 +48,7 @@ C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe
 {
   "mcpServers": {
     "lemon-serial-monitor": {
-      "command": "C:\\Program Files\\Lemon串口监控\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\Cherrug串口监控\\ai\\Lemon.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }
@@ -78,7 +78,7 @@ C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe
 PowerShell：
 
 ```powershell
-$lemon = 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe'
+$lemon = 'C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe'
 & $lemon status --json
 & $lemon ports --json
 & $lemon schema --json

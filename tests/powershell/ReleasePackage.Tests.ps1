@@ -3,7 +3,7 @@ Set-StrictMode -Version Latest
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $releaseScriptPath = Join-Path $repoRoot 'scripts/Test-ReleaseBundle.ps1'
 $buildInstallerPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-$innoPath = Join-Path $repoRoot 'installer/LemonSerialMonitor.iss'
+$innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
 
 function ConvertFrom-TestCodePoints {
     param([Parameter(Mandatory)][int[]] $CodePoints)
@@ -25,8 +25,8 @@ $chineseBodyMarker = ConvertFrom-TestCodePoints `
     @(0x4e2d, 0x6587, 0x6b63, 0x6587)
 $installerSourceFileName = $productName + '-' + $installerWord + '-x64.exe'
 $manualSourceFileName = $productName + '-' + $manualWords + '.pdf'
-$installerPublicFileName = 'LemonSerialMonitor-Setup-x64.exe'
-$manualPublicFileName = 'LemonSerialMonitor-User-Manual-zh-CN.pdf'
+$installerPublicFileName = 'CherrugSerialMonitor-Setup-x64.exe'
+$manualPublicFileName = 'CherrugSerialMonitor-User-Manual-zh-CN.pdf'
 
 function Get-ReleaseScriptAst {
     $tokens = $null
@@ -427,11 +427,11 @@ Describe 'Lemon release bundle contract' {
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
                 -VariableName 'installerPublicFileName') | Should Be `
-            "'LemonSerialMonitor-Setup-x64.exe'"
+            "'CherrugSerialMonitor-Setup-x64.exe'"
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
                 -VariableName 'manualPublicFileName') | Should Be `
-            "'LemonSerialMonitor-User-Manual-zh-CN.pdf'"
+            "'CherrugSerialMonitor-User-Manual-zh-CN.pdf'"
     }
 
     It 'binds installer and manual sources to the matching public destinations' {
@@ -476,7 +476,7 @@ Describe 'Lemon release bundle contract' {
             $text = Get-Content -Raw -LiteralPath $readmePath -Encoding UTF8
             $match = [regex]::Match(
                 $text,
-                'https://github\.com/qingningmneg/LemonSerialMonitor/' +
+                'https://github\.com/qingningmneg/CherrugSerialMonitor/' +
                     'releases/latest/download/(?<name>[^)\s]+)')
 
             $match.Success | Should Be $true

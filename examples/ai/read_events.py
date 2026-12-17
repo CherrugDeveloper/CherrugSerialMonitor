@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 
-CLIENT = Path(r"C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe")
+CLIENT = Path(r"C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe")
 OUTPUT = Path("lemon-events.jsonl")
 
 

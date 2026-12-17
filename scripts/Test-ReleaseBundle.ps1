@@ -33,7 +33,7 @@ if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
 }
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
 
-$productName = 'Lemon' + (-join ([char[]]@(
+$productName = 'Cherrug' + (-join ([char[]]@(
             0x4e32, 0x53e3, 0x76d1, 0x63a7)))
 $installerWord = -join ([char[]]@(
         0x5b89, 0x88c5, 0x7a0b, 0x5e8f))
@@ -45,8 +45,8 @@ $installerSourceFileName = $productName + '-' + $installerWord + '-x64.exe'
 $manualSourceFileName = $productName + '-' + $manualWords + '.pdf'
 
 # Public asset names are stable ASCII names used by GitHub Release downloads.
-$installerPublicFileName = 'LemonSerialMonitor-Setup-x64.exe'
-$manualPublicFileName = 'LemonSerialMonitor-User-Manual-zh-CN.pdf'
+$installerPublicFileName = 'CherrugSerialMonitor-Setup-x64.exe'
+$manualPublicFileName = 'CherrugSerialMonitor-User-Manual-zh-CN.pdf'
 $releaseNotesFileName = 'RELEASE-NOTES.md'
 $buildInfoFileName = 'BUILD-INFO.json'
 $licenseFileName = 'LICENSE.txt'
@@ -60,7 +60,7 @@ $expectedAssetNames = [string[]]@(
     $manifestFileName)
 $bundleRoot = [IO.Path]::GetFullPath((Join-Path $OutputRoot $Version))
 
-function Write-LemonUtf8NoBom {
+function Write-CherrugUtf8NoBom {
     param(
         [Parameter(Mandatory)][string] $LiteralPath,
         [Parameter(Mandatory)][string] $Value
@@ -72,7 +72,7 @@ function Write-LemonUtf8NoBom {
         [Text.UTF8Encoding]::new($false))
 }
 
-function Convert-LemonReleaseNotesForBundle {
+function Convert-CherrugReleaseNotesForBundle {
     param(
         [Parameter(Mandatory)][string] $LiteralPath,
         [Parameter(Mandatory)][string] $EnglishLiteralPath
@@ -172,7 +172,7 @@ function Convert-LemonReleaseNotesForBundle {
     ) -join "`n"
 }
 
-function Assert-LemonBundleReleaseNotesLicenseLink {
+function Assert-CherrugBundleReleaseNotesLicenseLink {
     param([Parameter(Mandatory)][string] $LiteralPath)
 
     if (-not (Test-Path -LiteralPath $LiteralPath -PathType Leaf)) {
@@ -200,7 +200,7 @@ function Assert-LemonBundleReleaseNotesLicenseLink {
     }
 }
 
-function Assert-LemonBundleReleaseNotesBilingualContent {
+function Assert-CherrugBundleReleaseNotesBilingualContent {
     param(
         [Parameter(Mandatory)][string] $LiteralPath,
         [Parameter(Mandatory)]
@@ -241,7 +241,7 @@ function Assert-LemonBundleReleaseNotesBilingualContent {
         }
     }
     $expectedTitle = "# $productName $ExpectedVersion $releaseNotesWords / " +
-        "Lemon Serial Monitor $ExpectedVersion Release Notes"
+        "Cherrug Serial Monitor $ExpectedVersion Release Notes"
     if ([Text.RegularExpressions.Regex]::Matches(
             $text,
             '(?m)^# ').Count -ne 1 -or
@@ -310,7 +310,7 @@ function Assert-LemonBundleReleaseNotesBilingualContent {
     }
 }
 
-function Get-LemonNormalizedThumbprint {
+function Get-CherrugNormalizedThumbprint {
     param([Parameter(Mandatory)][string] $Thumbprint)
 
     $normalized = ($Thumbprint -replace '[^0-9A-Fa-f]', '').ToUpperInvariant()
@@ -320,7 +320,7 @@ function Get-LemonNormalizedThumbprint {
     return $normalized
 }
 
-function Assert-LemonOrdinaryFile {
+function Assert-CherrugOrdinaryFile {
     param(
         [Parameter(Mandatory)][string] $LiteralPath,
         [Parameter(Mandatory)][string] $Role
@@ -336,7 +336,7 @@ function Assert-LemonOrdinaryFile {
     return $item
 }
 
-function Assert-LemonMitLicense {
+function Assert-CherrugMitLicense {
     param(
         [Parameter(Mandatory)][string] $LiteralPath,
         [Parameter(Mandatory)][string] $Role
@@ -354,7 +354,7 @@ function Assert-LemonMitLicense {
     }
 }
 
-function Assert-LemonReleaseChildPath {
+function Assert-CherrugReleaseChildPath {
     param(
         [Parameter(Mandatory)][string] $ParentPath,
         [Parameter(Mandatory)][string] $ChildPath
@@ -369,7 +369,7 @@ function Assert-LemonReleaseChildPath {
     }
 }
 
-function Assert-LemonNoReparseTree {
+function Assert-CherrugNoReparseTree {
     param([Parameter(Mandatory)][string] $DirectoryPath)
 
     if (-not (Test-Path -LiteralPath $DirectoryPath -PathType Container)) {
@@ -394,21 +394,21 @@ function Assert-LemonNoReparseTree {
     }
 }
 
-function Remove-LemonReleaseTree {
+function Remove-CherrugReleaseTree {
     param(
         [Parameter(Mandatory)][string] $ParentPath,
         [Parameter(Mandatory)][string] $TargetPath
     )
 
-    Assert-LemonReleaseChildPath -ParentPath $ParentPath -ChildPath $TargetPath
+    Assert-CherrugReleaseChildPath -ParentPath $ParentPath -ChildPath $TargetPath
     if (-not (Test-Path -LiteralPath $TargetPath)) {
         return
     }
-    Assert-LemonNoReparseTree -DirectoryPath $TargetPath
+    Assert-CherrugNoReparseTree -DirectoryPath $TargetPath
     Remove-Item -LiteralPath $TargetPath -Recurse -Force
 }
 
-function Get-LemonGitValue {
+function Get-CherrugGitValue {
     param([Parameter(Mandatory)][string[]] $Arguments)
 
     $lines = @(& git -C $repoRoot @Arguments 2>$null)
@@ -418,8 +418,8 @@ function Get-LemonGitValue {
     return (($lines | ForEach-Object { [string]$_ }) -join "`n").Trim()
 }
 
-function Get-LemonRequiredSourceRevision {
-    $revision = Get-LemonGitValue -Arguments @(
+function Get-CherrugRequiredSourceRevision {
+    $revision = Get-CherrugGitValue -Arguments @(
         'rev-parse', '--verify', 'HEAD')
     if ([string]::IsNullOrWhiteSpace($revision) -or
         $revision -notmatch '^[0-9A-Fa-f]{40,64}$') {
@@ -428,14 +428,14 @@ function Get-LemonRequiredSourceRevision {
     return $revision.ToLowerInvariant()
 }
 
-function Assert-LemonCleanSourceRevision {
+function Assert-CherrugCleanSourceRevision {
     param([Parameter(Mandatory)][string] $ExpectedRevision)
 
-    $actualRevision = Get-LemonRequiredSourceRevision
+    $actualRevision = Get-CherrugRequiredSourceRevision
     if ($actualRevision -cne $ExpectedRevision.ToLowerInvariant()) {
         throw 'The source revision changed during release bundle creation.'
     }
-    $status = Get-LemonGitValue -Arguments @(
+    $status = Get-CherrugGitValue -Arguments @(
         'status', '--porcelain=v1', '--untracked-files=all')
     if ($null -eq $status) {
         throw 'Unable to determine whether the release source tree is clean.'
@@ -445,7 +445,7 @@ function Assert-LemonCleanSourceRevision {
     }
 }
 
-function Test-LemonReleaseBundle {
+function Test-CherrugReleaseBundle {
     param(
         [Parameter(Mandatory)][string] $RootPath,
         [Parameter(Mandatory)][string] $ExpectedVersion,
@@ -454,8 +454,8 @@ function Test-LemonReleaseBundle {
         [Parameter(Mandatory)][string] $ExpectedLicenseSha256
     )
 
-    Assert-LemonReleaseChildPath -ParentPath $OutputRoot -ChildPath $RootPath
-    Assert-LemonNoReparseTree -DirectoryPath $RootPath
+    Assert-CherrugReleaseChildPath -ParentPath $OutputRoot -ChildPath $RootPath
+    Assert-CherrugNoReparseTree -DirectoryPath $RootPath
 
     $entries = @(Get-ChildItem -LiteralPath $RootPath -Force)
     if (@($entries | Where-Object PSIsContainer).Count -ne 0) {
@@ -467,24 +467,24 @@ function Test-LemonReleaseBundle {
         throw "Release assets are not exact. Found: $($actualNames -join ', ')"
     }
 
-    $installer = Assert-LemonOrdinaryFile `
+    $installer = Assert-CherrugOrdinaryFile `
         -LiteralPath (Join-Path $RootPath $installerPublicFileName) `
         -Role 'Installer'
-    $manual = Assert-LemonOrdinaryFile `
+    $manual = Assert-CherrugOrdinaryFile `
         -LiteralPath (Join-Path $RootPath $manualPublicFileName) `
         -Role 'PDF manual'
-    $releaseNotes = Assert-LemonOrdinaryFile `
+    $releaseNotes = Assert-CherrugOrdinaryFile `
         -LiteralPath (Join-Path $RootPath $releaseNotesFileName) `
         -Role 'Release notes'
-    Assert-LemonBundleReleaseNotesLicenseLink `
+    Assert-CherrugBundleReleaseNotesLicenseLink `
         -LiteralPath $releaseNotes.FullName
-    Assert-LemonBundleReleaseNotesBilingualContent `
+    Assert-CherrugBundleReleaseNotesBilingualContent `
         -LiteralPath $releaseNotes.FullName `
         -ExpectedVersion $ExpectedVersion
-    $releaseLicense = Assert-LemonOrdinaryFile `
+    $releaseLicense = Assert-CherrugOrdinaryFile `
         -LiteralPath (Join-Path $RootPath $licenseFileName) `
         -Role 'Release MIT license'
-    Assert-LemonMitLicense -LiteralPath $releaseLicense.FullName `
+    Assert-CherrugMitLicense -LiteralPath $releaseLicense.FullName `
         -Role 'Release MIT license'
     $releaseLicenseSha256 = (Get-FileHash `
             -LiteralPath $releaseLicense.FullName `
@@ -494,8 +494,8 @@ function Test-LemonReleaseBundle {
     }
     $buildInfoPath = Join-Path $RootPath $buildInfoFileName
     $manifestPath = Join-Path $RootPath $manifestFileName
-    [void](Assert-LemonOrdinaryFile -LiteralPath $buildInfoPath -Role 'Build information')
-    [void](Assert-LemonOrdinaryFile -LiteralPath $manifestPath -Role 'SHA-256 manifest')
+    [void](Assert-CherrugOrdinaryFile -LiteralPath $buildInfoPath -Role 'Build information')
+    [void](Assert-CherrugOrdinaryFile -LiteralPath $manifestPath -Role 'SHA-256 manifest')
 
     if ($installer.Length -lt 1MB) {
         throw 'The installer is unexpectedly small.'
@@ -508,7 +508,7 @@ function Test-LemonReleaseBundle {
         throw 'The manual does not have a PDF header.'
     }
 
-    $forbiddenPublicName = 'CommMonitor' + ' ' + (-join ([char[]]@(
+    $forbiddenPublicName = 'CherrugMonitor' + ' ' + (-join ([char[]]@(
                 0x4e32, 0x53e3, 0x76d1, 0x63a7,
                 0x7cbe, 0x7075)))
     $notesText = [IO.File]::ReadAllText($releaseNotes.FullName, [Text.Encoding]::UTF8)
@@ -539,10 +539,10 @@ function Test-LemonReleaseBundle {
 
     $expectedThumbprint = if (-not [string]::IsNullOrWhiteSpace(
             $SignerThumbprint)) {
-        Get-LemonNormalizedThumbprint -Thumbprint $SignerThumbprint
+        Get-CherrugNormalizedThumbprint -Thumbprint $SignerThumbprint
     }
     else {
-        Get-LemonNormalizedThumbprint `
+        Get-CherrugNormalizedThumbprint `
             -Thumbprint ([string]$buildInfo.InstallerSignerThumbprint)
     }
     $signature = Get-AuthenticodeSignature -LiteralPath $installer.FullName
@@ -550,10 +550,10 @@ function Test-LemonReleaseBundle {
         $null -eq $signature.SignerCertificate) {
         throw "Installer Authenticode signature is not valid: $($signature.Status)"
     }
-    $actualThumbprint = Get-LemonNormalizedThumbprint `
+    $actualThumbprint = Get-CherrugNormalizedThumbprint `
         -Thumbprint $signature.SignerCertificate.Thumbprint
     if ($actualThumbprint -cne $expectedThumbprint -or
-        (Get-LemonNormalizedThumbprint `
+        (Get-CherrugNormalizedThumbprint `
             -Thumbprint ([string]$buildInfo.InstallerSignerThumbprint)) -cne
             $expectedThumbprint) {
         throw 'Installer signer thumbprint does not match BUILD-INFO.json.'
@@ -625,10 +625,10 @@ if (-not $OutputRoot.StartsWith(
 if ([string]::IsNullOrWhiteSpace($LicensePath)) {
     $LicensePath = Join-Path $repoRoot 'LICENSE'
 }
-$licenseSource = Assert-LemonOrdinaryFile `
+$licenseSource = Assert-CherrugOrdinaryFile `
     -LiteralPath ([IO.Path]::GetFullPath($LicensePath)) `
     -Role 'Project MIT license source'
-Assert-LemonMitLicense -LiteralPath $licenseSource.FullName `
+Assert-CherrugMitLicense -LiteralPath $licenseSource.FullName `
     -Role 'Project MIT license source'
 $expectedLicenseSha256 = (Get-FileHash `
         -LiteralPath $licenseSource.FullName `
@@ -638,11 +638,11 @@ if ($Create -and [string]::IsNullOrWhiteSpace($ExpectedSourceRevision)) {
     throw 'ExpectedSourceRevision is required when creating a release bundle.'
 }
 if ([string]::IsNullOrWhiteSpace($ExpectedSourceRevision)) {
-    $ExpectedSourceRevision = Get-LemonRequiredSourceRevision
+    $ExpectedSourceRevision = Get-CherrugRequiredSourceRevision
 }
 $ExpectedSourceRevision = $ExpectedSourceRevision.ToLowerInvariant()
 if ($Create) {
-    Assert-LemonCleanSourceRevision `
+    Assert-CherrugCleanSourceRevision `
         -ExpectedRevision $ExpectedSourceRevision
 }
 
@@ -669,13 +669,13 @@ if ($Create) {
         throw 'ExpectedSignerThumbprint is required when creating a release bundle.'
     }
 
-    $installerSource = Assert-LemonOrdinaryFile `
+    $installerSource = Assert-CherrugOrdinaryFile `
         -LiteralPath ([IO.Path]::GetFullPath($InstallerPath)) `
         -Role 'Signed installer source'
-    $manualSource = Assert-LemonOrdinaryFile `
+    $manualSource = Assert-CherrugOrdinaryFile `
         -LiteralPath ([IO.Path]::GetFullPath($ManualPath)) `
         -Role 'Verified PDF manual source'
-    $notesSource = Assert-LemonOrdinaryFile `
+    $notesSource = Assert-CherrugOrdinaryFile `
         -LiteralPath ([IO.Path]::GetFullPath($ReleaseNotesPath)) `
         -Role 'Release notes source'
     $notesSourceBaseName = [IO.Path]::GetFileNameWithoutExtension(
@@ -687,10 +687,10 @@ if ($Create) {
     }
     $englishReleaseNotesPath = Join-Path $notesSource.DirectoryName `
         ($notesSourceBaseName + '.en.md')
-    $englishNotesSource = Assert-LemonOrdinaryFile `
+    $englishNotesSource = Assert-CherrugOrdinaryFile `
         -LiteralPath ([IO.Path]::GetFullPath($englishReleaseNotesPath)) `
         -Role 'English release notes source'
-    $compiler = Assert-LemonOrdinaryFile `
+    $compiler = Assert-CherrugOrdinaryFile `
         -LiteralPath ([IO.Path]::GetFullPath($InnoCompilerPath)) `
         -Role 'Inno Setup compiler'
     $compilerSignature = Get-AuthenticodeSignature -LiteralPath $compiler.FullName
@@ -703,12 +703,12 @@ if ($Create) {
     }
 
     $sourceSignature = Get-AuthenticodeSignature -LiteralPath $installerSource.FullName
-    $normalizedExpectedThumbprint = Get-LemonNormalizedThumbprint `
+    $normalizedExpectedThumbprint = Get-CherrugNormalizedThumbprint `
         -Thumbprint $ExpectedSignerThumbprint
     if ($sourceSignature.Status -ne
             [Management.Automation.SignatureStatus]::Valid -or
         $null -eq $sourceSignature.SignerCertificate -or
-        (Get-LemonNormalizedThumbprint `
+        (Get-CherrugNormalizedThumbprint `
             -Thumbprint $sourceSignature.SignerCertificate.Thumbprint) -cne
             $normalizedExpectedThumbprint) {
         throw 'The installer source is not validly signed by the expected certificate.'
@@ -716,7 +716,7 @@ if ($Create) {
 
     $stagingRoot = Join-Path $OutputRoot (
         '.staging-' + [Guid]::NewGuid().ToString('N'))
-    Assert-LemonReleaseChildPath `
+    Assert-CherrugReleaseChildPath `
         -ParentPath $OutputRoot `
         -ChildPath $stagingRoot
     [void][IO.Directory]::CreateDirectory($stagingRoot)
@@ -725,10 +725,10 @@ if ($Create) {
             -Destination (Join-Path $stagingRoot $installerPublicFileName)
         Copy-Item -LiteralPath $manualSource.FullName `
             -Destination (Join-Path $stagingRoot $manualPublicFileName)
-        $releaseNotesText = Convert-LemonReleaseNotesForBundle `
+        $releaseNotesText = Convert-CherrugReleaseNotesForBundle `
             -LiteralPath $notesSource.FullName `
             -EnglishLiteralPath $englishNotesSource.FullName
-        Write-LemonUtf8NoBom `
+        Write-CherrugUtf8NoBom `
             -LiteralPath (Join-Path $stagingRoot $releaseNotesFileName) `
             -Value $releaseNotesText
         Copy-Item -LiteralPath $licenseSource.FullName `
@@ -756,7 +756,7 @@ if ($Create) {
                 'Windows Server 2022 x64',
                 'Windows Server 2025 x64')
         }
-        Write-LemonUtf8NoBom `
+        Write-CherrugUtf8NoBom `
             -LiteralPath (Join-Path $stagingRoot $buildInfoFileName) `
             -Value (($buildInfo | ConvertTo-Json -Depth 6) + "`n")
 
@@ -772,33 +772,33 @@ if ($Create) {
                         -Algorithm SHA256).Hash.ToLowerInvariant()
                 "$hash  $_"
             })
-        Write-LemonUtf8NoBom `
+        Write-CherrugUtf8NoBom `
             -LiteralPath (Join-Path $stagingRoot $manifestFileName) `
             -Value (($manifestLines -join "`n") + "`n")
 
-        [void](Test-LemonReleaseBundle `
+        [void](Test-CherrugReleaseBundle `
                 -RootPath $stagingRoot `
                 -ExpectedVersion $Version `
                 -SignerThumbprint $normalizedExpectedThumbprint `
                 -ExpectedSourceRevision $ExpectedSourceRevision `
                 -ExpectedLicenseSha256 $expectedLicenseSha256)
-        Assert-LemonCleanSourceRevision `
+        Assert-CherrugCleanSourceRevision `
             -ExpectedRevision $ExpectedSourceRevision
-        Remove-LemonReleaseTree `
+        Remove-CherrugReleaseTree `
             -ParentPath $OutputRoot `
             -TargetPath $bundleRoot
         Move-Item -LiteralPath $stagingRoot -Destination $bundleRoot
     }
     finally {
         if (Test-Path -LiteralPath $stagingRoot) {
-            Remove-LemonReleaseTree `
+            Remove-CherrugReleaseTree `
                 -ParentPath $OutputRoot `
                 -TargetPath $stagingRoot
         }
     }
 }
 
-$result = Test-LemonReleaseBundle `
+$result = Test-CherrugReleaseBundle `
     -RootPath $bundleRoot `
     -ExpectedVersion $Version `
     -SignerThumbprint $ExpectedSignerThumbprint `

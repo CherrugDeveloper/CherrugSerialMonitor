@@ -489,7 +489,7 @@ try {
         '--nologo',
         '--output', $helperOutput)
 
-    $publicProductName = 'Lemon串口监控'
+    $publicProductName = 'Cherrug串口监控'
     $companyName = 'Lemon Serial Monitor'
     Assert-LemonPublishedMetadata `
         -FilePath (Join-Path $appOutput 'Lemon.SerialMonitor.exe') `
@@ -611,8 +611,8 @@ Copy-Item -Path (Join-Path $examplesSource '*') `
     -Recurse `
     -Force
 foreach ($manualName in @(
-        'Lemon串口监控-完整操作手册.docx',
-        'Lemon串口监控-完整操作手册.pdf')) {
+        'Cherrug串口监控-完整操作手册.docx',
+        'Cherrug串口监控-完整操作手册.pdf')) {
     $manualPath = Join-Path $manualSourceRoot $manualName
     if (-not (Test-Path -LiteralPath $manualPath -PathType Leaf)) {
         throw "Required complete manual was not found: $manualPath"
@@ -654,8 +654,8 @@ $requiredPackageOutputs = @(
     (Join-Path $phaseRoot 'README.it.md'),
     (Join-Path $phaseRoot 'README.zh-CN.md'),
     (Join-Path $examplesOutput 'mcp-config.json'),
-    (Join-Path $manualOutput 'Lemon串口监控-完整操作手册.docx'),
-    (Join-Path $manualOutput 'Lemon串口监控-完整操作手册.pdf'),
+    (Join-Path $manualOutput 'Cherrug串口监控-完整操作手册.docx'),
+    (Join-Path $manualOutput 'Cherrug串口监控-完整操作手册.pdf'),
     $manifestPath
 )
 $requiredPackageOutputs += @($publicDocumentNames | ForEach-Object {

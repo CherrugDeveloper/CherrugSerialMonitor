@@ -18,7 +18,7 @@ if ($normalizedThumbprint -notmatch '^[0-9A-F]{40}$') {
     throw 'CertificateThumbprint must be one exact SHA-1 certificate thumbprint.'
 }
 
-function Find-LemonSignTool {
+function Find-CherrugSignTool {
     $roots = [Collections.Generic.List[string]]::new()
     if (-not [string]::IsNullOrWhiteSpace($WdkSearchRoot)) {
         $roots.Add([IO.Path]::GetFullPath($WdkSearchRoot))
@@ -26,7 +26,7 @@ function Find-LemonSignTool {
     $repoRoot = Split-Path -Parent $PSScriptRoot
     $roots.Add((Join-Path $repoRoot 'artifacts\driver\packages'))
     $roots.Add((Join-Path ([IO.Path]::GetTempPath()) `
-        'CommMonitor-WdkPackages-BuildAll'))
+        'CherrugMonitor-WdkPackages-BuildAll'))
     $roots.Add((Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'))
 
     foreach ($root in $roots) {
@@ -52,7 +52,7 @@ function Find-LemonSignTool {
     throw 'WDK 10.0.26100 x64 signtool.exe was not found.'
 }
 
-function Test-LemonCertificateInStore {
+function Test-CherrugCertificateInStore {
     param(
         [Parameter(Mandatory)][string] $StoreName,
         [Parameter(Mandatory)][string] $Thumbprint
@@ -62,7 +62,7 @@ function Test-LemonCertificateInStore {
         "Cert:\CurrentUser\$StoreName\$Thumbprint")
 }
 
-function Add-LemonCertificateToStore {
+function Add-CherrugCertificateToStore {
     param(
         [Parameter(Mandatory)][string] $StoreName,
         [Parameter(Mandatory)]
@@ -82,7 +82,7 @@ function Add-LemonCertificateToStore {
     }
 }
 
-function Remove-LemonCertificateFromStore {
+function Remove-CherrugCertificateFromStore {
     param(
         [Parameter(Mandatory)][string] $StoreName,
         [Parameter(Mandatory)]
@@ -141,7 +141,7 @@ finally {
     $privateKey.Dispose()
 }
 
-$signTool = Find-LemonSignTool
+$signTool = Find-CherrugSignTool
 $arguments = @(
     'sign',
     '/v',
@@ -165,18 +165,18 @@ if ($LASTEXITCODE -ne 0) {
     throw "signtool sign failed with exit code $LASTEXITCODE."
 }
 
-$rootWasPresent = Test-LemonCertificateInStore `
+$rootWasPresent = Test-CherrugCertificateInStore `
     -StoreName Root `
     -Thumbprint $normalizedThumbprint
-$publisherWasPresent = Test-LemonCertificateInStore `
+$publisherWasPresent = Test-CherrugCertificateInStore `
     -StoreName TrustedPublisher `
     -Thumbprint $normalizedThumbprint
 try {
     if (-not $rootWasPresent) {
-        Add-LemonCertificateToStore -StoreName Root -Certificate $certificate
+        Add-CherrugCertificateToStore -StoreName Root -Certificate $certificate
     }
     if (-not $publisherWasPresent) {
-        Add-LemonCertificateToStore `
+        Add-CherrugCertificateToStore `
             -StoreName TrustedPublisher `
             -Certificate $certificate
     }
@@ -195,12 +195,12 @@ try {
 }
 finally {
     if (-not $publisherWasPresent) {
-        Remove-LemonCertificateFromStore `
+        Remove-CherrugCertificateFromStore `
             -StoreName TrustedPublisher `
             -Certificate $certificate
     }
     if (-not $rootWasPresent) {
-        Remove-LemonCertificateFromStore `
+        Remove-CherrugCertificateFromStore `
             -StoreName Root `
             -Certificate $certificate
     }

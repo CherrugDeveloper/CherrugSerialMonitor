@@ -1,8 +1,8 @@
-# Guida all'Integrazione AI di Lemon串口监控
+# Guida all'Integrazione AI di Cherrug串口监控
 
 [中文版](AI_INTEGRATION.md) | [English](AI_INTEGRATION.en.md)
 
-Lemon串口监控 fornisce due ingressi per automazione: servizio MCP stdio standard e interfaccia a righe di comando JSON. Entrambi si connetton al servizio in background tramite cliente fidato locale, senza aprire direttamente le porte COM né aprire ascolto di rete.
+Cherrug串口监控 fornisce due ingressi per automazione: servizio MCP stdio standard e interfaccia a righe di comando JSON. Entrambi si connetton al servizio in background tramite cliente fidato locale, senza aprire direttamente le porte COM né aprire ascolto di rete.
 
 ## Cosa si PuòFare
 
@@ -38,7 +38,7 @@ Percorso predefinito:
 C:\Program Files\Lemon串口监azzione\ai\Lemon.SerialMonitor.AI.exe
 ```
 
-Se durante l'installazione è stato selezionato un'altra directory, sostituire il percorso negli esempi qui sotto con la posizione reale dell'installazione. Server Core può prima eseguire `%ProgramData%\LemonSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1`, dal cui estrarre `CoreRoot` dall'output; il client AI si trova in `ai\Lemon.SerialMonitor.AI.exe` sotto quella directory.
+Se durante l'installazione è stato selezionato un'altra directory, sostituire il percorso negli esempi qui sotto con la posizione reale dell'installazione. Server Core può prima eseguire `%ProgramData%\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1`, dal cui estrarre `CoreRoot` dall'output; il client AI si trova in `ai\Lemon.SerialMonitor.AI.exe` sotto quella directory.
 
 ## Configurazione MCP
 
@@ -48,7 +48,7 @@ Sostituire il percorso assoluto in [mcp-config.json](../examples/ai/mcp-config.j
 {
   "mcpServers": {
     "lemon-serial-monitor": {
-      "command": "C:\\Program Files\\Lemon串口监控\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\Cherrug串口监控\\ai\\Lemon.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }
@@ -78,7 +78,7 @@ Senza dispositivi seriale collegati, `lemon_get_status` deve comunque restituire
 PowerShell:
 
 ```powershell
-$lemon = 'C:\Program Files\Lemon串口监控\ai\Lemon.SerialMonitor.AI.exe'
+$lemon = 'C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe'
 & $lemon status --json
 & $lemon ports --json
 & $lemon schema --json

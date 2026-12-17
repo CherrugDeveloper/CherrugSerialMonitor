@@ -1,4 +1,4 @@
-# Lemon Serial Monitor 0.1.5 Release Notes
+# Cherrug Serial Monitor 0.1.5 Release Notes
 
 [简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)
 
@@ -18,8 +18,8 @@ Version 0.1.5 is a maintenance and release-integrity update. It focuses on versi
 
 Each 0.1.5 public release directory contains only six files that can be uploaded publicly:
 
-1. `LemonSerialMonitor-Setup-x64.exe`
-2. `LemonSerialMonitor-User-Manual-zh-CN.pdf`
+1. `CherrugSerialMonitor-Setup-x64.exe`
+2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

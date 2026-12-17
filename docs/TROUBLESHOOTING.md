@@ -1,4 +1,4 @@
-# Lemon串口监控故障排查
+# Cherrug串口监控故障排查
 
 [Italiano](TROUBLESHOOTING.it.md) | [简体中文](TROUBLESHOOTING.md) | [English](TROUBLESHOOTING.en.md)
 
@@ -157,7 +157,7 @@ AI 接口不监听 TCP/HTTP，网络端口扫描看不到它是正常的。
 1. 在桌面程序中点击“停止”（如果还能操作）。
 2. 关闭桌面程序。
 3. 记录准确时间、COM 号、设备型号和业务软件错误。
-4. 完整卸载 Lemon串口监控。
+4. 完整卸载 Cherrug串口监控。
 5. 按提示重启。
 6. 验证原业务软件在没有本工具的情况下是否恢复。
 

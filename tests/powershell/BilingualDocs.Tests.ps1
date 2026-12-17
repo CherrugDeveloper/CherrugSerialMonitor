@@ -70,7 +70,7 @@ Describe 'Bilingual documentation guard' {
         New-BilingualDocsFixture -Root $root
         Write-TestUtf8File `
             -Path (Join-Path $root 'README.it.md') `
-            -Content "# Chinese fixture`nLemonSerialMonitor-Setup-x64.exe`n"
+            -Content "# Chinese fixture`nCherrugSerialMonitor-Setup-x64.exe`n"
 
         $message = Get-BilingualGuardError -Root $root
 
@@ -121,13 +121,13 @@ Describe 'Bilingual documentation guard' {
         Write-TestUtf8File `
             -Path $documentPath `
             -Content $document.Replace(
-                'LemonSerialMonitor-Setup-x64.exe',
-                'LemonSerialMonitor-Setup.exe')
+                'CherrugSerialMonitor-Setup-x64.exe',
+                'CherrugSerialMonitor-Setup.exe')
 
         $message = Get-BilingualGuardError -Root $root
 
         $message | Should Match ([regex]::Escape($RelativePath))
-        $message | Should Match 'LemonSerialMonitor-Setup-x64\.exe'
+        $message | Should Match 'CherrugSerialMonitor-Setup-x64\.exe'
     }
 
     It 'rejects a missing English safety term: <Term>' -TestCases @(
@@ -221,7 +221,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
             -TestCases @(
         @{
             RelativePath = 'docs/RELEASE_NOTES_0.1.5.md'
-            Heading = '# Lemon串口监控 0.1.5 发布说明'
+            Heading = '# Cherrug串口监控 0.1.5 发布说明'
         },
         @{
             RelativePath = 'docs/RELEASE_NOTES_0.1.5.en.md'
@@ -229,7 +229,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         },
         @{
             RelativePath = 'docs/RELEASE_NOTES_0.1.5.zh-CN.md'
-            Heading = '# Lemon串口监控 0.1.5 发布说明'
+            Heading = '# Cherrug串口监控 0.1.5 发布说明'
         }
     ) {
         param([string] $RelativePath, [string] $Heading)
@@ -339,7 +339,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         $builder | Should Match (
             [regex]::Escape(
                 'doc.core_properties.comments = ' +
-                    '"Lemon串口监控 0.1.5 完整操作手册"'))
+                    '"Cherrug串口监控 0.1.5 完整操作手册"'))
         $builder | Should Match ([regex]::Escape('"AppVersion": "0.1.5"'))
         $builder | Should Match ([regex]::Escape('WINDOWS 串口被动监控  |  0.1.5'))
         $builder | Should Match ([regex]::Escape('文档版本：0.1.5  |  2026-07-18'))
@@ -367,7 +367,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
             -TestCases @(
         @{
             RelativePath = 'docs/RELEASE_NOTES_0.1.0.md'
-            Heading = '# Lemon串口监控 0.1.0 发布说明'
+            Heading = '# Cherrug串口监控 0.1.0 发布说明'
         },
         {
             RelativePath = 'docs/RELEASE_NOTES_0.1.0.en.md'

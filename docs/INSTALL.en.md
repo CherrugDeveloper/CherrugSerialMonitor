@@ -1,4 +1,4 @@
-# Lemon Serial Monitor Installation and Uninstallation
+# Cherrug Serial Monitor Installation and Uninstallation
 
 [Italiano](INSTALL.it.md) | [简体中文](INSTALL.md) | [English](INSTALL.en.md)
 
@@ -28,20 +28,20 @@ The 0.1.5 installation files use local test signing and have no Microsoft trust 
 Download the installer only from this project's GitHub Releases page. The release page also provides `SHA256SUMS.txt`; you can optionally verify it with PowerShell:
 
 ```powershell
-Get-FileHash '.\LemonSerialMonitor-Setup-x64.exe' -Algorithm SHA256
+Get-FileHash '.\CherrugSerialMonitor-Setup-x64.exe' -Algorithm SHA256
 ```
 
 The displayed SHA-256 must match the value on the release page for the same version. Do not run the file if its source or hash does not match.
 
 ## One-Click Installation
 
-1. Double-click `LemonSerialMonitor-Setup-x64.exe`.
+1. Double-click `CherrugSerialMonitor-Setup-x64.exe`.
 2. If Windows shows SmartScreen or **User Account Control** (**`User Account Control`**), continue only after confirming that the download source and SHA-256 match the same-version Release.
 3. Read the **Local Test Certificate Usage Instructions** (**`Local Test Certificate Usage Instructions`**) in full, select the acceptance checkbox, and continue.
 4. Choose the desktop application installation location. The default is:
 
    ```text
-   C:\Program Files\Lemon串口监控
+   C:\Program Files\Cherrug串口监控
    ```
 
 5. Choose whether to create a desktop shortcut.
@@ -70,8 +70,8 @@ The location selected in the installation wizard is for the desktop application.
 
 - Background service and driver files: an internal core directory under `%ProgramFiles%`
 - Sessions, exports, and logs: an internal data directory under `%ProgramData%`
-- Installation state and uninstall helper: `%ProgramData%\LemonSerialMonitor\Installer`
-- AI lease for the currently authorized user: that user's `%LocalAppData%\LemonSerialMonitor\AI`
+- Installation state and uninstall helper: `%ProgramData%\CherrugSerialMonitor\Installer`
+- AI lease for the currently authorized user: that user's `%LocalAppData%\CherrugSerialMonitor\AI`
 
 These internal directories do not need to be changed manually. The desktop application's executable is `Lemon.SerialMonitor.exe`. After desktop installation finishes, launch it from the Start menu or desktop shortcut; the complete PDF user manual can also be opened directly from the Start menu.
 
@@ -101,7 +101,7 @@ Migration first creates a protected backup, then stops the old service, moves th
 
 On desktop systems:
 
-1. Open `Lemon Serial Monitor` (**Lemon Serial Monitor**).
+1. Open `Cherrug Serial Monitor` (**Cherrug Serial Monitor**).
 2. Click **Refresh Ports** (**`Refresh Ports`**).
 3. The status bar should show **Service Connected** (**`Service Connected`**), and the driver status should not indicate a development fake-data source.
 4. Select a port, click **Start** (**`Start`**), and let the original business application complete an actual send-and-receive operation.
@@ -113,7 +113,7 @@ Administrators can also run the read-only status script supplied with the instal
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File "$env:ProgramData\LemonSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1"
+  -File "$env:ProgramData\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1"
 ```
 
 Pay particular attention to the platform, Secure Boot, `TESTSIGNING`, test certificate, Ports class filter, driver service, background service, control device, and whether a reboot is required.
@@ -136,7 +136,7 @@ Recommended entry point:
 
 1. Open Windows **Settings** (**`Settings`**).
 2. Go to **Apps** (**`Apps`**) → **Installed apps** (**`Installed apps`**).
-3. Find `Lemon Serial Monitor` (**Lemon Serial Monitor**).
+3. Find `Cherrug Serial Monitor` (**Cherrug Serial Monitor**).
 4. Click **Uninstall** (**`Uninstall`**).
 5. Read and confirm the data-deletion warning.
 6. Allow administrator privileges.
@@ -145,7 +145,7 @@ Recommended entry point:
 When troubleshooting a broken Windows Settings entry, an administrator can instead run the uninstaller from the protected installer directory in an elevated session:
 
 ```text
-%ProgramData%\LemonSerialMonitor\Installer\unins000.exe
+%ProgramData%\CherrugSerialMonitor\Installer\unins000.exe
 ```
 
 It is normal for regular users to be unable to browse this protected directory directly. For routine uninstallation, always use the Windows Settings entry above.

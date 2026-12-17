@@ -1,4 +1,4 @@
-# Lemon串口监控安全说明
+# Cherrug串口监控安全说明
 
 [Italiano](SECURITY.it.md) | [English](SECURITY.en.md) | [简体中文](SECURITY.zh-CN.md)
 

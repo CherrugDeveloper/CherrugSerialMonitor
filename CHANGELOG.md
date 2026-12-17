@@ -5,17 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.7] - 2026-12-17
+
+### Changed
+- Renamed source directories from `CherrugMonitor.*` to `CommMonitor.*` for consistent naming convention
+- Renamed `src/CherrugMonitor.Driver` to `src/CommMonitor.Driver`
+- Updated solution file `CommMonitor.sln` with corrected project paths and names
+- Updated project display names in solution file to use `CommMonitor.*` prefix instead of `Cherrug.*`
+
+## [0.1.7] - 2026-12-17
+
+### Fixed
+- Standardized repository naming convention by renaming `src/CherrugMonitor.Driver` to `src/CommMonitor.Driver` and updating `CommMonitor.sln` to resolve build path inconsistencies
+
 ## [0.1.6] - 2026-12-16
 
 ### Fixed
 - Resolved README test failures by updating README files with correct installer asset names and version references
 - Fixed self-referencing link in README.md: changed `[Italiano](README.md)` to `[Italiano](README.it.md)`
-- Added fork attribution to README files: project forked from qingningmneg/LemonSerialMonitor, maintained by CherrugDeveloper
+- Added fork attribution to README files: project forked from qingningmneg/CherrugSerialMonitor, maintained by CherrugDeveloper
 - Updated README.md front matter to include "Windows Server 2019/2022/2025 x64" requirement
 
 ### Changed
 - Updated README.zh-CN.md with corrected download links pointing to CherrugDeveloper repository
-- Added LemonSerialMonitor-Setup-x64.exe download badge to README.md and README.zh-CN.md
+- Added CherrugSerialMonitor-Setup-x64.exe download badge to README.md and README.zh-CN.md
 
 ## [0.1.5] - 2026-12-15
 
