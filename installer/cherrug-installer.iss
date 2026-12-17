@@ -1,21 +1,21 @@
-#define ProductName "Cherrug串口监控"
-#define ProductVersion "0.1.6"
+#define ProductName "Lemon串口监控"
+#define ProductVersion "0.1.8"
 #define ProductAppId "{F5B0783F-74F4-4058-90D1-5A4ACC4254A7}"
 #define PayloadRoot "..\artifacts\phase1"
 
 [Setup]
 AppId={{F5B0783F-74F4-4058-90D1-5A4ACC4254A7}
-AppName=Cherrug串口监控
+AppName=Lemon串口监控
 AppVersion={#ProductVersion}
 AppVerName={#ProductName} {#ProductVersion}
 AppPublisher=CherrugDeveloper
-AppPublisherURL=https://github.com/CherrugDeveloper/CherrugSerialMonitor
-AppSupportURL=https://github.com/CherrugDeveloper/CherrugSerialMonitor/issues
-AppUpdatesURL=https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases
-DefaultDirName={autopf}\Cherrug串口监控
+AppPublisherURL=https://github.com/CherrugDeveloper/LemonSerialMonitor
+AppSupportURL=https://github.com/CherrugDeveloper/LemonSerialMonitor/issues
+AppUpdatesURL=https://github.com/CherrugDeveloper/LemonSerialMonitor/releases
+DefaultDirName={autopf}\Lemon串口监控
 DisableDirPage=no
 UsePreviousAppDir=yes
-DefaultGroupName=Cherrug串口监控
+DefaultGroupName=Lemon串口监控
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=
@@ -24,10 +24,10 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.10240
 LicenseFile=TEST_CERTIFICATE_AGREEMENT.zh-CN.txt
 OutputDir=..\artifacts\installer
-OutputBaseFilename=Cherrug串口监控-安装程序-x64
-UninstallFilesDir={commonappdata}\CherrugSerialMonitor\Installer
-UninstallDisplayName=Cherrug串口监控
-UninstallDisplayIcon={app}\app\Cherrug.SerialMonitor.exe
+OutputBaseFilename=Lemon串口监控-安装程序-x64
+UninstallFilesDir={commonappdata}\Lemon.SerialMonitor\Installer
+UninstallDisplayName=Lemon串口监控
+UninstallDisplayIcon={app}\app\Lemon.SerialMonitor.exe
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -41,9 +41,9 @@ DisableReadyPage=no
 DisableFinishedPage=no
 AllowNoIcons=yes
 VersionInfoVersion={#ProductVersion}.0
-VersionInfoProductName=Cherrug串口监控
+VersionInfoProductName=Lemon串口监控
 VersionInfoProductVersion={#ProductVersion}
-VersionInfoDescription=Cherrug串口监控安装程序
+VersionInfoDescription=Lemon串口监控安装程序
 VersionInfoCompany=CherrugDeveloper
 VersionInfoCopyright=Copyright (C) 2026 qingningmneg
 
@@ -70,25 +70,25 @@ Source: "{#PayloadRoot}\SHA256SUMS.txt"; DestDir: "CherrugPayload"; Flags: dontc
 
 ; These protected copies are tracked by Inno so its own final uninstall removes
 ; the bootstrap files after the PowerShell transaction has completed.
-Source: "{#PayloadRoot}\helper\*"; DestDir: "{commonappdata}\CherrugSerialMonitor\Installer\bin"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#PayloadRoot}\scripts\*"; DestDir: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PayloadRoot}\helper\*"; DestDir: "{commonappdata}\Lemon.SerialMonitor\Installer\bin"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PayloadRoot}\scripts\*"; DestDir: "{commonappdata}\Lemon.SerialMonitor\Installer\scripts"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Dirs]
-Name: "{commonappdata}\CherrugSerialMonitor\Installer\state\results"; Flags: uninsalwaysuninstall
+Name: "{commonappdata}\Lemon.SerialMonitor\Installer\state\results"; Flags: uninsalwaysuninstall
 
 [UninstallDelete]
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\bin"
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer"
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor"
+Type: dirifempty; Name: "{commonappdata}\Lemon.SerialMonitor\Installer\bin"
+Type: dirifempty; Name: "{commonappdata}\Lemon.SerialMonitor\Installer\scripts"
+Type: dirifempty; Name: "{commonappdata}\Lemon.SerialMonitor\Installer"
+Type: dirifempty; Name: "{commonappdata}\Lemon.SerialMonitor"
 
 [Icons]
-Name: "{commondesktop}\Cherrug串口监控"; Filename: "{app}\app\Cherrug.SerialMonitor.exe"; WorkingDir: "{app}\app"; Tasks: desktopicon; Check: ShouldCreateDesktopIcon
-Name: "{commonprograms}\Cherrug串口监控 完整操作手册"; Filename: "{app}\manual\Cherrug串口监控-完整操作手册.pdf"; WorkingDir: "{app}\manual"; Check: ShouldCreateManualShortcut
+Name: "{commondesktop}\Lemon串口监控"; Filename: "{app}\app\Lemon.SerialMonitor.exe"; WorkingDir: "{app}\app"; Tasks: desktopicon; Check: ShouldCreateDesktopIcon
+Name: "{commonprograms}\Lemon串口监控 完整操作手册"; Filename: "{app}\manual\Lemon串口监控-完整操作手册.pdf"; WorkingDir: "{app}\manual"; Check: ShouldCreateManualShortcut
 
 [Code]
 const
-  InstallerRoot = '{commonappdata}\CherrugSerialMonitor\Installer';
+  InstallerRoot = '{commonappdata}\Lemon.SerialMonitor\Installer';
   TaskEnumHidden = 1;
 
 var

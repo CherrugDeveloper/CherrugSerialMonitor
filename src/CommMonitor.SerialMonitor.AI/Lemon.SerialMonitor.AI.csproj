@@ -6,15 +6,15 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>Cherrug.SerialMonitor.AI</AssemblyName>
-    <RootNamespace>Cherrug.SerialMonitor.AI</RootNamespace>
+    <RootNamespace>Lemon.SerialMonitor.AI</RootNamespace>
     <Product>Cherrug串口监控 AI 接口</Product>
     <Title>Cherrug串口监控 AI 接口</Title>
     <AssemblyTitle>Cherrug串口监控 AI 接口</AssemblyTitle>
     <Description>用于读取和控制 Cherrug 串口监控会话的本机 AI 接口</Description>
     <Company>Cherrug Serial Monitor</Company>
-    <Version>0.1.7</Version>
-    <FileVersion>0.1.7.0</FileVersion>
-    <InformationalVersion>0.1.7</InformationalVersion>
+    <Version>0.1.8</Version>
+    <FileVersion>0.1.8.0</FileVersion>
+    <InformationalVersion>0.1.8</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -35,7 +35,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="Cherrug.SerialMonitor.AI.Tests" />
+    <InternalsVisibleTo Include="Lemon.SerialMonitor.AI.Tests" />
   </ItemGroup>
 
 </Project>

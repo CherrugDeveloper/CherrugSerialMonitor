@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [ValidateSet('Debug', 'Release')]
     [string] $Configuration = 'Release',
@@ -39,8 +39,8 @@ $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
 $thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party\SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
     'third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.6.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.6.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.8.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.8.en.md'
 $publicDocumentNames = @(
     'INSTALL.md',
     'INSTALL.en.md',
@@ -77,8 +77,20 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.1.md',
     'RELEASE_NOTES_0.1.1.en.md',
     'RELEASE_NOTES_0.1.1.zh-CN.md',
+    'RELEASE_NOTES_0.1.5.md',
+    'RELEASE_NOTES_0.1.5.en.md',
+    'RELEASE_NOTES_0.1.5.it.md',
+    'RELEASE_NOTES_0.1.5.zh-CN.md',
+    'RELEASE_NOTES_0.1.6.md',
+    'RELEASE_NOTES_0.1.6.en.md',
     'RELEASE_NOTES_0.1.6.it.md',
-    'RELEASE_NOTES_0.1.6.zh-CN.md')
+    'RELEASE_NOTES_0.1.6.zh-CN.md',
+    'RELEASE_NOTES_0.1.7.md',
+    'RELEASE_NOTES_0.1.7.en.md',
+    'RELEASE_NOTES_0.1.8.md',
+    'RELEASE_NOTES_0.1.8.en.md',
+    'RELEASE_NOTES_0.1.8.it.md',
+    'RELEASE_NOTES_0.1.8.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
@@ -132,7 +144,7 @@ function Test-PackagedMarkdownLinks {
             [Text.Encoding]::UTF8)
         foreach ($match in [Text.RegularExpressions.Regex]::Matches(
                 $content,
-                '(?<!!)\[[^\]]+\]\((?<target>[^)]+)\)')) {
+                '(?<!\!)\[[^\]]+\]\((?<target>[^)]+)\)')) {
             $target = $match.Groups['target'].Value.Trim()
             if ($target.StartsWith('<') -and $target.EndsWith('>')) {
                 $target = $target.Substring(1, $target.Length - 2)
@@ -342,8 +354,8 @@ function Assert-LemonPublishedMetadata {
         [Parameter(Mandatory)][string] $ProductName,
         [Parameter(Mandatory)][string] $FileDescription,
         [Parameter(Mandatory)][string] $CompanyName,
-        [string] $FileVersion = '0.1.6.0',
-        [string] $ProductVersion = '0.1.6'
+        [string] $FileVersion = '0.1.8.0',
+        [string] $ProductVersion = '0.1.8'
     )
 
     $normalizedPath = [IO.Path]::GetFullPath($FilePath)
@@ -596,9 +608,26 @@ foreach ($documentName in $publicDocumentNames) {
 foreach ($releaseDocumentName in @(
         $currentReleaseDocumentName,
         $currentReleaseEnglishDocumentName,
+        'RELEASE_NOTES_0.1.0.md',
+        'RELEASE_NOTES_0.1.0.en.md',
         'RELEASE_NOTES_0.1.0.zh-CN.md',
+        'RELEASE_NOTES_0.1.1.md',
+        'RELEASE_NOTES_0.1.1.en.md',
         'RELEASE_NOTES_0.1.1.zh-CN.md',
-        'RELEASE_NOTES_0.1.6.zh-CN.md')) {
+        'RELEASE_NOTES_0.1.5.md',
+        'RELEASE_NOTES_0.1.5.en.md',
+        'RELEASE_NOTES_0.1.5.it.md',
+        'RELEASE_NOTES_0.1.5.zh-CN.md',
+        'RELEASE_NOTES_0.1.6.md',
+        'RELEASE_NOTES_0.1.6.en.md',
+        'RELEASE_NOTES_0.1.6.it.md',
+        'RELEASE_NOTES_0.1.6.zh-CN.md',
+        'RELEASE_NOTES_0.1.7.md',
+        'RELEASE_NOTES_0.1.7.en.md',
+        'RELEASE_NOTES_0.1.8.md',
+        'RELEASE_NOTES_0.1.8.en.md',
+        'RELEASE_NOTES_0.1.8.it.md',
+        'RELEASE_NOTES_0.1.8.zh-CN.md')) {
     Convert-LemonPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }

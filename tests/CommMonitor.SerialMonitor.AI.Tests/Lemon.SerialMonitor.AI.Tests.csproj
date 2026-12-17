@@ -14,6 +14,7 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="xunit" Version="2.5.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+    <PackageReference Include="ModelContextProtocol" Version="1.4.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Lemon.SerialMonitor.AI\Lemon.SerialMonitor.AI.csproj" />
+    <ProjectReference Include="..\..\src\CommMonitor.SerialMonitor.AI\Lemon.SerialMonitor.AI.csproj" />
   </ItemGroup>
 
 </Project>
