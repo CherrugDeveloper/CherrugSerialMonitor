@@ -4,7 +4,7 @@ using System.Text.Json;
 using CommMonitor.Core.Ai;
 using CommMonitor.Core.Ipc;
 
-namespace Cherrug.SerialMonitor.AI.Transport;
+namespace Lemon.SerialMonitor.AI.Transport;
 
 public sealed class AiServiceClient : IAiServiceClient
 {

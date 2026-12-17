@@ -24,7 +24,7 @@ Each 0.1.6 public release directory contains only six files that can be uploaded
 2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
-5. `LICENSE.txt`
+5. `LICENSE.txt` ([MIT](../LICENSE))
 6. `SHA256SUMS.txt`
 
 The `SHA256SUMS.txt` covers only other five assets besides the manifest itself. Verify the same-version manifest before running Setup.

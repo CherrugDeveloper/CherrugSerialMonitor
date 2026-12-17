@@ -7,8 +7,8 @@ Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force
 # Create variables in script scope
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.6.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.6.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.8.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.8.en.md'
 $docsOutput = 'docs'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
@@ -137,6 +137,7 @@ Describe 'CommMonitor package completeness' {
                 'RELEASE_NOTES_0.1.6.md',
                 'RELEASE_NOTES_0.1.6.en.md',
                 'RELEASE_NOTES_0.1.6.it.md',
+                'RELEASE_NOTES_0.1.6.zh-CN.md',
                 $currentReleaseDocumentName, $currentReleaseEnglishDocumentName,
                 'RELEASE_NOTES_0.1.0.md',
                 'RELEASE_NOTES_0.1.0.en.md',
@@ -217,10 +218,11 @@ Describe 'CommMonitor package completeness' {
         foreach ($releaseDocumentName in @(
                 'RELEASE_NOTES_0.1.0.zh-CN.md',
                 'RELEASE_NOTES_0.1.1.zh-CN.md',
-                'RELEASE_NOTES_0.1.6.md',
-                'RELEASE_NOTES_0.1.6.en.md',
-                'RELEASE_NOTES_0.1.6.it.md',
-                'RELEASE_NOTES_0.1.6.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.6.zh-CN.md',
+                'RELEASE_NOTES_0.1.8.md',
+                'RELEASE_NOTES_0.1.8.en.md',
+                'RELEASE_NOTES_0.1.8.it.md',
+                'RELEASE_NOTES_0.1.8.zh-CN.md')) {
             $localBuildText.Contains("'$releaseDocumentName'") |
                 Should Be $true
         }
@@ -258,10 +260,11 @@ Describe 'CommMonitor package completeness' {
                 'SECURITY.en.md',
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
-                'RELEASE_NOTES_0.1.6.md',
-                'RELEASE_NOTES_0.1.6.en.md',
-                'RELEASE_NOTES_0.1.6.it.md',
-                'RELEASE_NOTES_0.1.6.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.6.zh-CN.md',
+                'RELEASE_NOTES_0.1.8.md',
+                'RELEASE_NOTES_0.1.8.en.md',
+                'RELEASE_NOTES_0.1.8.it.md',
+                'RELEASE_NOTES_0.1.8.zh-CN.md')) {
             $sourcePath = Join-Path $repoRoot "docs/$documentName"
             if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
                 Copy-Item `
@@ -277,10 +280,10 @@ Describe 'CommMonitor package completeness' {
             -Destination $installedExamples `
             -Recurse
         foreach ($releaseDocumentName in @(
-                'RELEASE_NOTES_0.1.6.md',
-                'RELEASE_NOTES_0.1.6.en.md',
-                'RELEASE_NOTES_0.1.6.it.md',
-                'RELEASE_NOTES_0.1.6.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.8.md',
+                'RELEASE_NOTES_0.1.8.en.md',
+                'RELEASE_NOTES_0.1.8.it.md',
+                'RELEASE_NOTES_0.1.8.zh-CN.md')) {
             Convert-LemonPackagedRepositoryLicenseLink `
                 -Path (Join-Path $installedDocs $releaseDocumentName)
         }

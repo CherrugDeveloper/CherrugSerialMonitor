@@ -24,7 +24,7 @@
 2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
-5. `LICENSE.txt`
+5. `LICENSE.txt` ([MIT](../LICENSE))
 6. `SHA256SUMS.txt`
 
 SHA256SUMS.txt 覆盖其他五个资产。下载后，请在运行 Setup 之前核对相同版本的列表。

@@ -1,33 +1,30 @@
-# Cherrug串口监控 0.1.8 发布说明
+# Lemon串口监控 0.1.8 发布说明
 
 [简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.en.md)
 
-0.1.8 是一个维护和完整性更新，专注于确保 fork 版本的所有项目引用使用一致的 `CherrugSerialMonitor` 命名约定。
+0.1.8 是一个维护和完整性更新。
 
 ## 本版变化
 
-### Fixed
-- Standardized all project references to use `CherrugSerialMonitor` naming convention instead of `Lemon` branding
-- Updated `Company` attribute in `Lemon.UninstallHelper.csproj` from `Lemon Serial Monitor` to `Cherrug Serial Monitor`
-- Updated `ProductMarker` in `UninstallWorkBuilder.cs` to version `0.1.8`
-- Fixed installer script path to look for `CherrugSerialMonitor.iss` instead of `cherrug-installer.iss`
+### Security
+- 更新了 `SQLitePCLRaw.bundle_e_sqlite3` 包至版本 3.0.5+ 以缓解漏洞 CVE-2025-6965 (GHSA-2m69-gcr7-jv3q)
 
 ### Changed
-- Updated version numbers across all `.csproj` files to `0.1.8`
-- Updated version numbers in `Build-Installer.ps1` and `cherrug-installer.iss` to `0.1.8`
+- 更新了安装程序资产文件名，从 `CherrugSerialMonitor-Setup-x64.exe` 更新为 `Lemon.SerialMonitor-Setup-x64.exe`
+- 更新了 PDF 操作手册文件名，从 `Cherrug串口监控-完整操作手册.pdf` 更新为 `Lemon串口监控-完整操作手册.pdf`
 
 ## 发布文件
 
-只能公开加载的六个文件：
+每个 0.1.8 公共发布目录仅包含可公开上传的六个文件：
 
-1. `CherrugSerialMonitor-Setup-x64.exe`
-2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
+1. `Lemon.SerialMonitor-Setup-x64.exe`
+2. `Lemon串口监控-完整操作手册-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`
 6. `SHA256SUMS.txt`
 
-SHA256SUMS.txt 覆盖其他五个资产。下载后，请在运行 Setup 之前核对相同版本的列表。
+`SHA256SUMS.txt` 仅覆盖其他五个资产。下载后，请在运行 Setup 之前核对相同版本的列表。
 
 ## 安装与安全
 
@@ -51,10 +48,6 @@ SHA256SUMS.txt 覆盖其他五个资产。下载后，请在运行 Setup 之前�
 
 要从旧版本更新，请先停止监控并导出或备份您需要保留的数据，然后使用旧版本的卸载器执行完整卸载。重启后等待清理完成，再安装0.1.8。不要对旧版本进行原位覆盖。
 
-完整卸载会永久删除此软件的会话、导出、设置、日志、缓存和AI状态，以及由软件拥有的服务、驱动、筛选、证书和程序文件。首先将必须保留的数据复制到软件管理目录之外。
+完整卸载会永久删除此软件的会话、导出、设置、日志、缓存、和AI状态，以及由软件拥有的服务、驱动、筛选、证书、和程序文件。首先将必须保留的数据复制到软件管理目录之外。
 
-## Fixed
-- All项目引用已标准化为使用 `CherrugSerialMonitor` 命名约定
-- 更新了 `Lemon.UninstallHelper.csproj` 中的 `Company` 属性
-- 更新了 `UninstallWorkBuilder.cs` 中的 `ProductMarker` 版本为 `0.1.8`
-- 修复了安装脚本路径
+[MIT LICENSE](../LICENSE)

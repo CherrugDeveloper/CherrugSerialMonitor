@@ -7,7 +7,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <AssemblyName>Cherrug.SerialMonitor</AssemblyName>
+    <AssemblyName>CommMonitor</AssemblyName>
     <RootNamespace>CommMonitor.App</RootNamespace>
     <Product>Cherrug串口监控</Product>
     <Title>Cherrug串口监控</Title>

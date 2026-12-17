@@ -1,8 +1,8 @@
 # Cherrug Serial Monitor 0.1.8 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.md)
+[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.it.md)
 
-Version 0.1.8 is a maintenance and release-integrity update. It focuses on ensuring consistent branding and version naming across all project files for the fork version.
+Version 0.1.8 is a maintenance and integrity update, focused on ensuring all project references in the fork use consistent `CherrugSerialMonitor` naming conventions.
 
 ## What Changed
 
@@ -21,7 +21,7 @@ Version 0.1.8 is a maintenance and release-integrity update. It focuses on ensur
 Each 0.1.8 public release directory contains only six files that can be uploaded publicly:
 
 1. `CherrugSerialMonitor-Setup-x64.exe`
-2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
+2. `Cherrug串口监控-完整操作手册-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`
@@ -52,3 +52,5 @@ Version 0.1.8 continues the historical baseline without adding new physical seri
 To update from an older version, stop monitoring and export or back up the data you need to keep, then perform a full uninstall with the old version's uninstaller. Restart when prompted and wait for cleanup to finish before installing 0.1.8. Do not overwrite the old version in place.
 
 Full uninstall permanently deletes this software's sessions, exports, settings, logs, caches, and AI state, along with the services, driver, filter, certificates, and program files owned by the software. First copy any data that must be retained outside the software-managed directories.
+
+[MIT LICENSE](../LICENSE)
