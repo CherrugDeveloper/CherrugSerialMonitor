@@ -13,7 +13,7 @@ Questo file fornisce indicazioni agli agenti quando si lavora con il codice in q
 **Versioning Pacchetto**: La versione è memorizzata nei file `.csproj` (es. `<Version>0.1.5</Version>`), non in `package.json`.
 - La stringa versione richiede tre segmenti: `<Version>0.1.6</Version>`, `<FileVersion>0.1.6.0</FileVersion>`, `<InformationalVersion>0.1.6</InformationalVersion>` in tutti i file .csproj.
 
-**Formato ProductMarker**: In `src/Lemon.UninstallHelper/Manifest/UninstallWorkBuilder.cs`, il ProductMarker deve usare il formato `CommMonitor:X.Y.Z` (tre segmenti di versione) per corrispondere al pattern di validazione Regex `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`. La versione `0.1.5` deve essere formattata come `CommMonitor:0.1.5`.
+**Formato ProductMarker**: In `src/Lemon.UninstallHelper/Manifest/UninstallWorkBuilder.cs`, il ProductMarker deve usare il formato `CommMonitor:0.X.Y` (es. `CommMonitor:0.1.5`) con due segmenti di versione post-fissi per corrispondere al pattern di validazione Regex `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`. Il pattern richiede tre gruppi numerici (es. `CommMonitor:0.1.5`), non quattro.
 
 **Pattern Pulizia Test SQLite**: I test che creano database SQLite devono usare un modello robusto `SafeDeleteDirectory` (5 retry con sleep 50ms-100ms e `SqliteConnection.ClearAllPools()`) per evitare `IOException` dovuti a lock file durante l'esecuzione parallela dei test. `CommMonitor.Service.Tests` usa `TestHelpers.SafeDeleteDirectory` o `TestHelpers.SafeDeleteDirectoryWithGC`; `CommMonitor.Core.Tests` usa implementazioni locali dello stesso pattern per evitare dipendenze cross-project.
 
