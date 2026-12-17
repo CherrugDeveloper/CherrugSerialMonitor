@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts\Lemon.Platform.psm1'
+$modulePath = Join-Path $repoRoot 'scripts/Lemon.Platform.psm1'
 Import-Module $modulePath -Force
 
 Describe 'Lemon Windows platform contract' {
@@ -12,11 +12,11 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerDesktop'
-        $actual.DisplayName | Should Be 'Windows Server 2019 Desktop Experience'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerDesktop'
+        $actual.DisplayName | Should -Be 'Windows Server 2019 Desktop Experience'
         (@($actual.Components) -join '|') |
-            Should Be 'Driver|Service|AiInterface|Documentation|DesktopApp|StartMenuShortcut'
+            Should -Be 'Driver|Service|AiInterface|Documentation|DesktopApp|StartMenuShortcut'
     }
 
     It 'supports Windows Server 2022 Core without desktop components' {
@@ -26,13 +26,13 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Server Core' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerCore'
-        $actual.DisplayName | Should Be 'Windows Server 2022 Server Core'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerCore'
+        $actual.DisplayName | Should -Be 'Windows Server 2022 Server Core'
         (@($actual.Components) -join '|') |
-            Should Be 'Driver|Service|AiInterface|Documentation'
-        @($actual.Components) -contains 'DesktopApp' | Should Be $false
-        @($actual.Components) -contains 'StartMenuShortcut' | Should Be $false
+            Should -Be 'Driver|Service|AiInterface|Documentation'
+        @($actual.Components) -contains 'DesktopApp' | Should -Be $false
+        @($actual.Components) -contains 'StartMenuShortcut' | Should -Be $false
     }
 
     It 'supports a Windows Server 2025 domain controller installation' {
@@ -42,9 +42,9 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerDesktop'
-        $actual.DisplayName | Should Be 'Windows Server 2025 Desktop Experience'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerDesktop'
+        $actual.DisplayName | Should -Be 'Windows Server 2025 Desktop Experience'
     }
 
     It 'matches installation type without depending on English casing' {
@@ -54,8 +54,8 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'server core' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerCore'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerCore'
     }
 
     It 'covers every supported Server release mode and product type' {
@@ -73,17 +73,17 @@ Describe 'Lemon Windows platform contract' {
                         -InstallationType $installationType `
                         -Is64BitOperatingSystem $true
 
-                    $actual.Supported | Should Be $true
-                    $actual.DisplayName.Contains($release.Name) | Should Be $true
+                    $actual.Supported | Should -Be $true
+                    $actual.DisplayName.Contains($release.Name) | Should -Be $true
                     if ($installationType -eq 'Server Core') {
-                        $actual.PlatformKind | Should Be 'ServerCore'
+                        $actual.PlatformKind | Should -Be 'ServerCore'
                         @($actual.Components) -contains 'DesktopApp' |
-                            Should Be $false
+                            Should -Be $false
                     }
                     else {
-                        $actual.PlatformKind | Should Be 'ServerDesktop'
+                        $actual.PlatformKind | Should -Be 'ServerDesktop'
                         @($actual.Components) -contains 'DesktopApp' |
-                            Should Be $true
+                            Should -Be $true
                     }
                 }
             }
@@ -102,11 +102,11 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $server2016.Supported | Should Be $false
-        $server2016.ReasonCode | Should Be 'UnsupportedServerBuild'
-        $futureServer.Supported | Should Be $false
-        $futureServer.ReasonCode | Should Be 'UnsupportedServerBuild'
-        @($futureServer.Components).Count | Should Be 0
+        $server2016.Supported | Should -Be $false
+        $server2016.ReasonCode | Should -Be 'UnsupportedServerBuild'
+        $futureServer.Supported | Should -Be $false
+        $futureServer.ReasonCode | Should -Be 'UnsupportedServerBuild'
+        @($futureServer.Components).Count | Should -Be 0
     }
 
     It 'fails closed for an unknown Server installation type' {
@@ -116,8 +116,8 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Server Minimal Interface' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $false
-        $actual.ReasonCode | Should Be 'UnsupportedInstallationType'
+        $actual.Supported | Should -Be $false
+        $actual.ReasonCode | Should -Be 'UnsupportedInstallationType'
     }
 
     It 'rejects all 32-bit operating systems before selecting components' {
@@ -127,9 +127,9 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Server Core' `
             -Is64BitOperatingSystem $false
 
-        $actual.Supported | Should Be $false
-        $actual.ReasonCode | Should Be 'X64Required'
-        @($actual.Components).Count | Should Be 0
+        $actual.Supported | Should -Be $false
+        $actual.ReasonCode | Should -Be 'X64Required'
+        @($actual.Components).Count | Should -Be 0
     }
 
     It 'preserves supported Windows 10 and Windows 11 desktop installs' {
@@ -144,13 +144,13 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Client' `
             -Is64BitOperatingSystem $true
 
-        $windows10.Supported | Should Be $true
-        $windows10.PlatformKind | Should Be 'ClientDesktop'
-        $windows10.DisplayName | Should Be 'Windows 10'
-        $windows11.Supported | Should Be $true
-        $windows11.PlatformKind | Should Be 'ClientDesktop'
-        $windows11.DisplayName | Should Be 'Windows 11'
-        @($windows11.Components) -contains 'DesktopApp' | Should Be $true
+        $windows10.Supported | Should -Be $true
+        $windows10.PlatformKind | Should -Be 'ClientDesktop'
+        $windows10.DisplayName | Should -Be 'Windows 10'
+        $windows11.Supported | Should -Be $true
+        $windows11.PlatformKind | Should -Be 'ClientDesktop'
+        $windows11.DisplayName | Should -Be 'Windows 11'
+        @($windows11.Components) -contains 'DesktopApp' | Should -Be $true
     }
 
     It 'builds a headless install layout for Server Core' {
@@ -162,18 +162,18 @@ Describe 'Lemon Windows platform contract' {
 
         $layout = Get-LemonInstallLayout -Platform $platform
 
-        $layout.InstallDesktopApp | Should Be $false
-        $layout.CreateStartMenuShortcut | Should Be $false
+        $layout.InstallDesktopApp | Should -Be $false
+        $layout.CreateStartMenuShortcut | Should -Be $false
         (@($layout.PackageDirectories) -join '|') |
-            Should Be 'service|ai|helper|driver|scripts|docs'
+            Should -Be 'service|ai|helper|driver|scripts|docs'
         (@($layout.InstallDirectories) -join '|') |
-            Should Be 'service|ai|helper|driver|scripts|docs'
+            Should -Be 'service|ai|helper|driver|scripts|docs'
         @($layout.RequiredRelativePaths) -contains 'app\Lemon.SerialMonitor.exe' |
-            Should Be $false
+            Should -Be $false
         @($layout.RequiredRelativePaths) -contains 'service\CommMonitor.Service.exe' |
-            Should Be $true
+            Should -Be $true
         @($layout.RequiredRelativePaths) -contains 'docs\INSTALL.md' |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'builds a complete desktop install layout for Client and Server Desktop' {
@@ -191,12 +191,12 @@ Describe 'Lemon Windows platform contract' {
         foreach ($platform in @($client, $server)) {
             $layout = Get-LemonInstallLayout -Platform $platform
 
-            $layout.InstallDesktopApp | Should Be $true
-            $layout.CreateStartMenuShortcut | Should Be $true
+            $layout.InstallDesktopApp | Should -Be $true
+            $layout.CreateStartMenuShortcut | Should -Be $true
             (@($layout.PackageDirectories) -join '|') |
-                Should Be 'app|service|ai|helper|driver|scripts|docs'
+                Should -Be 'app|service|ai|helper|driver|scripts|docs'
             @($layout.RequiredRelativePaths) -contains 'app\Lemon.SerialMonitor.exe' |
-                Should Be $true
+                Should -Be $true
         }
     }
 
@@ -220,10 +220,10 @@ Describe 'Lemon Windows platform contract' {
                 'DesktopApp')
         }
 
-        { Get-LemonInstallLayout -Platform $unsupported } | Should Throw
-        { Get-LemonInstallLayout -Platform $inconsistent } | Should Throw
+        { Get-LemonInstallLayout -Platform $unsupported } | Should -Throw
+        { Get-LemonInstallLayout -Platform $inconsistent } | Should -Throw
         { Get-LemonInstallLayout -Platform $desktopWithoutShortcut } |
-            Should Throw
+            Should -Throw
     }
 
     It 'creates and removes only the owned common Start Menu shortcut' {
@@ -239,7 +239,7 @@ Describe 'Lemon Windows platform contract' {
         $plan = Get-LemonStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot $commonPrograms
-        $plan.TargetPath | Should Be (
+        $plan.TargetPath | Should -Be (
             Join-Path $appRoot 'Lemon.SerialMonitor.exe')
 
         $record = New-LemonStartMenuShortcut `
@@ -252,19 +252,19 @@ Describe 'Lemon Windows platform contract' {
                     [Text.Encoding]::ASCII)
             }
 
-        $record.ShortcutCreated | Should Be $true
-        $record.DirectoryCreated | Should Be $true
-        $record.ShortcutSha256 | Should Match '^[0-9A-F]{64}$'
+        $record.ShortcutCreated | Should -Be $true
+        $record.DirectoryCreated | Should -Be $true
+        $record.ShortcutSha256 | Should -Match '^[0-9A-F]{64}$'
         (Test-LemonStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $true
+            -Plan $plan) | Should -Be $true
 
         $removed = Remove-LemonStartMenuShortcut -Record $record -Plan $plan
 
-        $removed.ShortcutRemoved | Should Be $true
-        $removed.DirectoryRemoved | Should Be $true
-        Test-Path -LiteralPath $plan.ShortcutPath | Should Be $false
-        Test-Path -LiteralPath $plan.DirectoryPath | Should Be $false
+        $removed.ShortcutRemoved | Should -Be $true
+        $removed.DirectoryRemoved | Should -Be $true
+        Test-Path -LiteralPath $plan.ShortcutPath | Should -Be $false
+        Test-Path -LiteralPath $plan.DirectoryPath | Should -Be $false
     }
 
     It 'refuses to remove a changed shortcut and leaves it intact' {
@@ -296,10 +296,10 @@ Describe 'Lemon Windows platform contract' {
 
         (Test-LemonStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $false
+            -Plan $plan) | Should -Be $false
         { Remove-LemonStartMenuShortcut -Record $record -Plan $plan } |
-            Should Throw
-        Test-Path -LiteralPath $plan.ShortcutPath | Should Be $true
+            Should -Throw
+        Test-Path -LiteralPath $plan.ShortcutPath | Should -Be $true
     }
 
     It 'refuses a junctioned Start Menu directory without deleting its target' {
@@ -339,11 +339,11 @@ Describe 'Lemon Windows platform contract' {
 
         (Test-LemonStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $false
+            -Plan $plan) | Should -Be $false
         { Remove-LemonStartMenuShortcut -Record $record -Plan $plan } |
-            Should Throw
+            Should -Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'refuses a junction in a Start Menu ancestor without deleting its target' {
@@ -386,11 +386,11 @@ Describe 'Lemon Windows platform contract' {
 
         (Test-LemonStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $false
+            -Plan $plan) | Should -Be $false
         { Remove-LemonStartMenuShortcut -Record $record -Plan $plan } |
-            Should Throw
+            Should -Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'rejects a Start Menu directory swapped by the shortcut writer' {
@@ -428,9 +428,9 @@ Describe 'Lemon Windows platform contract' {
                         'writer-swapped-shortcut',
                         [Text.Encoding]::ASCII)
                 }
-        } | Should Throw
+        } | Should -Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'does not delete a shortcut that appears after absence validation' {
@@ -470,11 +470,11 @@ Describe 'Lemon Windows platform contract' {
                     -Record $global:LemonLateShortcutRecord `
                     -Plan $global:LemonLateShortcutPlan
 
-                $removed.ShortcutRemoved | Should Be $false
+                $removed.ShortcutRemoved | Should -Be $false
                 Test-Path `
                     -LiteralPath $global:LemonLateShortcutPlan.ShortcutPath `
                     -PathType Leaf |
-                    Should Be $true
+                    Should -Be $true
             }
         }
         finally {
@@ -495,26 +495,26 @@ Describe 'Lemon Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $oldClient.Supported | Should Be $false
-        $oldClient.ReasonCode | Should Be 'UnsupportedClientBuild'
-        $mismatchedClient.Supported | Should Be $false
-        $mismatchedClient.ReasonCode | Should Be 'ProductTypeMismatch'
+        $oldClient.Supported | Should -Be $false
+        $oldClient.ReasonCode | Should -Be 'UnsupportedClientBuild'
+        $mismatchedClient.Supported | Should -Be $false
+        $mismatchedClient.ReasonCode | Should -Be 'ProductTypeMismatch'
     }
 
     It 'maps registry product types without using WMI' {
         (ConvertFrom-LemonRegistryProductType -ProductType 'WinNT') |
-            Should Be 1
+            Should -Be 1
         (ConvertFrom-LemonRegistryProductType -ProductType 'LanmanNT') |
-            Should Be 2
+            Should -Be 2
         (ConvertFrom-LemonRegistryProductType -ProductType 'ServerNT') |
-            Should Be 3
+            Should -Be 3
         {
             ConvertFrom-LemonRegistryProductType -ProductType 'UnknownNT'
-        } | Should Throw
+        } | Should -Throw
 
         $moduleText = Get-Content -Raw -LiteralPath $modulePath
-        $moduleText.Contains('Get-CimInstance') | Should Be $false
-        $moduleText.Contains('Win32_OperatingSystem') | Should Be $false
+        $moduleText.Contains('Get-CimInstance') | Should -Be $false
+        $moduleText.Contains('Win32_OperatingSystem') | Should -Be $false
     }
 
     It 'collects the current platform through injectable read-only probes' {
@@ -530,9 +530,9 @@ Describe 'Lemon Windows platform contract' {
             } `
             -Is64BitProbe { $true }
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerCore'
-        $actual.BuildNumber | Should Be 20348
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerCore'
+        $actual.BuildNumber | Should -Be 20348
     }
 
     It 'returns a stable probe failure instead of guessing platform support' {
@@ -541,9 +541,9 @@ Describe 'Lemon Windows platform contract' {
             -ProductOptionsProbe { throw 'must not run after first failure' } `
             -Is64BitProbe { $true }
 
-        $actual.Supported | Should Be $false
-        $actual.ReasonCode | Should Be 'PlatformProbeFailed'
-        @($actual.Components).Count | Should Be 0
+        $actual.Supported | Should -Be $false
+        $actual.ReasonCode | Should -Be 'PlatformProbeFailed'
+        @($actual.Components).Count | Should -Be 0
     }
 
     It 'fails closed when registry probe values are malformed or incomplete' {
@@ -567,54 +567,54 @@ Describe 'Lemon Windows platform contract' {
             } `
             -Is64BitProbe { $true }
 
-        $invalidBuild.Supported | Should Be $false
-        $invalidBuild.ReasonCode | Should Be 'PlatformProbeFailed'
-        $missingInstallationType.Supported | Should Be $false
-        $missingInstallationType.ReasonCode | Should Be 'PlatformProbeFailed'
+        $invalidBuild.Supported | Should -Be $false
+        $invalidBuild.ReasonCode | Should -Be 'PlatformProbeFailed'
+        $missingInstallationType.Supported | Should -Be $false
+        $missingInstallationType.ReasonCode | Should -Be 'PlatformProbeFailed'
     }
 
     It 'wires the same platform contract into install and status scripts' {
-        $installPath = Join-Path $repoRoot 'scripts\Install-CommMonitor.ps1'
-        $statusPath = Join-Path $repoRoot 'scripts\Get-CommMonitorStatus.ps1'
+        $installPath = Join-Path $repoRoot 'scripts/Install-CommMonitor.ps1'
+        $statusPath = Join-Path $repoRoot 'scripts/Get-CommMonitorStatus.ps1'
         $installText = Get-Content -Raw -LiteralPath $installPath
         $statusText = Get-Content -Raw -LiteralPath $statusPath
-        $uninstallPath = Join-Path $repoRoot 'scripts\Uninstall-CommMonitor.ps1'
+        $uninstallPath = Join-Path $repoRoot 'scripts/Uninstall-CommMonitor.ps1'
         $uninstallText = Get-Content -Raw -LiteralPath $uninstallPath
 
         $installText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Lemon.Platform.psm1') -Force") |
-            Should Be $true
+            Should -Be $true
         ($installText -match '(?s)function Assert-LemonSupportedHost.+?Get-LemonWindowsPlatform') |
-            Should Be $true
+            Should -Be $true
         $installText.Contains('$platform = Assert-LemonSupportedHost') |
-            Should Be $true
+            Should -Be $true
         $installText.Contains('$installLayout = Get-LemonInstallLayout -Platform $platform') |
-            Should Be $true
+            Should -Be $true
         $installText.Contains('$installLayout.RequiredRelativePaths') |
-            Should Be $true
-        $installText.Contains('Assert-LemonPayloadManifest') | Should Be $true
+            Should -Be $true
+        $installText.Contains('Assert-LemonPayloadManifest') | Should -Be $true
         $platformText = Get-Content -Raw -LiteralPath (
-            Join-Path $repoRoot 'scripts\Lemon.Platform.psm1')
+            Join-Path $repoRoot 'scripts/Lemon.Platform.psm1')
         foreach ($directoryName in @(
                 'app', 'service', 'ai', 'helper', 'driver', 'scripts', 'docs')) {
-            $platformText.Contains("'$directoryName'") | Should Be $true
+            $platformText.Contains("'$directoryName'") | Should -Be $true
         }
-        $installText.Contains('New-LemonStartMenuShortcut') | Should Be $true
-        $installText.Contains('Remove-LemonStartMenuShortcut') | Should Be $true
-        $installText.Contains('$context.Shortcut') | Should Be $true
+        $installText.Contains('New-LemonStartMenuShortcut') | Should -Be $true
+        $installText.Contains('Remove-LemonStartMenuShortcut') | Should -Be $true
+        $installText.Contains('$context.Shortcut') | Should -Be $true
 
         $uninstallText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Lemon.Platform.psm1') -Force") |
-            Should Be $true
+            Should -Be $true
         $uninstallText.Contains('Test-LemonStartMenuShortcutOwnership') |
-            Should Be $true
+            Should -Be $true
         $uninstallText.Contains('Remove-LemonStartMenuShortcut') |
-            Should Be $true
+            Should -Be $true
 
         $statusText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Lemon.Platform.psm1') -Force") |
-            Should Be $true
+            Should -Be $true
         $statusText.Contains('$platform = Get-LemonWindowsPlatform') |
-            Should Be $true
+            Should -Be $true
         $statusText.Contains('Platform = $platform') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'runs hosted compatibility checks on Server 2022 and Server 2025' {
@@ -622,14 +622,14 @@ Describe 'Lemon Windows platform contract' {
             '.github\workflows\windows-server-compat.yml'
         $workflowText = Get-Content -Raw -LiteralPath $workflowPath
 
-        $workflowText.Contains('windows-2022') | Should Be $true
-        $workflowText.Contains('windows-2025') | Should Be $true
-        $workflowText.Contains('Get-LemonWindowsPlatform') | Should Be $true
-        $workflowText.Contains('LemonPlatform.Tests.ps1') | Should Be $true
-        $workflowText.Contains('dotnet test') | Should Be $true
+        $workflowText.Contains('windows-2022') | Should -Be $true
+        $workflowText.Contains('windows-2025') | Should -Be $true
+        $workflowText.Contains('Get-LemonWindowsPlatform') | Should -Be $true
+        $workflowText.Contains('LemonPlatform.Tests.ps1') | Should -Be $true
+        $workflowText.Contains('dotnet test') | Should -Be $true
         $workflowText.Contains('Server 2019 requires a self-hosted VM') |
-            Should Be $true
+            Should -Be $true
         $workflowText.Contains('does not install the kernel driver') |
-            Should Be $true
+            Should -Be $true
     }
 }

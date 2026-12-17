@@ -6,7 +6,7 @@
 
 ## Cambiamenti in questa versione
 
-- Il file di licenza MIT nella radice è il testo di licenza canonico. Persone e aziende possono usarlo gratuitamente, sono ammessi uso commerciale e profitto, modifiche, fusioni, pubblicazioni, ridistribuzione, sublicenza e vendita di copie; quando si copia o distribuisce questo software o parti sostanziali, si deve mantenere il dichiarazione di copyright `Copyright (c) 2026 qingningmneg` e la dichiarazione di licenza MIT.
+- Il file di licenza MIT nella radice [**MIT License**](../LICENSE) è il testo di licenza canonico. Persone e aziende possono usarlo gratuitamente, sono ammessi uso commerciale e profitto, modifiche, fusioni, pubblicazioni, ridistribuzione, sublicenza e vendita di copie; quando si copia o distribuisce questo software o parti sostanziali, si deve mantenere il dichiarazione di copyright `Copyright (c) 2026 qingningmneg` e la dichiarazione di licenza MIT.
 - La directory di installazione include `docs\LICENSE.txt`. Il pacchetto include anche le traduzioni in cinese semplificato di Inno Setup di terze parti; le traduzioni di terze parti solo aiutano a comprendere, non sostituiscono i termini di licenza ufficiali.
 - Il Release pubblico include una licenza indipendente `LICENSE.txt` come sesto file pubblico.
 - README, Installazione, Costruzione, Sicurezza, Documentazione e Istruzioni sono state synchronize come contenuto cinese-inglese equivalente.

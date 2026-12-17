@@ -1,14 +1,14 @@
 $ErrorActionPreference = 'Stop'
 
-Import-Module "$PSScriptRoot\BilingualDocsModule.psm1" -Force
+Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force
+Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force
 
-# Module exports are accessed via the Get-Variable pattern
-# For Pester 6 compatibility, we access via the module's scope directly
+Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' {
     It 'defines exactly eleven pairs including both release-note versions' {
         # Read directly from the module file to ensure it's available
-        $moduleContent = Get-Content -Raw "$PSScriptRoot\BilingualDocsModule.psm1"
+        $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot\BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         # Simplified counting approach - use simple line matching
         $pairCount = 0
         foreach ($line in $moduleContent -split "`n") {
@@ -16,16 +16,19 @@ Describe 'Bilingual documentation guard' {
                 $pairCount++
             }
         }
-        $pairCount | Should Be 11
+        $pairCount | Should -Be 11
         
-        # Verify specific mappings - use direct access pattern since ExportedVariables may not work in Pester 6 on Linux
-        $docPairsRef = Get-Variable -Name DocPairs -Scope Script -ValueOnly -ErrorAction SilentlyContinue
-        if ($null -ne $docPairsRef) {
+        # Verify specific mappings - access from imported module
+        $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
+        if ($null -eq $docPairs) {
+            $docPairs = Get-Variable -Name DocPairs -Scope Script -ValueOnly -ErrorAction SilentlyContinue
+        }
+        if ($null -ne $docPairs) {
             # Updated mappings: README.it.md -> README.en.md
-            $docPairsRef['README.it.md'] | Should Be 'README.en.md'
-            $docPairsRef['docs/RELEASE_NOTES_0.1.0.md'] | Should Be 'docs/RELEASE_NOTES_0.1.0.en.md'
-            $docPairsRef['docs/RELEASE_NOTES_0.1.1.md'] | Should Be 'docs/RELEASE_NOTES_0.1.1.en.md'
-            $docPairsRef['docs/RELEASE_NOTES_0.1.5.md'] | Should Be 'docs/RELEASE_NOTES_0.1.5.en.md'
+            $docPairs['README.it.md'] | Should -Be 'README.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.0.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.0.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.1.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.1.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.5.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.5.en.md'
         }
     }
 
@@ -36,7 +39,7 @@ Describe 'Bilingual documentation guard' {
         $output = Invoke-TestBilingualGuard -Root $root
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=11'
+            Should -Be 'BILINGUAL_DOCS_OK=11'
     }
 
     It 'rejects a missing English mirror' {
@@ -46,20 +49,20 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match 'README\.en\.md'
-        $message | Should Match 'not found'
+        $message | Should -Match 'README\.en\.md'
+        $message | Should -Match 'not found'
     }
 
     It 'rejects a missing 0.1.1 English release-note mirror by exact path' {
         $root = Join-Path $TestDrive 'missing-0-1-1-release-note-mirror'
         New-BilingualDocsFixture -Root $root
         Remove-Item -LiteralPath (
-            Join-Path $root 'docs\RELEASE_NOTES_0.1.1.en.md')
+            Join-Path $root 'docs/RELEASE_NOTES_0.1.1.en.md')
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match 'docs[\\/]RELEASE_NOTES_0\.1\.1\.en\.md'
-        $message | Should Match 'not found'
+        $message | Should -Match 'docs[\\/]RELEASE_NOTES_0\.1\.1\.en\.md'
+        $message | Should -Match 'not found'
     }
 
     It 'rejects a Chinese document without its English link' {
@@ -71,8 +74,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match 'README\.it\.md'
-        $message | Should Match 'README\.en\.md'
+        $message | Should -Match 'README\.it\.md'
+        $message | Should -Match 'README\.en\.md'
     }
 
     It 'rejects an English document without its Chinese link' {
@@ -85,8 +88,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match 'README\.en\.md'
-        $message | Should Match 'README\.it\.md'
+        $message | Should -Match 'README\.en\.md'
+        $message | Should -Match 'README\.it\.md'
     }
 
     It 'rejects invalid UTF-8' {
@@ -98,8 +101,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match 'README\.en\.md'
-        $message | Should Match 'UTF-8'
+        $message | Should -Match 'README\.en\.md'
+        $message | Should -Match 'UTF-8'
     }
 
     It 'rejects the wrong installer asset name in <RelativePath>' -TestCases @(
@@ -114,7 +117,7 @@ Describe 'Bilingual documentation guard' {
         $root = Join-Path $TestDrive ('wrong-installer-' + $fixtureName)
         New-BilingualDocsFixture -Root $root
         $documentPath = Join-Path $root $RelativePath
-        $document = [IO.File]::ReadAllText($documentPath)
+        $document = [IO.File]::ReadAllText($documentPath, $utf8NoBom)
         Write-TestUtf8File `
             -Path $documentPath `
             -Content $document.Replace(
@@ -123,8 +126,8 @@ Describe 'Bilingual documentation guard' {
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match ([regex]::Escape($RelativePath))
-        $message | Should Match 'LemonSerialMonitor-Setup-x64\.exe'
+        $message | Should -Match ([regex]::Escape($RelativePath))
+        $message | Should -Match 'LemonSerialMonitor-Setup-x64\.exe'
     }
 
     It 'rejects a missing English safety term: <Term>' -TestCases @(
@@ -141,14 +144,14 @@ Describe 'Bilingual documentation guard' {
         $root = Join-Path $TestDrive ('missing-term-' + ($Term -replace '\W', '-'))
         New-BilingualDocsFixture -Root $root
         $englishReadmePath = Join-Path $root 'README.en.md'
-        $englishReadme = [IO.File]::ReadAllText($englishReadmePath)
+        $englishReadme = [IO.File]::ReadAllText($englishReadmePath, $utf8NoBom)
         Write-TestUtf8File `
             -Path $englishReadmePath `
             -Content $englishReadme.Replace($Term, '[removed safety term]')
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match ([regex]::Escape($Term))
+        $message | Should -Match ([regex]::Escape($Term))
     }
 
     It 'rejects a placeholder marker: <Marker>' -TestCases @(
@@ -160,16 +163,16 @@ Describe 'Bilingual documentation guard' {
 
         $root = Join-Path $TestDrive ('placeholder-' + $Marker)
         New-BilingualDocsFixture -Root $root
-        $installPath = Join-Path $root 'docs\INSTALL.en.md'
-        $install = [IO.File]::ReadAllText($installPath)
+        $installPath = Join-Path $root 'docs/INSTALL.en.md'
+        $install = [IO.File]::ReadAllText($installPath, $utf8NoBom)
         Write-TestUtf8File `
             -Path $installPath `
             -Content ($install + "`n$Marker`n")
 
         $message = Get-BilingualGuardError -Root $root
 
-        $message | Should Match $Marker
-        $message | Should Match 'docs[\\/]INSTALL\.en\.md'
+        $message | Should -Match $Marker
+        $message | Should -Match 'docs[\\/]INSTALL\.en\.md'
     }
 
     It 'uses the parent of scripts as the default repository root' {
@@ -178,17 +181,17 @@ Describe 'Bilingual documentation guard' {
         $fixtureScripts = Join-Path $root 'scripts'
         [void][IO.Directory]::CreateDirectory($fixtureScripts)
         $fixtureGuard = Join-Path $fixtureScripts 'Test-BilingualDocs.ps1'
-        Copy-Item -LiteralPath (Join-Path $RepoRoot 'scripts\Test-BilingualDocs.ps1') -Destination $fixtureGuard
+        Copy-Item -LiteralPath (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1') -Destination $fixtureGuard
 
         $output = @(& $fixtureGuard)
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=11'
+            Should -Be 'BILINGUAL_DOCS_OK=11'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
-        $workflowPath = Join-Path $RepoRoot '.github\workflows\brand-guard.yml'
-        $workflowText = Get-Content -Raw -LiteralPath $workflowPath
+        $workflowPath = Join-Path $RepoRoot '.github/workflows/brand-guard.yml'
+        $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
         $visibleBrandIndex = $workflowText.IndexOf(
             'run: ./scripts/Test-LemonBrand.ps1',
             [StringComparison]::Ordinal)
@@ -196,9 +199,9 @@ Describe 'Bilingual documentation guard' {
             '- name: Check bilingual documentation',
             [StringComparison]::Ordinal)
 
-        ($visibleBrandIndex -ge 0) | Should Be $true
-        ($bilingualIndex -gt $visibleBrandIndex) | Should Be $true
-        $workflowText | Should Match (
+        ($visibleBrandIndex -ge 0) | Should -Be $true
+        ($bilingualIndex -gt $visibleBrandIndex) | Should -Be $true
+        $workflowText | Should -Match (
             '(?ms)- name: Check bilingual documentation\s+' +
             'shell: pwsh\s+' +
             'run: \.\/scripts\/Test-BilingualDocs\.ps1')
@@ -206,10 +209,10 @@ Describe 'Bilingual documentation guard' {
 
     It 'validates the real repository root once all mirrors exist' `
             -Skip:(($missingRealMirrors.Count -ne 0)) {
-        $output = @(& (Join-Path $RepoRoot 'scripts\Test-BilingualDocs.ps1'))
+        $output = @(& (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1'))
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=11'
+            Should -Be 'BILINGUAL_DOCS_OK=11'
     }
 }
 
@@ -301,7 +304,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
             RelativePath = 'docs/SECURITY.md'
             Pattern = '0\.1\.5 使用本地测试证书'
         },
-        @{
+        {
             RelativePath = 'docs/SECURITY.en.md'
             Pattern = 'Version 0\.1\.5 uses a local test certificate'
         }
@@ -366,7 +369,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
             RelativePath = 'docs/RELEASE_NOTES_0.1.0.md'
             Heading = '# Lemon串口监控 0.1.0 发布说明'
         },
-        @{
+        {
             RelativePath = 'docs/RELEASE_NOTES_0.1.0.en.md'
             Heading = '# Lemon Serial Monitor 0.1.0 Release Notes'
         }
@@ -393,7 +396,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
                 '从 v0.1.1 起，公开 Release 将 LICENSE.txt 作为第六个资产，' +
                 '并由该版本的 SHA256SUMS.txt 校验。'
         },
-        @{
+        {
             RelativePath = 'docs/RELEASE_NOTES_0.1.0.en.md'
             Intro =
                 'This is the first installable release, intended for personal testing ' +

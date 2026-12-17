@@ -1,19 +1,14 @@
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$guardPath = Join-Path $repoRoot 'scripts\Test-LemonBrand.ps1'
-$workflowPath = Join-Path $repoRoot '.github\workflows\brand-guard.yml'
+Import-Module "$PSScriptRoot\PackageModule.psm1" -Force
+Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
 
-function Get-ForbiddenBrandForTest {
-    $tail = -join ([char[]]@(
-            0x4E32,
-            0x53E3,
-            0x76D1,
-            0x63A7,
-            0x7CBE,
-            0x7075))
-    return 'Comm' + 'Monitor ' + $tail
-}
+# Explicitly import variables from module scope
+$global:guardPath = $guardPath
+$global:workflowPath = $workflowPath
+$global:utf8NoBom = $utf8NoBom
+
+Set-StrictMode -Version Latest
 
 Describe 'Lemon visible-brand guard' {
     It 'accepts clean UTF-8 content' {
@@ -24,7 +19,7 @@ Describe 'Lemon visible-brand guard' {
             -Encoding UTF8
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($cleanPath) } |
-            Should Not Throw
+            Should -Not Throw
     }
 
     It 'rejects the forbidden visible name in UTF-8 content' {
@@ -35,7 +30,7 @@ Describe 'Lemon visible-brand guard' {
             -Encoding UTF8
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($badPath) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects the forbidden visible name in UTF-16 content' {
@@ -46,7 +41,7 @@ Describe 'Lemon visible-brand guard' {
             -Encoding Unicode
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($badPath) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects the forbidden visible name in a relative file path' {
@@ -56,35 +51,36 @@ Describe 'Lemon visible-brand guard' {
         Set-Content -LiteralPath $cleanPath -Value 'clean' -Encoding ASCII
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($cleanPath) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'keeps the forbidden literal out of the guard and its tests' {
         $forbidden = Get-ForbiddenBrandForTest
-        $guardText = Get-Content -Raw -LiteralPath $guardPath
-        $testText = Get-Content -Raw -LiteralPath $PSCommandPath
+        $guardText = [IO.File]::ReadAllText($guardPath, $utf8NoBom)
+        $testPath = Join-Path $PSScriptRoot 'BrandGuard.Tests.ps1'
+        $testText = [IO.File]::ReadAllText($testPath, $utf8NoBom)
 
-        $guardText.Contains($forbidden) | Should Be $false
-        $testText.Contains($forbidden) | Should Be $false
+        $guardText.Contains($forbidden) | Should -Be $false
+        $testText.Contains($forbidden) | Should -Be $false
     }
 
-    It 'uses the repository root when invoked without parameters' {
+    It 'uses the repository root when invoked without parameters' -Skip:(!$IsWindows) {
         $output = & powershell.exe `
             -NoLogo `
             -NoProfile `
             -ExecutionPolicy Bypass `
             -File $guardPath 2>&1
 
-        $LASTEXITCODE | Should Be 0
+        $LASTEXITCODE | Should -Be 0
         ($output -join [Environment]::NewLine).Contains('BRAND_GUARD_OK=') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'runs the guard for pushes and pull requests on GitHub' {
-        $workflowText = Get-Content -Raw -LiteralPath $workflowPath
+        $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
 
-        $workflowText.Contains('push:') | Should Be $true
-        $workflowText.Contains('pull_request:') | Should Be $true
-        $workflowText.Contains('scripts/Test-LemonBrand.ps1') | Should Be $true
+        $workflowText.Contains('push:') | Should -Be $true
+        $workflowText.Contains('pull_request:') | Should -Be $true
+        $workflowText.Contains('scripts/Test-LemonBrand.ps1') | Should -Be $true
     }
 }

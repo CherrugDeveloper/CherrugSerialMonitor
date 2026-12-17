@@ -53,7 +53,6 @@ $publicDocumentNames = @(
     'TROUBLESHOOTING.md',
     'TROUBLESHOOTING.en.md',
     'TROUBLESHOOTING.it.md',
-    'TROUBLESHOOTING.zh-CN.md',
     'AI_INTEGRATION.md',
     'AI_INTEGRATION.en.md',
     'AI_INTEGRATION.it.md',
@@ -78,8 +77,8 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.1.md',
     'RELEASE_NOTES_0.1.1.en.md',
     'RELEASE_NOTES_0.1.1.zh-CN.md',
-    'RELEASE_NOTES_0.1.5.zh-CN.md',
-    'RELEASE_NOTES_0.1.5.it.md')
+    'RELEASE_NOTES_0.1.5.it.md',
+    'RELEASE_NOTES_0.1.5.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
@@ -597,6 +596,8 @@ foreach ($documentName in $publicDocumentNames) {
 foreach ($releaseDocumentName in @(
         $currentReleaseDocumentName,
         $currentReleaseEnglishDocumentName,
+        'RELEASE_NOTES_0.1.0.zh-CN.md',
+        'RELEASE_NOTES_0.1.1.zh-CN.md',
         'RELEASE_NOTES_0.1.5.zh-CN.md')) {
     Convert-LemonPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
