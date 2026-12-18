@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="WindowTitle" xml:space="preserve">
-    <value>Lemon Serial Monitor</value>
+    <value>Cherrug串口监控</value>
   </data>
   <data name="ProductName" xml:space="preserve">
-    <value>Lemon Serial Monitor</value>
+    <value>Cherrug串口监控</value>
   </data>
   <data name="ProductDescription" xml:space="preserve">
     <value>Strumento di monitoraggio della comunicazione seriale senzaoccupazione porta</value>

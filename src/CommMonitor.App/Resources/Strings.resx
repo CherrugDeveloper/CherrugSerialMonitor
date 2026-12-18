@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="WindowTitle" xml:space="preserve">
-    <value>Lemon串口监控</value>
+    <value>Cherrug串口监控</value>
   </data>
   <data name="ProductName" xml:space="preserve">
-    <value>Lemon串口监控</value>
+    <value>Cherrug串口监控</value>
   </data>
   <data name="ProductDescription" xml:space="preserve">
     <value>不占用串口的串口通信监控工具</value>

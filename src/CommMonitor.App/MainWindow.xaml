@@ -8,7 +8,7 @@
         xmlns:viewModels="clr-namespace:CommMonitor.App.ViewModels"
         xmlns:local="clr-namespace:CommMonitor.App.Localization"
         mc:Ignorable="d"
-        Title="Lemon Serial Monitor"
+        Title="Cherrug Serial Monitor"
         Width="1360"
         Height="800"
         MinWidth="980"
