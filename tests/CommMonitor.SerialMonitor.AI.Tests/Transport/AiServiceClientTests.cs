@@ -2,9 +2,9 @@ using System.IO.Pipes;
 using System.Text.Json;
 using CommMonitor.Core.Ai;
 using CommMonitor.Core.Ipc;
-using Lemon.SerialMonitor.AI.Transport;
+using CommMonitor.SerialMonitor.AI.Transport;
 
-namespace Lemon.SerialMonitor.AI.Tests.Transport;
+namespace CommMonitor.SerialMonitor.AI.Tests.Transport;
 
 public sealed class AiServiceClientTests
 {
@@ -14,7 +14,7 @@ public sealed class AiServiceClientTests
     [Fact]
     public async Task Status_request_uses_v1_and_accepts_only_the_correlated_response()
     {
-        string pipeName = $"Lemon.AiClientTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiClientTests.{Guid.NewGuid():N}";
         AiStatusDto expected = CreateStatus();
         Task server = RunSingleReplyServerAsync(pipeName, request =>
         {
@@ -39,13 +39,13 @@ public sealed class AiServiceClientTests
     [Fact]
     public async Task Correlation_mismatch_is_a_structured_protocol_failure()
     {
-        string pipeName = $"Lemon.AiClientTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiClientTests.{Guid.NewGuid():N}";
         Task server = RunSingleReplyServerAsync(
             pipeName,
             request => Success(request, CreateStatus()) with { RequestId = "wrong" });
         await using var client = new AiServiceClient(pipeName, TimeSpan.FromSeconds(5));
 
-        LemonAiException failure = await Assert.ThrowsAsync<LemonAiException>(
+        CommMonitorAiException failure = await Assert.ThrowsAsync<CommMonitorAiException>(
             () => client.GetStatusAsync());
 
         Assert.Equal(AiErrorCodes.ProtocolMismatch, failure.Code);
@@ -55,7 +55,7 @@ public sealed class AiServiceClientTests
     [Fact]
     public async Task Service_error_preserves_code_retryability_correlation_and_details()
     {
-        string pipeName = $"Lemon.AiClientTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiClientTests.{Guid.NewGuid():N}";
         var expected = new AiError(
             AiErrorCodes.CaptureConflict,
             "Capture is busy.",
@@ -67,7 +67,7 @@ public sealed class AiServiceClientTests
             request => new AiResponseEnvelope(1, request.RequestId, false, null, expected));
         await using var client = new AiServiceClient(pipeName, TimeSpan.FromSeconds(5));
 
-        LemonAiException failure = await Assert.ThrowsAsync<LemonAiException>(
+        CommMonitorAiException failure = await Assert.ThrowsAsync<CommMonitorAiException>(
             () => client.GetStatusAsync());
 
         Assert.Equal(expected.Code, failure.Code);
@@ -81,7 +81,7 @@ public sealed class AiServiceClientTests
     [Fact]
     public async Task Command_timeout_does_not_poison_the_next_connection()
     {
-        string pipeName = $"Lemon.AiClientTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiClientTests.{Guid.NewGuid():N}";
         Task stalled = RunStalledServerAsync(pipeName, TimeSpan.FromSeconds(1));
         await using var client = new AiServiceClient(pipeName, TimeSpan.FromMilliseconds(100));
 
@@ -100,7 +100,7 @@ public sealed class AiServiceClientTests
     [Fact]
     public async Task Wait_uses_a_dedicated_connection_and_honors_caller_cancellation()
     {
-        string pipeName = $"Lemon.AiClientTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiClientTests.{Guid.NewGuid():N}";
         Task server = RunStalledServerAsync(pipeName, TimeSpan.FromSeconds(1));
         await using var client = new AiServiceClient(pipeName, TimeSpan.FromSeconds(5));
         using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));

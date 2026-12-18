@@ -3,7 +3,7 @@ using System.Security.AccessControl;
 using System.Security.Principal;
 using Microsoft.Win32.SafeHandles;
 
-namespace Lemon.UninstallHelper.Security;
+namespace CommMonitor.UninstallHelper.Security;
 
 public sealed record OwnershipAclProfile(
     string OwnerSid,

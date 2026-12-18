@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
-using Lemon.UninstallHelper.CommandLine;
-using Lemon.UninstallHelper.Completion;
-using Lemon.UninstallHelper.Manifest;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.Completion;
+using CommMonitor.UninstallHelper.Manifest;
+using CommMonitor.UninstallHelper.Security;
 
-namespace Lemon.UninstallHelper.Execution;
+namespace CommMonitor.UninstallHelper.Execution;
 
 public static class HelperExitCodes
 {

@@ -1,12 +1,12 @@
 using System.Globalization;
 using System.Security.Cryptography;
-using Lemon.UninstallHelper.CommandLine;
-using Lemon.UninstallHelper.Completion;
-using Lemon.UninstallHelper.Execution;
-using Lemon.UninstallHelper.Manifest;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.Completion;
+using CommMonitor.UninstallHelper.Execution;
+using CommMonitor.UninstallHelper.Manifest;
+using CommMonitor.UninstallHelper.Security;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class HelperCommandRunnerTests
 {
@@ -141,13 +141,13 @@ public sealed class HelperCommandRunnerTests
         var roots = new ApprovedRootManifest[]
         {
             new(
-                @"C:\LemonTest\App",
+                @"C:\CommMonitorTest\App",
                 1,
                 new string('1', 32),
                 [],
                 ApprovedRootRole.AppRoot),
             new(
-                @"C:\LemonTest\AI",
+                @"C:\CommMonitorTest\AI",
                 1,
                 new string('2', 32),
                 [],

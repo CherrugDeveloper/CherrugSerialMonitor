@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-namespace Lemon.UninstallHelper.Security;
+namespace CommMonitor.UninstallHelper.Security;
 
 internal static class NativeMethods
 {

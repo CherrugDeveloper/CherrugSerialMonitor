@@ -4,7 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Lemon.UninstallHelper.Completion;
+namespace CommMonitor.UninstallHelper.Completion;
 
 public enum CompletionStatus
 {
@@ -394,7 +394,7 @@ public static class CompletionTokenCodec
 public static class CompletionKeyProtection
 {
     private static readonly byte[] Entropy =
-        Encoding.UTF8.GetBytes("Lemon.UninstallHelper.CompletionKey.v1");
+        Encoding.UTF8.GetBytes("CommMonitor.UninstallHelper.CompletionKey.v1");
 
     public static ProtectedCompletionKey Protect(byte[] key)
     {

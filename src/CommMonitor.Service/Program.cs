@@ -12,7 +12,7 @@ using System.Security.Principal;
 if (!OperatingSystem.IsWindows())
 {
     throw new PlatformNotSupportedException(
-        "The Lemon serial monitoring service requires Windows.");
+        "The Cherrug serial monitoring service requires Windows.");
 }
 
 bool consoleRequested = args.Any(
@@ -46,7 +46,7 @@ else if (windowsServiceMode)
 {
     builder.Services.AddWindowsService(options =>
     {
-        options.ServiceName = "Lemon Serial Monitor Capture Service";
+        options.ServiceName = "Cherrug serial monitor Capture Service";
     });
 }
 
@@ -162,7 +162,7 @@ builder.Services.AddHostedService(services => services.GetRequiredService<AiPipe
 IHost host = builder.Build();
 ILogger logger = host.Services
     .GetRequiredService<ILoggerFactory>()
-    .CreateLogger("Lemon.SerialMonitor.Service.Startup");
+    .CreateLogger("CommMonitor.SerialMonitor.Service.Startup");
 CaptureAuthority authority = host.Services.GetRequiredService<CaptureAuthority>();
 await CaptureServiceStartup.InitializeAsync(
     authority.InitializeAsync,

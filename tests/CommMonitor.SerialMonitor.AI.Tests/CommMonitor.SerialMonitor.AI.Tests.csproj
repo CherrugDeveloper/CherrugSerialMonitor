@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\CommMonitor.SerialMonitor.AI\Lemon.SerialMonitor.AI.csproj" />
+    <ProjectReference Include="..\..\src\CommMonitor.SerialMonitor.AI\CommMonitor.SerialMonitor.AI.csproj" />
   </ItemGroup>
 
 </Project>

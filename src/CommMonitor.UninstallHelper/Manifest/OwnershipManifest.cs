@@ -1,4 +1,4 @@
-namespace Lemon.UninstallHelper.Manifest;
+namespace CommMonitor.UninstallHelper.Manifest;
 
 public enum OwnedObjectKind
 {

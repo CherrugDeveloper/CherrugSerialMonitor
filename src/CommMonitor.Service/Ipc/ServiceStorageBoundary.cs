@@ -87,7 +87,7 @@ internal sealed class ServiceStorageBoundary : IDisposable
         if (!OperatingSystem.IsWindows())
         {
             throw new PlatformNotSupportedException(
-                "Lemon serial monitor service storage hardening requires Windows.");
+                "Cherrug serial monitor service storage hardening requires Windows.");
         }
 
         return new ServiceStorageBoundary(managedRoot, sessionRoot, exportRoot);

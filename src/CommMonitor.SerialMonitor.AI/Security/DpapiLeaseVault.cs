@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using CommMonitor.Core.Ai;
 
-namespace Lemon.SerialMonitor.AI.Security;
+namespace CommMonitor.SerialMonitor.AI.Security;
 
 internal interface ILeaseDataProtector
 {

@@ -1,11 +1,11 @@
-using Lemon.SerialMonitor.AI.Application;
-using Lemon.SerialMonitor.AI.Security;
-using Lemon.SerialMonitor.AI.Transport;
+using CommMonitor.SerialMonitor.AI.Application;
+using CommMonitor.SerialMonitor.AI.Security;
+using CommMonitor.SerialMonitor.AI.Transport;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace Lemon.SerialMonitor.AI.Mcp;
+namespace CommMonitor.SerialMonitor.AI.Mcp;
 
 public static class McpApplication
 {
@@ -20,12 +20,12 @@ public static class McpApplication
         builder.Services.AddSingleton<DpapiLeaseVault>();
         builder.Services.AddSingleton<ILeaseVault>(
             services => services.GetRequiredService<DpapiLeaseVault>());
-        builder.Services.AddSingleton<LemonAiCommands>();
+        builder.Services.AddSingleton<AiCommands>();
         builder.Services
             .AddMcpServer()
             .WithStdioServerTransport()
-            .WithTools<LemonMcpTools>()
-            .WithResources<LemonMcpResources>();
+            .WithTools<McpTools>()
+            .WithResources<McpResources>();
 
         await builder.Build().RunAsync(cancellationToken).ConfigureAwait(false);
         return 0;

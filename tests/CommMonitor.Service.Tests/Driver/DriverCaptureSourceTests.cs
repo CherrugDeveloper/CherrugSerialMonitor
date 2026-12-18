@@ -198,7 +198,7 @@ public sealed class DriverCaptureSourceTests
 
         Assert.Equal(CaptureSourceStatusKind.Ready, status.Kind);
         Assert.Equal(
-            $"Lemon serial monitor driver protocol {DriverProtocol.Version} is ready.",
+            $"Cherrug serial monitor driver protocol {DriverProtocol.Version} is ready.",
             status.Message);
     }
 

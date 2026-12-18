@@ -1,11 +1,11 @@
 using System.Text.Json;
 using CommMonitor.Core.Ai;
-using Lemon.SerialMonitor.AI.Application;
-using Lemon.SerialMonitor.AI.Cli;
-using Lemon.SerialMonitor.AI.Security;
-using Lemon.SerialMonitor.AI.Transport;
+using CommMonitor.SerialMonitor.AI.Application;
+using CommMonitor.SerialMonitor.AI.Cli;
+using CommMonitor.SerialMonitor.AI.Security;
+using CommMonitor.SerialMonitor.AI.Transport;
 
-namespace Lemon.SerialMonitor.AI.Tests.Cli;
+namespace CommMonitor.SerialMonitor.AI.Tests.Cli;
 
 public sealed class CliApplicationTests
 {
@@ -106,7 +106,7 @@ public sealed class CliApplicationTests
             Stdout = new StringWriter();
             Stderr = new StringWriter();
             Application = new CliApplication(
-                new LemonAiCommands(Client, Vault, "client-1"),
+                new AiCommands(Client, Vault, "client-1"),
                 Stdout,
                 Stderr);
         }

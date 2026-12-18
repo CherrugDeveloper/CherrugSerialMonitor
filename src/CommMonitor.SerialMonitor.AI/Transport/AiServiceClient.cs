@@ -4,7 +4,7 @@ using System.Text.Json;
 using CommMonitor.Core.Ai;
 using CommMonitor.Core.Ipc;
 
-namespace Lemon.SerialMonitor.AI.Transport;
+namespace CommMonitor.SerialMonitor.AI.Transport;
 
 public sealed class AiServiceClient : IAiServiceClient
 {
@@ -249,7 +249,7 @@ public sealed class AiServiceClient : IAiServiceClient
 
         if (!response.Success)
         {
-            throw new LemonAiException(response.Error ?? new AiError(
+            throw new CommMonitorAiException(response.Error ?? new AiError(
                 AiErrorCodes.ServiceUnavailable,
                 "The AI service returned an error without details.",
                 true,
@@ -268,7 +268,7 @@ public sealed class AiServiceClient : IAiServiceClient
         }
         catch (JsonException exception)
         {
-            throw new LemonAiException(new AiError(
+            throw new CommMonitorAiException(new AiError(
                 AiErrorCodes.ProtocolMismatch,
                 "The AI service result did not match the expected contract.",
                 false,
@@ -329,7 +329,7 @@ public sealed class AiServiceClient : IAiServiceClient
     private void ThrowIfDisposed() =>
         ObjectDisposedException.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
 
-    private static LemonAiException ProtocolFailure(string message) =>
+    private static CommMonitorAiException ProtocolFailure(string message) =>
         new(new AiError(
             AiErrorCodes.ProtocolMismatch,
             message,

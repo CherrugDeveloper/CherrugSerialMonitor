@@ -87,7 +87,7 @@ Vedi [Risoluzione Problemi](docs/TROUBLESHOOTING.it.md) per la risoluzione dei p
 Il client AI installato si trova per default in:
 
 ```text
-C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe
+C:\Program Files\CherrugSerialMonitor\ai\Cherrug.SerialMonitor.AI.exe
 ```
 
 Se hai scelto una posizione diversa durante l'installazione, usa il percorso effettivo.
@@ -95,8 +95,8 @@ Se hai scelto una posizione diversa durante l'installazione, usa il percorso eff
 Controlli rapidi da riga di comando:
 
 ```powershell
-& 'C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' status --json
-& 'C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' ports --json
+& 'C:\Program Files\CherrugSerialMonitor\ai\Cherrug.SerialMonitor.AI.exe' status --json
+& 'C:\Program Files\CherrugSerialMonitor\ai\Cherrug.SerialMonitor.AI.exe' ports --json
 ```
 
 Esempio di configurazione MCP:
@@ -105,7 +105,7 @@ Esempio di configurazione MCP:
 {
   "mcpServers": {
     "lemon-serial-monitor": {
-      "command": "C:\\Program Files\\CherrugSerialMonitor\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\CherrugSerialMonitor\\ai\\Cherrug.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }

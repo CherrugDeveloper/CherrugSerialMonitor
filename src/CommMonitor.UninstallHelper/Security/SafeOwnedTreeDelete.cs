@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
-using Lemon.UninstallHelper.Manifest;
+using CommMonitor.UninstallHelper.Manifest;
 using Microsoft.Win32.SafeHandles;
 
-namespace Lemon.UninstallHelper.Security;
+namespace CommMonitor.UninstallHelper.Security;
 
 public interface IDeletionRaceProbe
 {

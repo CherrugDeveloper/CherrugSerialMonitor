@@ -1,8 +1,8 @@
 using CommMonitor.Core.Ai;
-using Lemon.SerialMonitor.AI.Security;
-using Lemon.SerialMonitor.AI.Transport;
+using CommMonitor.SerialMonitor.AI.Security;
+using CommMonitor.SerialMonitor.AI.Transport;
 
-namespace Lemon.SerialMonitor.AI.Application;
+namespace CommMonitor.SerialMonitor.AI.Application;
 
 public sealed record CaptureStartResult(
     string LeaseId,
@@ -11,18 +11,18 @@ public sealed record CaptureStartResult(
     string SessionId,
     string CaptureState);
 
-public sealed class LemonAiCommands
+public sealed class AiCommands
 {
     private readonly IAiServiceClient _client;
     private readonly ILeaseVault _vault;
     private readonly string _clientInstanceId;
 
-    public LemonAiCommands(IAiServiceClient client, ILeaseVault vault)
+    public AiCommands(IAiServiceClient client, ILeaseVault vault)
         : this(client, vault, Guid.NewGuid().ToString("N"))
     {
     }
 
-    internal LemonAiCommands(
+    internal AiCommands(
         IAiServiceClient client,
         ILeaseVault vault,
         string clientInstanceId)
@@ -134,7 +134,7 @@ public sealed class LemonAiCommands
                     cancellationToken).ConfigureAwait(false);
                 recovered.Add(Sanitize(active));
             }
-            catch (LemonAiException exception) when (
+            catch (CommMonitorAiException exception) when (
                 exception.Code is AiErrorCodes.InvalidLease or
                 AiErrorCodes.LeaseExpired or
                 AiErrorCodes.StartReservationExpired)
@@ -155,7 +155,7 @@ public sealed class LemonAiCommands
         ArgumentException.ThrowIfNullOrWhiteSpace(leaseId);
         StoredLease lease = await _vault.ReadAsync(leaseId, cancellationToken)
             .ConfigureAwait(false) ??
-            throw new LemonAiException(new AiError(
+            throw new CommMonitorAiException(new AiError(
                 AiErrorCodes.InvalidLease,
                 "The requested lease is not present in the current user's protected vault.",
                 false,

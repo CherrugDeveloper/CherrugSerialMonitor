@@ -16,6 +16,6 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\CommMonitor.UninstallHelper\Lemon.UninstallHelper.csproj" />
+    <ProjectReference Include="..\..\src\CommMonitor.UninstallHelper\CommMonitor.UninstallHelper.csproj" />
   </ItemGroup>
 </Project>

@@ -1,14 +1,14 @@
 using System.Text;
-using Lemon.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.CommandLine;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class SetupProbeCommandLineTests
 {
     [Fact]
     public void Parses_an_exact_base64_encoded_path_probe_command()
     {
-        string path = Path.GetFullPath(@"C:\Program Files\Lemon 串口");
+        string path = Path.GetFullPath(@"C:\Program Files\CommMonitor 串口");
         string encoded = Convert.ToBase64String(Encoding.UTF8.GetBytes(path));
 
         PathProbeCommand command = SetupProbeCommandLine.Parse(

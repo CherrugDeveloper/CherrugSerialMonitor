@@ -1,4 +1,4 @@
-namespace Lemon.SerialMonitor.AI.Cli;
+namespace CommMonitor.SerialMonitor.AI.Cli;
 
 public static class CliExitCodes
 {

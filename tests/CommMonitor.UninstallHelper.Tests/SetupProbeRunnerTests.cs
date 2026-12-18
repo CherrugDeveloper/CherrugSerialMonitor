@@ -1,13 +1,13 @@
 using System.Text.Json;
-using Lemon.UninstallHelper.Execution;
+using CommMonitor.UninstallHelper.Execution;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class SetupProbeRunnerTests : IDisposable
 {
     private readonly string _root = Path.Combine(
         Path.GetTempPath(),
-        "LemonSetupProbeRunnerTests",
+        "CommMonitorSetupProbeRunnerTests",
         Guid.NewGuid().ToString("N"));
 
     public SetupProbeRunnerTests()

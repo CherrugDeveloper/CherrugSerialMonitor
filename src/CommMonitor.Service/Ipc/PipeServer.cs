@@ -196,7 +196,7 @@ public sealed class PipeServer : BackgroundService
         if (!OperatingSystem.IsWindows())
         {
             throw new PlatformNotSupportedException(
-                "The Lemon serial monitor named-pipe server requires Windows.");
+                "The Cherrug serial monitor named-pipe server requires Windows.");
         }
 
         return NamedPipeServerStreamAcl.Create(

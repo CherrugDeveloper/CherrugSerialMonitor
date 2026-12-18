@@ -1,20 +1,20 @@
 using System.Globalization;
 using System.Text.Json;
 using CommMonitor.Core.Ai;
-using Lemon.SerialMonitor.AI.Application;
-using Lemon.SerialMonitor.AI.Transport;
+using CommMonitor.SerialMonitor.AI.Application;
+using CommMonitor.SerialMonitor.AI.Transport;
 
-namespace Lemon.SerialMonitor.AI.Cli;
+namespace CommMonitor.SerialMonitor.AI.Cli;
 
 public sealed class CliApplication
 {
     private static readonly JsonSerializerOptions JsonOptions = AiJson.CreateOptions();
-    private readonly LemonAiCommands _commands;
+    private readonly AiCommands _commands;
     private readonly TextWriter _stdout;
     private readonly TextWriter _stderr;
 
     public CliApplication(
-        LemonAiCommands commands,
+        AiCommands commands,
         TextWriter? stdout = null,
         TextWriter? stderr = null)
     {
@@ -95,7 +95,7 @@ public sealed class CliApplication
                 correlationId: null).ConfigureAwait(false);
             return CliExitCodes.InvalidArguments;
         }
-        catch (LemonAiException exception)
+        catch (CommMonitorAiException exception)
         {
             await WriteJsonAsync(new { success = false, error = exception.Error })
                 .ConfigureAwait(false);

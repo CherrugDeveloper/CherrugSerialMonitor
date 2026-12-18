@@ -57,7 +57,7 @@ internal sealed class WindowsDriverDeviceFactory : IDriverDeviceFactory
                 NativeMethods.ErrorPathNotFound)
             {
                 throw new DriverUnavailableException(
-                    $"Cannot open the Lemon serial monitor driver control device '{DevicePath}': " +
+                    $"Cannot open the Cherrug serial monitor driver control device '{DevicePath}': " +
                     nativeError.Message,
                     nativeError);
             }
@@ -76,7 +76,7 @@ internal sealed class WindowsDriverDeviceFactory : IDriverDeviceFactory
         {
             handle.Dispose();
             throw new InvalidOperationException(
-                $"Cannot bind overlapped I/O for the Lemon serial monitor driver control device " +
+                $"Cannot bind overlapped I/O for the Cherrug serial monitor driver control device " +
                 $"'{DevicePath}'.",
                 error);
         }

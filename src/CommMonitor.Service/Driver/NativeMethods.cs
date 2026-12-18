@@ -166,7 +166,7 @@ internal sealed class ThreadPoolOverlappedBindingFactory : IOverlappedBindingFac
         if (!OperatingSystem.IsWindows())
         {
             throw new PlatformNotSupportedException(
-                "The Lemon serial monitor driver transport requires Windows.");
+                "The Cherrug serial monitor driver transport requires Windows.");
         }
 
         return new ThreadPoolOverlappedBinding(

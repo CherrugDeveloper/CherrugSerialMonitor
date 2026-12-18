@@ -1,6 +1,6 @@
 using CommMonitor.Core.Ai;
 
-namespace Lemon.SerialMonitor.AI.Transport;
+namespace CommMonitor.SerialMonitor.AI.Transport;
 
 public interface IAiServiceClient : IAsyncDisposable
 {
@@ -52,9 +52,9 @@ public interface IAiServiceClient : IAsyncDisposable
     Task<AiSchemaDto> GetSchemaAsync(CancellationToken cancellationToken = default);
 }
 
-public sealed class LemonAiException : Exception
+public sealed class CommMonitorAiException : Exception
 {
-    public LemonAiException(AiError error)
+    public CommMonitorAiException(AiError error)
         : base(error?.Message)
     {
         Error = error ?? throw new ArgumentNullException(nameof(error));

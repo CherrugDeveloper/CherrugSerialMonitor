@@ -3,11 +3,11 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
-using Lemon.UninstallHelper.Manifest;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.Manifest;
+using CommMonitor.UninstallHelper.Security;
 using Microsoft.Win32.SafeHandles;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class SafeOwnedTreeDeleteTests
 {
@@ -431,7 +431,7 @@ public sealed class SafeOwnedTreeDeleteTests
     {
         string sourceRoot = FindRepositoryRoot();
         string[] files = Directory.GetFiles(
-            Path.Combine(sourceRoot, "src", "Lemon.UninstallHelper"),
+            Path.Combine(sourceRoot, "src", "CommMonitor.UninstallHelper"),
             "*.cs",
             SearchOption.AllDirectories);
         string source = string.Join('\n', files.Select(File.ReadAllText));

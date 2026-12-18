@@ -1,8 +1,8 @@
 using System.Security.AccessControl;
 using System.Security.Principal;
-using Lemon.UninstallHelper.Execution;
+using CommMonitor.UninstallHelper.Execution;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class ProtectedStateAclValidatorTests
 {

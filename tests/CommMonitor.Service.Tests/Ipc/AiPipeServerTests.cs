@@ -73,7 +73,7 @@ public sealed class AiPipeServerTests
         }
 
         string sid = WindowsIdentity.GetCurrent().User!.Value;
-        string pipeName = $"Lemon.AiPipeServerTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiPipeServerTests.{Guid.NewGuid():N}";
         var identity = new PipeClientIdentity(
             Environment.ProcessId,
             sid,
@@ -147,7 +147,7 @@ public sealed class AiPipeServerTests
         }
 
         string sid = WindowsIdentity.GetCurrent().User!.Value;
-        string pipeName = $"Lemon.AiPipeServerTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiPipeServerTests.{Guid.NewGuid():N}";
         var options = new InstallSecurityOptions
         {
             CoreRootMetadataPath = Path.GetTempPath(),
@@ -190,7 +190,7 @@ public sealed class AiPipeServerTests
         }
 
         string sid = WindowsIdentity.GetCurrent().User!.Value;
-        string pipeName = $"Lemon.AiPipeServerTests.{Guid.NewGuid():N}";
+        string pipeName = $"CommMonitor.AiPipeServerTests.{Guid.NewGuid():N}";
         var identity = new PipeClientIdentity(
             Environment.ProcessId,
             sid,

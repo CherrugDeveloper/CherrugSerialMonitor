@@ -1,14 +1,14 @@
 using System.Text;
-using Lemon.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.CommandLine;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class PrepareWorkCommandLineTests
 {
     [Fact]
     public void Parses_exact_prepare_work_arguments_and_optional_root_sentinel()
     {
-        string appRoot = Path.GetFullPath(@"C:\Program Files\Lemon 串口");
+        string appRoot = Path.GetFullPath(@"C:\Program Files\CommMonitor 串口");
         string encoded = Convert.ToBase64String(Encoding.UTF8.GetBytes(appRoot));
 
         PrepareWorkCommand command = PrepareWorkCommandLine.Parse(

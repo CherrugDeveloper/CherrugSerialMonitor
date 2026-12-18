@@ -1,9 +1,9 @@
 using System.Runtime.InteropServices;
 using System.Text;
-using Lemon.UninstallHelper.CommandLine;
-using Lemon.UninstallHelper.Execution;
+using CommMonitor.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.Execution;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class WindowsProtectedStateBoundaryTests
 {

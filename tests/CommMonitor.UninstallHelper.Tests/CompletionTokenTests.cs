@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
-using Lemon.UninstallHelper.Completion;
+using CommMonitor.UninstallHelper.Completion;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class CompletionTokenTests
 {

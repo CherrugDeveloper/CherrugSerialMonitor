@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
-using Lemon.UninstallHelper.Completion;
-using Lemon.UninstallHelper.Manifest;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.Completion;
+using CommMonitor.UninstallHelper.Manifest;
+using CommMonitor.UninstallHelper.Security;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class UninstallWorkManifestTests
 {

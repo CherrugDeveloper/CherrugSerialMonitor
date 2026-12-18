@@ -1,15 +1,15 @@
 using System.Text;
 using CommMonitor.Core.Ai;
-using Lemon.SerialMonitor.AI.Security;
+using CommMonitor.SerialMonitor.AI.Security;
 
-namespace Lemon.SerialMonitor.AI.Tests.Security;
+namespace CommMonitor.SerialMonitor.AI.Tests.Security;
 
 public sealed class DpapiLeaseVaultTests
 {
     [Fact]
     public async Task Round_trip_is_atomic_and_disk_envelope_contains_no_plaintext_secret()
     {
-        string root = Path.Combine(Path.GetTempPath(), "Lemon-AiVaultTests", Guid.NewGuid().ToString("N"));
+        string root = Path.Combine(Path.GetTempPath(), "CommMonitor-AiVaultTests", Guid.NewGuid().ToString("N"));
         string path = Path.Combine(root, "leases.json");
         Directory.CreateDirectory(root);
         try
@@ -42,7 +42,7 @@ public sealed class DpapiLeaseVaultTests
     [Fact]
     public async Task Activate_rotates_secret_and_remove_clears_the_record()
     {
-        string root = Path.Combine(Path.GetTempPath(), "Lemon-AiVaultTests", Guid.NewGuid().ToString("N"));
+        string root = Path.Combine(Path.GetTempPath(), "CommMonitor-AiVaultTests", Guid.NewGuid().ToString("N"));
         string path = Path.Combine(root, "leases.json");
         Directory.CreateDirectory(root);
         try
@@ -73,7 +73,7 @@ public sealed class DpapiLeaseVaultTests
     [Fact]
     public async Task Corrupt_ciphertext_fails_closed()
     {
-        string root = Path.Combine(Path.GetTempPath(), "Lemon-AiVaultTests", Guid.NewGuid().ToString("N"));
+        string root = Path.Combine(Path.GetTempPath(), "CommMonitor-AiVaultTests", Guid.NewGuid().ToString("N"));
         string path = Path.Combine(root, "leases.json");
         Directory.CreateDirectory(root);
         try

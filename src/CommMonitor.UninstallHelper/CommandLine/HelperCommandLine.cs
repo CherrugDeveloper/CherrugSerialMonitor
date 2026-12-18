@@ -1,4 +1,4 @@
-namespace Lemon.UninstallHelper.CommandLine;
+namespace CommMonitor.UninstallHelper.CommandLine;
 
 public sealed record HelperCommand(
     string ManifestPath,

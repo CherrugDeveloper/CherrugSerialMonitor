@@ -1,13 +1,13 @@
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.Security;
 using System.Security.AccessControl;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class OwnershipPathProbeTests : IDisposable
 {
     private readonly string _root = Path.Combine(
         Path.GetTempPath(),
-        "LemonOwnershipProbeTests",
+        "CommMonitorOwnershipProbeTests",
         Guid.NewGuid().ToString("N"));
 
     public OwnershipPathProbeTests()

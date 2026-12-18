@@ -1,6 +1,6 @@
-using Lemon.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.CommandLine;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class CommandLineTests
 {

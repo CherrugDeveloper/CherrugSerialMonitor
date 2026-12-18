@@ -1,7 +1,7 @@
-using Lemon.UninstallHelper.CommandLine;
-using Lemon.UninstallHelper.Execution;
+using CommMonitor.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.Execution;
 
-namespace Lemon.UninstallHelper;
+namespace CommMonitor.UninstallHelper;
 
 public static class Program
 {

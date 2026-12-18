@@ -1,6 +1,6 @@
 using CommMonitor.Core.Ai;
 
-namespace Lemon.SerialMonitor.AI.Security;
+namespace CommMonitor.SerialMonitor.AI.Security;
 
 public enum LeaseVaultState
 {

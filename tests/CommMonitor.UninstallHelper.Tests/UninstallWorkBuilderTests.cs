@@ -1,18 +1,18 @@
-using Lemon.UninstallHelper.Manifest;
+using CommMonitor.UninstallHelper.Manifest;
 
-namespace Lemon.UninstallHelper.Tests;
+namespace CommMonitor.UninstallHelper.Tests;
 
 public sealed class UninstallWorkBuilderTests : IDisposable
 {
     private readonly string _root = Path.Combine(
         Path.GetTempPath(),
-        "LemonUninstallWorkBuilderTests",
+        "CommMonitorUninstallWorkBuilderTests",
         Guid.NewGuid().ToString("N"));
 
     public UninstallWorkBuilderTests()
     {
         Directory.CreateDirectory(Path.Combine(_root, "nested"));
-        File.WriteAllText(Path.Combine(_root, "Lemon.SerialMonitor.exe"), "binary");
+        File.WriteAllText(Path.Combine(_root, "CommMonitor.SerialMonitor.exe"), "binary");
         File.WriteAllText(Path.Combine(_root, "nested", "配置.json"), "{}");
     }
 

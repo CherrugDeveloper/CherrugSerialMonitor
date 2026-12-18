@@ -20,13 +20,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.App", "src/Comm
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.App.Tests", "tests/CommMonitor.App.Tests/CommMonitor.App.Tests.csproj", "{7172D240-07BD-4690-BFF5-27DC9D33E8ED}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.UninstallHelper", "src/CommMonitor.UninstallHelper/Lemon.UninstallHelper.csproj", "{691E2577-38E5-4A3B-A8B4-08DC90F2D5F2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.UninstallHelper", "src/CommMonitor.UninstallHelper/CommMonitor.UninstallHelper.csproj", "{691E2577-38E5-4A3B-A8B4-08DC90F2D5F2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.UninstallHelper.Tests", "tests/CommMonitor.UninstallHelper.Tests/Lemon.UninstallHelper.Tests.csproj", "{7D0BCB6D-91A8-4D7D-A404-DC620AC695EC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.UninstallHelper.Tests", "tests/CommMonitor.UninstallHelper.Tests/CommMonitor.UninstallHelper.Tests.csproj", "{7D0BCB6D-91A8-4D7D-A404-DC620AC695EC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.SerialMonitor.AI", "src/CommMonitor.SerialMonitor.AI/Lemon.SerialMonitor.AI.csproj", "{8301B0CA-E5B6-4A80-BC99-8288388BD00F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.SerialMonitor.AI", "src/CommMonitor.SerialMonitor.AI/CommMonitor.SerialMonitor.AI.csproj", "{8301B0CA-E5B6-4A80-BC99-8288388BD00F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.SerialMonitor.AI.Tests", "tests/CommMonitor.SerialMonitor.AI.Tests/Lemon.SerialMonitor.AI.Tests.csproj", "{AA359F8C-7707-4300-8C2C-29C79AD47A34}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommMonitor.SerialMonitor.AI.Tests", "tests/CommMonitor.SerialMonitor.AI.Tests/CommMonitor.SerialMonitor.AI.Tests.csproj", "{AA359F8C-7707-4300-8C2C-29C79AD47A34}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

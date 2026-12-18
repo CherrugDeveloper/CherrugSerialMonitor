@@ -1,15 +1,15 @@
 using System.ComponentModel;
 using System.Text.Json;
 using CommMonitor.Core.Ai;
-using Lemon.SerialMonitor.AI.Application;
-using Lemon.SerialMonitor.AI.Transport;
+using CommMonitor.SerialMonitor.AI.Application;
+using CommMonitor.SerialMonitor.AI.Transport;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
-namespace Lemon.SerialMonitor.AI.Mcp;
+namespace CommMonitor.SerialMonitor.AI.Mcp;
 
 [McpServerToolType]
-public sealed class LemonMcpTools(LemonAiCommands commands)
+public sealed class McpTools(AiCommands commands)
 {
     private static readonly JsonSerializerOptions JsonOptions = AiJson.CreateOptions();
 
@@ -182,7 +182,7 @@ public sealed class LemonMcpTools(LemonAiCommands commands)
             T result = await operation().ConfigureAwait(false);
             return JsonSerializer.Serialize(result, JsonOptions);
         }
-        catch (LemonAiException exception)
+        catch (CommMonitorAiException exception)
         {
             throw new McpException(JsonSerializer.Serialize(
                 new { success = false, error = exception.Error },

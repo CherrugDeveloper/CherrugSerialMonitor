@@ -2,10 +2,10 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Lemon.UninstallHelper.Completion;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.Completion;
+using CommMonitor.UninstallHelper.Security;
 
-namespace Lemon.UninstallHelper.Manifest;
+namespace CommMonitor.UninstallHelper.Manifest;
 
 public sealed record UninstallWorkPayload(
     string InstallId,

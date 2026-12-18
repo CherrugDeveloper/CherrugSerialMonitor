@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Lemon.UninstallHelper.CommandLine;
+namespace CommMonitor.UninstallHelper.CommandLine;
 
 public sealed record PathProbeCommand(string Path);
 

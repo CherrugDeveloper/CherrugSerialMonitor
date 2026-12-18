@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.Security;
 
-namespace Lemon.UninstallHelper.Execution;
+namespace CommMonitor.UninstallHelper.Execution;
 
 public static class SetupProbeRunner
 {

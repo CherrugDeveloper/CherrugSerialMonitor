@@ -1,9 +1,9 @@
 using System.Reflection;
-using Lemon.SerialMonitor.AI.Mcp;
+using CommMonitor.SerialMonitor.AI.Mcp;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Server;
 
-namespace Lemon.SerialMonitor.AI.Tests.Mcp;
+namespace CommMonitor.SerialMonitor.AI.Tests.Mcp;
 
 public sealed class McpApplicationTests
 {
@@ -47,7 +47,7 @@ public sealed class McpApplicationTests
     [Fact]
     public void Tool_surface_is_exact_and_contains_no_dangerous_operations()
     {
-        string[] names = typeof(LemonMcpTools)
+        string[] names = typeof(McpTools)
             .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
             .Select(method => method.GetCustomAttribute<McpServerToolAttribute>())
             .Where(static attribute => attribute is not null)
@@ -78,7 +78,7 @@ public sealed class McpApplicationTests
                     name.Contains("delete", StringComparison.OrdinalIgnoreCase) ||
                     name.Contains("clear", StringComparison.OrdinalIgnoreCase));
 
-        string[] parameters = typeof(LemonMcpTools)
+        string[] parameters = typeof(McpTools)
             .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
             .Where(method => method.GetCustomAttribute<McpServerToolAttribute>() is not null)
             .SelectMany(static method => method.GetParameters())
@@ -93,7 +93,7 @@ public sealed class McpApplicationTests
     [Fact]
     public void Resource_surface_is_exact_and_offline_content_is_valid()
     {
-        MethodInfo[] methods = typeof(LemonMcpResources)
+        MethodInfo[] methods = typeof(McpResources)
             .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
             .Where(method => method.GetCustomAttribute<McpServerResourceAttribute>() is not null)
             .ToArray();
@@ -111,7 +111,7 @@ public sealed class McpApplicationTests
             ],
             uris);
 
-        var resources = new LemonMcpResources();
+        var resources = new McpResources();
         Assert.Contains("不会打开或占用串口", resources.InterfaceGuide());
         using System.Text.Json.JsonDocument eventSchema =
             System.Text.Json.JsonDocument.Parse(resources.CaptureEventSchema());

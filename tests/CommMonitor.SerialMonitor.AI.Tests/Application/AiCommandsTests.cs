@@ -1,11 +1,11 @@
 using CommMonitor.Core.Ai;
-using Lemon.SerialMonitor.AI.Application;
-using Lemon.SerialMonitor.AI.Security;
-using Lemon.SerialMonitor.AI.Transport;
+using CommMonitor.SerialMonitor.AI.Application;
+using CommMonitor.SerialMonitor.AI.Security;
+using CommMonitor.SerialMonitor.AI.Transport;
 
-namespace Lemon.SerialMonitor.AI.Tests.Application;
+namespace CommMonitor.SerialMonitor.AI.Tests.Application;
 
-public sealed class LemonAiCommandsTests
+public sealed class AiCommandsTests
 {
     [Fact]
     public async Task Start_persists_pending_before_commit_and_never_returns_the_secret()
@@ -13,7 +13,7 @@ public sealed class LemonAiCommandsTests
         var steps = new List<string>();
         var client = new FakeClient(steps);
         var vault = new FakeVault(steps);
-        var commands = new LemonAiCommands(client, vault, "client-1");
+        var commands = new AiCommands(client, vault, "client-1");
 
         CaptureStartResult result = await commands.StartCaptureAsync(
             ["0000000000000011"],
@@ -35,7 +35,7 @@ public sealed class LemonAiCommandsTests
         {
             Lease = CreateStoredLease(),
         };
-        var commands = new LemonAiCommands(client, vault, "client-1");
+        var commands = new AiCommands(client, vault, "client-1");
 
         AiStatusDto status = await commands.StopCaptureAsync("lease-1");
 

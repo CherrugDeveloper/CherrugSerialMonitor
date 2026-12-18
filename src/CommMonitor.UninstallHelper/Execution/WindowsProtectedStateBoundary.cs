@@ -1,11 +1,11 @@
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Runtime.Versioning;
-using Lemon.UninstallHelper.CommandLine;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.CommandLine;
+using CommMonitor.UninstallHelper.Security;
 using Microsoft.Win32.SafeHandles;
 
-namespace Lemon.UninstallHelper.Execution;
+namespace CommMonitor.UninstallHelper.Execution;
 
 public interface IProtectedStateAclPolicy
 {

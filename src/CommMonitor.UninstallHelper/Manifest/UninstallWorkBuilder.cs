@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
-using Lemon.UninstallHelper.Completion;
-using Lemon.UninstallHelper.Security;
+using CommMonitor.UninstallHelper.Completion;
+using CommMonitor.UninstallHelper.Security;
 using Microsoft.Win32.SafeHandles;
 
-namespace Lemon.UninstallHelper.Manifest;
+namespace CommMonitor.UninstallHelper.Manifest;
 
 public static class UninstallWorkBuilder
 {

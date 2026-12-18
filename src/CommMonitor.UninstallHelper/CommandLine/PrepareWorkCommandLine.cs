@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Lemon.UninstallHelper.CommandLine;
+namespace CommMonitor.UninstallHelper.CommandLine;
 
 public sealed record PrepareWorkCommand(
     string InstallId,

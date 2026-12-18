@@ -1,6 +1,6 @@
 using Microsoft.Win32.SafeHandles;
 
-namespace Lemon.UninstallHelper.Security;
+namespace CommMonitor.UninstallHelper.Security;
 
 public sealed record PathIdentitySnapshot(
     string FinalPath,

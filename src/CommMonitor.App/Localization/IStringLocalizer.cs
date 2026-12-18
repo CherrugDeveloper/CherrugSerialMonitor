@@ -1,4 +1,4 @@
-// Copyright (c) Lemon Serial Monitor Team
+// Copyright (c) Cherrug serial monitor Team
 // Licensed under the MIT License.
 
 using System.Globalization;

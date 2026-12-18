@@ -3,10 +3,10 @@ using System.Text.Json;
 using CommMonitor.Core.Ai;
 using ModelContextProtocol.Server;
 
-namespace Lemon.SerialMonitor.AI.Mcp;
+namespace CommMonitor.SerialMonitor.AI.Mcp;
 
 [McpServerResourceType]
-public sealed class LemonMcpResources
+public sealed class McpResources
 {
     private static readonly JsonSerializerOptions JsonOptions = AiJson.CreateOptions();
 

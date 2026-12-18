@@ -6,7 +6,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>Cherrug.SerialMonitor.AI</AssemblyName>
-    <RootNamespace>Lemon.SerialMonitor.AI</RootNamespace>
+    <RootNamespace>CommMonitor.SerialMonitor.AI</RootNamespace>
     <Product>Cherrug串口监控 AI 接口</Product>
     <Title>Cherrug串口监控 AI 接口</Title>
     <AssemblyTitle>Cherrug串口监控 AI 接口</AssemblyTitle>
@@ -35,7 +35,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="Lemon.SerialMonitor.AI.Tests" />
+    <InternalsVisibleTo Include="CommMonitor.SerialMonitor.AI.Tests" />
   </ItemGroup>
 
 </Project>

@@ -12,13 +12,13 @@ public sealed class AiContractTests
     [Fact]
     public void Protocols_expose_the_stable_AI_and_control_endpoints()
     {
-        Assert.Equal("Lemon.SerialMonitor.AI.v1", AiProtocol.PipeName);
+        Assert.Equal("CommMonitor.SerialMonitor.AI.v1", AiProtocol.PipeName);
         Assert.Equal(1, AiProtocol.Version);
         Assert.Equal(100, AiProtocol.DefaultPageSize);
         Assert.Equal(1000, AiProtocol.MaximumPageSize);
         Assert.Equal(4 * 1024 * 1024, AiProtocol.MaximumResponseBytes);
         Assert.Equal(TimeSpan.FromSeconds(30), AiProtocol.MaximumWait);
-        Assert.Equal("Lemon.SerialMonitor.Control.v2", ControlProtocol.PipeName);
+        Assert.Equal("CommMonitor.SerialMonitor.Control.v2", ControlProtocol.PipeName);
         Assert.Equal(2, ControlProtocol.Version);
         Assert.Equal(ControlProtocol.PipeName, PipeProtocol.PipeName);
         Assert.Equal(ControlProtocol.Version, PipeProtocol.Version);

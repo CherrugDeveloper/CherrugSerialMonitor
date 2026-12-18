@@ -53,7 +53,7 @@ public sealed class WindowsDriverDeviceTests
             () => factory.OpenAsync(CancellationToken.None).AsTask());
 
         Assert.StartsWith(
-            "Cannot open the Lemon serial monitor driver control device",
+            "Cannot open the Cherrug serial monitor driver control device",
             error.Message,
             StringComparison.Ordinal);
         Assert.Contains("CommMonitorFilter", error.Message, StringComparison.Ordinal);

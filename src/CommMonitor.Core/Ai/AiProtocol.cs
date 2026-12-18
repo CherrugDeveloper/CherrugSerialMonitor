@@ -6,7 +6,7 @@ namespace CommMonitor.Core.Ai;
 public static class AiProtocol
 {
     public const int Version = 1;
-    public const string PipeName = "Lemon.SerialMonitor.AI.v1";
+    public const string PipeName = "CommMonitor.SerialMonitor.AI.v1";
     public const int DefaultPageSize = 100;
     public const int MaximumPageSize = 1000;
     public const int MaximumResponseBytes = 4 * 1024 * 1024;
