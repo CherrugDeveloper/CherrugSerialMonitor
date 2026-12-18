@@ -39,7 +39,7 @@ public sealed class MainWindowTests
                 var window = new MainWindow(viewModel);
                 window.Show();
 
-                Assert.Equal("CommMonitor\u4E32\u53E3\u76D1\u63A7", window.Title);
+                Assert.Equal("Cherrug\u4E32\u53E3\u76D1\u63A7", window.Title);
                 var captureGrid = Assert.IsType<DataGrid>(window.FindName("CaptureGrid"));
                 Assert.True(captureGrid.EnableRowVirtualization);
                 Assert.True(VirtualizingPanel.GetIsVirtualizing(captureGrid));
