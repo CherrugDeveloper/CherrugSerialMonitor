@@ -8,12 +8,12 @@ namespace CommMonitor.App.Tests.Infrastructure;
 public sealed class AppArchitectureTests
 {
     [Fact]
-    public void App_assembly_uses_the_Lemon_publish_identity_without_renaming_its_namespace()
+    public void App_assembly_uses_the_CommMonitor_publish_identity_without_renaming_its_namespace()
     {
         Type appType = typeof(global::CommMonitor.App.App);
         Assembly assembly = appType.Assembly;
 
-        Assert.Equal("Lemon.SerialMonitor", assembly.GetName().Name);
+        Assert.Equal("CommMonitor", assembly.GetName().Name);
         Assert.Equal("CommMonitor.App", appType.Namespace);
         Assert.Equal(
             "Cherrug串口监控",
