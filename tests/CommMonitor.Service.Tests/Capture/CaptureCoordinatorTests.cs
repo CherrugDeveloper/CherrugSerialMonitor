@@ -252,6 +252,7 @@ public sealed class CaptureCoordinatorTests
 
         public ValueTask DisposeAsync()
         {
+            TestHelpers.ClearSQLitePools();
             TestHelpers.DeleteSQLiteFiles(_path);
             return ValueTask.CompletedTask;
         }
