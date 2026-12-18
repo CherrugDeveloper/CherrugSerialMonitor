@@ -34,6 +34,6 @@ public sealed class WpfClipboardServiceTests
 
         Assert.Null(exception);
         Assert.Equal(ApartmentState.STA, callbackApartment);
-        Assert.Equal("Lemon\u4E32\u53E3\u76D1\u63A7\u526A\u8D34\u677F", callbackThreadName);
+        Assert.Equal("Cherrug\u4E32\u53E3\u76D1\u63A7\u526A\u8D34\u677F", callbackThreadName);
     }
 }
