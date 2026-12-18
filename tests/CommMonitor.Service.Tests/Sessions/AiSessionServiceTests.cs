@@ -565,18 +565,8 @@ public sealed class AiSessionServiceTests
         public ValueTask DisposeAsync()
         {
             Boundary.Dispose();
-            try
-            {
-                Directory.Delete(Root, recursive: true);
-            }
-            catch (IOException)
-            {
-                // Best-effort temp cleanup.
-            }
-            catch (UnauthorizedAccessException)
-            {
-                // Best-effort temp cleanup.
-            }
+            TestHelpers.ClearSQLitePools();
+            TestHelpers.SafeDeleteDirectoryWithGC(Root);
 
             return ValueTask.CompletedTask;
         }
