@@ -1,4 +1,4 @@
-# Istruzioni di Build di Lemon Serial Monitor
+# Istruzioni di Build di Cherrug Serial Monitor
 
 [Italiano](BUILD.it.md) | [English](BUILD.en.md) | [简体中文](BUILD.zh-CN.md)
 

@@ -123,7 +123,7 @@ Describe 'Lemon graphical setup script contracts' {
     It 'migrates only an authenticated protected manual installation' {
         $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
         $inno = Get-Content -Raw -LiteralPath (
-            Join-Path $root 'installer/cherrug-installer.iss') -Encoding UTF8
+            Join-Path $root 'installer/CherrugSerialMonitor.iss') -Encoding UTF8
 
         $install | Should Not Match 'Migration requires an authenticated prior installation state; none was supplied'
         $install | Should Match 'Get-LemonAuthenticatedMigrationState'

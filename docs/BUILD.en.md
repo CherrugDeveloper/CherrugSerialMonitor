@@ -1,4 +1,4 @@
-# Lemon Serial Monitor Build Instructions
+# Cherrug Serial Monitor Build Instructions
 
 [Italiano](BUILD.it.md) | [English](BUILD.en.md) | [简体中文](BUILD.zh-CN.md) | [中文简体](BUILD.md)
 
@@ -126,7 +126,7 @@ artifacts\release\0.1.5\
 `artifacts\installer\Lemon-Serial-Monitor-Installer-x64.exe` is the local build-source filename. Public download names in `artifacts\release\0.1.5` are separate; the directory contains only six files that can be uploaded publicly:
 
 1. `CherrugSerialMonitor-Setup-x64.exe`
-2. `Lemon Serial Monitor - User Manual.pdf`
+2. `Cherrug Serial Monitor - User Manual.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

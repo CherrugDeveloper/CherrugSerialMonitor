@@ -1,27 +1,27 @@
-# LemonSerialMonitor
+# CherrugSerialMonitor
 
 [中文](README.zh-CN.md) | [English](README.en.md) | [Italiano](README.it.md)
 
-[![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/LemonSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/LemonSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/CherrugSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/CherrugSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Download Lemon.SerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-Lemon.SerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/LemonSerialMonitor/releases/latest/download/Lemon.SerialMonitor-Setup-x64.exe)
+[![Download CherrugSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-Lemon.SerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest/download/CherrugSerialMonitor-Setup-x64.exe)
 
 MIT | Uso commerciale | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | Monitoraggio porta seriale | COM port monitoring | Serial packet capture | Serial sniffing | Serial communication analysis | CLI | MCP | AI-assisted hardware/software debugging | Copyright (c) 2026 qingningmneg | MIT License Statement
 
 0.1.0 storica: test su Windows 11 x64 fisico
 
-LemonSerialMonitor è uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. È ideale per il monitoraggio di porte COM, il catturamento di pacchetti seriali e l'analisi dei protocolli di comunicazione. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
+CherrugSerialMonitor è uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. È ideale per il monitoraggio di porte COM, il catturamento di pacchetti seriali e l'analisi dei protocolli di comunicazione. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
 Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
-La versione corrente è `0.1.8`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Lemon Serial Monitor` di `qingningmneg`, mantenuto come `CherrugDeveloper`.
+La versione corrente è `0.1.8`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Cherrug Serial Monitor` di `qingningmneg`, mantenuto come `CherrugDeveloper`.
 
 Vedi le [note di rilascio 0.1.8](docs/RELEASE_NOTES_0.1.8.en.md).
 
 ## 3 Minuti per Iniziare il Monitoraggio
 
 1. Aprire il software che normalmente utilizza la porta seriale e conettersi al dispositivo in modo standard.
-2. Aprire LemonSerialMonitor e cliccare "Aggiorna porte".
+2. Aprire CherrugSerialMonitor e cliccare "Aggiorna porte".
 3. Selezionare le porte da monitorare e inserire un nome file per la sessione, ad esempio `board-test.db`.
 4. Cliccare "Avvia".
 5. Far sì che il software originale invi o riceva dati realmente.
@@ -58,7 +58,7 @@ Vedi le [note di rilascio 0.1.8](docs/RELEASE_NOTES_0.1.8.en.md).
 
 ## Differenze rispetto ai Traditional Serial Terminal/Assistant
 
-| Aspetto | LemonSerialMonitor | Traditional Serial Terminal/Assistant |
+| Aspetto | CherrugSerialMonitor | Traditional Serial Terminal/Assistant |
 |---------|----------------------|---------------------------------------|
 | Relazione con COM port | L'interfaccia desktop non apre né detiene il controllo della porta COM monitorata; il driver kernel filtra le attività di lettura/scrittura già avvenute | Gli strumenti aprono direttamente la porta COM e partecipano alla comunicazione |
 | Direzione dati | Solo monitoraggio in lettura; non invia, inietta né riproduce dati | Solitamente permette l'invio attivo di dati |
@@ -68,7 +68,7 @@ Vedi le [note di rilascio 0.1.8](docs/RELEASE_NOTES_0.1.8.en.md).
 
 Le sessioni e i file di esportazione vengono salvati per default in una directory dati protetta `%ProgramData%`. Il programma di disinstallazione avvisa chiaramente: **una disinstallazione completa elimina permanentemente tutte le sessioni, esportazioni, impostazioni, log e stato AI generati da questo software**. Prima della disinstallazione, esportare o eseguire backup di qualsiasi dato da conservare.
 
-Si può avviare la disinstallazione completa da **Impostazioni → App → App installate**, selezionare **LemonSerialMonitor**, e scegliere **Disinstalla**. Il programma di disinstallazione chiude prima l'applicazione desktop, il client AI e il servizio in background. La pulizia si basa sui registri di installazione protetti e sull'identità esatta degli oggetti; se un'identità non corrisponde, la disinstallazione ferma quella cancellazione anziché indovinare la proprietà. Solo quando il kernel Windows sta ancora utilizzando il driver, una policy di avvio richiede il ripristino o un file resta bloccato dal sistema, la disinstallazione pianifica un riavvio per completare la pulizia e verificare nuovamente gli oggetti rimanenti.
+Si può avviare la disinstallazione completa da **Impostazioni → App → App installate**, selezionare **CherrugSerialMonitor**, e scegliere **Disinstalla**. Il programma di disinstallazione chiude prima l'applicazione desktop, il client AI e il servizio in background. La pulizia si basa sui registri di installazione protetti e sull'identità esatta degli oggetti; se un'identità non corrisponde, la disinstallazione ferma quella cancellazione anziché indovinare la proprietà. Solo quando il kernel Windows sta ancora utilizzando il driver, una policy di avvio richiede il ripristino o un file resta bloccato dal sistema, la disinstallazione pianifica un riavvio per completare la pulizia e verificare nuovamente gli oggetti rimanenti.
 
 ## Guida All'Installazione
 
@@ -87,7 +87,7 @@ Vedi [Risoluzione Problemi](docs/TROUBLESHOOTING.it.md) per la risoluzione dei p
 Il client AI installato si trova per default in:
 
 ```text
-C:\Program Files\LemonSerialMonitor\ai\Lemon.SerialMonitor.AI.exe
+C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe
 ```
 
 Se hai scelto una posizione diversa durante l'installazione, usa il percorso effettivo.
@@ -95,8 +95,8 @@ Se hai scelto una posizione diversa durante l'installazione, usa il percorso eff
 Controlli rapidi da riga di comando:
 
 ```powershell
-& 'C:\Program Files\LemonSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' status --json
-& 'C:\Program Files\LemonSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' ports --json
+& 'C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' status --json
+& 'C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' ports --json
 ```
 
 Esempio di configurazione MCP:
@@ -105,7 +105,7 @@ Esempio di configurazione MCP:
 {
   "mcpServers": {
     "cherrug-serial-monitor": {
-      "command": "C:\\Program Files\\LemonSerialMonitor\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\CherrugSerialMonitor\\ai\\Lemon.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }
@@ -140,7 +140,7 @@ Vedi il [Modello di Sicurezza](docs/SECURITY.it.md) per i limiti di sicurezza e 
 
 ## Licenza MIT
 
-LemonSerialMonitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Lemon Serial Monitor` di `qingningmneg`. Il software è fornito "come è", senza garanzie espresse o implicite; vedi [LICENSE](LICENSE) per i termini completi.
+CherrugSerialMonitor è un progetto open source creato da qingningmneg sotto licenza [MIT](LICENSE). La licenza MIT permette l'uso e il commercio, le modifiche, la ridistribuzione, la concessione in licenza e la vendita; la distribuzione di copie o parti sostanziali richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Cherrug Serial Monitor` di `qingningmneg`. Il software è fornito "come è", senza garanzie espresse o implicite; vedi [LICENSE](LICENSE) per i termini completi.
 
 ## Implementazione Indipendente
 

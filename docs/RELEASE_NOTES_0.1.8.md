@@ -8,7 +8,7 @@
 
 ### Fixed
 - Standardized all project references to use `CherrugSerialMonitor` naming convention instead of `Lemon` branding
-- Updated `Company` attribute in `Lemon.UninstallHelper.csproj` from `Lemon Serial Monitor` to `Cherrug Serial Monitor`
+- Updated `Company` attribute in `Lemon.UninstallHelper.csproj` from `Cherrug Serial Monitor` to `Cherrug Serial Monitor`
 - Updated `ProductMarker` in `UninstallWorkBuilder.cs` to version `0.1.8`
 - Fixed installer script path to look for `CherrugSerialMonitor.iss` instead of `cherrug-installer.iss`
 

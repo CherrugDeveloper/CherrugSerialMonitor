@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.8 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.it.md)
+[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.md)
 
 Version 0.1.8 is a maintenance and integrity update, focused on ensuring all project references in the fork use consistent `CherrugSerialMonitor` naming conventions.
 
@@ -8,7 +8,7 @@ Version 0.1.8 is a maintenance and integrity update, focused on ensuring all pro
 
 ### Fixed
 - Standardized all project references to use `CherrugSerialMonitor` naming convention instead of `Lemon` branding
-- Updated `Company` attribute in `Lemon.UninstallHelper.csproj` from `Lemon Serial Monitor` to `Cherrug Serial Monitor`
+- Updated `Company` attribute in `Lemon.UninstallHelper.csproj` from `Cherrug Serial Monitor` to `Cherrug Serial Monitor`
 - Updated `ProductMarker` in `UninstallWorkBuilder.cs` to version `0.1.8`
 - Fixed installer script path to look for `CherrugSerialMonitor.iss` instead of `cherrug-installer.iss`
 

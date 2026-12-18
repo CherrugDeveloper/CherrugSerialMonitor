@@ -130,7 +130,7 @@ Describe 'Lemon 0.1.8 version consistency' {
     }
 
     It 'uses one Inno product-version define for every version directive' {
-        $path = Join-Path $repoRoot 'installer/cherrug-installer.iss'
+        $path = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
         $text = Get-Content -Raw -LiteralPath $path -Encoding UTF8
         $defines = [regex]::Matches(
             $text,

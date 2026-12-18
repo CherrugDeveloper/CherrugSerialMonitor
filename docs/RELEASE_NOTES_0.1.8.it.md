@@ -8,7 +8,7 @@ La versione 0.1.8 è un aggiornamento di manutenzione e integrità, focalizzato 
 
 ### Fixed
 - Standardizzati tutti i riferimenti ai progetti per utilizzare la convenzione di denominazione `CherrugSerialMonitor` invece del branding `Lemon`
-- Aggiornato l'attributo `Company` in `Lemon.UninstallHelper.csproj` da `Lemon Serial Monitor` a `Cherrug Serial Monitor`
+- Aggiornato l'attributo `Company` in `Lemon.UninstallHelper.csproj` da `Cherrug Serial Monitor` a `Cherrug Serial Monitor`
 - Aggiornato `ProductMarker` in `UninstallWorkBuilder.cs` alla versione `0.1.8`
 - Corretto il percorso dello script installer per cercare `CherrugSerialMonitor.iss` invece di `cherrug-installer.iss`
 

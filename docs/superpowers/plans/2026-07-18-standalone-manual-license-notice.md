@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Public product names are only `Cherrug串口监控` and `Lemon Serial Monitor`.
+- Public product names are only `Cherrug串口监控` and `Cherrug Serial Monitor`.
 - License text comes from repository-root `LICENSE`; no second handwritten legal-text source is allowed.
 - Commercial and for-profit use is allowed, but copies or substantial portions must retain `Copyright (c) 2026 qingningmneg` and the MIT license notice.
 - Preserve the sixteen existing operating sections, installation steps, AI guidance, page geometry, and visual system.
@@ -103,7 +103,7 @@ add_callout(
 
 Call `add_canonical_license_appendix(doc)` after the final `证据原则` callout. Add these values to the audit `required` tuple: `开源与署名`, `允许商业使用和盈利`, `MIT License`, the exact copyright line, the permission-notice inclusion sentence, and `THE SOFTWARE IS PROVIDED "AS IS"`.
 
-Set `doc.core_properties.revision = 3`; extend keywords with `Lemon Serial Monitor,serial monitor,COM port,serial sniffer,open source,MIT`; change the BilingualDocs source assertion from revision 2 to 3.
+Set `doc.core_properties.revision = 3`; extend keywords with `Cherrug Serial Monitor,serial monitor,COM port,serial sniffer,open source,MIT`; change the BilingualDocs source assertion from revision 2 to 3.
 
 - [ ] **Step 4: Verify GREEN**
 

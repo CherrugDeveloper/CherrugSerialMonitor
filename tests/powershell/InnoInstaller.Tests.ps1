@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$innoPath = Join-Path $repoRoot 'installer/cherrug-installer.iss'
+$innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
 $licensePath = Join-Path $repoRoot `
     'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
 $buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
