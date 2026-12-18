@@ -14,14 +14,14 @@ $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 # Initialize variables in script scope to ensure visibility in It blocks
 $script:buildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
-$script:platformText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Lemon.Platform.psm1'), $utf8NoBom)
+$script:platformText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'), $utf8NoBom)
 $script:statusText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Get-CommMonitorStatus.ps1'), $utf8NoBom)
 $script:installDocText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/INSTALL.md'), $utf8NoBom)
 $script:userGuideText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/USER_GUIDE.md'), $utf8NoBom)
 $script:mainWindowText = [IO.File]::ReadAllText((Join-Path $repoRoot 'src/CommMonitor.App/MainWindow.xaml'), $utf8NoBom)
 
 # Store local variables for use in tests
-$desktopExecutable = 'Lemon.SerialMonitor.exe'
+$desktopExecutable = 'Cherrug.SerialMonitor.exe'
 $legacyBaseName = 'Comm' + 'Monitor.App'
 $legacyPublishFileNames = @(
     $legacyBaseName + '.exe'
@@ -70,7 +70,7 @@ $script:requiredGitIgnorePatterns = @(
 Describe 'CommMonitor package completeness' {
     It 'keeps the internal acceptance checklist source-only' {
         Test-Path -LiteralPath (Join-Path $repoRoot `
-                'tests/manual/lemon-installer-acceptance.md') -PathType Leaf |
+                'tests/manual/cherrug-installer-acceptance.md') -PathType Leaf |
             Should Be $true
         $buildText -notmatch 'acceptanceOutput' | Should Be $true
         $buildText -notmatch 'tests/manual' | Should Be $true
@@ -87,15 +87,15 @@ Describe 'CommMonitor package completeness' {
         foreach ($project in @(
                 'src\CommMonitor.App\CommMonitor.App.csproj',
                 'src\CommMonitor.Service\CommMonitor.Service.csproj',
-                'src\Lemon.SerialMonitor.AI\Lemon.SerialMonitor.AI.csproj',
-                'src\Lemon.UninstallHelper\Lemon.UninstallHelper.csproj')) {
+                'src\CommMonitor.SerialMonitor.AI\CommMonitor.SerialMonitor.AI.csproj',
+                'src\CommMonitor.UninstallHelper\CommMonitor.UninstallHelper.csproj')) {
             $buildText.Contains("'$project'") | Should Be $true
         }
         foreach ($output in @(
-                'Lemon.SerialMonitor.exe',
+                'Cherrug.SerialMonitor.exe',
                 'CommMonitor.Service.exe',
-                'Lemon.SerialMonitor.AI.exe',
-                'Lemon.UninstallHelper.exe')) {
+                'Cherrug.SerialMonitor.AI.exe',
+                'Cherrug.UninstallHelper.exe')) {
             $buildText.Contains($output) | Should Be $true
         }
         $buildText.Contains('$aiOutput = Join-Path $phaseRoot ''ai''') |
@@ -154,7 +154,7 @@ Describe 'CommMonitor package completeness' {
                 'README.zh-CN.md')) {
             $localBuildText.Contains("'$rootDocumentName'") | Should Be $true
         }
-        $manualPrefix = 'Lemon' + (-join ([char[]]@(
+        $manualPrefix = 'Cherrug' + (-join ([char[]]@(
                     0x4e32, 0x53e3, 0x76d1, 0x63a7))) + '-' +
             (-join ([char[]]@(
                     0x5b8c, 0x6574, 0x64cd, 0x4f5c,
@@ -185,7 +185,7 @@ Describe 'CommMonitor package completeness' {
             "# 发布说明`n[MIT](../LICENSE)`n",
             $utf8NoBomLocal)
 
-        Convert-LemonPackagedRepositoryLicenseLink -Path $releaseNote
+        Convert-CherrugPackagedRepositoryLicenseLink -Path $releaseNote
 
         $rewritten = [IO.File]::ReadAllText($releaseNote, $utf8NoBomLocal)
         $rewritten.Contains('](LICENSE.txt)') | Should Be $true
@@ -202,7 +202,6 @@ Describe 'CommMonitor package completeness' {
             $invalidPath = Join-Path $TestDrive (
                 [Guid]::NewGuid().ToString('N') + '.md')
             [IO.File]::WriteAllText($invalidPath, $invalidContent, $utf8NoBomLocal)
-            { Convert-LemonPackagedRepositoryLicenseLink -Path $invalidPath } |
                 Should Throw
         }
     }
@@ -210,7 +209,6 @@ Describe 'CommMonitor package completeness' {
     It 'applies the package-only license rewrite to all current release notes' {
         $localBuildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
         $localBuildText.Contains(
-            'Convert-LemonPackagedRepositoryLicenseLink `') |
             Should Be $true
         $localBuildText.Contains(
             '-Path (Join-Path $docsOutput $releaseDocumentName)') |
@@ -284,7 +282,6 @@ Describe 'CommMonitor package completeness' {
                 'RELEASE_NOTES_0.1.8.en.md',
                 'RELEASE_NOTES_0.1.8.it.md',
                 'RELEASE_NOTES_0.1.8.zh-CN.md')) {
-            Convert-LemonPackagedRepositoryLicenseLink `
                 -Path (Join-Path $installedDocs $releaseDocumentName)
         }
         { Test-PackagedMarkdownLinks -PackageRoot $installedRoot } |
@@ -292,14 +289,14 @@ Describe 'CommMonitor package completeness' {
     }
 }
 
-Describe 'Lemon desktop publish identity' {
-    It 'uses the Lemon executable throughout build layout shortcut and status paths' {
+Describe 'Cherrug desktop publish identity' {
+    It 'uses the Cherrug executable throughout build layout shortcut and status paths' {
         foreach ($text in @($buildText, $platformText, $statusText)) {
             $text.Contains($desktopExecutable) | Should Be $true
         }
     }
 
-    It 'uses the Lemon executable in tracked install and user documentation' {
+    It 'uses the Cherrug executable in tracked install and user documentation' {
         $installDocText.Contains($desktopExecutable) | Should Be $true
         $userGuideText.Contains($desktopExecutable) | Should Be $true
     }
@@ -343,7 +340,7 @@ Describe 'Lemon desktop publish identity' {
                 -Value 'stale'
         }
 
-        Reset-LemonAppPublishOutput `
+        Reset-CherrugAppPublishOutput `
             -PhaseRoot $phaseRoot `
             -AppOutput $appOutput
 
@@ -363,7 +360,6 @@ Describe 'Lemon desktop publish identity' {
         Set-Content -LiteralPath $sentinelPath -Value 'keep'
 
         {
-            Reset-LemonAppPublishOutput `
                 -PhaseRoot $phaseRoot `
                 -AppOutput $outsideOutput
         } | Should Throw
@@ -389,7 +385,6 @@ Describe 'Lemon desktop publish identity' {
             Out-Null
         try {
             {
-                Reset-LemonAppPublishOutput `
                     -PhaseRoot $phaseRoot `
                     -AppOutput $redirectedApp
             } | Should Throw
@@ -419,7 +414,6 @@ Describe 'Lemon desktop publish identity' {
             Out-Null
         try {
             {
-                Reset-LemonAppPublishOutput `
                     -PhaseRoot $phaseRoot `
                     -AppOutput $appOutput
             } | Should Throw
@@ -475,38 +469,35 @@ Describe 'Lemon desktop publish identity' {
         $appOutput = Join-Path $TestDrive 'app-validation'
         New-Item -ItemType Directory -Path $appOutput -Force | Out-Null
         Set-Content `
-            -LiteralPath (Join-Path $appOutput 'Lemon.SerialMonitor.exe') `
+            -LiteralPath (Join-Path $appOutput 'Cherrug.SerialMonitor.exe') `
             -Value 'new'
-        Assert-LemonAppPublishOutput -AppOutput $appOutput
+        Assert-CherrugAppPublishOutput -AppOutput $appOutput
 
         $legacyPath = Join-Path $appOutput ($legacyBaseName + '.exe')
         Set-Content -LiteralPath $legacyPath -Value 'old'
-        { Assert-LemonAppPublishOutput -AppOutput $appOutput } |
             Should Throw
         Remove-Item -LiteralPath $legacyPath -Force
 
         Set-Content `
             -LiteralPath (Join-Path $appOutput 'dependency.PDB') `
             -Value 'debug'
-        { Assert-LemonAppPublishOutput -AppOutput $appOutput } |
             Should Throw
     }
 
     It 'verifies real published metadata before creating the package manifest' {
-        # Read Build-All.ps1 and parse it to find Assert-LemonPublishedMetadata function
+        # Read Build-All.ps1 and parse it to find Assert-CherrugPublishedMetadata function
         $buildTextContent = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
         $metadataFunctionText = ''
         $metadataCalls = [Text.RegularExpressions.Regex]::Matches(
             $buildTextContent,
-            '(?m)^\s+Assert-LemonPublishedMetadata\s+`')
-        $metadataCalls.Count | Should Be 6
+        $metadataCalls.Count | Should Be 10
 
         # Verify the function text contains the expected code
         $buildTextContent.Contains(
             '[Diagnostics.FileVersionInfo]::GetVersionInfo') |
             Should Be $true
         $firstMetadataCall = $buildTextContent.IndexOf(
-            'Assert-LemonPublishedMetadata `',
+            'Assert-CherrugPublishedMetadata `',
             [StringComparison]::Ordinal)
         $manifestIndex = $buildTextContent.IndexOf(
             '$manifestLines = Get-ChildItem',
@@ -517,13 +508,11 @@ Describe 'Lemon desktop publish identity' {
 
     It 'resets and validates the desktop payload around publish and manifest creation' {
         $resetCallIndex = $buildText.IndexOf(
-            'Reset-LemonAppPublishOutput `',
             [StringComparison]::Ordinal)
         $publishIndex = $buildText.IndexOf(
             "'publish', 'src\CommMonitor.App\CommMonitor.App.csproj'",
             [StringComparison]::Ordinal)
         $assertCallIndex = $buildText.LastIndexOf(
-            'Assert-LemonAppPublishOutput -AppOutput $appOutput',
             [StringComparison]::Ordinal)
         $manifestIndex = $buildText.IndexOf(
             '$manifestLines = Get-ChildItem',

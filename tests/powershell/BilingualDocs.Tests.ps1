@@ -193,7 +193,7 @@ Describe 'Bilingual documentation guard' {
         $workflowPath = Join-Path $RepoRoot '.github/workflows/brand-guard.yml'
         $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
         $visibleBrandIndex = $workflowText.IndexOf(
-            'run: ./scripts/Test-LemonBrand.ps1',
+            'run: ./scripts/Test-CherrugBrand.ps1',
             [StringComparison]::Ordinal)
         $bilingualIndex = $workflowText.IndexOf(
             '- name: Check bilingual documentation',
@@ -225,7 +225,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         },
         @{
             RelativePath = 'docs/RELEASE_NOTES_0.1.5.en.md'
-            Heading = '# Lemon Serial Monitor 0.1.5 Release Notes'
+            Heading = '# Cherrug Serial Monitor 0.1.5 Release Notes'
         },
         @{
             RelativePath = 'docs/RELEASE_NOTES_0.1.5.zh-CN.md'
@@ -371,7 +371,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         },
         {
             RelativePath = 'docs/RELEASE_NOTES_0.1.0.en.md'
-            Heading = '# Lemon Serial Monitor 0.1.0 Release Notes'
+            Heading = '# Cherrug Serial Monitor 0.1.0 Release Notes'
         }
     ) {
         param([string] $RelativePath, [string] $Heading)

@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Resolved 123 initial build errors caused by partial rename inconsistencies:
-  - Fixed `InternalsVisibleTo` in `Lemon.SerialMonitor.AI.csproj` to reference `Lemon.SerialMonitor.AI.Tests` instead of the stale `Cherrug.SerialMonitor.AI.Tests`, restoring access to internal interfaces such as `ILeaseDataProtector`
-  - Corrected namespace in `Transport/AiServiceClient.cs` from `Cherrug.SerialMonitor.AI.Transport` to `Lemon.SerialMonitor.AI.Transport`
+  - Fixed `InternalsVisibleTo` in `Cherrug.SerialMonitor.AI.csproj` to reference `Cherrug.SerialMonitor.AI.Tests` instead of stale `Lemon.SerialMonitor.AI.Tests`, restoring access to internal interfaces such as `ILeaseDataProtector`
+  - Corrected namespace in `Transport/AiServiceClient.cs` from `Lemon.SerialMonitor.AI.Transport` to `Cherrug.SerialMonitor.AI.Transport`
   - Completed missing `Build.0` solution configuration entries in `CommMonitor.sln` for `CommMonitor.App`, `CommMonitor.UninstallHelper`, and `CommMonitor.SerialMonitor.AI.Tests`
   - Corrected `Release|x64.ActiveCfg` mappings for `CommMonitor.App.Tests` and `CommMonitor.UninstallHelper` to `Release|x64` instead of `Release|Any CPU`
 
@@ -20,8 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated `SQLitePCLRaw.bundle_e_sqlite3` package to version 3.0.5+ to mitigate vulnerability CVE-2025-6965 (GHSA-2m69-gcr7-jv3q)
 
 ### Changed
-- Renamed installer asset filenames from `CherrugSerialMonitor-Setup-x64.exe` to `Lemon.SerialMonitor-Setup-x64.exe`
-- Renamed PDF manual filenames from `Cherrug串口监控-完整操作手册.pdf` to `Lemon串口监控-完整操作手册.pdf`
 - Updated all product version references from 0.1.7 to 0.1.8 across project files, installer scripts, and tests
 
 ### Added
@@ -72,7 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - DataGrid column headers: "Index", "Time", "Process", "Port", "Direction", "Operation", "Status", "Length", "Flags" → localized strings
 - Added missing `Dump` property to `Strings.cs` class for Dump tab header localization
 - Removed duplicate `Direction` property from `Strings.cs` column headers section (already existed in checkboxes section)
-- Fixed test `AppArchitectureTests.App_assembly_uses_the_Lemon_publish_identity_without_renaming_its_namespace()` to expect version "0.1.6"
+- Fixed test `AppArchitectureTests.App_assembly_uses_the_Cherrug_publish_identity_without_renaming_its_namespace()` to expect version "0.1.6"
 - Fixed ProductMarker format in `UninstallWorkBuilder.cs` from "CommMonitor:0.1.5" to "CommMonitor:0.1.5.0" (three version segments required by validation regex)
 - Fixed test `UninstallWorkBuilderTests.Builds_a_canonical_authenticated_work_manifest_from_one_owned_root()` to verify the corrected ProductMarker format
 
@@ -94,7 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Resolved test failures by updating test expectations to match current code:
   - Updated `AppArchitectureTests.App_assembly_uses_the_Lemon_publish_identity_without_renaming_its_namespace()` to expect version "0.1.3" instead of "0.1.1"
-  - Updated `MainViewModelTests` string assertions for Italian localization: changed Chinese strings to Italian ("Non connesso" instead of "\u5DF2\u65AD\u5F00" and "\u672A\u8FDE\u63A5")
+  - Updated `MainViewModelTests` string assertions for Italian localization: changed Chinese strings to Italian ("Non connesso" instead of "\u5DF2\u65AD\u5F00" and "\u672F\u8FDE\u63A5")
   - Added `SafeDeleteDirectory` helper method in `SessionStoreTests` to handle SQLite connection pooling issues during parallel test execution
 
 ## [0.1.2] - 2026-12-14

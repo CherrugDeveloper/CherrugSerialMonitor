@@ -4,7 +4,7 @@
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/CherrugSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/CherrugSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Download CherrugSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-Lemon.SerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest/download/CherrugSerialMonitor-Setup-x64.exe)
+[![Download CherrugSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-Cherrug.SerialMonitor-Setup-x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest/download/CherrugSerialMonitor-Setup-x64.exe)
 
 MIT | commercial use | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | serial-port monitor | COM-port monitor | serial sniffer | COM-port capture | serial traffic analysis | CLI | MCP | AI-assisted hardware/software debugging | Copyright (c) 2026 qingningmneg | MIT permission notice
 
@@ -21,7 +21,7 @@ See the [0.1.8 release notes](docs/RELEASE_NOTES_0.1.8.en.md).
 ## 3 Minutes to Start Monitoring
 
 1. Open the software that normally uses the serial port and connect to the device in standard mode.
-2. Open Cherrug Serial Monitor and click "Refresh Ports".
+2. Open Cherrug Serial Monitor. The main executable is `Cherrug.SerialMonitor.exe` and click "Refresh Ports".
 3. Select the ports to monitor and enter a session file name, for example `board-test.db`.
 4. Click "Start".
 5. Allow the original software to actually send or receive data.

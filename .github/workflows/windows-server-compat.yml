@@ -46,8 +46,8 @@ jobs:
       - name: Verify actual Server platform contract
         shell: powershell
         run: |
-          Import-Module .\scripts\Lemon.Platform.psm1 -Force
-          $platform = Get-LemonWindowsPlatform
+          Import-Module .\scripts\Cherrug.Platform.psm1 -Force
+          $platform = Get-CherrugWindowsPlatform
           $platform | ConvertTo-Json -Depth 4
           if (-not $platform.Supported) {
               throw "Runner platform rejected: $($platform.ReasonCode)"
@@ -69,7 +69,7 @@ jobs:
               -SkipPublisherCheck
           Import-Module Pester -RequiredVersion 4.10.1 -Force
           $result = Invoke-Pester `
-              -Script .\tests\powershell\LemonPlatform.Tests.ps1 `
+              -Script .\tests\powershell\CherrugPlatform.Tests.ps1 `
               -PassThru
           if ($result.FailedCount -ne 0) {
               throw "$($result.FailedCount) platform test(s) failed."

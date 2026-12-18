@@ -6,7 +6,7 @@ $licensePath = Join-Path $repoRoot `
     'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
 $buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
 $resolverPath = Join-Path $repoRoot `
-    'scripts/Resolve-LemonInteractiveUserSid.ps1'
+    'scripts/CherrugMonitor.InstallHelpers.psm1'
 $chineseLanguagePath = Join-Path $repoRoot `
     'installer/third-party/ChineseSimplified.isl'
 $chineseLanguageLicensePath = Join-Path $repoRoot `
@@ -18,12 +18,12 @@ function ConvertFrom-TestCodePoints {
     return -join @($CodePoints | ForEach-Object { [char]$_ })
 }
 
-$productName = 'Lemon' + (ConvertFrom-TestCodePoints `
+$productName = 'Cherrug' + (ConvertFrom-TestCodePoints `
         @(0x4e32, 0x53e3, 0x76d1, 0x63a7))
 $installerWord = ConvertFrom-TestCodePoints `
     @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
 
-Describe 'Lemon graphical installer contract' {
+Describe 'Cherrug graphical installer contract' {
     It 'has parseable source build and user-resolution files' {
         foreach ($path in @(
                 $innoPath,
@@ -105,12 +105,12 @@ Describe 'Lemon graphical installer contract' {
                 'examples',
                 'manual')) {
             $text | Should Match ([regex]::Escape((
-                        'DestDir: "LemonPayload\{0}"' -f $directory)))
+                        'DestDir: "CherrugPayload\{0}"' -f $directory)))
         }
-        $text | Should Not Match 'LemonPayload\\tests'
+        $text | Should Not Match 'CherrugPayload\\tests'
         $text | Should Not Match '\{#PayloadRoot\}\\tests\\\*'
         $text | Should Match 'Flags: dontcopy noencryption recursesubdirs'
-        $text | Should Match 'ExtractTemporaryFiles\(''LemonPayload\\\*''\)'
+        $text | Should Match 'ExtractTemporaryFiles\(''CherrugPayload\\\*''\)'
         $text | Should Match '\{sys\}\\WindowsPowerShell\\v1\.0\\powershell\.exe'
         $text | Should Match '-NoProfile'
         $text | Should Match '-NonInteractive'
@@ -126,14 +126,14 @@ Describe 'Lemon graphical installer contract' {
         $buildText = Get-Content -Raw -LiteralPath $buildPath -Encoding UTF8
 
         foreach ($documentName in @('README.md', 'README.en.md', 'LICENSE')) {
-            $escapedName = [regex]::Escape($documentName)
-            $innoText | Should Match (
-                'Source: "\{#PayloadRoot\}\\' + $escapedName +
-                '"; DestDir: "LemonPayload"; Flags: dontcopy noencryption')
-            if ($documentName -ne 'LICENSE') {
-                $buildText.Contains("'$documentName'") | Should Be $true
-            }
-        }
+                    $escapedName = [regex]::Escape($documentName)
+                    $innoText | Should Match (
+                        'Source: "\{#PayloadRoot\}\\' + $escapedName +
+                        '"; DestDir: "CherrugPayload"; Flags: dontcopy noencryption')
+                    if ($documentName -ne 'LICENSE') {
+                        $buildText.Contains("'$documentName'") | Should Be $true
+                    }
+                }
     }
 
     It 'keeps pending uninstall retryable through a SYSTEM startup continuation' {

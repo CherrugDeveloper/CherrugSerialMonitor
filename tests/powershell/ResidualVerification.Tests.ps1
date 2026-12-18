@@ -1,10 +1,10 @@
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/Lemon.SetupTransactions.psm1'
+$modulePath = Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
 Import-Module $modulePath -Force
 
-function Assert-LemonResidualThrowsLike {
+function Assert-CherrugResidualThrowsLike {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $MessagePattern
@@ -20,7 +20,7 @@ function Assert-LemonResidualThrowsLike {
     throw 'Expected the action to throw.'
 }
 
-function New-EmptyLemonResidualObservation {
+function New-EmptyCherrugResidualObservation {
     return [pscustomobject][ordered]@{
         UserServicePresent = $false
         KernelServicePresent = $false
@@ -48,10 +48,10 @@ function New-EmptyLemonResidualObservation {
     }
 }
 
-Describe 'Lemon exact residual assessment' {
+Describe 'Cherrug exact residual assessment' {
     It 'reports Completed only when every owned object is absent and coexistence is unchanged' {
-        $assessment = Get-LemonResidualAssessment `
-            -Observation (New-EmptyLemonResidualObservation) `
+        $assessment = Get-CherrugResidualAssessment `
+            -Observation (New-EmptyCherrugResidualObservation) `
             -AllowedPendingObjectIds @()
 
         $assessment.Status | Should Be 'Completed'
@@ -59,14 +59,14 @@ Describe 'Lemon exact residual assessment' {
     }
 
     It 'lists exact residual IDs without treating unrelated filter entries as owned' {
-        $observation = New-EmptyLemonResidualObservation
+        $observation = New-EmptyCherrugResidualObservation
         $observation.UserServicePresent = $true
         $observation.UpperFilterValues = @('VendorA', 'CommMonitorFilter', 'VendorB')
         $observation.AppRootPresent = $true
         $observation.ControlPipePresent = $true
         $observation.CoexistenceBaselineUnchanged = $false
 
-        $assessment = Get-LemonResidualAssessment `
+        $assessment = Get-CherrugResidualAssessment `
             -Observation $observation `
             -AllowedPendingObjectIds @()
 
@@ -78,10 +78,10 @@ Describe 'Lemon exact residual assessment' {
     }
 
     It 'reports the owned AI namespace parent as an exact residual' {
-        $observation = New-EmptyLemonResidualObservation
+        $observation = New-EmptyCherrugResidualObservation
         $observation.AiParentPresent = $true
 
-        $assessment = Get-LemonResidualAssessment `
+        $assessment = Get-CherrugResidualAssessment `
             -Observation $observation `
             -AllowedPendingObjectIds @()
 
@@ -90,16 +90,16 @@ Describe 'Lemon exact residual assessment' {
     }
 
     It 'reports PendingReboot only when every exact residual has authenticated pending authority' {
-        $observation = New-EmptyLemonResidualObservation
+        $observation = New-EmptyCherrugResidualObservation
         $observation.KernelServicePresent = $true
         $observation.DriverPackagePresent = $true
         $observation.PendingRenamePresent = $true
 
-        $pending = Get-LemonResidualAssessment `
+        $pending = Get-CherrugResidualAssessment `
             -Observation $observation `
             -AllowedPendingObjectIds @(
                 'kernel-service', 'driver-package', 'pending-file-rename')
-        $failed = Get-LemonResidualAssessment `
+        $failed = Get-CherrugResidualAssessment `
             -Observation $observation `
             -AllowedPendingObjectIds @('kernel-service')
 
@@ -108,49 +108,49 @@ Describe 'Lemon exact residual assessment' {
     }
 
     It 'rejects stale duplicate unknown and case-confused pending authority IDs' {
-        $observation = New-EmptyLemonResidualObservation
+        $observation = New-EmptyCherrugResidualObservation
         $observation.KernelServicePresent = $true
 
-        Assert-LemonResidualThrowsLike -Action {
-            Get-LemonResidualAssessment `
+        Assert-CherrugResidualThrowsLike -Action {
+            Get-CherrugResidualAssessment `
                 -Observation $observation `
                 -AllowedPendingObjectIds @(
                     'kernel-service', 'kernel-service') | Out-Null
         } -MessagePattern 'duplicate'
-        Assert-LemonResidualThrowsLike -Action {
-            Get-LemonResidualAssessment `
+        Assert-CherrugResidualThrowsLike -Action {
+            Get-CherrugResidualAssessment `
                 -Observation $observation `
                 -AllowedPendingObjectIds @('Kernel-Service') | Out-Null
         } -MessagePattern 'unknown'
-        Assert-LemonResidualThrowsLike -Action {
-            Get-LemonResidualAssessment `
+        Assert-CherrugResidualThrowsLike -Action {
+            Get-CherrugResidualAssessment `
                 -Observation $observation `
                 -AllowedPendingObjectIds @('driver-package') | Out-Null
         } -MessagePattern 'not a current residual'
     }
 
     It 'rejects missing extra or non-boolean observation fields' {
-        $missing = New-EmptyLemonResidualObservation
+        $missing = New-EmptyCherrugResidualObservation
         $missing.PSObject.Properties.Remove('AppRootPresent')
-        $extra = New-EmptyLemonResidualObservation
+        $extra = New-EmptyCherrugResidualObservation
         $extra | Add-Member NoteProperty Unexpected $false
-        $coerced = New-EmptyLemonResidualObservation
+        $coerced = New-EmptyCherrugResidualObservation
         $coerced.AppRootPresent = 'false'
 
-        Assert-LemonResidualThrowsLike -Action {
-            Get-LemonResidualAssessment `
+        Assert-CherrugResidualThrowsLike -Action {
+            Get-CherrugResidualAssessment `
                 -Observation $missing `
                 -AllowedPendingObjectIds @() | Out-Null
         } `
             -MessagePattern 'exact fields'
-        Assert-LemonResidualThrowsLike -Action {
-            Get-LemonResidualAssessment `
+        Assert-CherrugResidualThrowsLike -Action {
+            Get-CherrugResidualAssessment `
                 -Observation $extra `
                 -AllowedPendingObjectIds @() | Out-Null
         } `
             -MessagePattern 'exact fields'
-        Assert-LemonResidualThrowsLike -Action {
-            Get-LemonResidualAssessment `
+        Assert-CherrugResidualThrowsLike -Action {
+            Get-CherrugResidualAssessment `
                 -Observation $coerced `
                 -AllowedPendingObjectIds @() | Out-Null
         } `

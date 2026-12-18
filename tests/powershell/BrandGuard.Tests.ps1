@@ -10,12 +10,12 @@ $global:utf8NoBom = $utf8NoBom
 
 Set-StrictMode -Version Latest
 
-Describe 'Lemon visible-brand guard' {
+Describe 'Cherrug visible-brand guard' {
     It 'accepts clean UTF-8 content' {
         $cleanPath = Join-Path $TestDrive 'README.md'
         Set-Content `
             -LiteralPath $cleanPath `
-            -Value '# Lemon serial monitor' `
+            -Value '# Cherrug serial monitor' `
             -Encoding UTF8
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($cleanPath) } |
@@ -81,6 +81,6 @@ Describe 'Lemon visible-brand guard' {
 
         $workflowText.Contains('push:') | Should Be $true
         $workflowText.Contains('pull_request:') | Should Be $true
-        $workflowText.Contains('scripts/Test-LemonBrand.ps1') | Should Be $true
+        $workflowText.Contains('scripts/Test-BilingualDocs.ps1') | Should Be $true
     }
 }

@@ -35,10 +35,10 @@ AI 接口只使用本机命名管道。后台服务在接受请求前会核验�
 默认路径：
 
 ```text
-C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe
+C:\Program Files\Cherrug串口监控\ai\Cherrug.SerialMonitor.AI.exe
 ```
 
-安装时选择了其他目录，就把以下示例中的路径换成实际安装位置。Server Core 可先运行 `%ProgramData%\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1`，从输出的 `CoreRoot` 取得核心目录；AI 客户端位于该目录的 `ai\Lemon.SerialMonitor.AI.exe`。
+安装时选择了其他目录，就把以下示例中的路径换成实际安装位置。Server Core 可先运行 `%ProgramData%\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1`，从输出的 `CoreRoot` 取得核心目录；AI 客户端位于该目录的 `ai\Cherrug.SerialMonitor.AI.exe`。
 
 ## MCP 配置
 
@@ -48,7 +48,7 @@ C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe
 {
   "mcpServers": {
     "lemon-serial-monitor": {
-      "command": "C:\\Program Files\\Cherrug串口监控\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\Cherrug串口监控\\ai\\Cherrug.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }
@@ -78,7 +78,7 @@ C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe
 PowerShell：
 
 ```powershell
-$lemon = 'C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe'
+$lemon = 'C:\Program Files\Cherrug串口监控\ai\Cherrug.SerialMonitor.AI.exe'
 & $lemon status --json
 & $lemon ports --json
 & $lemon schema --json
@@ -140,7 +140,7 @@ $lemon = 'C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe'
 
 正常读取使用服务返回的 `nextCursor` 和 `resumeReceipt`，不要自行猜测数据库序号。游标和回执共同证明续读位置属于同一会话、同一代捕获状态。
 
-只有在明确接受“无法验证连续性”的情况下，才使用：
+只有在明确接受"无法验证连续性"的情况下，才使用：
 
 ```text
 --after-sequence <十进制序号> --allow-unverified-seek
@@ -162,7 +162,7 @@ integrity.continuityProven
 warnings
 ```
 
-只有 `completeForReturnedRange` 为 `true`，才能说“本页返回范围完整”。否则 AI 应明确说明存在丢弃、截断、缺口或连续性证据不足，不能把缺失数据补写成事实。
+只有 `completeForReturnedRange` 为 `true`，才能说"本页返回范围完整"。否则 AI 应明确说明存在丢弃、截断、缺口或连续性证据不足，不能把缺失数据补写成事实。
 
 ## 事件正文怎么用
 
@@ -181,4 +181,4 @@ warnings
 - [Python：调用 JSON CLI](../examples/ai/read_events.py)
 - [MCP 配置](../examples/ai/mcp-config.json)
 
-完整工具参数、资源 URI、退出码和稳定错误码见 [AI 接口参考](AI_API_REFERENCE.it.md)。
+完整工具参数、资源 URI、退出码和稳定错误码见 [AI 接口参考](AI_API_REFERENCE.it.md).

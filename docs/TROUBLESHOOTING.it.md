@@ -122,7 +122,7 @@ Si esporta la sessione persistita completa, non le righe selezionate. Per copiar
 Prima eseguire:
 
 ```powershell
-& '<directory installazione>\ai\Lemon.SerialMonitor.AI.exe' status --json
+& '<directory installazione>\ai\Cherrug.SerialMonitor.AI.exe' status --json
 ```
 
 Verificare:

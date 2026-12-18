@@ -12,7 +12,7 @@
 ## Prima Volta
 
 1. Avviare il software che utilizza la seriale, connettere il dispositivo come al solito.
-2. Avviare Cherrug串口监控 (file eseguibile principale: `Lemon.SerialMonitor.exe`).
+2. Avviare Cherrug串口监控 (file eseguibile principale: `Cherrug.SerialMonitor.exe`).
 3. Cliccare "Aggiorna porte". A sinistra verrà elencate le porte COM rilevate.
 4. Selezionare una o più porte da monitorare.
 5. Nella casella "Sessione" inserire un nome file, ad esempio `board-test.db`. Qui si inserisce solo il nome del file, non directory.

@@ -2,7 +2,7 @@ Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
-function Get-LemonScriptAst {
+function Get-CherrugScriptAst {
     param([Parameter(Mandatory)][string] $LiteralPath)
 
     $tokens = $null
@@ -18,7 +18,7 @@ function Get-LemonScriptAst {
     return $ast
 }
 
-function Get-LemonVariableAssignments {
+function Get-CherrugVariableAssignments {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.Ast] $Ast,
@@ -41,7 +41,7 @@ function Get-LemonVariableAssignments {
             }, $true))
 }
 
-function Get-LemonFunctions {
+function Get-CherrugFunctions {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.Ast] $Ast,
@@ -60,7 +60,7 @@ function Get-LemonFunctions {
             }, $true))
 }
 
-function Get-LemonAssignmentStringValue {
+function Get-CherrugAssignmentStringValue {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.AssignmentStatementAst] $Assignment
@@ -76,7 +76,7 @@ function Get-LemonAssignmentStringValue {
     return $null
 }
 
-function Get-LemonCommandParameterArguments {
+function Get-CherrugCommandParameterArguments {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.CommandAst] $Command,
@@ -102,14 +102,14 @@ function Get-LemonCommandParameterArguments {
     return $arguments
 }
 
-Describe 'Lemon 0.1.8 version consistency' {
+Describe 'Cherrug 0.1.8 version consistency' {
     It 'pins every product project to the exact current product and file versions' {
         $projects = @(
             'src/CommMonitor.App/CommMonitor.App.csproj',
             'src/CommMonitor.Core/CommMonitor.Core.csproj',
             'src/CommMonitor.Service/CommMonitor.Service.csproj',
-            'src/Lemon.SerialMonitor.AI/Lemon.SerialMonitor.AI.csproj',
-            'src/Lemon.UninstallHelper/Lemon.UninstallHelper.csproj')
+            'src/Cherrug.SerialMonitor.AI/Cherrug.SerialMonitor.AI.csproj',
+            'src/Cherrug.UninstallHelper/Cherrug.UninstallHelper.csproj')
         $expectedProperties = [ordered]@{
             Version = '0.1.8'
             FileVersion = '0.1.8.0'
@@ -160,23 +160,23 @@ Describe 'Lemon 0.1.8 version consistency' {
 
     It 'uses the current product version in installer scripts' {
         $installerPath = Join-Path $repoRoot 'scripts/Install-CherrugMonitor.ps1'
-        $ast = Get-LemonScriptAst -LiteralPath $installerPath
-        $assignments = @(Get-LemonVariableAssignments `
+        $ast = Get-CherrugScriptAst -LiteralPath $installerPath
+        $assignments = @(Get-CherrugVariableAssignments `
                 -Ast $ast `
                 -VariableName 'productVersion')
         $assignments.Count | Should Be 1
-        (Get-LemonAssignmentStringValue -Assignment $assignments[0]) |
+        (Get-CherrugAssignmentStringValue -Assignment $assignments[0]) |
             Should Be '0.1.8'
     }
 
     It 'uses the current immutable-file marker in uninstall work' {
         $path = Join-Path $repoRoot `
-            'src/Lemon.UninstallHelper/Manifest/UninstallWorkBuilder.cs'
+            'src/Cherrug.UninstallHelper/Manifest/UninstallWorkBuilder.cs'
         $text = Get-Content -Raw -LiteralPath $path -Encoding UTF8
         $matches = [regex]::Matches(
             $text,
             '(?m)^\s*private\s+const\s+string\s+ProductMarker\s*=\s*' +
-                '"(?<value>[^"]+)"\s*;\s*$')
+                '"'(?<value>[^"]+)"\s*;\s*$')
         $matches.Count | Should Be 1
         $matches[0].Groups['value'].Value | Should Be 'CommMonitor:0.1.8'
         [regex]::Matches($text, '\bProductMarker\b').Count | Should Be 2
@@ -184,10 +184,10 @@ Describe 'Lemon 0.1.8 version consistency' {
 
     It 'checks current executable versions and release notes in Build-All' {
         $path = Join-Path $repoRoot 'scripts/Build-All.ps1'
-        $ast = Get-LemonScriptAst -LiteralPath $path
-        $functions = @(Get-LemonFunctions `
+        $ast = Get-CherrugScriptAst -LiteralPath $path
+        $functions = @(Get-CherrugFunctions `
                 -Ast $ast `
-                -FunctionName 'Assert-LemonPublishedMetadata')
+                -FunctionName 'Assert-CherrugPublishedMetadata')
         $functions.Count | Should Be 1
 
         $expectedDefaults = [ordered]@{
@@ -224,23 +224,23 @@ Describe 'Lemon 0.1.8 version consistency' {
 
     It 'derives Build-Installer release inputs and output from one current version' {
         $path = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-        $ast = Get-LemonScriptAst -LiteralPath $path
+        $ast = Get-CherrugScriptAst -LiteralPath $path
         $text = Get-Content -Raw -LiteralPath $path -Encoding UTF8
-        $versionAssignments = @(Get-LemonVariableAssignments `
+        $versionAssignments = @(Get-CherrugVariableAssignments `
                 -Ast $ast `
                 -VariableName 'productVersion')
         $versionAssignments.Count | Should Be 1
-        (Get-LemonAssignmentStringValue `
+        (Get-CherrugAssignmentStringValue `
             -Assignment $versionAssignments[0]) | Should Be '0.1.8'
 
-        $releaseNotesAssignments = @(Get-LemonVariableAssignments `
+        $releaseNotesAssignments = @(Get-CherrugVariableAssignments `
                 -Ast $ast `
                 -VariableName 'releaseNotesPath')
         $releaseNotesAssignments.Count | Should Be 1
         $releaseNotesAssignments[0].Right.Extent.Text |
             Should Match 'docs\\RELEASE_NOTES_\$productVersion\.md'
 
-        $bundleAssignments = @(Get-LemonVariableAssignments `
+        $bundleAssignments = @(Get-CherrugVariableAssignments `
                 -Ast $ast `
                 -VariableName 'releaseBundlePath' |
             Where-Object { $_.Right.Extent.Text -match '\$productVersion\b' })
@@ -260,7 +260,7 @@ Describe 'Lemon 0.1.8 version consistency' {
                         }).Count -eq 1
                 }, $true))
         $bundleCommands.Count | Should Be 1
-        $versionArguments = @(Get-LemonCommandParameterArguments `
+        $versionArguments = @(Get-CherrugCommandParameterArguments `
                 -Command $bundleCommands[0] `
                 -ParameterName 'Version')
         $versionArguments.Count | Should Be 1
@@ -268,7 +268,7 @@ Describe 'Lemon 0.1.8 version consistency' {
             [Management.Automation.Language.VariableExpressionAst] |
             Should Be $true
         $versionArguments[0].VariablePath.UserPath | Should Be 'productVersion'
-        $notesArguments = @(Get-LemonCommandParameterArguments `
+        $notesArguments = @(Get-CherrugCommandParameterArguments `
                 -Command $bundleCommands[0] `
                 -ParameterName 'ReleaseNotesPath')
         $notesArguments.Count | Should Be 1
@@ -282,7 +282,7 @@ Describe 'Lemon 0.1.8 version consistency' {
 
     It 'defaults release-bundle verification to current dynamically named notes' {
         $path = Join-Path $repoRoot 'scripts/Test-ReleaseBundle.ps1'
-        $ast = Get-LemonScriptAst -LiteralPath $path
+        $ast = Get-CherrugScriptAst -LiteralPath $path
         $versionParameters = @($ast.ParamBlock.Parameters | Where-Object {
                 [string]::Equals(
                     $_.Name.VariablePath.UserPath,
@@ -295,7 +295,7 @@ Describe 'Lemon 0.1.8 version consistency' {
             Should Be $true
         $versionParameters[0].DefaultValue.Value | Should Be '0.1.8'
 
-        $notesAssignments = @(Get-LemonVariableAssignments `
+        $notesAssignments = @(Get-CherrugVariableAssignments `
                 -Ast $ast `
                 -VariableName 'ReleaseNotesPath')
         $notesAssignments.Count | Should Be 1
@@ -324,7 +324,7 @@ Describe 'Lemon 0.1.8 version consistency' {
     }
 
     It 'preserves both historical 0.1.0 release-note headings' {
-        $chineseProductName = 'Lemon' + (-join @(
+        $chineseProductName = 'Cherrug' + (-join @(
                 [char]0x4e32,
                 [char]0x53e3,
                 [char]0x76d1,
@@ -338,7 +338,7 @@ Describe 'Lemon 0.1.8 version consistency' {
             'docs\RELEASE_NOTES_0.1.0.md' =
                 "# $chineseProductName 0.1.0 $chineseHeadingSuffix"
             'docs\RELEASE_NOTES_0.1.0.en.md' =
-                '# Lemon Serial Monitor 0.1.0 Release Notes'
+                '# Cherrug Serial Monitor 0.1.0 Release Notes'
         }
 
         foreach ($relativePath in $expectedHeadings.Keys) {

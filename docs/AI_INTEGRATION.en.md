@@ -35,10 +35,10 @@ The lease secret is protected by DPAPI for the current Windows user and is never
 Default path:
 
 ```text
-C:\Program Files\Cherrug Serial Monitor\ai\Lemon.SerialMonitor.AI.exe
+C:\Program Files\Cherrug Serial Monitor\ai\Cherrug.SerialMonitor.AI.exe
 ```
 
-If you selected another directory during installation, replace the path in the following examples with the actual installation location. On Server Core, you can first run `%ProgramData%\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1` and obtain the core directory from `CoreRoot` in its output. The AI client is at `ai\Lemon.SerialMonitor.AI.exe` under that directory.
+If you selected another directory during installation, replace the path in the following examples with the actual installation location. On Server Core, you can first run `%ProgramData%\CherrugSerialMonitor\Installer\scripts\Get-CommMonitorStatus.ps1` and obtain the core directory from `CoreRoot` in its output. The AI client is at `ai\Cherrug.SerialMonitor.AI.exe` under that directory.
 
 ## MCP Configuration
 
@@ -48,7 +48,7 @@ Change the absolute path in [mcp-config.json](../examples/ai/mcp-config.json) to
 {
   "mcpServers": {
     "lemon-serial-monitor": {
-      "command": "C:\\Program Files\\Cherrug Serial Monitor\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\Cherrug Serial Monitor\\ai\\Cherrug.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }
@@ -78,7 +78,7 @@ Recommended AI workflow:
 PowerShell:
 
 ```powershell
-$lemon = 'C:\Program Files\Cherrug Serial Monitor\ai\Lemon.SerialMonitor.AI.exe'
+$lemon = 'C:\Program Files\Cherrug Serial Monitor\ai\Cherrug.SerialMonitor.AI.exe'
 & $lemon status --json
 & $lemon ports --json
 & $lemon schema --json

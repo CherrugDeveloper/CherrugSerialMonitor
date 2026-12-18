@@ -73,7 +73,7 @@ La finestra di selezione dell'installer indica la posizione del programma deskto
 - Stato di installazione e helper di disinstallazione: `%ProgramData%\CherrugSerialMonitor\Installer`
 - Lease AI dell'utente autorizzato corrente: `%LocalAppData%\CherrugSerialMonitor\AI`
 
-Queste directory interne non vanno modificate manualmente. Il file principale del programma desktop è `Lemon.SerialMonitor.exe`. Dopo l'installazione della versione desktop, avviare dal collegamento Start Menu o Desktop, oppure aprire direttamente il manuale PDF completo dal menu Start.
+Queste directory interne non vanno modificate manualmente. Il file principale del programma desktop è `Cherrug.SerialMonitor.exe`. Dopo l'installazione della versione desktop, avviare dal collegamento Start Menu o Desktop, oppure aprire direttamente il manuale PDF completo dal menu Start.
 
 ## Windows Server
 

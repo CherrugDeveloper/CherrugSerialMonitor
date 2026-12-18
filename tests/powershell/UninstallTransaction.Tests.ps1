@@ -1,10 +1,10 @@
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/Lemon.SetupTransactions.psm1'
+$modulePath = Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
 Import-Module $modulePath -Force
 
-function Assert-LemonThrowsLike {
+function Assert-CherrugThrowsLike {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $MessagePattern
@@ -20,22 +20,22 @@ function Assert-LemonThrowsLike {
     throw 'Expected the action to throw.'
 }
 
-Describe 'Lemon checked native execution' {
+Describe 'Cherrug checked native execution' {
     It 'escapes embedded quotes in an sc.exe binary path value for Windows PowerShell' {
-        $raw = '"C:\Program Files\Lemon\service.exe" "--root=C:\Data Root"'
+        $raw = '"C:\Program Files\Cherrug\service.exe" "--root=C:\Data Root"'
 
-        ConvertTo-LemonScNativeBinaryPathArgument -Value $raw |
-            Should Be '\"C:\Program Files\Lemon\service.exe\" \"--root=C:\Data Root\"'
+        ConvertTo-CherrugScNativeBinaryPathArgument -Value $raw |
+            Should Be '\"C:\Program Files\Cherrug\service.exe\" \"--root=C:\Data Root\"'
     }
 
     It 'rejects line breaks in an sc.exe binary path value' {
-        Assert-LemonThrowsLike -Action {
-            ConvertTo-LemonScNativeBinaryPathArgument -Value "C:\service.exe`nstart= disabled"
+        Assert-CherrugThrowsLike -Action {
+            ConvertTo-CherrugScNativeBinaryPathArgument -Value "C:\service.exe`nstart= disabled"
         } -MessagePattern 'line break'
     }
 
     It 'accepts only declared success and reboot exit codes' {
-        $completed = Invoke-LemonCheckedNativeCommand `
+        $completed = Invoke-CherrugCheckedNativeCommand `
             -FilePath 'tool.exe' `
             -ArgumentList @('one', 'two') `
             -SuccessExitCodes @(0, 3010) `
@@ -43,7 +43,7 @@ Describe 'Lemon checked native execution' {
             -NativeInvoker {
                 [pscustomobject]@{ ExitCode = 0; Output = 'ok' }
             }
-        $pending = Invoke-LemonCheckedNativeCommand `
+        $pending = Invoke-CherrugCheckedNativeCommand `
             -FilePath 'tool.exe' `
             -ArgumentList @('one') `
             -SuccessExitCodes @(0, 3010) `
@@ -59,7 +59,7 @@ Describe 'Lemon checked native execution' {
     }
 
     It 'throws instead of masking an unexpected native failure' {
-        Assert-LemonThrowsLike -Action { Invoke-LemonCheckedNativeCommand `
+        Assert-CherrugThrowsLike -Action { Invoke-CherrugCheckedNativeCommand `
                 -FilePath 'tool.exe' `
                 -ArgumentList @('/dangerous') `
                 -SuccessExitCodes @(0, 3010) `
@@ -70,7 +70,7 @@ Describe 'Lemon checked native execution' {
     }
 
     It 'rejects reboot codes that are not also success codes' {
-        Assert-LemonThrowsLike -Action { Invoke-LemonCheckedNativeCommand `
+        Assert-CherrugThrowsLike -Action { Invoke-CherrugCheckedNativeCommand `
                 -FilePath 'tool.exe' `
                 -ArgumentList @() `
                 -SuccessExitCodes @(0) `
@@ -81,7 +81,7 @@ Describe 'Lemon checked native execution' {
     }
 }
 
-Describe 'Lemon mutation transaction' {
+Describe 'Cherrug mutation transaction' {
     It 'rolls back the failed step and every completed step in exact reverse order' {
         $events = [Collections.Generic.List[string]]::new()
         $steps = @(
@@ -103,8 +103,8 @@ Describe 'Lemon mutation transaction' {
             }
         )
 
-        Assert-LemonThrowsLike `
-            -Action { Invoke-LemonMutationTransaction -Steps $steps } `
+        Assert-CherrugThrowsLike `
+            -Action { Invoke-CherrugMutationTransaction -Steps $steps } `
             -MessagePattern 'service failed'
         ($events -join '|') |
             Should Be 'apply-files|apply-service|rollback-service|rollback-files:files-result'
@@ -124,7 +124,7 @@ Describe 'Lemon mutation transaction' {
             }
         )
 
-        $result = Invoke-LemonMutationTransaction -Steps $steps
+        $result = Invoke-CherrugMutationTransaction -Steps $steps
 
         (@($result.StepResults.Name) -join '|') | Should Be 'one|two'
         (@($result.StepResults.Result) -join '|') | Should Be '11|22'
@@ -144,22 +144,22 @@ Describe 'Lemon mutation transaction' {
             }
         )
 
-        Assert-LemonThrowsLike `
-            -Action { Invoke-LemonMutationTransaction -Steps $steps } `
+        Assert-CherrugThrowsLike `
+            -Action { Invoke-CherrugMutationTransaction -Steps $steps } `
             -MessagePattern 'original failed.*rollback failures.*one'
     }
 }
 
-Describe 'Lemon exact UpperFilters uninstall difference' {
+Describe 'Cherrug exact UpperFilters uninstall difference' {
     It 'removes every exact case-insensitive product entry and preserves all other order' {
         $before = @('VendorA', 'commmonitorfilter', 'VendorB', 'CommMonitorFilter')
 
-        $after = Get-LemonUpperFiltersAfterUninstall `
+        $after = Get-CherrugUpperFiltersAfterUninstall `
             -Values $before `
             -Entry 'CommMonitorFilter'
 
         ($after -join '|') | Should Be 'VendorA|VendorB'
-        Test-LemonUpperFiltersRemoval `
+        Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After $after `
             -Entry 'CommMonitorFilter' | Should Be $true
@@ -168,11 +168,11 @@ Describe 'Lemon exact UpperFilters uninstall difference' {
     It 'rejects reordered removed or injected non-product entries' {
         $before = @('VendorA', 'CommMonitorFilter', 'VendorB')
 
-        Test-LemonUpperFiltersRemoval `
+        Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After @('VendorB', 'VendorA') `
             -Entry 'CommMonitorFilter' | Should Be $false
-        Test-LemonUpperFiltersRemoval `
+        Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After @('VendorA', 'VendorB', 'Injected') `
             -Entry 'CommMonitorFilter' | Should Be $false
@@ -180,32 +180,32 @@ Describe 'Lemon exact UpperFilters uninstall difference' {
 
     It 'verifies removal when the missing registry value is represented as null' {
         $before = @('CommMonitorFilter')
-        $after = Get-LemonUpperFiltersAfterUninstall `
+        $after = Get-CherrugUpperFiltersAfterUninstall `
             -Values $before `
             -Entry 'CommMonitorFilter'
 
         @($after).Count | Should Be 0
-        Test-LemonUpperFiltersRemoval `
+        Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After $null `
             -Entry 'CommMonitorFilter' | Should Be $true
     }
 
     It 'treats an already-missing registry value as an idempotent retry' {
-        Test-LemonUpperFiltersRemoval `
+        Test-CherrugUpperFiltersRemoval `
             -Before $null `
             -After $null `
             -Entry 'CommMonitorFilter' | Should Be $true
     }
 }
 
-Describe 'Lemon empty owned directory cleanup' {
+Describe 'Cherrug empty owned directory cleanup' {
     It 'removes an empty ordinary directory after validating its identity' {
         $path = Join-Path $TestDrive 'empty-ai-parent'
         New-Item -ItemType Directory -Path $path -Force | Out-Null
         $validated = [Collections.Generic.List[string]]::new()
 
-        $result = Invoke-LemonEmptyDirectoryCleanup `
+        $result = Invoke-CherrugEmptyDirectoryCleanup `
             -Path $path `
             -TrustValidator {
                 param($candidate)
@@ -222,7 +222,7 @@ Describe 'Lemon empty owned directory cleanup' {
         New-Item -ItemType Directory -Path $path -Force | Out-Null
         Set-Content -LiteralPath (Join-Path $path 'unknown.txt') -Value 'keep'
 
-        $result = Invoke-LemonEmptyDirectoryCleanup `
+        $result = Invoke-CherrugEmptyDirectoryCleanup `
             -Path $path `
             -TrustValidator { param($candidate) }
 
@@ -234,7 +234,7 @@ Describe 'Lemon empty owned directory cleanup' {
     It 'treats an already-absent directory as an idempotent success' {
         $path = Join-Path $TestDrive 'absent-ai-parent'
 
-        Invoke-LemonEmptyDirectoryCleanup `
+        Invoke-CherrugEmptyDirectoryCleanup `
             -Path $path `
             -TrustValidator { param($candidate) } | Should Be 'Absent'
     }
@@ -243,7 +243,7 @@ Describe 'Lemon empty owned directory cleanup' {
         $path = Join-Path $TestDrive 'locked-empty-ai-parent'
         New-Item -ItemType Directory -Path $path -Force | Out-Null
 
-        $result = Invoke-LemonEmptyDirectoryCleanup `
+        $result = Invoke-CherrugEmptyDirectoryCleanup `
             -Path $path `
             -TrustValidator { param($candidate) } `
             -DeleteAction {
@@ -259,7 +259,7 @@ Describe 'Lemon empty owned directory cleanup' {
         $path = Join-Path $TestDrive 'raced-ai-parent'
         New-Item -ItemType Directory -Path $path -Force | Out-Null
 
-        $result = Invoke-LemonEmptyDirectoryCleanup `
+        $result = Invoke-CherrugEmptyDirectoryCleanup `
             -Path $path `
             -TrustValidator { param($candidate) } `
             -DeleteAction {
@@ -280,7 +280,7 @@ Describe 'Lemon empty owned directory cleanup' {
         New-Item -ItemType Directory -Path $path -Force | Out-Null
 
         try {
-            Invoke-LemonEmptyDirectoryCleanup `
+            Invoke-CherrugEmptyDirectoryCleanup `
                 -Path $path `
                 -TrustValidator { param($candidate) } `
                 -DeleteAction {

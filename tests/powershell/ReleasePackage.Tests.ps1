@@ -11,7 +11,7 @@ function ConvertFrom-TestCodePoints {
     return -join @($CodePoints | ForEach-Object { [char]$_ })
 }
 
-$productName = 'Lemon' + (ConvertFrom-TestCodePoints `
+$productName = 'Cherrug' + (ConvertFrom-TestCodePoints `
         @(0x4e32, 0x53e3, 0x76d1, 0x63a7))
 $installerWord = ConvertFrom-TestCodePoints `
     @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
@@ -107,7 +107,7 @@ function Get-SingleReleaseAssignmentRightText {
     return Get-NormalizedAstText $assignments[0].Right.Extent.Text
 }
 
-Describe 'Lemon release bundle contract' {
+Describe 'Cherrug release bundle contract' {
     It 'has a parseable strict release verifier' {
         Test-Path -LiteralPath $releaseScriptPath -PathType Leaf |
             Should Be $true
@@ -172,8 +172,8 @@ Describe 'Lemon release bundle contract' {
         $ast = Get-ReleaseScriptAst
         $functions = @{}
         foreach ($functionName in @(
-                'Convert-LemonReleaseNotesForBundle',
-                'Assert-LemonBundleReleaseNotesLicenseLink')) {
+                        'Convert-CherrugReleaseNotesForBundle',
+                        'Assert-CherrugBundleReleaseNotesLicenseLink')) {
             $matches = @($ast.FindAll({
                         param($node)
 
@@ -196,9 +196,9 @@ Describe 'Lemon release bundle contract' {
             '[English](source-notes.en.md)'
         $validChineseSource = "# $productName Notes`n`n" +
             "$sourceNavigation`n`n$chineseBodyMarker`n`n[MIT](../LICENSE)`n"
-        $validEnglishSource = "# Lemon Serial Monitor Notes`n`n" +
-            "$sourceNavigation`n`nVersion 0.1.1 is ready.`n`n" +
-            '[MIT](../LICENSE)' + "`n"
+        $validEnglishSource = "# Cherrug Serial Monitor Notes`n`n" +
+                    "$sourceNavigation`n`nVersion 0.1.1 is ready.`n`n" +
+                    '[MIT](../LICENSE)' + "`n"
         [IO.File]::WriteAllText(
             $sourcePath,
             $validChineseSource,
@@ -207,7 +207,7 @@ Describe 'Lemon release bundle contract' {
             $englishSourcePath,
             $validEnglishSource,
             $utf8NoBomStrict)
-        $converted = Convert-LemonReleaseNotesForBundle `
+        $converted = Convert-CherrugReleaseNotesForBundle `
             -LiteralPath $sourcePath `
             -EnglishLiteralPath $englishSourcePath
         [regex]::Matches($converted, '\]\(LICENSE\.txt\)').Count |
@@ -216,18 +216,18 @@ Describe 'Lemon release bundle contract' {
 
         $bundlePath = Join-Path $TestDrive 'RELEASE-NOTES.md'
         [IO.File]::WriteAllText($bundlePath, $converted, $utf8NoBomStrict)
-        { Assert-LemonBundleReleaseNotesLicenseLink -LiteralPath $bundlePath } |
-            Should Not Throw
+        { Assert-CherrugBundleReleaseNotesLicenseLink -LiteralPath $bundlePath } |
+                    Should Not Throw
 
         foreach ($invalidSource in @(
-                '# no license link',
-                '[one](../LICENSE) [two](../LICENSE)',
-                '[already packaged](LICENSE.txt)')) {
-            [IO.File]::WriteAllText(
-                $sourcePath,
-                "# $productName Notes`n`n$sourceNavigation`n`n$invalidSource`n",
-                $utf8NoBomStrict)
-            { Convert-LemonReleaseNotesForBundle `
+                        '# no license link',
+                        '[one](../LICENSE) [two](../LICENSE)',
+                        '[already packaged](LICENSE.txt)')) {
+                    [IO.File]::WriteAllText(
+                        $sourcePath,
+                        "# $productName Notes`n`n$sourceNavigation`n`n$invalidSource`n",
+                        $utf8NoBomStrict)
+                    { Convert-CherrugReleaseNotesForBundle `
                     -LiteralPath $sourcePath `
                     -EnglishLiteralPath $englishSourcePath } | Should Throw
         }
@@ -237,11 +237,11 @@ Describe 'Lemon release bundle contract' {
             $utf8NoBomStrict)
         [IO.File]::WriteAllText(
             $englishSourcePath,
-            "# Lemon Serial Monitor Notes`n`n$sourceNavigation`n`n" +
+            "# Cherrug Serial Monitor Notes`n`n$sourceNavigation`n`n" +
                 "Version 0.1.1 is ready.`n`n# extra title`n`n" +
                 '[MIT](../LICENSE)' + "`n",
             $utf8NoBomStrict)
-        { Convert-LemonReleaseNotesForBundle `
+        { Convert-CherrugReleaseNotesForBundle `
                 -LiteralPath $sourcePath `
                 -EnglishLiteralPath $englishSourcePath } | Should Throw
         [IO.File]::WriteAllText(
@@ -254,7 +254,7 @@ Describe 'Lemon release bundle contract' {
                 '[only one](LICENSE.txt)',
                 '[one](LICENSE.txt) [two](LICENSE.txt) [three](LICENSE.txt)')) {
             [IO.File]::WriteAllText($bundlePath, $invalidBundle, $utf8NoBomStrict)
-            { Assert-LemonBundleReleaseNotesLicenseLink `
+            { Assert-CherrugBundleReleaseNotesLicenseLink `
                     -LiteralPath $bundlePath } | Should Throw
         }
 
@@ -272,7 +272,7 @@ Describe 'Lemon release bundle contract' {
                 $invalidUtf8,
                 $utf16Source)) {
             [IO.File]::WriteAllBytes($sourcePath, $invalidBytes)
-            { Convert-LemonReleaseNotesForBundle `
+            { Convert-CherrugReleaseNotesForBundle `
                     -LiteralPath $sourcePath `
                     -EnglishLiteralPath $englishSourcePath } | Should Throw
         }
@@ -285,7 +285,7 @@ Describe 'Lemon release bundle contract' {
                 $invalidUtf8,
                 $utf16Source)) {
             [IO.File]::WriteAllBytes($englishSourcePath, $invalidBytes)
-            { Convert-LemonReleaseNotesForBundle `
+            { Convert-CherrugReleaseNotesForBundle `
                     -LiteralPath $sourcePath `
                     -EnglishLiteralPath $englishSourcePath } | Should Throw
         }
@@ -294,7 +294,7 @@ Describe 'Lemon release bundle contract' {
                 $invalidUtf8,
                 $utf16Bundle)) {
             [IO.File]::WriteAllBytes($bundlePath, $invalidBytes)
-            { Assert-LemonBundleReleaseNotesLicenseLink `
+            { Assert-CherrugBundleReleaseNotesLicenseLink `
                     -LiteralPath $bundlePath } | Should Throw
         }
     }
@@ -302,18 +302,18 @@ Describe 'Lemon release bundle contract' {
     It 'creates and validates release notes through the flat-bundle link contract' {
         $text = Get-Content -Raw -LiteralPath $releaseScriptPath -Encoding UTF8
         foreach ($required in @(
-                'Convert-LemonReleaseNotesForBundle `',
-                '-LiteralPath $notesSource.FullName',
-                '-EnglishLiteralPath $englishNotesSource.FullName',
-                'Assert-LemonBundleReleaseNotesLicenseLink `',
-                'Assert-LemonBundleReleaseNotesBilingualContent `',
-                '-LiteralPath $releaseNotes.FullName')) {
+                        'Convert-CherrugReleaseNotesForBundle `',
+                        '-LiteralPath $notesSource.FullName',
+                        '-EnglishLiteralPath $englishNotesSource.FullName',
+                        'Assert-CherrugBundleReleaseNotesLicenseLink `',
+                        'Assert-CherrugBundleReleaseNotesBilingualContent `',
+                        '-LiteralPath $releaseNotes.FullName')) {
             $text.Contains($required) | Should Be $true
         }
         $text.Contains('Copy-Item -LiteralPath $notesSource.FullName') |
             Should Be $false
         $text | Should Match (
-            'Assert-LemonBundleReleaseNotesBilingualContent\s+`?\s*' +
+            'Assert-CherrugBundleReleaseNotesBilingualContent\s+`?\s*' +
             '-LiteralPath \$releaseNotes\.FullName\s+`?\s*' +
             '-ExpectedVersion \$ExpectedVersion')
     }
@@ -322,9 +322,9 @@ Describe 'Lemon release bundle contract' {
         $ast = Get-ReleaseScriptAst
         $functions = @{}
         foreach ($functionName in @(
-                'Convert-LemonReleaseNotesForBundle',
-                'Assert-LemonBundleReleaseNotesLicenseLink',
-                'Assert-LemonBundleReleaseNotesBilingualContent')) {
+                        'Convert-CherrugReleaseNotesForBundle',
+                        'Assert-CherrugBundleReleaseNotesLicenseLink',
+                        'Assert-CherrugBundleReleaseNotesBilingualContent')) {
             $matches = @($ast.FindAll({
                         param($node)
 
@@ -348,14 +348,14 @@ Describe 'Lemon release bundle contract' {
         $chineseText = "# $productName 0.1.1 $releaseNotesWords`n`n" +
             "$sourceNavigation`n`n0.1.1 $chineseBodyMarker`n`n" +
             "## $releaseNotesWords`n`n[MIT](../LICENSE)`n"
-        $englishText = "# Lemon Serial Monitor 0.1.1 Release Notes`n`n" +
+        $englishText = "# Cherrug Serial Monitor 0.1.1 Release Notes`n`n" +
             "$sourceNavigation`n`n" +
             "Version 0.1.1 is a maintenance update.`n`n" +
             "## What Changed`n`n[MIT](../LICENSE)`n"
         [IO.File]::WriteAllText($chinesePath, $chineseText, $utf8NoBomStrict)
         [IO.File]::WriteAllText($englishPath, $englishText, $utf8NoBomStrict)
 
-        $converted = Convert-LemonReleaseNotesForBundle `
+        $converted = Convert-CherrugReleaseNotesForBundle `
             -LiteralPath $chinesePath `
             -EnglishLiteralPath $englishPath
         $internalNavigation = "[$simplifiedChineseLabel](#zh-cn) | " +
@@ -373,9 +373,9 @@ Describe 'Lemon release bundle contract' {
 
         $bundlePath = Join-Path $TestDrive 'RELEASE-NOTES.md'
         [IO.File]::WriteAllText($bundlePath, $converted, $utf8NoBomStrict)
-        { Assert-LemonBundleReleaseNotesLicenseLink `
+        { Assert-CherrugBundleReleaseNotesLicenseLink `
                 -LiteralPath $bundlePath } | Should Not Throw
-        { Assert-LemonBundleReleaseNotesBilingualContent `
+        { Assert-CherrugBundleReleaseNotesBilingualContent `
                 -LiteralPath $bundlePath `
                 -ExpectedVersion '0.1.1' } | Should Not Throw
 
@@ -387,7 +387,7 @@ Describe 'Lemon release bundle contract' {
                 $bundlePath,
                 $converted + "`n$unpackagedLink`n",
                 $utf8NoBomStrict)
-            { Assert-LemonBundleReleaseNotesBilingualContent `
+            { Assert-CherrugBundleReleaseNotesBilingualContent `
                     -LiteralPath $bundlePath `
                     -ExpectedVersion '0.1.1' } | Should Throw
         }
@@ -396,12 +396,12 @@ Describe 'Lemon release bundle contract' {
             $converted,
             '(?m)^# .+$',
             '# Generic release notes',
-            1)) + "`n$productName / Lemon Serial Monitor`n"
+            1)) + "`n$productName / Cherrug Serial Monitor`n"
         [IO.File]::WriteAllText(
             $bundlePath,
             $genericTitle,
             $utf8NoBomStrict)
-        { Assert-LemonBundleReleaseNotesBilingualContent `
+        { Assert-CherrugBundleReleaseNotesBilingualContent `
                 -LiteralPath $bundlePath `
                 -ExpectedVersion '0.1.1' } | Should Throw
 
@@ -409,7 +409,7 @@ Describe 'Lemon release bundle contract' {
             $bundlePath,
             $converted.Replace('0.1.1', '0.1.0'),
             $utf8NoBomStrict)
-        { Assert-LemonBundleReleaseNotesBilingualContent `
+        { Assert-CherrugBundleReleaseNotesBilingualContent `
                 -LiteralPath $bundlePath `
                 -ExpectedVersion '0.1.1' } | Should Throw
     }
@@ -548,7 +548,7 @@ Describe 'Lemon release bundle contract' {
         foreach ($required in @(
                 '[string] $LicensePath',
                 '$LicensePath = Join-Path $repoRoot ''LICENSE''',
-                '$licenseSource = Assert-LemonOrdinaryFile',
+                '$licenseSource = Assert-CherrugOrdinaryFile',
                 '-LiteralPath ([IO.Path]::GetFullPath($LicensePath))',
                 "-Role 'Project MIT license source'",
                 'Copy-Item -LiteralPath $licenseSource.FullName',
@@ -560,16 +560,16 @@ Describe 'Lemon release bundle contract' {
     It 'validates source and staged release licenses as UTF-8 MIT text' {
         $text = Get-Content -Raw -LiteralPath $releaseScriptPath -Encoding UTF8
         foreach ($required in @(
-                'function Assert-LemonMitLicense',
+                'function Assert-CherrugMitLicense',
                 '[IO.File]::ReadAllText',
                 '[Text.Encoding]::UTF8',
                 'MIT License',
                 'Copyright (c) 2026 qingningmneg',
                 'The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.',
-                'Assert-LemonMitLicense -LiteralPath $licenseSource.FullName',
-                '$releaseLicense = Assert-LemonOrdinaryFile',
+                'Assert-CherrugMitLicense -LiteralPath $licenseSource.FullName',
+                '$releaseLicense = Assert-CherrugOrdinaryFile',
                 '-LiteralPath (Join-Path $RootPath $licenseFileName)',
-                'Assert-LemonMitLicense -LiteralPath $releaseLicense.FullName')) {
+                'Assert-CherrugMitLicense -LiteralPath $releaseLicense.FullName')) {
             $text.Contains($required) | Should Be $true
         }
     }
@@ -594,7 +594,7 @@ Describe 'Lemon release bundle contract' {
                     param($node)
                     $node -is
                         [Management.Automation.Language.FunctionDefinitionAst] -and
-                    $node.Name -eq 'Test-LemonReleaseBundle'
+                    $node.Name -eq 'Test-CherrugReleaseBundle'
                 }, $true))
         $createPath = @($ast.FindAll({
                     param($node)
@@ -644,8 +644,8 @@ Describe 'Lemon release bundle contract' {
         foreach ($required in @(
                 'Cert:\CurrentUser\Root',
                 'Cert:\CurrentUser\TrustedPublisher',
-                'Add-LemonBuildCertificateToStore',
-                'Remove-LemonBuildCertificateFromStore',
+                'Add-CherrugBuildCertificateToStore',
+                'Remove-CherrugBuildCertificateFromStore',
                 '$rootWasPresent',
                 '$publisherWasPresent',
                 'finally')) {
@@ -653,7 +653,7 @@ Describe 'Lemon release bundle contract' {
         }
 
         $addIndex = $text.IndexOf(
-            'Add-LemonBuildCertificateToStore',
+            'Add-CherrugBuildCertificateToStore',
             [StringComparison]::Ordinal)
         $signIndex = $text.LastIndexOf(
             "'Sign-Release.ps1'",
@@ -662,7 +662,7 @@ Describe 'Lemon release bundle contract' {
             "'Test-ReleaseBundle.ps1'",
             [StringComparison]::Ordinal)
         $removeIndex = $text.LastIndexOf(
-            'Remove-LemonBuildCertificateFromStore',
+            'Remove-CherrugBuildCertificateFromStore',
             [StringComparison]::Ordinal)
         $signIndex | Should BeGreaterThan $addIndex
         $bundleIndex | Should BeGreaterThan $signIndex

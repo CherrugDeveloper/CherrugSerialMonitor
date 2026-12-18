@@ -1,4 +1,4 @@
-name: Lemon visible-brand guard
+name: Cherrug visible-brand guard
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
 
       - name: Reject retired visible branding
         shell: pwsh
-        run: ./scripts/Test-LemonBrand.ps1
+        run: ./scripts/Test-CherrugBrand.ps1
 
       - name: Check bilingual documentation
         shell: pwsh

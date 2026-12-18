@@ -1,4 +1,4 @@
-# Lemon串口监控 0.1.8 发布说明
+# Cherrug串口监控 0.1.8 发布说明
 
 [简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.en.md)
 
@@ -10,15 +10,17 @@
 - 更新了 `SQLitePCLRaw.bundle_e_sqlite3` 包至版本 3.0.5+ 以缓解漏洞 CVE-2025-6965 (GHSA-2m69-gcr7-jv3q)
 
 ### Changed
-- 更新了安装程序资产文件名，从 `CherrugSerialMonitor-Setup-x64.exe` 更新为 `Lemon.SerialMonitor-Setup-x64.exe`
-- 更新了 PDF 操作手册文件名，从 `Cherrug串口监控-完整操作手册.pdf` 更新为 `Lemon串口监控-完整操作手册.pdf`
+- Updated all product version references from 0.1.7 to 0.1.8 across project files, installer scripts, and tests
+
+### Added
+- Created bilingual release notes for version 0.1.8 in four languages: Chinese (default), English, Italian, and Simplified Chinese
 
 ## 发布文件
 
 每个 0.1.8 公共发布目录仅包含可公开上传的六个文件：
 
-1. `Lemon.SerialMonitor-Setup-x64.exe`
-2. `Lemon串口监控-完整操作手册-zh-CN.pdf`
+1. `CherrugSerialMonitor-Setup-x64.exe`
+2. `Cherrug串口监控-完整操作手册-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`

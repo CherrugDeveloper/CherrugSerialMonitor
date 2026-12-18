@@ -1,5 +1,7 @@
+$ErrorActionPreference = 'Stop'
+
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-Import-Module (Join-Path $repoRoot 'scripts/Lemon.SetupTransactions.psm1') -Force
+Import-Module (Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1') -Force
 
 function New-TestPayload {
     param([Parameter(Mandatory)][string] $Root)
@@ -19,12 +21,12 @@ function New-TestPayload {
         [Text.UTF8Encoding]::new($false))
 }
 
-Describe 'Lemon payload manifest validation' {
+Describe 'Cherrug payload manifest validation' {
     It 'accepts an exact file set with matching SHA-256' {
         $root = Join-Path $TestDrive 'valid'
         New-TestPayload -Root $root
 
-        $result = Assert-LemonPayloadManifest -PackageRoot $root
+        $result = Assert-CherrugPayloadManifest -PackageRoot $root
 
         $result.FileCount | Should Be 1
     }
@@ -34,7 +36,7 @@ Describe 'Lemon payload manifest validation' {
         New-TestPayload -Root $root
         Add-Content -LiteralPath (Join-Path $root 'app/sample.bin') -Value 'x'
 
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
     }
 
     It 'rejects unlisted and missing payload files' {
@@ -45,7 +47,7 @@ Describe 'Lemon payload manifest validation' {
             'extra',
             [Text.UTF8Encoding]::new($false))
 
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
     }
 
     It 'rejects traversal and duplicate manifest paths' {
@@ -56,7 +58,7 @@ Describe 'Lemon payload manifest validation' {
             (Join-Path $root 'SHA256SUMS.txt'),
             "$hash  ../outside.bin`n",
             [Text.UTF8Encoding]::new($false))
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
 
         New-TestPayload -Root $root
         $validHash = (Get-FileHash `
@@ -66,6 +68,6 @@ Describe 'Lemon payload manifest validation' {
             (Join-Path $root 'SHA256SUMS.txt'),
             "$validHash  app/sample.bin`n$validHash  APP/SAMPLE.BIN`n",
             [Text.UTF8Encoding]::new($false))
-        { Assert-LemonPayloadManifest -PackageRoot $root } | Should Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
     }
 }

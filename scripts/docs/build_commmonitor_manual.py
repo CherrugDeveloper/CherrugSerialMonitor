@@ -886,12 +886,12 @@ def build_document() -> Document:
     )
     add_code(
         doc,
-        '{\n  "mcpServers": {\n    "lemon-serial-monitor": {\n      "command": "C:\\\\Program Files\\\\Cherrug串口监控\\\\ai\\\\Lemon.SerialMonitor.AI.exe",\n      "args": ["mcp"]\n    }\n  }\n}',
+        '{\n  "mcpServers": {\n    "lemon-serial-monitor": {\n      "command": "C:\\\\Program Files\\\\Cherrug串口监控\\\\ai\\\\Cherrug.SerialMonitor.AI.exe",\n      "args": ["mcp"]\n    }\n  }\n}',
     )
     add_paragraph(doc, "安装到其他位置时必须改成实际绝对路径。连接成功应列出 11 个工具和 4 个资源。")
     add_code(
         doc,
-        '{\n  "mcpServers": {\n    "lemon-serial-monitor": {\n      "command": "C:\\\\Program Files\\\\Cherrug串口监控\\\\ai\\\\Lemon.SerialMonitor.AI.exe",\n      "args": ["mcp"]\n    }\n  }\n}',
+        '{\n  "mcpServers": {\n    "lemon-serial-monitor": {\n      "command": "C:\\\\Program Files\\\\Cherrug串口监控\\\\ai\\\\Cherrug.SerialMonitor.AI.exe",\n      "args": ["mcp"]\n    }\n  }\n}',
     )
     add_paragraph(doc, "安装到其他位置时必须改成实际绝对路径。连接成功应列出 11 个工具和 4 个资源。")
     add_paragraph(
@@ -914,7 +914,7 @@ def build_document() -> Document:
     add_heading(doc, "10.3 CLI 快速命令", 2)
     add_code(
         doc,
-        "$lemon = 'C:\\Program Files\\Cherrug串口监控\\ai\\Lemon.SerialMonitor.AI.exe'\n"
+        "$lemon = 'C:\\Program Files\\Cherrug串口监控\\ai\\Cherrug.SerialMonitor.AI.exe'\n"
         "& $lemon status --json\n"
         "& $lemon ports --json\n"
         "& $lemon sessions list --limit 100 --json\n"

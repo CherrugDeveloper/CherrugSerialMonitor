@@ -2524,13 +2524,13 @@ Describe 'CommMonitor ownership root resolution' {
             -PlatformKind Desktop `
             -PlatformBuild 22631 `
             -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
-            -AppRoot 'D:\Lemon Apps\串口监控' `
+            -AppRoot 'D:\Cherrug Apps\串口监控' `
             -ProgramFilesPath $programFiles `
             -ProgramDataPath $programData `
             -AuthorizedUserBinding $authorizedBinding `
             -PathProbe (New-CommMonitorTestPathProbe)
 
-        $roots.AppRoot.CanonicalPath | Should Be 'D:\Lemon Apps\串口监控'
+        $roots.AppRoot.CanonicalPath | Should Be 'D:\Cherrug Apps\串口监控'
         $roots.AppRoot.VolumeSerialNumber | Should Be '0011223344556677'
     }
 
@@ -11385,13 +11385,13 @@ Describe 'CommMonitor authenticated ownership state' {
     }
 
     It 'matches deterministic SHA-256 and HMAC-SHA256 vectors' {
-        $vectorText = 'Lemon' +
+        $vectorText = 'Cherrug' +
             [char]0x4e32 + [char]0x53e3 + [char]0x76d1 + [char]0x63a7
         $bytes = [Text.Encoding]::UTF8.GetBytes($vectorText)
         (Get-CommMonitorSha256Hex -Bytes $bytes) |
-            Should Be '89e3c42a7757300dff318ff3c9c0839ecb57a4e01219495bb449ee0e9da531eb'
+            Should Be '05e64e1181eb2e71a290ce0ef740fc75663290352a3abdbf78192d79ff45fbd8'
         (Get-CommMonitorHmacSha256Hex -Key $testKey -Bytes $bytes) |
-            Should Be '2aebdcf85350cdd815b24d07294a3e42fd7b1fdf336f52698c13b1a4609dc144'
+            Should Be '35af082efb8739025b2a16c8339bd0eebfa9462d68aedc85cdf20dcc8a5511ee'
         (Test-CommMonitorFixedTimeEquals `
             -LeftHex ('a' * 64) `
             -RightHex ('a' * 64)) | Should Be $true

@@ -4,7 +4,7 @@
 
 [![Latest Version](https://img.shields.io/github/v/release/CherrugDeveloper/CherrugSerialMonitor?display_name=tag&sort=semver&label=release)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest) [![Total Downloads](https://img.shields.io/github/downloads/CherrugDeveloper/CherrugSerialMonitor/total?label=downloads)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases) [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Download CherrugSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-Lemon.SerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest/download/CherrugSerialMonitor-Setup-x64.exe)
+[![Download CherrugSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-CherrugSerialMonitor--Setup--x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest/download/CherrugSerialMonitor-Setup-x64.exe)
 
 MIT | Uso commerciale | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | Monitoraggio porta seriale | COM port monitoring | Serial packet capture | Serial sniffing | Serial communication analysis | CLI | MCP | AI-assisted hardware/software debugging | Copyright (c) 2026 qingningmneg | MIT License Statement
 
@@ -87,7 +87,7 @@ Vedi [Risoluzione Problemi](docs/TROUBLESHOOTING.it.md) per la risoluzione dei p
 Il client AI installato si trova per default in:
 
 ```text
-C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe
+C:\Program Files\CherrugSerialMonitor\ai\Cherrug.SerialMonitor.AI.exe
 ```
 
 Se hai scelto una posizione diversa durante l'installazione, usa il percorso effettivo.
@@ -95,8 +95,8 @@ Se hai scelto una posizione diversa durante l'installazione, usa il percorso eff
 Controlli rapidi da riga di comando:
 
 ```powershell
-& 'C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' status --json
-& 'C:\Program Files\CherrugSerialMonitor\ai\Lemon.SerialMonitor.AI.exe' ports --json
+& 'C:\Program Files\CherrugSerialMonitor\ai\Cherrug.SerialMonitor.AI.exe' status --json
+& 'C:\Program Files\CherrugSerialMonitor\ai\Cherrug.SerialMonitor.AI.exe' ports --json
 ```
 
 Esempio di configurazione MCP:
@@ -105,7 +105,7 @@ Esempio di configurazione MCP:
 {
   "mcpServers": {
     "cherrug-serial-monitor": {
-      "command": "C:\\Program Files\\CherrugSerialMonitor\\ai\\Lemon.SerialMonitor.AI.exe",
+      "command": "C:\\Program Files\\CherrugSerialMonitor\\ai\\Cherrug.SerialMonitor.AI.exe",
       "args": ["mcp"]
     }
   }

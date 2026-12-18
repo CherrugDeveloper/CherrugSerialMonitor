@@ -372,20 +372,20 @@ Describe 'CommMonitor native exit handling' {
 }
 
 Describe 'CommMonitor install script safety structure' {
-    $installPath = Join-Path $repoRoot 'scripts/Install-CommMonitor.ps1'
-    $uninstallPath = Join-Path $repoRoot 'scripts/Uninstall-CommMonitor.ps1'
+    $installPath = Join-Path $repoRoot 'scripts/Install-CherrugMonitor.ps1'
+    $uninstallPath = Join-Path $repoRoot 'scripts/Uninstall-CherrugMonitor.ps1'
     $installText = Get-Content -Raw -LiteralPath $installPath
     $uninstallText = Get-Content -Raw -LiteralPath $uninstallPath
 
     It 'checks elevation before payload validation and every mutation' {
         $guardIndex = $installText.IndexOf(
-            'if (-not (Test-CommMonitorAdministrator))',
+            'if (-not (Test-CherrugMonitorAdministrator))',
             [StringComparison]::Ordinal)
         $manifestIndex = $installText.IndexOf(
-            'Assert-LemonPayloadManifest',
+            'Assert-CherrugPayloadManifest',
             [StringComparison]::Ordinal)
         $mutationIndex = $installText.IndexOf(
-            'Invoke-LemonMutationTransaction -Steps',
+            'Invoke-CherrugMutationTransaction -Steps',
             [StringComparison]::Ordinal)
 
         ($guardIndex -ge 0) | Should Be $true
@@ -408,26 +408,26 @@ Describe 'CommMonitor install script safety structure' {
     }
 
     It 'uses language-neutral test-signing patterns compatible with Windows PowerShell 5.1' {
-        $statusText = Get-Content -Raw -LiteralPath (
-            Join-Path $repoRoot 'scripts/Get-CommMonitorStatus.ps1')
-
-        [regex]::IsMatch($installText, '[^\x00-\x7F]') | Should Be $false
-        [regex]::IsMatch($statusText, '[^\x00-\x7F]') | Should Be $false
-        $installText.Contains('Test-CommMonitorTestSigningOutput') | Should Be $true
-        $statusText.Contains('Test-CommMonitorTestSigningOutput') | Should Be $true
-    }
-
-    It 'queries kernel drivers and user services through their correct CIM classes' {
-        $statusText = Get-Content -Raw -LiteralPath (
-            Join-Path $repoRoot 'scripts/Get-CommMonitorStatus.ps1')
-
-        $statusText.Contains("ValidateSet('Win32_Service', 'Win32_SystemDriver')") |
-            Should Be $true
-        ($statusText -match '(?s)\$kernelService\s*=\s*Get-LemonServiceStatus.+?-ClassName\s+Win32_SystemDriver') |
-            Should Be $true
-        ($statusText -match '(?s)\$userService\s*=\s*Get-LemonServiceStatus.+?-ClassName\s+Win32_Service') |
-            Should Be $true
-    }
+            $statusText = Get-Content -Raw -LiteralPath (
+                Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1')
+    
+            [regex]::IsMatch($installText, '[^\x00-\x7F]') | Should Be $false
+            [regex]::IsMatch($statusText, '[^\x00-\x7F]') | Should Be $false
+            $installText.Contains('Test-CherrugMonitorTestSigningOutput') | Should Be $true
+            $statusText.Contains('Test-CherrugMonitorTestSigningOutput') | Should Be $true
+        }
+    
+        It 'queries kernel drivers and user services through their correct CIM classes' {
+            $statusText = Get-Content -Raw -LiteralPath (
+                Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1')
+    
+            $statusText.Contains("ValidateSet('Win32_Service', 'Win32_SystemDriver')") |
+                Should Be $true
+            ($statusText -match '(?s)\$kernelService\s*=\s*Get-CherrugServiceStatus.+?-ClassName\s+Win32_SystemDriver') |
+                Should Be $true
+            ($statusText -match '(?s)\$userService\s*=\s*Get-CherrugServiceStatus.+?-ClassName\s+Win32_Service') |
+                Should Be $true
+        }
 
     It 'avoids return-if syntax that Windows PowerShell 5.1 executes as a command' {
         $scriptPaths = Get-ChildItem -LiteralPath (Join-Path $repoRoot 'scripts') -File |
@@ -445,7 +445,7 @@ Describe 'CommMonitor install script safety structure' {
 
         $installText.Contains('Resolve-CommMonitorOwnershipRoots') | Should Be $true
         $installText.Contains('-InstallMode $Mode') | Should Be $true
-        $uninstallText.Contains('ConvertTo-LemonCanonicalLocalPath') | Should Be $true
+        $uninstallText.Contains('ConvertTo-CherrugCanonicalLocalPath') | Should Be $true
         $uninstallText.Contains('Assert-CommMonitorNoReparsePoint') | Should Be $true
         $installText.Contains('Set-CommMonitorRestrictedAcl') | Should Be $true
         $installText.Contains('Assert-CommMonitorTrustedPackageTree') | Should Be $true
@@ -461,20 +461,20 @@ Describe 'CommMonitor install script safety structure' {
         $installText.Contains('-InstallMode $Mode') | Should Be $true
         $installText.Contains('''config'', $userServiceName') | Should Be $true
         $installText.Contains("if (`$Mode -eq 'Migrate')") | Should Be $true
-        $installText.Contains('Get-LemonAuthenticatedMigrationState') |
+        $installText.Contains('Get-CherrugAuthenticatedMigrationState') |
             Should Be $true
     }
 
     It 'trust-checks the package tree and compares source and installed manifests' {
         $installText.Contains('Assert-CommMonitorTrustedPackageTree') | Should Be $true
-        $installText.Contains('Assert-LemonPayloadManifest') | Should Be $true
+        $installText.Contains('Assert-CherrugPayloadManifest') | Should Be $true
         $installText.Contains('$payloadManifest') | Should Be $true
         $installText.Contains('$deployedAiSha256') | Should Be $true
         $installText.Contains('$aiClientPackageSha256') | Should Be $true
     }
 
     It 'rolls back only changes made by the failed install attempt' {
-        $installText.Contains('Invoke-LemonMutationTransaction -Steps') | Should Be $true
+        $installText.Contains('Invoke-CherrugMutationTransaction -Steps') | Should Be $true
         $installText.Contains('$context.Certificate') | Should Be $true
         $installText.Contains('$context.UserServiceCreated') | Should Be $true
         $installText.Contains('$context.UpperFiltersBefore') | Should Be $true
@@ -491,7 +491,7 @@ Describe 'CommMonitor install script safety structure' {
             $pnpAddIndex,
             [StringComparison]::Ordinal)
         $discoveryIndex = $installText.IndexOf(
-            '$after = @(Get-LemonDriverPackagesByInfHash',
+            '$after = @(Get-CherrugDriverPackagesByInfHash',
             $pnpAddIndex,
             [StringComparison]::Ordinal)
 
@@ -534,7 +534,7 @@ Describe 'CommMonitor install script safety structure' {
 
     It 'captures rollback evidence before certificate service driver or filter changes' {
         $snapshotIndex = $installText.IndexOf(
-            '$context.UpperFiltersBefore = Get-LemonUpperFiltersSnapshot',
+            '$context.UpperFiltersBefore = Get-CherrugUpperFiltersSnapshot',
             [StringComparison]::Ordinal)
         $certificateIndex = $installText.IndexOf(
             'Import-Certificate',
@@ -545,7 +545,7 @@ Describe 'CommMonitor install script safety structure' {
             $snapshotIndex,
             [StringComparison]::Ordinal)
         $filterIndex = $installText.IndexOf(
-            'Set-LemonUpperFiltersSnapshot -Present $true',
+            'Set-CherrugUpperFiltersSnapshot -Present $true',
             $snapshotIndex,
             [StringComparison]::Ordinal)
 
@@ -588,7 +588,7 @@ Describe 'CommMonitor package documentation layout' {
 
     It 'keeps the acceptance record in source without creating a self-referential payload' {
         Test-Path -LiteralPath (Join-Path $repoRoot `
-                'tests\manual\lemon-installer-acceptance.md') -PathType Leaf |
+                'tests\manual\cherrug-installer-acceptance.md') -PathType Leaf |
             Should Be $true
         $buildText | Should Not Match 'acceptanceOutput'
         $buildText | Should Not Match 'tests\\manual'

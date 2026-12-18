@@ -110,11 +110,11 @@ def verify_brand_guard_workflow():
     check("workflow has 'push:'", 'push:' in workflow)
     check("workflow has 'pull_request:'", 'pull_request:' in workflow)
     check("workflow references brand script",
-          'scripts/Test-LemonBrand.ps1' in workflow)
+          'scripts/Test-CherrugBrand.ps1' in workflow)
     check("workflow has bilingual step",
           '- name: Check bilingual documentation' in workflow)
     check("brand step precedes bilingual step",
-          workflow.find('run: ./scripts/Test-LemonBrand.ps1') <
+          workflow.find('run: ./scripts/Test-CherrugBrand.ps1') <
           workflow.find('- name: Check bilingual documentation'))
     check("bilingual step uses pwsh + script",
           bool(re.search(
@@ -127,7 +127,7 @@ def verify_release_notes_contract():
     cases = [
         ('docs/RELEASE_NOTES_0.1.5.md', '# Cherrug串口监控 0.1.5 发布说明'),
         ('docs/RELEASE_NOTES_0.1.5.en.md',
-         '# Lemon Serial Monitor 0.1.5 Release Notes'),
+         '# Cherrug Serial Monitor 0.1.5 Release Notes'),
         ('docs/RELEASE_NOTES_0.1.5.zh-CN.md', '# Cherrug串口监控 0.1.5 发布说明'),
     ]
     for rel, heading in cases:
@@ -346,7 +346,7 @@ def verify_forbidden_brand():
     print('--- Forbidden brand ---')
     forbidden = 'Comm' + 'Monitor ' + ''.join(chr(c) for c in (
         0x4E32, 0x53E3, 0x76D1, 0x63A7, 0x7CBE, 0x7075))
-    guard = read_rel('scripts/Test-LemonBrand.ps1')
+    guard = read_rel('scripts/Test-CherrugBrand.ps1')
     check('guard omits forbidden literal', forbidden not in guard)
 
 

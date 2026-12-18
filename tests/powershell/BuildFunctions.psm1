@@ -3,7 +3,7 @@
 
 $ErrorActionPreference = 'Stop'
 
-function Convert-LemonPackagedRepositoryLicenseLink {
+function Convert-CherrugPackagedRepositoryLicenseLink {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string] $Path)
 
@@ -80,7 +80,7 @@ function Test-PackagedMarkdownLinks {
     }
 }
 
-function Reset-LemonAppPublishOutput {
+function Reset-CherrugAppPublishOutput {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string] $PhaseRoot,
@@ -108,7 +108,7 @@ function Reset-LemonAppPublishOutput {
     [void] [IO.Directory]::CreateDirectory($normalizedAppOutput)
 }
 
-function Assert-LemonAppPublishOutput {
+function Assert-CherrugAppPublishOutput {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string] $AppOutput)
 
@@ -282,4 +282,4 @@ function Assert-NoReparsePointInDirectoryTree {
     }
 }
 
-Export-ModuleMember -Function Convert-LemonPackagedRepositoryLicenseLink, Test-PackagedMarkdownLinks, Reset-LemonAppPublishOutput, Assert-LemonAppPublishOutput, Assert-NoVerifiedDirectoryTree, Remove-VerifiedDirectoryTree, Assert-NoReparsePointInPath, Assert-NoReparsePointInDirectoryTree
+Export-ModuleMember -Function Convert-CherrugPackagedRepositoryLicenseLink, Test-PackagedMarkdownLinks, Reset-CherrugAppPublishOutput, Assert-CherrugAppPublishOutput, Assert-NoVerifiedDirectoryTree, Remove-VerifiedDirectoryTree, Assert-NoReparsePointInPath, Assert-NoReparsePointInDirectoryTree

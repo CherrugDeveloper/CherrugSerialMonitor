@@ -1,4 +1,4 @@
- # Cherrug串口监控构建说明
+# Cherrug串口监控构建说明
 
 [Italiano](BUILD.it.md) | [English](BUILD.en.md) | [简体中文](BUILD.zh-CN.md)
 
@@ -33,8 +33,8 @@ winget install --id JRSoftware.InnoSetup --version 6.7.3 --exact
 ## 只运行托管测试
 
 ```powershell
-dotnet restore .\CherrugMonitor.sln
-dotnet test .\CherrugMonitor.sln --configuration Release --no-restore --nologo
+dotnet restore .\CommMonitor.sln
+dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
 ```
 
 ## 运行安装安全测试
@@ -193,7 +193,7 @@ Copy-Item (Join-Path $manualOutput "manual.pdf") `
 
 ```powershell
 git diff --check
-dotnet test .\CherrugMonitor.sln --configuration Release --no-restore --nologo
+dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
 Invoke-Pester -Path .\tests\powershell -Output Detailed
 ```
 

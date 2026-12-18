@@ -1,9 +1,9 @@
 Set-StrictMode -Version Latest
 
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$installPath = Join-Path $root 'scripts/Install-CommMonitor.ps1'
-$uninstallPath = Join-Path $root 'scripts/Uninstall-CommMonitor.ps1'
-$statusPath = Join-Path $root 'scripts/Get-CommMonitorStatus.ps1'
+$installPath = Join-Path $root 'scripts/Install-CherrugMonitor.ps1'
+$uninstallPath = Join-Path $root 'scripts/Uninstall-CherrugMonitor.ps1'
+$statusPath = Join-Path $root 'scripts/Get-CherrugMonitorStatus.ps1'
 
 function Get-TestScriptAst {
     param([Parameter(Mandatory)][string] $Path)
@@ -30,7 +30,7 @@ function Get-TestParameterNames {
         })
 }
 
-Describe 'Lemon graphical setup script contracts' {
+Describe 'Cherrug graphical setup script contracts' {
     It 'exposes the exact transactional install bridge parameters' {
         $names = Get-TestParameterNames -Path $installPath
         foreach ($required in @(
@@ -55,10 +55,10 @@ Describe 'Lemon graphical setup script contracts' {
     It 'uses checked transaction execution and never best-effort native deletion' {
         $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
         $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
-        $install | Should Match 'Lemon\.SetupTransactions\.psm1'
-        $uninstall | Should Match 'Lemon\.SetupTransactions\.psm1'
-        $install | Should Match 'Invoke-LemonCheckedNativeCommand'
-        $uninstall | Should Match 'Invoke-LemonCheckedNativeCommand'
+        $install | Should Match 'Cherrug\.SetupTransactions\.psm1'
+        $uninstall | Should Match 'Cherrug\.SetupTransactions\.psm1'
+        $install | Should Match 'Invoke-CherrugCheckedNativeCommand'
+        $uninstall | Should Match 'Invoke-CherrugCheckedNativeCommand'
         $uninstall | Should Not Match 'BestEffort'
         $uninstall | Should Not Match 'MoveFileEx'
     }
@@ -95,7 +95,7 @@ Describe 'Lemon graphical setup script contracts' {
 
         $uninstall | Should Match 'UpperFilterValues\s*=\s*\[string\[\]\]@\(\$filters\)'
         $uninstall | Should Match 'if \(@\(\$Values\)\.Count -eq 0\)'
-        $uninstall | Should Match '\$filtersAfter\s*=\s*\[string\[\]\]\(Get-LemonUpperFiltersAfterUninstall'
+        $uninstall | Should Match '\$filtersAfter\s*=\s*\[string\[\]\]\(Get-CherrugUpperFiltersAfterUninstall'
         $uninstall | Should Not Match '\$filtersAfter\s*=\s*\[string\[\]\]@\('
         $uninstall | Should Not Match 'if \(\$Values\.Count -eq 0\)'
     }
@@ -104,12 +104,12 @@ Describe 'Lemon graphical setup script contracts' {
         $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
         $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
 
-        $install | Should Match 'Set-LemonProtectedStateAcl\s+-Path \(Join-Path \$InstallerRoot ''state''\)'
-        $install | Should Match 'Set-LemonProtectedStateAcl\s+-Path \(Join-Path \$InstallerRoot ''state\\results''\)'
-        $install | Should Match 'Set-LemonProtectedStateAcl\s+-Path \$statePath'
-        $uninstall | Should Match 'function Set-LemonProtectedStateAcl'
-        $uninstall | Should Match 'Set-LemonProtectedStateAcl\s+-Path \$workPath'
-        $uninstall | Should Match 'Set-LemonProtectedStateAcl\s+-Path \$resultDirectory'
+        $install | Should Match 'Set-CherrugProtectedStateAcl\s+-Path \(Join-Path \$InstallerRoot ''state''\)'
+        $install | Should Match 'Set-CherrugProtectedStateAcl\s+-Path \(Join-Path \$InstallerRoot ''state\\results''\)'
+        $install | Should Match 'Set-CherrugProtectedStateAcl\s+-Path \$statePath'
+        $uninstall | Should Match 'function Set-CherrugProtectedStateAcl'
+        $uninstall | Should Match 'Set-CherrugProtectedStateAcl\s+-Path \$workPath'
+        $uninstall | Should Match 'Set-CherrugProtectedStateAcl\s+-Path \$resultDirectory'
     }
 
     It 'automatically imports the disclosed test certificate after explicit acceptance' {
@@ -126,7 +126,7 @@ Describe 'Lemon graphical setup script contracts' {
             Join-Path $root 'installer/CherrugSerialMonitor.iss') -Encoding UTF8
 
         $install | Should Not Match 'Migration requires an authenticated prior installation state; none was supplied'
-        $install | Should Match 'Get-LemonAuthenticatedMigrationState'
+        $install | Should Match 'Get-CherrugAuthenticatedMigrationState'
         $install | Should Match 'Test-CommMonitorInstallMarker'
         $install | Should Match 'ConvertFrom-CommMonitorInstallBackupJson'
         $install | Should Match 'Test-CommMonitorServiceImagePath'
@@ -142,9 +142,9 @@ Describe 'Lemon graphical setup script contracts' {
         $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
         $status = Get-Content -Raw -LiteralPath $statusPath -Encoding UTF8
 
-        $install | Should Match "'ai\\Lemon\.SerialMonitor\.AI\.exe'"
-        $install | Should Match 'Join-Path \$resolvedAppRoot ''ai\\Lemon\.SerialMonitor\.AI\.exe'''
-        $install | Should Match 'Join-Path \$CoreRoot ''ai\\Lemon\.SerialMonitor\.AI\.exe'''
+        $install | Should Match "'ai\\Cherrug\.SerialMonitor\.AI\.exe'"
+        $install | Should Match 'Join-Path \$resolvedAppRoot ''ai\\Cherrug\.SerialMonitor\.AI\.exe'''
+        $install | Should Match 'Join-Path \$CoreRoot ''ai\\Cherrug\.SerialMonitor\.AI\.exe'''
         $install | Should Match 'AuthorizedClientImagePath'
         $install | Should Match 'AuthorizedClientSha256'
         $install | Should Match 'Storage:ManagedRoot'

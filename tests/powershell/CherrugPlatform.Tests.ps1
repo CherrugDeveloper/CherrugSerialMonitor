@@ -1,12 +1,9 @@
-$ErrorActionPreference = 'Stop'
-
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/Lemon.Platform.psm1'
+$modulePath = Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'
 Import-Module $modulePath -Force
 
-Describe 'Lemon Windows platform contract' {
+Describe 'Cherrug Windows platform contract' {
     It 'supports Windows Server 2019 Desktop Experience' {
-        $actual = Resolve-LemonWindowsPlatform `
+        $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 17763 `
             -InstallationType 'Server' `
@@ -20,7 +17,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'supports Windows Server 2022 Core without desktop components' {
-        $actual = Resolve-LemonWindowsPlatform `
+        $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 20348 `
             -InstallationType 'Server Core' `
@@ -36,7 +33,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'supports a Windows Server 2025 domain controller installation' {
-        $actual = Resolve-LemonWindowsPlatform `
+        $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 2 `
             -BuildNumber 26100 `
             -InstallationType 'Server' `
@@ -48,7 +45,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'matches installation type without depending on English casing' {
-        $actual = Resolve-LemonWindowsPlatform `
+        $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 26100 `
             -InstallationType 'server core' `
@@ -67,7 +64,7 @@ Describe 'Lemon Windows platform contract' {
         foreach ($release in $releases) {
             foreach ($productType in @(2, 3)) {
                 foreach ($installationType in @('Server', 'Server Core')) {
-                    $actual = Resolve-LemonWindowsPlatform `
+                    $actual = Resolve-CherrugWindowsPlatform `
                         -ProductType $productType `
                         -BuildNumber $release.Build `
                         -InstallationType $installationType `
@@ -91,12 +88,12 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'fails closed for Server 2016 and unknown future Server builds' {
-        $server2016 = Resolve-LemonWindowsPlatform `
+        $server2016 = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 14393 `
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
-        $futureServer = Resolve-LemonWindowsPlatform `
+        $futureServer = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 27000 `
             -InstallationType 'Server' `
@@ -110,7 +107,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'fails closed for an unknown Server installation type' {
-        $actual = Resolve-LemonWindowsPlatform `
+        $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 20348 `
             -InstallationType 'Server Minimal Interface' `
@@ -121,7 +118,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'rejects all 32-bit operating systems before selecting components' {
-        $actual = Resolve-LemonWindowsPlatform `
+        $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 20348 `
             -InstallationType 'Server Core' `
@@ -133,12 +130,12 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'preserves supported Windows 10 and Windows 11 desktop installs' {
-        $windows10 = Resolve-LemonWindowsPlatform `
+        $windows10 = Resolve-CherrugWindowsPlatform `
             -ProductType 1 `
             -BuildNumber 19045 `
             -InstallationType 'Client' `
             -Is64BitOperatingSystem $true
-        $windows11 = Resolve-LemonWindowsPlatform `
+        $windows11 = Resolve-CherrugWindowsPlatform `
             -ProductType 1 `
             -BuildNumber 26100 `
             -InstallationType 'Client' `
@@ -154,13 +151,13 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'builds a headless install layout for Server Core' {
-        $platform = Resolve-LemonWindowsPlatform `
+        $platform = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 20348 `
             -InstallationType 'Server Core' `
             -Is64BitOperatingSystem $true
 
-        $layout = Get-LemonInstallLayout -Platform $platform
+        $layout = Get-CherrugInstallLayout -Platform $platform
 
         $layout.InstallDesktopApp | Should Be $false
         $layout.CreateStartMenuShortcut | Should Be $false
@@ -168,7 +165,7 @@ Describe 'Lemon Windows platform contract' {
             Should Be 'service|ai|helper|driver|scripts|docs'
         (@($layout.InstallDirectories) -join '|') |
             Should Be 'service|ai|helper|driver|scripts|docs'
-        @($layout.RequiredRelativePaths) -contains 'app\Lemon.SerialMonitor.exe' |
+        @($layout.RequiredRelativePaths) -contains 'app\Cherrug.SerialMonitor.exe' |
             Should Be $false
         @($layout.RequiredRelativePaths) -contains 'service\CommMonitor.Service.exe' |
             Should Be $true
@@ -177,31 +174,31 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'builds a complete desktop install layout for Client and Server Desktop' {
-        $client = Resolve-LemonWindowsPlatform `
+        $client = Resolve-CherrugWindowsPlatform `
             -ProductType 1 `
             -BuildNumber 26100 `
             -InstallationType 'Client' `
             -Is64BitOperatingSystem $true
-        $server = Resolve-LemonWindowsPlatform `
+        $server = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 26100 `
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
         foreach ($platform in @($client, $server)) {
-            $layout = Get-LemonInstallLayout -Platform $platform
+            $layout = Get-CherrugInstallLayout -Platform $platform
 
             $layout.InstallDesktopApp | Should Be $true
             $layout.CreateStartMenuShortcut | Should Be $true
             (@($layout.PackageDirectories) -join '|') |
                 Should Be 'app|service|ai|helper|driver|scripts|docs'
-            @($layout.RequiredRelativePaths) -contains 'app\Lemon.SerialMonitor.exe' |
+            @($layout.RequiredRelativePaths) -contains 'app\Cherrug.SerialMonitor.exe' |
                 Should Be $true
         }
     }
 
     It 'refuses to create an install layout from unsupported or inconsistent input' {
-        $unsupported = Resolve-LemonWindowsPlatform `
+        $unsupported = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `
             -BuildNumber 14393 `
             -InstallationType 'Server Core' `
@@ -220,9 +217,9 @@ Describe 'Lemon Windows platform contract' {
                 'DesktopApp')
         }
 
-        { Get-LemonInstallLayout -Platform $unsupported } | Should Throw
-        { Get-LemonInstallLayout -Platform $inconsistent } | Should Throw
-        { Get-LemonInstallLayout -Platform $desktopWithoutShortcut } |
+        { Get-CherrugInstallLayout -Platform $unsupported } | Should Throw
+        { Get-CherrugInstallLayout -Platform $inconsistent } | Should Throw
+        { Get-CherrugInstallLayout -Platform $desktopWithoutShortcut } |
             Should Throw
     }
 
@@ -233,16 +230,16 @@ Describe 'Lemon Windows platform contract' {
         [void][IO.Directory]::CreateDirectory($appRoot)
         [void][IO.Directory]::CreateDirectory($commonPrograms)
         Set-Content `
-            -LiteralPath (Join-Path $appRoot 'Lemon.SerialMonitor.exe') `
+            -LiteralPath (Join-Path $appRoot 'Cherrug.SerialMonitor.exe') `
             -Value 'app' `
             -Encoding ASCII
-        $plan = Get-LemonStartMenuShortcutPlan `
+        $plan = Get-CherrugStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot $commonPrograms
         $plan.TargetPath | Should Be (
-            Join-Path $appRoot 'Lemon.SerialMonitor.exe')
+            Join-Path $appRoot 'Cherrug.SerialMonitor.exe')
 
-        $record = New-LemonStartMenuShortcut `
+        $record = New-CherrugStartMenuShortcut `
             -Plan $plan `
             -ShortcutWriter {
                 param($writerPlan)
@@ -255,11 +252,11 @@ Describe 'Lemon Windows platform contract' {
         $record.ShortcutCreated | Should Be $true
         $record.DirectoryCreated | Should Be $true
         $record.ShortcutSha256 | Should Match '^[0-9A-F]{64}$'
-        (Test-LemonStartMenuShortcutOwnership `
+        (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
             -Plan $plan) | Should Be $true
 
-        $removed = Remove-LemonStartMenuShortcut -Record $record -Plan $plan
+        $removed = Remove-CherrugStartMenuShortcut -Record $record -Plan $plan
 
         $removed.ShortcutRemoved | Should Be $true
         $removed.DirectoryRemoved | Should Be $true
@@ -274,13 +271,13 @@ Describe 'Lemon Windows platform contract' {
         [void][IO.Directory]::CreateDirectory($appRoot)
         [void][IO.Directory]::CreateDirectory($commonPrograms)
         Set-Content `
-            -LiteralPath (Join-Path $appRoot 'Lemon.SerialMonitor.exe') `
+            -LiteralPath (Join-Path $appRoot 'Cherrug.SerialMonitor.exe') `
             -Value 'app' `
             -Encoding ASCII
-        $plan = Get-LemonStartMenuShortcutPlan `
+        $plan = Get-CherrugStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot $commonPrograms
-        $record = New-LemonStartMenuShortcut `
+        $record = New-CherrugStartMenuShortcut `
             -Plan $plan `
             -ShortcutWriter {
                 param($writerPlan)
@@ -294,10 +291,10 @@ Describe 'Lemon Windows platform contract' {
             'changed',
             [Text.Encoding]::ASCII)
 
-        (Test-LemonStartMenuShortcutOwnership `
+        (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
             -Plan $plan) | Should Be $false
-        { Remove-LemonStartMenuShortcut -Record $record -Plan $plan } |
+        { Remove-CherrugStartMenuShortcut -Record $record -Plan $plan } |
             Should Throw
         Test-Path -LiteralPath $plan.ShortcutPath | Should Be $true
     }
@@ -311,10 +308,10 @@ Describe 'Lemon Windows platform contract' {
         [void][IO.Directory]::CreateDirectory($commonPrograms)
         [void][IO.Directory]::CreateDirectory($outsideDirectory)
         Set-Content `
-            -LiteralPath (Join-Path $appRoot 'Lemon.SerialMonitor.exe') `
+            -LiteralPath (Join-Path $appRoot 'Cherrug.SerialMonitor.exe') `
             -Value 'app' `
             -Encoding ASCII
-        $plan = Get-LemonStartMenuShortcutPlan `
+        $plan = Get-CherrugStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot $commonPrograms
         $outsideShortcut = Join-Path $outsideDirectory (
@@ -337,10 +334,10 @@ Describe 'Lemon Windows platform contract' {
             DirectoryCreated = $true
         }
 
-        (Test-LemonStartMenuShortcutOwnership `
+        (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
             -Plan $plan) | Should Be $false
-        { Remove-LemonStartMenuShortcut -Record $record -Plan $plan } |
+        { Remove-CherrugStartMenuShortcut -Record $record -Plan $plan } |
             Should Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
             Should Be $true
@@ -355,14 +352,14 @@ Describe 'Lemon Windows platform contract' {
         [void][IO.Directory]::CreateDirectory($appRoot)
         [void][IO.Directory]::CreateDirectory($outsidePrograms)
         Set-Content `
-            -LiteralPath (Join-Path $appRoot 'Lemon.SerialMonitor.exe') `
+            -LiteralPath (Join-Path $appRoot 'Cherrug.SerialMonitor.exe') `
             -Value 'app' `
             -Encoding ASCII
         [void](New-Item `
                 -ItemType Junction `
                 -Path $junctionAncestor `
                 -Target $outsideAncestor)
-        $plan = Get-LemonStartMenuShortcutPlan `
+        $plan = Get-CherrugStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot (Join-Path $junctionAncestor 'Programs')
         [void][IO.Directory]::CreateDirectory(
@@ -384,10 +381,10 @@ Describe 'Lemon Windows platform contract' {
             DirectoryCreated = $true
         }
 
-        (Test-LemonStartMenuShortcutOwnership `
+        (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
             -Plan $plan) | Should Be $false
-        { Remove-LemonStartMenuShortcut -Record $record -Plan $plan } |
+        { Remove-CherrugStartMenuShortcut -Record $record -Plan $plan } |
             Should Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
             Should Be $true
@@ -402,17 +399,17 @@ Describe 'Lemon Windows platform contract' {
         [void][IO.Directory]::CreateDirectory($commonPrograms)
         [void][IO.Directory]::CreateDirectory($outsideDirectory)
         Set-Content `
-            -LiteralPath (Join-Path $appRoot 'Lemon.SerialMonitor.exe') `
+            -LiteralPath (Join-Path $appRoot 'Cherrug.SerialMonitor.exe') `
             -Value 'app' `
             -Encoding ASCII
-        $plan = Get-LemonStartMenuShortcutPlan `
+        $plan = Get-CherrugStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot $commonPrograms
         $outsideShortcut = Join-Path $outsideDirectory (
             [IO.Path]::GetFileName($plan.ShortcutPath))
 
         {
-            New-LemonStartMenuShortcut `
+            New-CherrugStartMenuShortcut `
                 -Plan $plan `
                 -ShortcutWriter {
                     param($writerPlan)
@@ -440,56 +437,56 @@ Describe 'Lemon Windows platform contract' {
         [void][IO.Directory]::CreateDirectory($appRoot)
         [void][IO.Directory]::CreateDirectory($commonPrograms)
         Set-Content `
-            -LiteralPath (Join-Path $appRoot 'Lemon.SerialMonitor.exe') `
+            -LiteralPath (Join-Path $appRoot 'Cherrug.SerialMonitor.exe') `
             -Value 'app' `
             -Encoding ASCII
-        $global:LemonLateShortcutPlan = Get-LemonStartMenuShortcutPlan `
+        $global:CherrugLateShortcutPlan = Get-CherrugStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot $commonPrograms
         [void][IO.Directory]::CreateDirectory(
-            $global:LemonLateShortcutPlan.DirectoryPath)
-        $global:LemonLateShortcutRecord = [pscustomobject][ordered]@{
+            $global:CherrugLateShortcutPlan.DirectoryPath)
+        $global:CherrugLateShortcutRecord = [pscustomobject][ordered]@{
             ShortcutCreated = $true
-            ShortcutPath = $global:LemonLateShortcutPlan.ShortcutPath
+            ShortcutPath = $global:CherrugLateShortcutPlan.ShortcutPath
             ShortcutSha256 = ('0' * 64)
-            DirectoryPath = $global:LemonLateShortcutPlan.DirectoryPath
+            DirectoryPath = $global:CherrugLateShortcutPlan.DirectoryPath
             DirectoryCreated = $true
         }
 
         try {
-            InModuleScope Lemon.Platform {
-                Mock Test-LemonStartMenuShortcutOwnership {
+            InModuleScope Cherrug.Platform {
+                Mock Test-CherrugStartMenuShortcutOwnership {
                     [IO.File]::WriteAllText(
-                        $global:LemonLateShortcutPlan.ShortcutPath,
+                        $global:CherrugLateShortcutPlan.ShortcutPath,
                         'appeared-after-validation',
                         [Text.Encoding]::ASCII)
                     return $true
                 }
 
-                $removed = Remove-LemonStartMenuShortcut `
-                    -Record $global:LemonLateShortcutRecord `
-                    -Plan $global:LemonLateShortcutPlan
+                $removed = Remove-CherrugStartMenuShortcut `
+                    -Record $global:CherrugLateShortcutRecord `
+                    -Plan $global:CherrugLateShortcutPlan
 
                 $removed.ShortcutRemoved | Should Be $false
                 Test-Path `
-                    -LiteralPath $global:LemonLateShortcutPlan.ShortcutPath `
+                    -LiteralPath $global:CherrugLateShortcutPlan.ShortcutPath `
                     -PathType Leaf |
                     Should Be $true
             }
         }
         finally {
-            Remove-Variable LemonLateShortcutPlan -Scope Global -ErrorAction SilentlyContinue
-            Remove-Variable LemonLateShortcutRecord -Scope Global -ErrorAction SilentlyContinue
+            Remove-Variable CherrugLateShortcutPlan -Scope Global -ErrorAction SilentlyContinue
+            Remove-Variable CherrugLateShortcutRecord -Scope Global -ErrorAction SilentlyContinue
         }
     }
 
     It 'rejects unsupported client builds and mismatched installation types' {
-        $oldClient = Resolve-LemonWindowsPlatform `
+        $oldClient = Resolve-CherrugWindowsPlatform `
             -ProductType 1 `
             -BuildNumber 9600 `
             -InstallationType 'Client' `
             -Is64BitOperatingSystem $true
-        $mismatchedClient = Resolve-LemonWindowsPlatform `
+        $mismatchedClient = Resolve-CherrugWindowsPlatform `
             -ProductType 1 `
             -BuildNumber 19045 `
             -InstallationType 'Server' `
@@ -502,14 +499,14 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'maps registry product types without using WMI' {
-        (ConvertFrom-LemonRegistryProductType -ProductType 'WinNT') |
+        (ConvertFrom-CherrugRegistryProductType -ProductType 'WinNT') |
             Should Be 1
-        (ConvertFrom-LemonRegistryProductType -ProductType 'LanmanNT') |
+        (ConvertFrom-CherrugRegistryProductType -ProductType 'LanmanNT') |
             Should Be 2
-        (ConvertFrom-LemonRegistryProductType -ProductType 'ServerNT') |
+        (ConvertFrom-CherrugRegistryProductType -ProductType 'ServerNT') |
             Should Be 3
         {
-            ConvertFrom-LemonRegistryProductType -ProductType 'UnknownNT'
+            ConvertFrom-CherrugRegistryProductType -ProductType 'UnknownNT'
         } | Should Throw
 
         $moduleText = Get-Content -Raw -LiteralPath $modulePath
@@ -518,7 +515,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'collects the current platform through injectable read-only probes' {
-        $actual = Get-LemonWindowsPlatform `
+        $actual = Get-CherrugWindowsPlatform `
             -CurrentVersionProbe {
                 [pscustomobject]@{
                     CurrentBuildNumber = '20348'
@@ -536,7 +533,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'returns a stable probe failure instead of guessing platform support' {
-        $actual = Get-LemonWindowsPlatform `
+        $actual = Get-CherrugWindowsPlatform `
             -CurrentVersionProbe { throw 'registry unavailable' } `
             -ProductOptionsProbe { throw 'must not run after first failure' } `
             -Is64BitProbe { $true }
@@ -547,7 +544,7 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'fails closed when registry probe values are malformed or incomplete' {
-        $invalidBuild = Get-LemonWindowsPlatform `
+        $invalidBuild = Get-CherrugWindowsPlatform `
             -CurrentVersionProbe {
                 [pscustomobject]@{
                     CurrentBuildNumber = 'not-a-build'
@@ -558,7 +555,7 @@ Describe 'Lemon Windows platform contract' {
                 [pscustomobject]@{ ProductType = 'ServerNT' }
             } `
             -Is64BitProbe { $true }
-        $missingInstallationType = Get-LemonWindowsPlatform `
+        $missingInstallationType = Get-CherrugWindowsPlatform `
             -CurrentVersionProbe {
                 [pscustomobject]@{ CurrentBuildNumber = '20348' }
             } `
@@ -574,44 +571,44 @@ Describe 'Lemon Windows platform contract' {
     }
 
     It 'wires the same platform contract into install and status scripts' {
-        $installPath = Join-Path $repoRoot 'scripts/Install-CommMonitor.ps1'
-        $statusPath = Join-Path $repoRoot 'scripts/Get-CommMonitorStatus.ps1'
+        $installPath = Join-Path $repoRoot 'scripts/Install-CherrugMonitor.ps1'
+        $statusPath = Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'
         $installText = Get-Content -Raw -LiteralPath $installPath
         $statusText = Get-Content -Raw -LiteralPath $statusPath
-        $uninstallPath = Join-Path $repoRoot 'scripts/Uninstall-CommMonitor.ps1'
+        $uninstallPath = Join-Path $repoRoot 'scripts/Uninstall-CherrugMonitor.ps1'
         $uninstallText = Get-Content -Raw -LiteralPath $uninstallPath
 
-        $installText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Lemon.Platform.psm1') -Force") |
+        $installText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Cherrug.Platform.psm1') -Force") |
             Should Be $true
-        ($installText -match '(?s)function Assert-LemonSupportedHost.+?Get-LemonWindowsPlatform') |
+        ($installText -match '(?s)function Assert-CherrugPayloadManifest.+?Get-CherrugWindowsPlatform') |
             Should Be $true
-        $installText.Contains('$platform = Assert-LemonSupportedHost') |
+        $installText.Contains('$platform = Assert-CherrugSupportedHost') |
             Should Be $true
-        $installText.Contains('$installLayout = Get-LemonInstallLayout -Platform $platform') |
+        $installText.Contains('$installLayout = Get-CherrugInstallLayout -Platform $platform') |
             Should Be $true
         $installText.Contains('$installLayout.RequiredRelativePaths') |
             Should Be $true
-        $installText.Contains('Assert-LemonPayloadManifest') | Should Be $true
+        $installText.Contains('Assert-CherrugPayloadManifest') | Should Be $true
         $platformText = Get-Content -Raw -LiteralPath (
-            Join-Path $repoRoot 'scripts/Lemon.Platform.psm1')
+            Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1')
         foreach ($directoryName in @(
                 'app', 'service', 'ai', 'helper', 'driver', 'scripts', 'docs')) {
             $platformText.Contains("'$directoryName'") | Should Be $true
         }
-        $installText.Contains('New-LemonStartMenuShortcut') | Should Be $true
-        $installText.Contains('Remove-LemonStartMenuShortcut') | Should Be $true
+        $installText.Contains('New-CherrugStartMenuShortcut') | Should Be $true
+        $installText.Contains('Remove-CherrugStartMenuShortcut') | Should Be $true
         $installText.Contains('$context.Shortcut') | Should Be $true
 
-        $uninstallText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Lemon.Platform.psm1') -Force") |
+        $uninstallText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Cherrug.Platform.psm1') -Force") |
             Should Be $true
-        $uninstallText.Contains('Test-LemonStartMenuShortcutOwnership') |
+        $uninstallText.Contains('Test-CherrugStartMenuShortcutOwnership') |
             Should Be $true
-        $uninstallText.Contains('Remove-LemonStartMenuShortcut') |
+        $uninstallText.Contains('Remove-CherrugStartMenuShortcut') |
             Should Be $true
 
-        $statusText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Lemon.Platform.psm1') -Force") |
+        $statusText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Cherrug.Platform.psm1') -Force") |
             Should Be $true
-        $statusText.Contains('$platform = Get-LemonWindowsPlatform') |
+        $statusText.Contains('$platform = Get-CherrugWindowsPlatform') |
             Should Be $true
         $statusText.Contains('Platform = $platform') |
             Should Be $true
@@ -624,8 +621,8 @@ Describe 'Lemon Windows platform contract' {
 
         $workflowText.Contains('windows-2022') | Should Be $true
         $workflowText.Contains('windows-2025') | Should Be $true
-        $workflowText.Contains('Get-LemonWindowsPlatform') | Should Be $true
-        $workflowText.Contains('LemonPlatform.Tests.ps1') | Should Be $true
+        $workflowText.Contains('Get-CherrugWindowsPlatform') | Should Be $true
+        $workflowText.Contains('CherrugPlatform.Tests.ps1') | Should Be $true
         $workflowText.Contains('dotnet test') | Should Be $true
         $workflowText.Contains('Server 2019 requires a self-hosted VM') |
             Should Be $true

@@ -51,7 +51,7 @@ Unsigned development build:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
-  -Configuration Release -Version 0.1.5
+  -Configuration Release -Version 0.1.6
 ```
 
 Generate a payload for a locally test-signed installer:
@@ -60,7 +60,7 @@ Generate a payload for a locally test-signed installer:
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
   -Configuration Release `
-  -TestSignDriver -Version 0.1.5
+  -TestSignDriver -Version 0.1.6
 ```
 
 This command:
@@ -82,12 +82,12 @@ The `Build-Installer.ps1` script accepts the following parameters:
 
 | Parameter | Type | Values | Default | Notes |
 |-----------|------|--------|---------|------|
-| `Configuration` | String | `Debug`, `Release` | `Release` | Build type |
+| `Configuration` |  string | `Debug`, `Release` | `Release` | Build type |
 | `SkipPayloadBuild` | Switch | — | `false` | Skip payload build |
 | `SkipSigning` | Switch | — | `false` | Generate unsigned installer (debug only) |
-| `TimestampUrl` | String | RFC 3161 HTTPS URL | None | For public timestamp of signature |
+| `TimestampUrl` | string | RFC 3161 HTTPS URL | None | For public timestamp of signature |
 
-> **Important note**: This script **does not require** the `-Version` parameter. The version value is internally hardcoded to `0.1.5` to match the main project. Some previous documentation may show `-Version 0.1.5` as an incorrect example.
+> **Important note**: This script **does not require** the `-Version` parameter. The version value is internally hardcoded to `0.1.6` to match the main project. Some previous documentation may show `-Version 0.1.6` as an incorrect example.
 
 ### Generating the Installer
 
@@ -103,30 +103,30 @@ The default test-signing build does not request a public timestamp. Pass `-Times
 
 ### Important: The "Actor" Parameter
 
-The `Update-CommMonitorOwnershipManifestCas` function in the install module (`CommMonitor.InstallHelpers.psm1`) requires an `Actor` parameter with allowed values `Task5` or `Helper`. **However, this parameter is NOT used by `Build-Installer.ps1`** or any of the standard build scripts.
+The `Update-CherrugMonitorOwnershipManifestCas` function in the install module (`CherrugMonitor.InstallHelpers.psm1`) requires an `Actor` parameter with allowed values `Task5` or `Helper`. **However, this parameter is NOT used by `Build-Installer.ps1`** or any of the standard build scripts.
 
 If you receive a prompt for the `Actor` parameter when running `Build-Installer.ps1`, this indicates:
 
-1. **You are not running the correct script** - `Build-Installer.ps1` never calls `Update-CommMonitorOwnershipManifestCas`
+1. **You are not running the correct script** - `Build-Installer.ps1` never calls `Update-CherrugMonitorOwnershipManifestCas`
 2. You may have a previously loaded PowerShell module
 3. You may be in an accidental test environment
 
 **Resolution**: Before generating the installer, ensure the module is not loaded:
 ```powershell
-Remove-Module CommMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
+Remove-Module CherrugMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
 ```
 
 Output:
 
 ```text
-artifacts\installer\Lemon-Serial-Monitor-Installer-x64.exe
-artifacts\release\0.1.5\
+artifacts\installer\Cherrug串口监控-安装程序-x64.exe
+artifacts\release\0.1.6\
 ```
 
-`artifacts\installer\Lemon-Serial-Monitor-Installer-x64.exe` is the local build-source filename. Public download names in `artifacts\release\0.1.5` are separate; the directory contains only six files that can be uploaded publicly:
+`artifacts\installer\Cherrug串口监控-安装程序-x64.exe` is the local build-source filename. Public download names in `artifacts\release\0.1.6` are separate; the directory contains only six files that can be uploaded publicly:
 
 1. `CherrugSerialMonitor-Setup-x64.exe`
-2. `Cherrug Serial Monitor - User Manual.pdf`
+2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
 3. `RELEASE-NOTES.md`
 4. `BUILD-INFO.json`
 5. `LICENSE.txt`
@@ -141,7 +141,7 @@ If a release directory already exists, you can verify it independently again:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Test-ReleaseBundle.ps1 `
-  -Version 0.1.5
+  -Version 0.1.6
 ```
 
 On successful verification, the script outputs `Status: Verified`, the installer SHA-256, the signing-certificate fingerprint, and the file count. Verification fails if any file is added, missing, or modified in the directory.
@@ -163,12 +163,12 @@ py -3.12 -m venv .\.venv-docs
 Copy the DOCX to a temporary directory whose path contains only English characters, convert it to PDF with an isolated LibreOffice profile, and then render every page. This avoids sharing a profile with a running LibreOffice instance and works around compatibility issues that some environments have with non-English paths:
 
 ```powershell
-$manualStage = Join-Path $env:TEMP ("lemon-manual-" + [guid]::NewGuid().ToString("N"))
+$manualStage = Join-Path $env:TEMP ("cherrug-manual-" + [guid]::NewGuid().ToString("N"))
 $manualInput = Join-Path $manualStage "input"
 $manualOutput = Join-Path $manualStage "output"
 $manualProfile = Join-Path $manualStage "profile"
 New-Item -ItemType Directory -Path $manualInput, $manualOutput, $manualProfile | Out-Null
-Copy-Item .\artifacts\manual\Lemon-Serial-Monitor-Complete-User-Manual.docx `
+Copy-Item .\artifacts\manual\Cherrug串口监控-完整操作手册.docx `
   (Join-Path $manualInput "manual.docx")
 
 $profileUri = [uri]::new($manualProfile).AbsoluteUri
@@ -179,11 +179,11 @@ $profileUri = [uri]::new($manualProfile).AbsoluteUri
   (Join-Path $manualInput "manual.docx")
 
 Copy-Item (Join-Path $manualOutput "manual.pdf") `
-  .\artifacts\manual\Lemon-Serial-Monitor-Complete-User-Manual.pdf
+  .\artifacts\manual\Cherrug串口监控-完整操作手册.pdf
 
 & .\.venv-docs\Scripts\python.exe `
   .\scripts\docs\render_pdf_pages.py `
-  .\artifacts\manual\Lemon-Serial-Monitor-Complete-User-Manual.pdf `
+  .\artifacts\manual\Cherrug串口监控-完整操作手册.pdf `
   --output-dir .\tmp\manual-render
 ```
 
@@ -207,15 +207,3 @@ Also check:
 - Records for installation, restart, monitoring a real serial port, AI reads, full uninstall, and residual-state verification
 
 Do not treat "compiled successfully" as "the installer is ready for release." A kernel-driver release requires real-system gates and evidence of recoverable uninstallation.
-
-## Handling Temporary Files
-
-If the build script reports that the source tree is not clean (for example, showing a warning like `?? src/CommMonitor.App/CommMonitor.App_2pvalsym_wpftmp.csproj`), clean up temporary files first:
-
-```powershell
-# Clean up WPF temporary project files
-Get-ChildItem -Path .\src -Recurse -Filter "*_wpftmp.csproj" -ErrorAction SilentlyContinue | Remove-Item -Force
-Get-ChildItem -Path .\src -Recurse -Filter "*2pvalsym*" -ErrorAction SilentlyContinue | Remove-Item -Force
-```
-
-These temporary files are generated by Visual Studio / the WPF compiler during builds and are build artifacts, not source code. The `.gitignore` is configured to ignore such patterns, ensuring the installer can only be built on a clean working tree.

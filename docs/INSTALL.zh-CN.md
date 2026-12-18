@@ -73,7 +73,7 @@ Get-FileHash '.\CherrugSerialMonitor-Setup-x64.exe' -Algorithm SHA256
 - 安装状态和卸载助手：`%ProgramData%\CherrugSerialMonitor\Installer`
 - 当前授权用户的 AI 租约：该用户 `%LocalAppData%\CherrugSerialMonitor\AI`
 
-这些内部目录不需要手工修改。桌面主程序文件名为 `Lemon.SerialMonitor.exe`。桌面版安装结束后，可从开始菜单或桌面快捷方式启动，也可以从开始菜单直接打开完整 PDF 操作手册。
+这些内部目录不需要手工修改。桌面主程序文件名为 `Cherrug.SerialMonitor.exe`。桌面版安装结束后，可从开始菜单或桌面快捷方式启动，也可以从开始菜单直接打开完整 PDF 操作手册。
 
 ## Windows Server
 

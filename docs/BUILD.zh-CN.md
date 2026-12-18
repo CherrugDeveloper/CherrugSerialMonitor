@@ -51,7 +51,7 @@ Invoke-Pester -Path .\tests\powershell -Output Detailed
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
-  -Configuration Release -Version 0.1.5
+  -Configuration Release -Version 0.1.6
 ```
 
 生成可用于本机测试签名安装包的载荷：
@@ -60,7 +60,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
   -Configuration Release `
-  -TestSignDriver -Version 0.1.5
+  -TestSignDriver -Version 0.1.6
 ```
 
 该命令会：
@@ -87,7 +87,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 | `SkipSigning` | 开关 | — | `false` | 生成未签名的安装器（仅限调试） |
 | `TimestampUrl` | string | RFC 3161 HTTPS 地址 | 无 | 签名的公共时间戳 |
 
-> **重要提示**：此脚本**不需要** `-Version` 参数。版本值在内部硬编码为 `0.1.5` 与主项目匹配。某些之前的文档可能错误地显示 `-Version 0.1.5`。
+> **重要提示**：此脚本**不需要** `-Version` 参数。版本值在内部硬编码为 `0.1.6` 与主项目匹配。某些之前的文档可能错误地显示 `-Version 0.1.6`。
 
 ### 生成安装器
 
@@ -103,27 +103,27 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 
 ### 重要："Actor" 参数
 
-`Update-CommMonitorOwnershipManifestCas` 函数位于安装模块 (`CommMonitor.InstallHelpers.psm1`) 中，需要 `Actor` 参数，允许值为 `Task5` 或 `Helper`。**但此参数不被 `Build-Installer.ps1` 使用**或任何标准构建脚本。
+`Update-CherrugMonitorOwnershipManifestCas` 函数位于安装模块 (`CherrugMonitor.InstallHelpers.psm1`) 中，需要 `Actor` 参数，允许值为 `Task5` 或 `Helper`。**但此参数不被 `Build-Installer.ps1` 使用**或任何标准构建脚本。
 
 如果在运行 `Build-Installer.ps1` 时收到 `Actor` 参数的提示，这表明：
 
-1. **正在运行的不是正确的脚本** - `Build-Installer.ps1` 从未调用 `Update-CommMonitorOwnershipManifestCas`
+1. **正在运行的不是正确的脚本** - `Build-Installer.ps1` 从未调用 `Update-CherrugMonitorOwnershipManifestCas`
 2. 可能已加载之前的 PowerShell 模块
 3. 可能在误操作的测试环境中
 
 **解决方案**：在生成安装器前，请确保模块未加载：
 ```powershell
-Remove-Module CommMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
+Remove-Module CherrugMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
 ```
 
 输出：
 
 ```text
 artifacts\installer\Cherrug串口监控-安装程序-x64.exe
-artifacts\release\0.1.5\
+artifacts\release\0.1.6\
 ```
 
-`artifacts\installer\Cherrug串口监控-安装程序-x64.exe` 是本地构建源文件名；`artifacts\release\0.1.5` 中的公开下载名与它分离，目录只包含六个可以公开上传的文件：
+`artifacts\installer\Cherrug串口监控-安装程序-x64.exe` 是本地构建源文件名；`artifacts\release\0.1.6` 中的公开下载名与它分离，目录只包含六个可以公开上传的文件：
 
 1. `CherrugSerialMonitor-Setup-x64.exe`
 2. `CherrugSerialMonitor-User-Manual-zh-CN.pdf`
@@ -141,7 +141,7 @@ artifacts\release\0.1.5\
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Test-ReleaseBundle.ps1 `
-  -Version 0.1.5
+  -Version 0.1.6
 ```
 
 验证成功时会输出 `Status: Verified`、安装程序 SHA-256、签名证书指纹和文件数量；目录多出、缺少或被修改任何文件都会失败。
@@ -163,7 +163,7 @@ py -3.12 -m venv .\.venv-docs
 把 DOCX 复制到纯英文临时目录，用独立 LibreOffice 配置转换成 PDF，再渲染全部页面。这样不会与正在运行的 LibreOffice 共用配置，也能避开部分环境对非英文路径的兼容问题：
 
 ```powershell
-$manualStage = Join-Path $env:TEMP ("lemon-manual-" + [guid]::NewGuid().ToString("N"))
+$manualStage = Join-Path $env:TEMP ("cherrug-manual-" + [guid]::NewGuid().ToString("N"))
 $manualInput = Join-Path $manualStage "input"
 $manualOutput = Join-Path $manualStage "output"
 $manualProfile = Join-Path $manualStage "profile"

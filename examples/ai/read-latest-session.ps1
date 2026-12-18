@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
-    [string] $ClientPath = 'C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe',
-    [string] $OutputPath = (Join-Path $PWD 'lemon-events.jsonl'),
+    [string] $ClientPath = 'C:\Program Files\Cherrug串口监控\ai\Cherrug.SerialMonitor.AI.exe',
+    [string] $OutputPath = (Join-Path $PWD 'cherrug-events.jsonl'),
     [ValidateRange(1, 1000)][int] $PageSize = 500
 )
 
@@ -12,18 +12,18 @@ if (-not (Test-Path -LiteralPath $ClientPath -PathType Leaf)) {
     throw "AI client not found: $ClientPath"
 }
 
-function Invoke-LemonJson {
+function Invoke-CherrugJson {
     param([Parameter(Mandatory)][string[]] $Arguments)
 
     $text = (& $ClientPath @Arguments 2>&1 | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) {
-        throw "Lemon AI client failed with exit code $LASTEXITCODE`: $text"
+        throw "Cherrug AI client failed with exit code $LASTEXITCODE`: $text"
     }
     return $text | ConvertFrom-Json
 }
 
-$status = Invoke-LemonJson -Arguments @('status', '--json')
-$sessionPage = Invoke-LemonJson -Arguments @(
+$status = Invoke-CherrugJson -Arguments @('status', '--json')
+$sessionPage = Invoke-CherrugJson -Arguments @(
     'sessions', 'list', '--limit', '1000', '--json')
 $latest = @($sessionPage.sessions) |
     Sort-Object { [DateTimeOffset]$_.startedUtc } -Descending |
@@ -53,7 +53,7 @@ try {
             $arguments.Add($receipt)
         }
 
-        $page = Invoke-LemonJson -Arguments $arguments.ToArray()
+        $page = Invoke-CherrugJson -Arguments $arguments.ToArray()
         foreach ($event in @($page.events)) {
             $writer.WriteLine(($event | ConvertTo-Json -Depth 12 -Compress))
         }

@@ -1,4 +1,4 @@
-"""Read every event from the newest Lemon serial-monitoring session.
+"""Read every event from the newest Cherrug serial-monitoring session.
 
 The script calls the installed JSON CLI. It never opens a COM port.
 """
@@ -10,8 +10,8 @@ import subprocess
 from pathlib import Path
 
 
-CLIENT = Path(r"C:\Program Files\Cherrug串口监控\ai\Lemon.SerialMonitor.AI.exe")
-OUTPUT = Path("lemon-events.jsonl")
+CLIENT = Path(r"C:\Program Files\Cherrug串口监控\ai\Cherrug.SerialMonitor.AI.exe")
+OUTPUT = Path("cherrug-events.jsonl")
 
 
 def run_json(*arguments: str) -> dict:
@@ -24,7 +24,7 @@ def run_json(*arguments: str) -> dict:
     )
     if completed.returncode != 0:
         raise RuntimeError(
-            f"Lemon AI client exited with {completed.returncode}: "
+            f"Cherrug AI client exited with {completed.returncode}: "
             f"{completed.stderr.strip()}"
         )
     return json.loads(completed.stdout)

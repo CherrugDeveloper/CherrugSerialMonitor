@@ -104,7 +104,7 @@ function Invoke-CheckedCommand {
     }
 }
 
-function Convert-LemonPackagedRepositoryLicenseLink {
+function Convert-CherrugPackagedRepositoryLicenseLink {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string] $Path)
 
@@ -284,7 +284,7 @@ function Remove-VerifiedDirectoryTree {
     Remove-Item -LiteralPath $normalizedTarget -Recurse -Force
 }
 
-function Reset-LemonAppPublishOutput {
+function Reset-CherrugAppPublishOutput {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string] $PhaseRoot,
@@ -312,7 +312,7 @@ function Reset-LemonAppPublishOutput {
     [void] [IO.Directory]::CreateDirectory($normalizedAppOutput)
 }
 
-function Assert-LemonAppPublishOutput {
+function Assert-CherrugAppPublishOutput {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string] $AppOutput)
 
@@ -347,7 +347,7 @@ function Assert-LemonAppPublishOutput {
     }
 }
 
-function Assert-LemonPublishedMetadata {
+function Assert-CherrugPublishedMetadata {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string] $FilePath,
@@ -422,7 +422,7 @@ if (-not $SkipClean -and (Test-Path -LiteralPath $phaseRoot)) {
         -TargetPath $phaseRoot
 }
 [void] [IO.Directory]::CreateDirectory($phaseRoot)
-Reset-LemonAppPublishOutput `
+Reset-CherrugAppPublishOutput `
     -PhaseRoot $phaseRoot `
     -AppOutput $appOutput
 New-Item -ItemType Directory -Force -Path `
@@ -472,7 +472,7 @@ try {
         '-p:DebugSymbols=false',
         '--nologo',
         '--output', $appOutput)
-    Assert-LemonAppPublishOutput -AppOutput $appOutput
+    Assert-CherrugAppPublishOutput -AppOutput $appOutput
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
         'publish', 'src\CommMonitor.Service\CommMonitor.Service.csproj',
         '--configuration', $Configuration,
@@ -483,7 +483,7 @@ try {
         '--nologo',
         '--output', $serviceOutput)
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'publish', 'src\Lemon.SerialMonitor.AI\Lemon.SerialMonitor.AI.csproj',
+        'publish', 'src\CommMonitor.SerialMonitor.AI\CommMonitor.SerialMonitor.AI.csproj',
         '--configuration', $Configuration,
         '--runtime', 'win-x64',
         '--self-contained', 'true',
@@ -492,7 +492,7 @@ try {
         '--nologo',
         '--output', $aiOutput)
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'publish', 'src\Lemon.UninstallHelper\Lemon.UninstallHelper.csproj',
+        'publish', 'src\CommMonitor.UninstallHelper\CommMonitor.UninstallHelper.csproj',
         '--configuration', $Configuration,
         '--runtime', 'win-x64',
         '--self-contained', 'true',
@@ -502,34 +502,34 @@ try {
         '--output', $helperOutput)
 
     $publicProductName = 'Cherrug串口监控'
-    $companyName = 'Lemon Serial Monitor'
-    Assert-LemonPublishedMetadata `
-        -FilePath (Join-Path $appOutput 'Lemon.SerialMonitor.exe') `
+    $companyName = 'Cherrug Serial Monitor'
+    Assert-CherrugPublishedMetadata `
+        -FilePath (Join-Path $appOutput 'Cherrug.SerialMonitor.exe') `
         -ProductName $publicProductName `
         -FileDescription $publicProductName `
         -CompanyName $companyName
-    Assert-LemonPublishedMetadata `
+    Assert-CherrugPublishedMetadata `
         -FilePath (Join-Path $appOutput 'CommMonitor.Core.dll') `
         -ProductName $publicProductName `
         -FileDescription ($publicProductName + '核心组件') `
         -CompanyName $companyName
-    Assert-LemonPublishedMetadata `
+    Assert-CherrugPublishedMetadata `
         -FilePath (Join-Path $serviceOutput 'CommMonitor.Service.exe') `
         -ProductName ($publicProductName + '服务') `
         -FileDescription ($publicProductName + '服务') `
         -CompanyName $companyName
-    Assert-LemonPublishedMetadata `
+    Assert-CherrugPublishedMetadata `
         -FilePath (Join-Path $serviceOutput 'CommMonitor.Core.dll') `
         -ProductName $publicProductName `
         -FileDescription ($publicProductName + '核心组件') `
         -CompanyName $companyName
-    Assert-LemonPublishedMetadata `
-        -FilePath (Join-Path $aiOutput 'Lemon.SerialMonitor.AI.exe') `
+    Assert-CherrugPublishedMetadata `
+        -FilePath (Join-Path $aiOutput 'Cherrug.SerialMonitor.AI.exe') `
         -ProductName ($publicProductName + ' AI 接口') `
         -FileDescription ($publicProductName + ' AI 接口') `
         -CompanyName $companyName
-    Assert-LemonPublishedMetadata `
-        -FilePath (Join-Path $helperOutput 'Lemon.UninstallHelper.exe') `
+    Assert-CherrugPublishedMetadata `
+        -FilePath (Join-Path $helperOutput 'Cherrug.UninstallHelper.exe') `
         -ProductName ($publicProductName + '卸载组件') `
         -FileDescription ($publicProductName + '卸载组件') `
         -CompanyName $companyName
@@ -573,10 +573,10 @@ if ($TestSignDriver) {
     try { $certificateThumbprint = $certificate.Thumbprint }
     finally { $certificate.Dispose() }
     foreach ($executable in @(
-            (Join-Path $appOutput 'Lemon.SerialMonitor.exe'),
+            (Join-Path $appOutput 'Cherrug.SerialMonitor.exe'),
             (Join-Path $serviceOutput 'CommMonitor.Service.exe'),
-            (Join-Path $aiOutput 'Lemon.SerialMonitor.AI.exe'),
-            (Join-Path $helperOutput 'Lemon.UninstallHelper.exe'))) {
+            (Join-Path $aiOutput 'Cherrug.SerialMonitor.AI.exe'),
+            (Join-Path $helperOutput 'Cherrug.UninstallHelper.exe'))) {
         & (Join-Path $PSScriptRoot 'Sign-Release.ps1') `
             -FilePath $executable `
             -CertificateThumbprint $certificateThumbprint `
@@ -628,7 +628,7 @@ foreach ($releaseDocumentName in @(
         'RELEASE_NOTES_0.1.8.en.md',
         'RELEASE_NOTES_0.1.8.it.md',
         'RELEASE_NOTES_0.1.8.zh-CN.md')) {
-    Convert-LemonPackagedRepositoryLicenseLink `
+    Convert-CherrugPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }
 $examplesSource = Join-Path $repoRoot 'examples\ai'
@@ -668,10 +668,10 @@ $manifestPath = Join-Path $phaseRoot 'SHA256SUMS.txt'
 Set-Content -LiteralPath $manifestPath -Value $manifestLines -Encoding UTF8
 
 $requiredPackageOutputs = @(
-    (Join-Path $appOutput 'Lemon.SerialMonitor.exe'),
+    (Join-Path $appOutput 'Cherrug.SerialMonitor.exe'),
     (Join-Path $serviceOutput 'CommMonitor.Service.exe'),
-    (Join-Path $aiOutput 'Lemon.SerialMonitor.AI.exe'),
-    (Join-Path $helperOutput 'Lemon.UninstallHelper.exe'),
+    (Join-Path $aiOutput 'Cherrug.SerialMonitor.AI.exe'),
+    (Join-Path $helperOutput 'Cherrug.UninstallHelper.exe'),
     (Join-Path $driverOutput 'CommMonitor.Driver.sys'),
     (Join-Path $driverOutput 'CommMonitor.Driver.inf'),
     $rootLicenseOutput,

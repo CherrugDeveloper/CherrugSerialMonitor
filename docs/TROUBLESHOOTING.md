@@ -122,7 +122,7 @@ HEX、文本、C 数组和 Python bytes 是纯负载格式，多行时会直接�
 先运行：
 
 ```powershell
-& '<安装目录>\ai\Lemon.SerialMonitor.AI.exe' status --json
+& '<安装目录>\ai\Cherrug.SerialMonitor.AI.exe' status --json
 ```
 
 检查：

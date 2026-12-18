@@ -73,7 +73,7 @@ The location selected in the installation wizard is for the desktop application.
 - Installation state and uninstall helper: `%ProgramData%\CherrugSerialMonitor\Installer`
 - AI lease for the currently authorized user: that user's `%LocalAppData%\CherrugSerialMonitor\AI`
 
-These internal directories do not need to be changed manually. The desktop application's executable is `Lemon.SerialMonitor.exe`. After desktop installation finishes, launch it from the Start menu or desktop shortcut; the complete PDF user manual can also be opened directly from the Start menu.
+These internal directories do not need to be changed manually. The desktop application's executable is `Cherrug.SerialMonitor.exe`. After desktop installation finishes, launch it from the Start menu or desktop shortcut; the complete PDF user manual can also be opened directly from the Start menu.
 
 ## Windows Server
 

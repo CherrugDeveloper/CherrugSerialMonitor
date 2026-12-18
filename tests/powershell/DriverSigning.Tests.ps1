@@ -5,7 +5,7 @@ Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
 
 Set-StrictMode -Version Latest
 
-Describe 'CommMonitor driver signing verification' {
+Describe 'Cherrug driver signing verification' {
     $signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
 
     It 'uses the PnP Authenticode policy for test-signed SYS and CAT verification' {
@@ -29,7 +29,7 @@ Describe 'CommMonitor driver signing verification' {
     }
 }
 
-Describe 'Lemon visible Windows metadata' {
+Describe 'Cherrug visible Windows metadata' {
     $signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
     $driverInfText = [IO.File]::ReadAllText($driverInfPath, $utf8NoBom)
     $serviceProgramText = [IO.File]::ReadAllText($serviceProgramPath, $utf8NoBom)
@@ -39,53 +39,53 @@ Describe 'Lemon visible Windows metadata' {
     $aiProjectText = [IO.File]::ReadAllText($aiProjectPath, $utf8NoBom)
     $helperProjectText = [IO.File]::ReadAllText($helperProjectPath, $utf8NoBom)
 
-    It 'uses the Lemon name in the certificate confirmation dialog' {
+    It 'uses the Cherrug name in the certificate confirmation dialog' {
         $signingText.Contains(
-            "`$subject = 'CN=Lemon Serial Monitor Local Test Driver'") |
+            "`$subject = 'CN=Cherrug Serial Monitor Local Test Driver'") |
             Should Be $true
     }
 
-    It 'uses the Lemon name in driver package descriptions' {
+    It 'uses the Cherrug name in driver package descriptions' {
         $driverInfText.Contains(
-            'ProviderName = "Lemon Serial Monitor"') |
+            'ProviderName = "Cherrug Serial Monitor"') |
             Should Be $true
         $driverInfText.Contains(
-            'ServiceName = "Lemon Serial Monitor Port Filter"') |
+            'ServiceName = "Cherrug Serial Monitor Port Filter"') |
             Should Be $true
         $driverInfText.Contains(
-            'DiskName = "Lemon Serial Monitor Driver Installation Media"') |
+            'DiskName = "Cherrug Serial Monitor Driver Installation Media"') |
             Should Be $true
     }
 
-    It 'uses the Lemon name for the Windows service host' {
+    It 'uses the Cherrug name for the Windows service host' {
         $serviceProgramText.Contains(
-            'options.ServiceName = "Lemon Serial Monitor Capture Service";') |
+            'options.ServiceName = "Cherrug Serial Monitor Capture Service";') |
             Should Be $true
     }
 
-    It 'uses Lemon product metadata for the service executable' {
+    It 'uses Cherrug product metadata for the service executable' {
         $serviceProjectText.Contains("<Product>$serviceProductName</Product>") |
             Should Be $true
         $serviceProjectText.Contains("<Title>$serviceProductName</Title>") |
             Should Be $true
-        $serviceProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
+        $serviceProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should Be $true
         $serviceProjectText.Contains("<Description>$serviceDescription</Description>") |
             Should Be $true
     }
 
-    It 'uses Lemon product metadata for every managed Windows component' {
+    It 'uses Cherrug product metadata for every managed Windows component' {
         $coreProjectText.Contains("<Product>$publicProductName</Product>") |
             Should Be $true
         $coreProjectText.Contains("<AssemblyTitle>$coreTitle</AssemblyTitle>") |
             Should Be $true
-        $coreProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
+        $coreProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should Be $true
-        $appProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
+        $appProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should Be $true
         $aiProjectText.Contains("<AssemblyTitle>$aiTitle</AssemblyTitle>") |
             Should Be $true
-        $aiProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
+        $aiProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should Be $true
         $aiProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
             Should Be $true
@@ -93,7 +93,7 @@ Describe 'Lemon visible Windows metadata' {
             Should Be $true
         $helperProjectText.Contains("<AssemblyTitle>$helperTitle</AssemblyTitle>") |
             Should Be $true
-        $helperProjectText.Contains('<Company>Lemon Serial Monitor</Company>') |
+        $helperProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should Be $true
         $helperProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
             Should Be $true

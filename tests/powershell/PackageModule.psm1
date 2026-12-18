@@ -6,10 +6,10 @@ $buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
 $innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
 $licensePath = Join-Path $repoRoot 'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
 $buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-$resolverPath = Join-Path $repoRoot 'scripts/Resolve-LemonInteractiveUserSid.ps1'
+$resolverPath = Join-Path $repoRoot 'scripts/CherrugMonitor.InstallHelpers.psm1'
 $chineseLanguagePath = Join-Path $repoRoot 'installer/third-party/ChineseSimplified.isl'
 $chineseLanguageLicensePath = Join-Path $repoRoot 'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$guardPath = Join-Path $repoRoot 'scripts/Test-LemonBrand.ps1'
+$guardPath = Join-Path $repoRoot 'scripts/Test-BilingualDocs.ps1'
 $workflowPath = Join-Path $repoRoot '.github/workflows/brand-guard.yml'
 $signingPath = Join-Path $repoRoot 'scripts/Test-SignDriver.ps1'
 $driverInfPath = Join-Path $repoRoot 'src/CommMonitor.Driver/CommMonitor.Driver.inx'
@@ -17,9 +17,9 @@ $serviceProgramPath = Join-Path $repoRoot 'src/CommMonitor.Service/Program.cs'
 $serviceProjectPath = Join-Path $repoRoot 'src/CommMonitor.Service/CommMonitor.Service.csproj'
 $coreProjectPath = Join-Path $repoRoot 'src/CommMonitor.Core/CommMonitor.Core.csproj'
 $appProjectPath = Join-Path $repoRoot 'src/CommMonitor.App/CommMonitor.App.csproj'
-$aiProjectPath = Join-Path $repoRoot 'src/Lemon.SerialMonitor.AI/Lemon.SerialMonitor.AI.csproj'
-$helperProjectPath = Join-Path $repoRoot 'src/Lemon.UninstallHelper/Lemon.UninstallHelper.csproj'
-$publicProductName = 'Lemon' + (-join @(
+$aiProjectPath = Join-Path $repoRoot 'src/CommMonitor.SerialMonitor.AI/CommMonitor.SerialMonitor.AI.csproj'
+$helperProjectPath = Join-Path $repoRoot 'src/CommMonitor.UninstallHelper/CommMonitor.UninstallHelper.csproj'
+$publicProductName = 'Cherrug' + (-join @(
             [char]0x4E32,
             [char]0x53E3,
             [char]0x76D1,
