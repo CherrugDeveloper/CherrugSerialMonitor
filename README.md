@@ -14,9 +14,9 @@ CherrugSerialMonitor è uno strumento gratuito e open source (licenza MIT) per i
 
 Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
-La versione corrente è `0.1.9`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Cherrug Serial Monitor` di `qingningmneg`, mantenuto come `CherrugDeveloper`.
+La versione corrente è `0.1.10`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Cherrug Serial Monitor` di `qingningmneg`, mantenuto come `CherrugDeveloper`.
 
-Vedi le [note di rilascio 0.1.9](docs/RELEASE_NOTES_0.1.9.md).
+Vedi le [note di rilascio 0.1.10](docs/RELEASE_NOTES_0.1.10.md).
 
 ## 3 Minuti per Iniziare il Monitoraggio
 
@@ -148,6 +148,7 @@ Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'in
 
 ## Cronologia Versioni
 
+- **0.1.10** (2026-12-19): Risoluzione failure nei test Pester tramite alias e aggiornamento coerenza assembly
 - **0.1.9** (2026-12-19): Aggiornamento versione con miglioramenti di test e correzioni di diagnostica
 - **0.1.8** (2026-12-17): Aggiornamento versione con correzioni minori e aggiornamento Sicurezza SQLite
 - **0.1.7** (2026-12-17): Aggiornamento versione con correzioni minori
