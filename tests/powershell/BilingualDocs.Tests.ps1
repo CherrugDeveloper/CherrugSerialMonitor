@@ -6,7 +6,7 @@ Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force
 Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' {
-    It 'defines exactly fourteen pairs including both release-note versions' {
+    It 'defines exactly fifteen pairs including both release-note versions' {
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot/BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         $pairCount = 0
         foreach ($line in $moduleContent -split "`n") {
@@ -14,7 +14,7 @@ Describe 'Bilingual documentation guard' {
                 $pairCount++
             }
         }
-        $pairCount | Should -Be 14
+        $pairCount | Should -Be 15
 
         $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
         if ($null -eq $docPairs) {
@@ -29,11 +29,11 @@ Describe 'Bilingual documentation guard' {
         }
     }
 
-    It 'accepts all fourteen complete bilingual document pairs' {
+    It 'accepts all fifteen complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
         $output = Invoke-TestBilingualGuard -Root $root
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=14'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=15'
     }
 
     It 'rejects a missing English mirror' {
@@ -143,7 +143,7 @@ Describe 'Bilingual documentation guard' {
         $fixtureGuard = Join-Path $fixtureScripts 'Test-BilingualDocs.ps1'
         Copy-Item -LiteralPath (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1') -Destination $fixtureGuard
         $output = @(& $fixtureGuard)
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=14'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=15'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
@@ -158,7 +158,7 @@ Describe 'Bilingual documentation guard' {
 
     It 'validates the real repository root once all mirrors exist' -Skip:($missingRealMirrors.Count -ne 0) {
         $output = @(& (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1'))
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=14'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=15'
     }
 }
 
