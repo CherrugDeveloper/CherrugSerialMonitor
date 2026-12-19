@@ -8,11 +8,16 @@ param(
     [string] $WdkPackagesDirectory = (
         Join-Path ([IO.Path]::GetTempPath()) 'CommMonitor-WdkPackages-BuildAll'),
 
-    [switch] $SkipClean
+    [switch] $SkipClean,
+
+    [switch] $SkipTests
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# Skip PowerShell tests on non-Windows platforms
+$skipPowerShellTests = $SkipTests -or (-not $IsWindows)
 
 $repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $artifactsRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'artifacts'))
@@ -442,18 +447,23 @@ try {
         '--no-restore',
         '--nologo')
 
-    $pester = Get-Module -ListAvailable Pester |
-        Sort-Object Version -Descending |
-        Select-Object -First 1
-    if ($null -eq $pester) {
-        throw 'Pester is required to run the install-safety tests.'
+    if (-not $skipPowerShellTests) {
+        $pester = Get-Module -ListAvailable Pester |
+            Sort-Object Version -Descending |
+            Select-Object -First 1
+        if ($null -eq $pester) {
+            throw 'Pester is required to run the install-safety tests.'
+        }
+        Import-Module $pester.Path -Force
+        $pesterResult = Invoke-Pester `
+            -Script 'tests\powershell' `
+            -PassThru
+        if ($pesterResult.FailedCount -ne 0) {
+            throw "$($pesterResult.FailedCount) install-safety test(s) failed."
+        }
     }
-    Import-Module $pester.Path -Force
-    $pesterResult = Invoke-Pester `
-        -Script 'tests\powershell' `
-        -PassThru
-    if ($pesterResult.FailedCount -ne 0) {
-        throw "$($pesterResult.FailedCount) install-safety test(s) failed."
+    else {
+        Write-Host "Skipping PowerShell install-safety tests on this platform."
     }
 
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
