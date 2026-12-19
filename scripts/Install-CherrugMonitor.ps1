@@ -15,7 +15,7 @@ Import-Module (Join-Path $PSScriptRoot 'CherrugMonitor.InstallHelpers.psm1') -Fo
 Import-Module (Join-Path $PSScriptRoot 'Cherrug.Platform.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'Cherrug.SetupTransactions.psm1') -Force
 
-$productVersion = '0.1.8'
+$productVersion = '0.1.9'
 $filterName = 'CherrugMonitorFilter'
 $kernelServiceName = 'CherrugMonitorFilter'
 $userServiceName = 'CherrugMonitorService'
