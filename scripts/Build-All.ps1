@@ -16,8 +16,13 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+# Detect Windows platform (compatible with both Windows PowerShell 5.1 and PowerShell 7+)
+$isWindows = $IsWindows
+if ($null -eq $isWindows) {
+    $isWindows = [System.Environment]::OSVersion.Platform -eq 'Win32NT'
+}
 # Skip PowerShell tests on non-Windows platforms
-$skipPowerShellTests = $SkipTests -or (-not $IsWindows)
+$skipPowerShellTests = $SkipTests -or (-not $isWindows)
 
 $repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $artifactsRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'artifacts'))
