@@ -43,8 +43,8 @@ Describe 'Cherrug user-visible runtime branding' {
                 -Raw `
                 -LiteralPath (Join-Path $repoRoot $check.Path) `
                 -Encoding UTF8
-            $text.Contains($check.OldPhrase) | Should -Be $false
-            $text.Contains($check.NewPhrase) | Should -Be $true
+            $text.Contains($check.OldPhrase) | Should Be $false
+            $text.Contains($check.NewPhrase) | Should Be $true
         }
     }
 
@@ -68,12 +68,12 @@ Describe 'Cherrug user-visible runtime branding' {
                 @(
                     "$legacyToken installation requires",
                     'Cherrug serial monitor installation requires'))) {
-            $installerText.Contains($phrases[0]) | Should -Be $false
-            $installerText.Contains($phrases[1]) | Should -Be $true
+            $installerText.Contains($phrases[0]) | Should Be $false
+            $installerText.Contains($phrases[1]) | Should Be $true
         }
         $signingText.Contains("selected $legacyToken signing certificate") |
-            Should -Be $false
+            Should Be $false
         $signingText.Contains('selected Cherrug serial monitor signing certificate') |
-            Should -Be $true
+            Should Be $true
     }
 }

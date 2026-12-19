@@ -28,7 +28,7 @@ Describe 'Cherrug payload manifest validation' {
 
         $result = Assert-CherrugPayloadManifest -PackageRoot $root
 
-        $result.FileCount | Should -Be 1
+        $result.FileCount | Should Be 1
     }
 
     It 'rejects a payload file changed after manifest creation' {
@@ -36,7 +36,7 @@ Describe 'Cherrug payload manifest validation' {
         New-TestPayload -Root $root
         Add-Content -LiteralPath (Join-Path $root 'app/sample.bin') -Value 'x'
 
-        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
     }
 
     It 'rejects unlisted and missing payload files' {
@@ -47,7 +47,7 @@ Describe 'Cherrug payload manifest validation' {
             'extra',
             [Text.UTF8Encoding]::new($false))
 
-        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
     }
 
     It 'rejects traversal and duplicate manifest paths' {
@@ -58,7 +58,7 @@ Describe 'Cherrug payload manifest validation' {
             (Join-Path $root 'SHA256SUMS.txt'),
             "$hash  ../outside.bin`n",
             [Text.UTF8Encoding]::new($false))
-        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
 
         New-TestPayload -Root $root
         $validHash = (Get-FileHash `
@@ -68,6 +68,6 @@ Describe 'Cherrug payload manifest validation' {
             (Join-Path $root 'SHA256SUMS.txt'),
             "$validHash  app/sample.bin`n$validHash  APP/SAMPLE.BIN`n",
             [Text.UTF8Encoding]::new($false))
-        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should -Throw
+        { Assert-CherrugPayloadManifest -PackageRoot $root } | Should Throw
     }
 }
