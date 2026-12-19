@@ -11602,6 +11602,277 @@ function Invoke-CherrugMonitorAdminGuardedAction {
     & $WriteAction
 }
 
+# CommMonitor alias functions for backward compatibility with tests
+function New-CommMonitorInstallBackup {
+    [CmdletBinding()]
+    param()
+    New-CherrugMonitorInstallBackup @PSBoundParameters
+}
+
+function ConvertTo-CommMonitorInstallBackupJson {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path
+    )
+    ConvertTo-CherrugMonitorInstallBackupJson @PSBoundParameters
+}
+
+function ConvertFrom-CommMonitorInstallBackupJson {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Json
+    )
+    ConvertFrom-CherrugMonitorInstallBackupJson @PSBoundParameters
+}
+
+function Resolve-CommMonitorInstallRoot {
+    [CmdletBinding()]
+    param()
+    Resolve-CherrugMonitorInstallRoot @PSBoundParameters
+}
+
+function Assert-CommMonitorOwnershipState {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path,
+
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Signature
+    )
+    Assert-CherrugMonitorOwnershipState @PSBoundParameters
+}
+
+function Assert-CommMonitorOwnershipManifestState {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path,
+
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $ManifestJson
+    )
+    Assert-CherrugMonitorOwnershipManifestState @PSBoundParameters
+}
+
+function Assert-CommMonitorOwnershipEnvelope {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Content
+    )
+    Assert-CherrugMonitorOwnershipEnvelope @PSBoundParameters
+}
+
+function New-CommMonitorOwnershipPayload {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path,
+
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Manifest
+    )
+    New-CherrugMonitorOwnershipPayload @PSBoundParameters
+}
+
+function New-CommMonitorOwnershipEnvelope {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Payload
+    )
+    New-CherrugMonitorOwnershipEnvelope @PSBoundParameters
+}
+
+function New-CommMonitorOwnershipAnchor {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Envelope,
+
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $ProviderId
+    )
+    New-CherrugMonitorOwnershipAnchor @PSBoundParameters
+}
+
+function Update-CommMonitorOwnershipManifestCas {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Manifest,
+
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Cas
+    )
+    Update-CherrugMonitorOwnershipManifestCas @PSBoundParameters
+}
+
+function Update-CommMonitorOwnershipStateCas {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $State,
+
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Cas
+    )
+    Update-CherrugMonitorOwnershipStateCas @PSBoundParameters
+}
+
+function Get-CommMonitorSha256Hex {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $InputObject
+    )
+    Get-CherrugMonitorSha256Hex @PSBoundParameters
+}
+
+function Get-CommMonitorHmacSha256Hex {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Key,
+
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Message
+    )
+    Get-CherrugMonitorHmacSha256Hex @PSBoundParameters
+}
+
+function ConvertTo-CommMonitorCanonicalJson {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $PSObject
+    )
+    ConvertTo-CherrugMonitorCanonicalJson @PSBoundParameters
+}
+
+function Get-CommMonitorCanonicalJsonBytes {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Json
+    )
+    Get-CherrugMonitorCanonicalJsonBytes @PSBoundParameters
+}
+
+function Get-CommMonitorCanonicalStateFileBytes {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path
+    )
+    Get-CherrugMonitorCanonicalStateFileBytes @PSBoundParameters
+}
+
+function ConvertFrom-CommMonitorStrictJson {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Json
+    )
+    ConvertFrom-CherrugMonitorStrictJson @PSBoundParameters
+}
+
+function New-CommMonitorOwnedObject {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Object,
+
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Owner
+    )
+    New-CherrugMonitorOwnedObject @PSBoundParameters
+}
+
+function Invoke-CommMonitorWindowsPathProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path
+    )
+    Invoke-CherrugMonitorWindowsPathProbe @PSBoundParameters
+}
+
+function Invoke-CommMonitorWindowsInteractiveSessionProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $UserName
+    )
+    Invoke-CherrugMonitorWindowsInteractiveSessionProbe @PSBoundParameters
+}
+
+function Invoke-CommMonitorWindowsProfileListProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Sid
+    )
+    Invoke-CherrugMonitorWindowsProfileListProbe @PSBoundParameters
+}
+
+function Invoke-CommMonitorWindowsKnownFolderProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $KnownFolderId
+    )
+    Invoke-CherrugMonitorWindowsKnownFolderProbe @PSBoundParameters
+}
+
+function Invoke-CommMonitorWindowsLegacyMarkerProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $MarkerPath
+    )
+    Invoke-CherrugMonitorWindowsLegacyMarkerProbe @PSBoundParameters
+}
+
+function Resolve-CommMonitorAuthorizedUser {
+    [CmdletBinding()]
+    param()
+    Resolve-CherrugMonitorAuthorizedUser @PSBoundParameters
+}
+
+function New-CommMonitorWindowsOwnershipProbeCapability {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path
+    )
+    New-CherrugMonitorWindowsOwnershipProbeCapability @PSBoundParameters
+}
+
+function New-CommMonitorTestRegisteredTestProbeCapability {
+    [CmdletBinding()]
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string] $Path
+    )
+    New-CherrugMonitorWindowsOwnershipProbeCapability @PSBoundParameters
+}
+
+function Resolve-CommMonitorOwnershipRoots {
+    [CmdletBinding()]
+    param()
+    Resolve-CherrugMonitorOwnershipRoots @PSBoundParameters
+}
+
+function Resolve-CommMonitorTestOwnershipRoots {
+    [CmdletBinding()]
+    param()
+    Resolve-CherrugMonitorOwnershipRoots @PSBoundParameters
+}
+
 Export-ModuleMember -Function @(
     'Add-MultiStringValue',
     'Remove-MultiStringValue',
@@ -11674,5 +11945,35 @@ Export-ModuleMember -Function @(
     'New-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorAdministrator',
-    'Invoke-CherrugMonitorAdminGuardedAction'
+    'Invoke-CherrugMonitorAdminGuardedAction',
+    # CommMonitor aliases for backward compatibility with tests
+    'New-CommMonitorInstallBackup',
+    'ConvertTo-CommMonitorInstallBackupJson',
+    'ConvertFrom-CommMonitorInstallBackupJson',
+    'Resolve-CommMonitorInstallRoot',
+    'Assert-CommMonitorOwnershipState',
+    'Assert-CommMonitorOwnershipManifestState',
+    'Assert-CommMonitorOwnershipEnvelope',
+    'New-CommMonitorOwnershipPayload',
+    'New-CommMonitorOwnershipEnvelope',
+    'New-CommMonitorOwnershipAnchor',
+    'Update-CommMonitorOwnershipManifestCas',
+    'Update-CommMonitorOwnershipStateCas',
+    'Get-CommMonitorSha256Hex',
+    'Get-CommMonitorHmacSha256Hex',
+    'ConvertTo-CommMonitorCanonicalJson',
+    'Get-CommMonitorCanonicalJsonBytes',
+    'Get-CommMonitorCanonicalStateFileBytes',
+    'ConvertFrom-CommMonitorStrictJson',
+    'New-CommMonitorOwnedObject',
+    'Invoke-CommMonitorWindowsPathProbe',
+    'Invoke-CommMonitorWindowsInteractiveSessionProbe',
+    'Invoke-CommMonitorWindowsProfileListProbe',
+    'Invoke-CommMonitorWindowsKnownFolderProbe',
+    'Invoke-CommMonitorWindowsLegacyMarkerProbe',
+    'Resolve-CommMonitorAuthorizedUser',
+    'New-CommMonitorWindowsOwnershipProbeCapability',
+    'New-CommMonitorTestRegisteredTestProbeCapability',
+    'Resolve-CommMonitorOwnershipRoots',
+    'Resolve-CommMonitorTestOwnershipRoots'
 )
