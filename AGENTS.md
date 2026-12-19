@@ -10,10 +10,10 @@ Questo file fornisce indicazioni agli agenti quando si lavora con il codice in q
 
 **Build Driver**: Richiedono Windows Driver Kit (WDK) - vedi `scripts/Build-Driver.ps1`.
 
-**Versioning Pacchetto**: La versione è memorizzata nei file `.csproj` (es. `<Version>0.1.5</Version>`), non in `package.json`.
-- La stringa di versione richiede tre segmenti per `<Version>` e `<InformationalVersion>` (es. `0.1.6`), ma **quattro segmenti** per `<FileVersion>` (es. `0.1.6.0`) per le versioni file Windows.
+**Versioning Pacchetto**: La versione è memorizzata nei file `.csproj` (es. `<Version>0.1.10</Version>`), non in `package.json`.
+- La stringa di versione richiede tre segmenti per `<Version>` e `<InformationalVersion>` (es. `0.1.10`), ma **quattro segmenti** per `<FileVersion>` (es. `0.1.10.0`) per le versioni file Windows.
 
-**Formato ProductMarker**: In `src/CommMonitor.UninstallHelper/Manifest/UninstallWorkBuilder.cs`, il ProductMarker deve usare il formato `CommMonitor:0.X.Y.Z` (es. `CommMonitor:0.1.8.0`) con **quattro segmenti di versione** per corrispondere ai file .csproj. Il pattern di validazione Regex `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$` richiede almeno tre gruppi numerici, quindi il ProductMarker deve essere nel formato `CommMonitor:0.1.8.0` (quattro segmenti, con il quarto segmento opzionale per la compatibilità con la regex).
+**Formato ProductMarker**: In `src/CommMonitor.UninstallHelper/Manifest/UninstallWorkBuilder.cs`, il ProductMarker deve usare il formato `CommMonitor:0.X.Y.Z` (es. `CommMonitor:0.1.10.0`) con **quattro segmenti di versione** per corrispondere ai file .csproj. Il pattern di validazione Regex `^CommMonitor:[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$` richiede almeno tre gruppi numerici, quindi il ProductMarker deve essere nel formato `CommMonitor:0.1.10.0` (quattro segmenti, con il quarto segmento opzionale per la compatibilità con la regex).
 
 **Pattern Pulizia Test SQLite**: I test che creano database SQLite devono usare un modello robusto `SafeDeleteDirectory` (5 retry con sleep 50ms-100ms e `SqliteConnection.ClearAllPools()`) per evitare `IOException` dovuti a lock file durante l'esecuzione parallela dei test. `CommMonitor.Service.Tests` usa `TestHelpers.SafeDeleteDirectory` o `TestHelpers.SafeDeleteDirectoryWithGC`; `CommMonitor.Core.Tests` usa implementazioni locali dello stesso pattern per evitare dipendenze cross-project.
 
