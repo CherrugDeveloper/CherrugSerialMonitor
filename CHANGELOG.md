@@ -14,13 +14,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - SQLite auxiliary files may exist in transient states after `PRAGMA wal_checkpoint(TRUNCATE)`
   - Ownership validation is skipped for these files to avoid race conditions
 
-### Version 0.1.8 - 2026-12-17
-#### Fixed
-- Fixed race condition in `ServiceStorageBoundary.VerifySessionPath()` that caused `System.IO.FileNotFoundException` when validating SQLite WAL/SHM/journal files after checkpoint operations
-  - Added `ValidateExistingSqliteAuxiliaryFile()` method for SQLite auxiliary files
-  - SQLite auxiliary files may exist in transient states after `PRAGMA wal_checkpoint(TRUNCATE)`
-  - Ownership validation is skipped for these files to avoid race conditions
-
 ## [0.1.8] - 2026-12-17
 
 ### Security
@@ -34,16 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.7] - 2026-12-17
 
-### Changed
-- Renamed source directories from `CherrugMonitor.*` to `CommMonitor.*` for consistent naming convention
-- Renamed `src/CherrugMonitor.Driver` to `src/CommMonitor.Driver`
-- Updated solution file `CommMonitor.sln` with corrected project paths and names
-- Updated project display names in solution file to use `CommMonitor.*` prefix instead of `Cherrug.*`
-
-## [0.1.7] - 2026-12-17
-
 ### Fixed
 - Standardized repository naming convention by renaming `src/CherrugMonitor.Driver` to `src/CommMonitor.Driver` and updating `CommMonitor.sln` to resolve build path inconsistencies
+- Renamed source directories from `CherrugMonitor.*` to `CommMonitor.*` for consistent naming convention
+- Updated solution file `CommMonitor.sln` with corrected project paths and names
+- Updated project display names in solution file to use `CommMonitor.*` prefix instead of `Cherrug.*`
 
 ## [0.1.6] - 2026-12-16
 
@@ -66,20 +54,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Synchronized `Package.Tests.ps1` document lists with build script changes
   - Added missing `docs/RELEASE_NOTES_0.1.0.zh-CN.md`
   - Restored historical 0.1.0 release-note links in bilingual files
-
-### Fixed
-- Created missing `docs/RELEASE_NOTES_0.1.0.zh-CN.md` to satisfy bilingual documentation contract tests
-- Restored historical 0.1.0 release-note links in `docs/RELEASE_NOTES_0.1.0.md`, `docs/RELEASE_NOTES_0.1.0.en.md`, and `docs/RELEASE_NOTES_0.1.0.zh-CN.md` to point to `.md` per bilingual test contract for historical 0.1.0 release notes (0.1.5 uses `.zh-CN.md` links)
-- Resolved Windows file lock contention by adding `SqliteConnection.ClearAllPools()` before `File.Move` in `CaptureAuthority.PublishInitializedSessionAsync` to release pooled SQLite connections before atomic file operations
-- Resolved WPF XAML compilation error MC3074: replaced non-functional `{local:Localization ...}` markup extension (missing `[MarkupExtensionQualify]` support) with standard `{x:Static local:Strings.PropertyName}` syntax in `MainWindow.xaml`
-  - Tab headers: "List", "Dump", "Terminal" → localized strings from resource files
-  - Copy button: "Copy Data" → "复制数据" (zh-CN)
-  - DataGrid column headers: "Index", "Time", "Process", "Port", "Direction", "Operation", "Status", "Length", "Flags" → localized strings
-- Added missing `Dump` property to `Strings.cs` class for Dump tab header localization
-- Removed duplicate `Direction` property from `Strings.cs` column headers section (already existed in checkboxes section)
-- Fixed test `AppArchitectureTests.App_assembly_uses_the_Cherrug_publish_identity_without_renaming_its_namespace()` to expect version "0.1.6"
-- Fixed ProductMarker format in `UninstallWorkBuilder.cs` from "CommMonitor:0.1.5" to "CommMonitor:0.1.5.0" (three version segments required by validation regex)
-- Fixed test `UninstallWorkBuilderTests.Builds_a_canonical_authenticated_work_manifest_from_one_owned_root()` to verify the corrected ProductMarker format
+  - Created missing `docs/RELEASE_NOTES_0.1.0.zh-CN.md` to satisfy bilingual documentation contract tests
+  - Restored historical 0.1.0 release-note links in `docs/RELEASE_NOTES_0.1.0.md`, `docs/RELEASE_NOTES_0.1.0.en.md`, and `docs/RELEASE_NOTES_0.1.0.zh-CN.md` to point to `.md` per bilingual test contract for historical 0.1.0 release notes (0.1.5 uses `.zh-CN.md` links)
+  - Resolved Windows file lock contention by adding `SqliteConnection.ClearAllPools()` before `File.Move` in `CaptureAuthority.PublishInitializedSessionAsync` to release pooled SQLite connections before atomic file operations
+  - Resolved WPF XAML compilation error MC3074: replaced non-functional `{local:Localization ...}` markup extension (missing `[MarkupExtensionQualify]` support) with standard `{x:Static local:Strings.PropertyName}` syntax in `MainWindow.xaml`
+    - Tab headers: "List", "Dump", "Terminal" → localized strings from resource files
+    - Copy button: "Copy Data" → "复制数据" (zh-CN)
+    - DataGrid column headers: "Index", "Time", "Process", "Port", "Direction", "Operation", "Status", "Length", "Flags" → localized strings
+  - Added missing `Dump` property to `Strings.cs` class for Dump tab header localization
+  - Removed duplicate `Direction` property from `Strings.cs` column headers section (already existed in checkboxes section)
+  - Fixed test `AppArchitectureTests.App_assembly_uses_the_Cherrug_publish_identity_without_renaming_its_namespace()` to expect version "0.1.6"
+  - Fixed ProductMarker format in `UninstallWorkBuilder.cs` from "CommMonitor:0.1.5" to "CommMonitor:0.1.5.0" (three version segments required by validation regex)
+  - Fixed test `UninstallWorkBuilderTests.Builds_a_canonical_authenticated_work_manifest_from_one_owned_root()` to verify the corrected ProductMarker format
 
 ## [0.1.4] - 2026-12-14
 

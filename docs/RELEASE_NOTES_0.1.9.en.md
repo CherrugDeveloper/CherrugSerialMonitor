@@ -1,8 +1,8 @@
 # Cherrug Serial Monitor 0.1.9 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.9.zh-CN.md) | [English](RELEASE_NOTES_0.1.9.md)
+[简体中文](RELEASE_NOTES_0.1.9.zh-CN.md) | [English](RELEASE_NOTES_0.1.9.en.md)
 
-Version 0.1.9 is a minor version update focused on improving test diagnostics and code maintainability.
+Version 0.1.9 is a small version update focused on improving test diagnostics and code maintainability.
 
 ## What Changed
 
@@ -16,7 +16,7 @@ Version 0.1.9 is a minor version update focused on improving test diagnostics an
 
 ## Release Assets
 
-Each 0.1.9 public release directory contains only six files that can be uploaded publicly:
+The following six files are publicly uploadable:
 
 1. `CherrugSerialMonitor-Setup-x64.exe`
 2. `Cherrug串口监控-完整操作手册-zh-CN.pdf`
@@ -25,7 +25,7 @@ Each 0.1.9 public release directory contains only six files that can be uploaded
 5. `LICENSE.txt`
 6. `SHA256SUMS.txt`
 
-The `SHA256SUMS.txt` covers only other five assets besides the manifest itself. Verify the same-version manifest before running Setup.
+The SHA256SUMS.txt covers the other five assets besides the manifest itself. Verify the same-version manifest before running Setup.
 
 ## Installation and Security
 
