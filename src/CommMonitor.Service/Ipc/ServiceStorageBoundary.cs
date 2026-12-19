@@ -101,9 +101,9 @@ internal sealed class ServiceStorageBoundary : IDisposable
             VerifyDirectoryLeases();
             EnsureFileIsDirectChild(path, SessionRoot, nameof(path));
             ValidateExistingFile(path, SessionRoot, publicRead: false);
-            ValidateExistingSqliteAuxiliaryFile(path + "-wal", SessionRoot);
-            ValidateExistingSqliteAuxiliaryFile(path + "-shm", SessionRoot);
-            ValidateExistingSqliteAuxiliaryFile(path + "-journal", SessionRoot);
+            ValidateExistingFile(path + "-wal", SessionRoot, publicRead: false);
+            ValidateExistingFile(path + "-shm", SessionRoot, publicRead: false);
+            ValidateExistingFile(path + "-journal", SessionRoot, publicRead: false);
         }
     }
 
@@ -422,66 +422,17 @@ internal sealed class ServiceStorageBoundary : IDisposable
                     $"Managed file resolves to a different path and will not be used: {path}");
             }
 
-            ValidateTrustedOwner(path, isDirectory: false);
+            try
+            {
+                ValidateTrustedOwner(path, isDirectory: false);
+            }
+            catch (FileNotFoundException)
+            {
+                // File may have disappeared between handle acquisition and validation.
+                // This can happen with SQLite auxiliary files (WAL, SHM, journal)
+                // in transient states after operations like PRAGMA wal_checkpoint(TRUNCATE).
+            }
             ApplyProtectedAcl(handle, CreateProtectedFileSecurity(publicRead));
-        }
-    }
-
-    private void ValidateExistingSqliteAuxiliaryFile(
-        string path,
-        string expectedRoot)
-    {
-        // SQLite auxiliary files (WAL, SHM, journal) may not exist immediately after
-        // operations like wal_checkpoint(TRUNCATE), or may exist in transient states.
-        // We only validate that if they exist, they are valid files with proper ownership.
-        if (!File.Exists(path))
-        {
-            return;
-        }
-
-        // Validate path is within expected root
-        string canonicalPath = Path.GetFullPath(path);
-        string canonicalRoot = Path.GetFullPath(expectedRoot);
-        string? parent = Path.GetDirectoryName(canonicalPath);
-        if (parent is null || !PathsEqual(parent, canonicalRoot))
-        {
-            throw new ArgumentException(
-                "The file must be a direct child of its managed storage directory.",
-                nameof(path));
-        }
-
-        // Try to open the file with CreateFileW to check it's not a reparse point or directory
-        SafeFileHandle handle = CreateFileW(
-            path,
-            ReadControl | FileReadAttributes,
-            FileShare.Read,
-            IntPtr.Zero,
-            OpenExisting,
-            FileFlagOpenReparsePoint,
-            IntPtr.Zero);
-
-        if (handle.IsInvalid)
-        {
-            // File may have disappeared between File.Exists() and CreateFileW()
-            return;
-        }
-
-        using (handle)
-        {
-            FileAttributeTagInfo attributes = GetAttributeTagInfo(handle, path);
-            if ((attributes.FileAttributes & FileAttributeReparsePoint) != 0)
-            {
-                throw new IOException(
-                    $"Managed SQLite auxiliary file is a reparse link: {path}");
-            }
-
-            if ((attributes.FileAttributes & FileAttributeDirectory) != 0)
-            {
-                throw new IOException($"SQLite auxiliary file path is a directory: {path}");
-            }
-
-            // Skip ownership validation for SQLite auxiliary files as they may be
-            // in transient states immediately after WAL operations
         }
     }
 
