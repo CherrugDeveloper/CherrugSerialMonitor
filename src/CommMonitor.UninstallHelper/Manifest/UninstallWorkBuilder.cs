@@ -7,7 +7,7 @@ namespace CommMonitor.UninstallHelper.Manifest;
 
 public static class UninstallWorkBuilder
 {
-    private const string ProductMarker = "CommMonitor:0.1.8.0";
+    private const string ProductMarker = "CherrugMonitor:0.1.10.0";
 
     public static byte[] Build(
         string installId,

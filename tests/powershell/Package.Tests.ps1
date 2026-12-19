@@ -7,15 +7,15 @@ Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force
 # Create variables in script scope
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.9.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.9.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.10.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.10.en.md'
 $docsOutput = 'docs'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 # Initialize variables in script scope to ensure visibility in It blocks
 $script:buildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
 $script:platformText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'), $utf8NoBom)
-$script:statusText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Get-CommMonitorStatus.ps1'), $utf8NoBom)
+$script:statusText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'), $utf8NoBom)
 $script:installDocText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/INSTALL.md'), $utf8NoBom)
 $script:userGuideText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/USER_GUIDE.md'), $utf8NoBom)
 $script:mainWindowText = [IO.File]::ReadAllText((Join-Path $repoRoot 'src/CommMonitor.App/MainWindow.xaml'), $utf8NoBom)
@@ -67,7 +67,7 @@ $script:requiredGitIgnorePatterns = @(
 # ============================================================================
 # Set-StrictMode -Version Latest
 
-Describe 'CommMonitor package completeness' {
+Describe 'CherrugMonitor package completeness' {
     It 'keeps the internal acceptance checklist source-only' {
         Test-Path -LiteralPath (Join-Path $repoRoot `
                 'tests/manual/cherrug-installer-acceptance.md') -PathType Leaf |
@@ -218,10 +218,10 @@ Describe 'CommMonitor package completeness' {
                 'RELEASE_NOTES_0.1.0.zh-CN.md',
                 'RELEASE_NOTES_0.1.1.zh-CN.md',
                 'RELEASE_NOTES_0.1.6.zh-CN.md',
-                'RELEASE_NOTES_0.1.9.md',
-                'RELEASE_NOTES_0.1.9.en.md',
-                'RELEASE_NOTES_0.1.9.it.md',
-                'RELEASE_NOTES_0.1.9.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.10.md',
+                'RELEASE_NOTES_0.1.10.en.md',
+                'RELEASE_NOTES_0.1.10.it.md',
+                'RELEASE_NOTES_0.1.10.zh-CN.md')) {
             $localBuildText.Contains("'$releaseDocumentName'") |
                 Should Be $true
         }
@@ -260,10 +260,10 @@ Describe 'CommMonitor package completeness' {
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
                 'RELEASE_NOTES_0.1.6.zh-CN.md',
-                'RELEASE_NOTES_0.1.9.md',
-                'RELEASE_NOTES_0.1.9.en.md',
-                'RELEASE_NOTES_0.1.9.it.md',
-                'RELEASE_NOTES_0.1.9.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.10.md',
+                'RELEASE_NOTES_0.1.10.en.md',
+                'RELEASE_NOTES_0.1.10.it.md',
+                'RELEASE_NOTES_0.1.10.zh-CN.md')) {
             $sourcePath = Join-Path $repoRoot "docs/$documentName"
             if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
                 Copy-Item `
@@ -279,10 +279,10 @@ Describe 'CommMonitor package completeness' {
             -Destination $installedExamples `
             -Recurse
         foreach ($releaseDocumentName in @(
-                'RELEASE_NOTES_0.1.9.md',
-                'RELEASE_NOTES_0.1.9.en.md',
-                'RELEASE_NOTES_0.1.9.it.md',
-                'RELEASE_NOTES_0.1.9.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.10.md',
+                'RELEASE_NOTES_0.1.10.en.md',
+                'RELEASE_NOTES_0.1.10.it.md',
+                'RELEASE_NOTES_0.1.10.zh-CN.md')) {
             Copy-Item -Path (Join-Path $installedDocs $releaseDocumentName) `
                 -Destination (Join-Path $installedDocs 'docs') -Force
         }

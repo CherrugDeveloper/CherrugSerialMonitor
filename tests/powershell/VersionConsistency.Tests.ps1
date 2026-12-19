@@ -99,7 +99,7 @@ function Get-CherrugCommandParameterArguments {
     return $arguments
 }
 
-Describe 'Cherrug 0.1.9 version consistency' {
+Describe 'Cherrug 0.1.10 version consistency' {
     It 'pins every product project to the exact current product and file versions' {
         $projects = @(
             'src/CommMonitor.App/CommMonitor.App.csproj',
@@ -108,9 +108,9 @@ Describe 'Cherrug 0.1.9 version consistency' {
             'src/CommMonitor.SerialMonitor.AI/CommMonitor.SerialMonitor.AI.csproj',
             'src/CommMonitor.UninstallHelper/CommMonitor.UninstallHelper.csproj')
         $expectedProperties = [ordered]@{
-            Version = '0.1.9'
-            FileVersion = '0.1.9.0'
-            InformationalVersion = '0.1.9'
+            Version = '0.1.10'
+            FileVersion = '0.1.10.0'
+            InformationalVersion = '0.1.10'
             IncludeSourceRevisionInInformationalVersion = 'false'
         }
 
@@ -133,7 +133,7 @@ Describe 'Cherrug 0.1.9 version consistency' {
             $text,
             '(?m)^\s*#define\s+ProductVersion\s+"(?<value>[^"]+)"\s*$')
         $defines.Count | Should Be 1
-        $defines[0].Groups['value'].Value | Should Be '0.1.9'
+        $defines[0].Groups['value'].Value | Should Be '0.1.10'
 
         $expectedDirectives = [ordered]@{
             AppVersion = '{#ProductVersion}'
@@ -151,7 +151,7 @@ Describe 'Cherrug 0.1.9 version consistency' {
                 Should Be $expectedDirectives[$directiveName]
         }
 
-        [regex]::Matches($text, '(?<!\d)0\.1\.9(?!\d)').Count | Should Be 1
+        [regex]::Matches($text, '(?<!\d)0\.1\.10(?!\d)').Count | Should Be 1
         $text | Should Not Match '(?<!\d)0\.1\.0(?:\.0)?(?!\d)'
     }
 
@@ -163,7 +163,7 @@ Describe 'Cherrug 0.1.9 version consistency' {
                 -VariableName 'productVersion')
         $assignments.Count | Should Be 1
         (Get-CherrugAssignmentStringValue -Assignment $assignments[0]) |
-            Should Be '0.1.9'
+            Should Be '0.1.10'
     }
 
     It 'uses the current immutable-file marker in uninstall work' {
@@ -175,7 +175,7 @@ Describe 'Cherrug 0.1.9 version consistency' {
             '(?m)^\s*private\s+const\s+string\s+ProductMarker\s*=\s*' +
                 '"(?<value>[^"]+)"\s*;\s*$')
         $matches.Count | Should Be 1
-        $matches[0].Groups['value'].Value | Should Be 'CommMonitor:0.1.9.0'
+        $matches[0].Groups['value'].Value | Should Be 'CommMonitor:0.1.10.0'
         [regex]::Matches($text, '\bProductMarker\b').Count | Should Be 2
     }
 
@@ -188,8 +188,8 @@ Describe 'Cherrug 0.1.9 version consistency' {
         $functions.Count | Should Be 1
 
         $expectedDefaults = [ordered]@{
-            FileVersion = '0.1.9.0'
-            ProductVersion = '0.1.9'
+            FileVersion = '0.1.10.0'
+            ProductVersion = '0.1.10'
         }
         foreach ($parameterName in $expectedDefaults.Keys) {
             $parameters = @($functions[0].Body.ParamBlock.Parameters |
@@ -212,7 +212,7 @@ Describe 'Cherrug 0.1.9 version consistency' {
 
                     $node -is
                         [Management.Automation.Language.StringConstantExpressionAst] -and
-                    $node.Value -ceq 'RELEASE_NOTES_0.1.9.md'
+                    $node.Value -ceq 'RELEASE_NOTES_0.1.10.md'
                 }, $true))
         $releaseNotes.Count | Should Be 1
         (Get-Content -Raw -LiteralPath $path -Encoding UTF8) |
@@ -228,7 +228,7 @@ Describe 'Cherrug 0.1.9 version consistency' {
                 -VariableName 'productVersion')
         $versionAssignments.Count | Should Be 1
         (Get-CherrugAssignmentStringValue `
-            -Assignment $versionAssignments[0]) | Should Be '0.1.9'
+            -Assignment $versionAssignments[0]) | Should Be '0.1.10'
 
         $releaseNotesAssignments = @(Get-CherrugVariableAssignments `
                 -Ast $ast `
@@ -290,7 +290,7 @@ Describe 'Cherrug 0.1.9 version consistency' {
         $versionParameters[0].DefaultValue -is
             [Management.Automation.Language.StringConstantExpressionAst] |
             Should Be $true
-        $versionParameters[0].DefaultValue.Value | Should Be '0.1.9'
+        $versionParameters[0].DefaultValue.Value | Should Be '0.1.10'
 
         $notesAssignments = @(Get-CherrugVariableAssignments `
                 -Ast $ast `
