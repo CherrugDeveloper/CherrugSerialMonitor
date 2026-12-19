@@ -6,7 +6,7 @@ Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force
 Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' {
-    It 'defines exactly twelve pairs including both release-note versions' {
+    It 'defines exactly thirteen pairs including both release-note versions' {
         # Read directly from the module file to ensure it's available
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot\BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         # Simplified counting approach - use simple line matching
@@ -16,8 +16,8 @@ Describe 'Bilingual documentation guard' {
                 $pairCount++
             }
         }
-        $pairCount | Should Be 12
-        
+        $pairCount | Should Be 13
+
         # Verify specific mappings - access from imported module
         $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
         if ($null -eq $docPairs) {
@@ -29,17 +29,18 @@ Describe 'Bilingual documentation guard' {
             $docPairs['docs/RELEASE_NOTES_0.1.0.md'] | Should Be 'docs/RELEASE_NOTES_0.1.0.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.1.md'] | Should Be 'docs/RELEASE_NOTES_0.1.1.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.5.md'] | Should Be 'docs/RELEASE_NOTES_0.1.5.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.9.md'] | Should Be 'docs/RELEASE_NOTES_0.1.9.en.md'
         }
     }
 
-    It 'accepts all twelve complete bilingual document pairs' {
+    It 'accepts all thirteen complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
 
         $output = Invoke-TestBilingualGuard -Root $root
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=12'
+            Should Be 'BILINGUAL_DOCS_OK=13'
     }
 
     It 'rejects a missing English mirror' {
@@ -186,7 +187,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& $fixtureGuard)
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=12'
+            Should Be 'BILINGUAL_DOCS_OK=13'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
@@ -212,7 +213,7 @@ Describe 'Bilingual documentation guard' {
         $output = @(& (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1'))
 
         ($output -join [Environment]::NewLine) |
-            Should Be 'BILINGUAL_DOCS_OK=12'
+            Should Be 'BILINGUAL_DOCS_OK=13'
     }
 }
 
@@ -375,15 +376,15 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
         }
     ) {
         param([string] $RelativePath, [string] $Heading)
-$lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
+        $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
 
-[string]::Equals($lines[0], $Heading) | Should Be $true
-# Check that the second line is blank
-[string]::Equals($lines[1], '') | Should Be $true
-# Check that the third line contains links to all language variants
-$lines[2] -match '\[English\]\(RELEASE_NOTES_0\.1\.0\.en\.md\)' | Should Be $true
-$lines[2] -match '\[简体中文\]\(RELEASE_NOTES_0\.1\.0\.zh-CN\.md\)' | Should Be $true
-}
+        [string]::Equals($lines[0], $Heading) | Should Be $true
+        # Check that the second line is blank
+        [string]::Equals($lines[1], '') | Should Be $true
+        # Check that the third line contains links to all language variants
+        $lines[2] -match '\[English\]\(RELEASE_NOTES_0\.1\.0\.en\.md\)' | Should Be $true
+        $lines[2] -match '\[简体中文\]\(RELEASE_NOTES_0\.1\.0\.zh-CN\.md\)' | Should Be $true
+    }
 
 
     It 'keeps the historical 0.1.0 public asset set accurate in <RelativePath>' `
@@ -413,9 +414,9 @@ $lines[2] -match '\[简体中文\]\(RELEASE_NOTES_0\.1\.0\.zh-CN\.md\)' | Should
             [string] $Intro,
             [string] $AssetStatement
         )
-$content = Get-RepositoryDocumentText -RelativePath $RelativePath
+        $content = Get-RepositoryDocumentText -RelativePath $RelativePath
 
-$content.Contains($Intro) | Should Be $true
-$content.Contains($AssetStatement) | Should Be $true
-}
+        $content.Contains($Intro) | Should Be $true
+        $content.Contains($AssetStatement) | Should Be $true
+    }
 }
