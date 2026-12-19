@@ -5,16 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.9] - 2026-12-19
 
 ### Fixed
-- Resolved 123 initial build errors caused by partial rename inconsistencies:
-  - Fixed `InternalsVisibleTo` in `Cherrug.SerialMonitor.AI.csproj` to reference `Cherrug.SerialMonitor.AI.Tests` instead of stale `Lemon.SerialMonitor.AI.Tests`, restoring access to internal interfaces such as `ILeaseDataProtector`
-  - Corrected namespace in `Transport/AiServiceClient.cs` from `Lemon.SerialMonitor.AI.Transport` to `Cherrug.SerialMonitor.AI.Transport`
-  - Completed missing `Build.0` solution configuration entries in `CommMonitor.sln` for `CommMonitor.App`, `CommMonitor.UninstallHelper`, and `CommMonitor.SerialMonitor.AI.Tests`
-  - Corrected `Release|x64.ActiveCfg` mappings for `CommMonitor.App.Tests` and `CommMonitor.UninstallHelper` to `Release|x64` instead of `Release|Any CPU`
+- Refactor: improved hard link test diagnostics and path verification in `tests/CommMonitor.Service.Tests/Ipc/ServiceStorageSecurityTests.cs`
+- Fixed race condition in `ServiceStorageBoundary.VerifySessionPath()` that caused `System.IO.FileNotFoundException` when validating SQLite WAL/SHM/journal files after checkpoint operations
+  - Added `ValidateExistingSqliteAuxiliaryFile()` method for SQLite auxiliary files
+  - SQLite auxiliary files may exist in transient states after `PRAGMA wal_checkpoint(TRUNCATE)`
+  - Ownership validation is skipped for these files to avoid race conditions
 
-### Version 0.1.9 - TBD
+### Version 0.1.8 - 2026-12-17
 #### Fixed
 - Fixed race condition in `ServiceStorageBoundary.VerifySessionPath()` that caused `System.IO.FileNotFoundException` when validating SQLite WAL/SHM/journal files after checkpoint operations
   - Added `ValidateExistingSqliteAuxiliaryFile()` method for SQLite auxiliary files

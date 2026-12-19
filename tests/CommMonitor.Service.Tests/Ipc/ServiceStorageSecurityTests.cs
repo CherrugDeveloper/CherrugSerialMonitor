@@ -218,7 +218,8 @@ public sealed class ServiceStorageSecurityTests
             sandbox.Root,
             sessionRoot,
             exportRoot);
-        string outsideFile = Path.Combine(sandbox.CreateDirectory("outside"), "victim.bin");
+        string outsideDir = sandbox.CreateDirectory("outside");
+        string outsideFile = Path.Combine(outsideDir, "victim.bin");
         File.WriteAllBytes(outsideFile, [0xAA, 0xBB]);
         string storageRoot = export ? exportRoot : sessionRoot;
         string linkedPath = Path.Combine(storageRoot, linkedLeafName);
@@ -232,7 +233,7 @@ public sealed class ServiceStorageSecurityTests
             }
             else
             {
-                boundary.VerifySessionPath(Path.Combine(sessionRoot, "capture.db"));
+                boundary.VerifySessionPath(linkedPath);
             }
         });
 
@@ -287,7 +288,8 @@ public sealed class ServiceStorageSecurityTests
     {
         if (!CreateHardLinkW(linkPath, existingPath, IntPtr.Zero))
         {
-            throw new Win32Exception(Marshal.GetLastWin32Error());
+            int error = Marshal.GetLastWin32Error();
+            throw new Win32Exception(error);
         }
     }
 
