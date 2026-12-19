@@ -426,9 +426,9 @@ internal sealed class ServiceStorageBoundary : IDisposable
             {
                 ValidateTrustedOwner(path, isDirectory: false);
             }
-            catch (FileNotFoundException)
+            catch (Exception ex) when (ex is FileNotFoundException or IOException)
             {
-                // File may have disappeared between handle acquisition and validation.
+                // File may have disappeared or be temporarily locked by a checkpointing process.
                 // This can happen with SQLite auxiliary files (WAL, SHM, journal)
                 // in transient states after operations like PRAGMA wal_checkpoint(TRUNCATE).
             }
