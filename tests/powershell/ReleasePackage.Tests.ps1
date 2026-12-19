@@ -35,7 +35,7 @@ function Get-ReleaseScriptAst {
         $releaseScriptPath,
         [ref]$tokens,
         [ref]$errors)
-    @($errors).Count | Should Be 0
+    @($errors).Count | Should -Be 0
     return $ast
 }
 
@@ -100,7 +100,7 @@ function Get-SingleReleaseAssignmentRightText {
     $assignments = @(Get-ReleaseArrayAssignments `
             -Ast $Ast `
             -VariableName $VariableName)
-    ($assignments.Count -eq 1) | Should Be $true
+    ($assignments.Count -eq 1) | Should -Be $true
     if ($assignments.Count -ne 1) {
         return ''
     }
@@ -110,7 +110,7 @@ function Get-SingleReleaseAssignmentRightText {
 Describe 'Cherrug release bundle contract' {
     It 'has a parseable strict release verifier' {
         Test-Path -LiteralPath $releaseScriptPath -PathType Leaf |
-            Should Be $true
+            Should -Be $true
         if (-not (Test-Path -LiteralPath $releaseScriptPath -PathType Leaf)) {
             return
         }
@@ -121,7 +121,7 @@ Describe 'Cherrug release bundle contract' {
             $releaseScriptPath,
             [ref]$tokens,
             [ref]$errors)
-        @($errors).Count | Should Be 0
+        @($errors).Count | Should -Be 0
     }
 
     It 'allows only the exact six public release assets' {
@@ -144,21 +144,21 @@ Describe 'Cherrug release bundle contract' {
                 'InnoSetupVersion',
                 'CompilerSignerSubject',
                 'TestSigning')) {
-            $text.Contains($required) | Should Be $true
+            $text.Contains($required) | Should -Be $true
         }
         foreach ($forbidden in @('*.pfx', '*.p12', '*.key')) {
-            $text.Contains($forbidden) | Should Be $false
+            $text.Contains($forbidden) | Should -Be $false
         }
 
         $ast = Get-ReleaseScriptAst
         $assignments = @(Get-ReleaseArrayAssignments `
                 -Ast $ast `
                 -VariableName 'expectedAssetNames')
-        $assignments.Count | Should Be 1
+        $assignments.Count | Should -Be 1
         if ($assignments.Count -eq 1) {
             $members = @(Get-ReleaseArrayMemberNames `
                     -Assignment $assignments[0])
-            ($members -join "`n") | Should Be (@(
+            ($members -join "`n") | Should -Be (@(
                     'installerPublicFileName',
                     'manualPublicFileName',
                     'releaseNotesFileName',
@@ -181,7 +181,7 @@ Describe 'Cherrug release bundle contract' {
                             [Management.Automation.Language.FunctionDefinitionAst] -and
                         $node.Name -eq $functionName
                     }, $true))
-            $matches.Count | Should Be 1
+            $matches.Count | Should -Be 1
             if ($matches.Count -ne 1) {
                 return
             }
@@ -211,13 +211,13 @@ Describe 'Cherrug release bundle contract' {
             -LiteralPath $sourcePath `
             -EnglishLiteralPath $englishSourcePath
         [regex]::Matches($converted, '\]\(LICENSE\.txt\)').Count |
-            Should Be 2
-        $converted.Contains('](../LICENSE)') | Should Be $false
+            Should -Be 2
+        $converted.Contains('](../LICENSE)') | Should -Be $false
 
         $bundlePath = Join-Path $TestDrive 'RELEASE-NOTES.md'
         [IO.File]::WriteAllText($bundlePath, $converted, $utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesLicenseLink -LiteralPath $bundlePath } |
-                    Should Not Throw
+                    Should -Not Throw
 
         foreach ($invalidSource in @(
                         '# no license link',
@@ -229,7 +229,7 @@ Describe 'Cherrug release bundle contract' {
                         $utf8NoBomStrict)
                     { Convert-CherrugReleaseNotesForBundle `
                     -LiteralPath $sourcePath `
-                    -EnglishLiteralPath $englishSourcePath } | Should Throw
+                    -EnglishLiteralPath $englishSourcePath } | Should -Throw
         }
         [IO.File]::WriteAllText(
             $sourcePath,
@@ -243,7 +243,7 @@ Describe 'Cherrug release bundle contract' {
             $utf8NoBomStrict)
         { Convert-CherrugReleaseNotesForBundle `
                 -LiteralPath $sourcePath `
-                -EnglishLiteralPath $englishSourcePath } | Should Throw
+                -EnglishLiteralPath $englishSourcePath } | Should -Throw
         [IO.File]::WriteAllText(
             $englishSourcePath,
             $validEnglishSource,
@@ -255,7 +255,7 @@ Describe 'Cherrug release bundle contract' {
                 '[one](LICENSE.txt) [two](LICENSE.txt) [three](LICENSE.txt)')) {
             [IO.File]::WriteAllText($bundlePath, $invalidBundle, $utf8NoBomStrict)
             { Assert-CherrugBundleReleaseNotesLicenseLink `
-                    -LiteralPath $bundlePath } | Should Throw
+                    -LiteralPath $bundlePath } | Should -Throw
         }
 
         $sourceWithBom = [byte[]](@(0xEF, 0xBB, 0xBF) + @(
@@ -274,7 +274,7 @@ Describe 'Cherrug release bundle contract' {
             [IO.File]::WriteAllBytes($sourcePath, $invalidBytes)
             { Convert-CherrugReleaseNotesForBundle `
                     -LiteralPath $sourcePath `
-                    -EnglishLiteralPath $englishSourcePath } | Should Throw
+                    -EnglishLiteralPath $englishSourcePath } | Should -Throw
         }
         [IO.File]::WriteAllText(
             $sourcePath,
@@ -287,7 +287,7 @@ Describe 'Cherrug release bundle contract' {
             [IO.File]::WriteAllBytes($englishSourcePath, $invalidBytes)
             { Convert-CherrugReleaseNotesForBundle `
                     -LiteralPath $sourcePath `
-                    -EnglishLiteralPath $englishSourcePath } | Should Throw
+                    -EnglishLiteralPath $englishSourcePath } | Should -Throw
         }
         foreach ($invalidBytes in @(
                 $bundleWithBom,
@@ -295,7 +295,7 @@ Describe 'Cherrug release bundle contract' {
                 $utf16Bundle)) {
             [IO.File]::WriteAllBytes($bundlePath, $invalidBytes)
             { Assert-CherrugBundleReleaseNotesLicenseLink `
-                    -LiteralPath $bundlePath } | Should Throw
+                    -LiteralPath $bundlePath } | Should -Throw
         }
     }
 
@@ -308,11 +308,11 @@ Describe 'Cherrug release bundle contract' {
                         'Assert-CherrugBundleReleaseNotesLicenseLink `',
                         'Assert-CherrugBundleReleaseNotesBilingualContent `',
                         '-LiteralPath $releaseNotes.FullName')) {
-            $text.Contains($required) | Should Be $true
+            $text.Contains($required) | Should -Be $true
         }
         $text.Contains('Copy-Item -LiteralPath $notesSource.FullName') |
-            Should Be $false
-        $text | Should Match (
+            Should -Be $false
+        $text | Should -Match (
             'Assert-CherrugBundleReleaseNotesBilingualContent\s+`?\s*' +
             '-LiteralPath \$releaseNotes\.FullName\s+`?\s*' +
             '-ExpectedVersion \$ExpectedVersion')
@@ -332,7 +332,7 @@ Describe 'Cherrug release bundle contract' {
                             [Management.Automation.Language.FunctionDefinitionAst] -and
                         $node.Name -eq $functionName
                     }, $true))
-            $matches.Count | Should Be 1
+            $matches.Count | Should -Be 1
             if ($matches.Count -ne 1) {
                 return
             }
@@ -360,24 +360,24 @@ Describe 'Cherrug release bundle contract' {
             -EnglishLiteralPath $englishPath
         $internalNavigation = "[$simplifiedChineseLabel](#zh-cn) | " +
             '[English](#english)'
-        $converted.Contains($internalNavigation) | Should Be $true
-        $converted.Contains("## $simplifiedChineseLabel") | Should Be $true
-        $converted.Contains('## English') | Should Be $true
-        $converted.Contains($chineseBodyMarker) | Should Be $true
+        $converted.Contains($internalNavigation) | Should -Be $true
+        $converted.Contains("## $simplifiedChineseLabel") | Should -Be $true
+        $converted.Contains('## English') | Should -Be $true
+        $converted.Contains($chineseBodyMarker) | Should -Be $true
         $converted.Contains('Version 0.1.1 is a maintenance update.') |
-            Should Be $true
-        $converted.Contains('source-notes.md') | Should Be $false
-        $converted.Contains('source-notes.en.md') | Should Be $false
+            Should -Be $true
+        $converted.Contains('source-notes.md') | Should -Be $false
+        $converted.Contains('source-notes.en.md') | Should -Be $false
         [regex]::Matches($converted, '\]\(LICENSE\.txt\)').Count |
-            Should Be 2
+            Should -Be 2
 
         $bundlePath = Join-Path $TestDrive 'RELEASE-NOTES.md'
         [IO.File]::WriteAllText($bundlePath, $converted, $utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesLicenseLink `
-                -LiteralPath $bundlePath } | Should Not Throw
+                -LiteralPath $bundlePath } | Should -Not Throw
         { Assert-CherrugBundleReleaseNotesBilingualContent `
                 -LiteralPath $bundlePath `
-                -ExpectedVersion '0.1.1' } | Should Not Throw
+                -ExpectedVersion '0.1.1' } | Should -Not Throw
 
         foreach ($unpackagedLink in @(
                 '[unpackaged text](not-in-six-assets.txt)',
@@ -389,7 +389,7 @@ Describe 'Cherrug release bundle contract' {
                 $utf8NoBomStrict)
             { Assert-CherrugBundleReleaseNotesBilingualContent `
                     -LiteralPath $bundlePath `
-                    -ExpectedVersion '0.1.1' } | Should Throw
+                    -ExpectedVersion '0.1.1' } | Should -Throw
         }
 
         $genericTitle = [string]([regex]::Replace(
@@ -403,7 +403,7 @@ Describe 'Cherrug release bundle contract' {
             $utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesBilingualContent `
                 -LiteralPath $bundlePath `
-                -ExpectedVersion '0.1.1' } | Should Throw
+                -ExpectedVersion '0.1.1' } | Should -Throw
 
         [IO.File]::WriteAllText(
             $bundlePath,
@@ -411,26 +411,26 @@ Describe 'Cherrug release bundle contract' {
             $utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesBilingualContent `
                 -LiteralPath $bundlePath `
-                -ExpectedVersion '0.1.1' } | Should Throw
+                -ExpectedVersion '0.1.1' } | Should -Throw
     }
 
     It 'binds each build source and public asset role to its exact name' {
         $ast = Get-ReleaseScriptAst
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
-                -VariableName 'installerSourceFileName') | Should Be `
+                -VariableName 'installerSourceFileName') | Should -Be `
             '$productName + ''-'' + $installerWord + ''-x64.exe'''
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
-                -VariableName 'manualSourceFileName') | Should Be `
+                -VariableName 'manualSourceFileName') | Should -Be `
             '$productName + ''-'' + $manualWords + ''.pdf'''
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
-                -VariableName 'installerPublicFileName') | Should Be `
+                -VariableName 'installerPublicFileName') | Should -Be `
             "'CherrugSerialMonitor-Setup-x64.exe'"
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
-                -VariableName 'manualPublicFileName') | Should Be `
+                -VariableName 'manualPublicFileName') | Should -Be `
             "'CherrugSerialMonitor-User-Manual-zh-CN.pdf'"
     }
 
@@ -438,11 +438,11 @@ Describe 'Cherrug release bundle contract' {
         $ast = Get-ReleaseScriptAst
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
-                -VariableName 'InstallerPath') | Should Be `
+                -VariableName 'InstallerPath') | Should -Be `
             "Join-Path (Join-Path `$artifactsRoot 'installer') `$installerSourceFileName"
         (Get-SingleReleaseAssignmentRightText `
                 -Ast $ast `
-                -VariableName 'ManualPath') | Should Be `
+                -VariableName 'ManualPath') | Should -Be `
             "Join-Path (Join-Path `$artifactsRoot 'manual') `$manualSourceFileName"
 
         $copyCommands = @($ast.FindAll({
@@ -456,16 +456,16 @@ Describe 'Cherrug release bundle contract' {
         $manualCopy = @($copyCommands | Where-Object {
                 $_.Extent.Text.Contains('$manualSource.FullName')
             })
-        $installerCopy.Count | Should Be 1
-        $manualCopy.Count | Should Be 1
+        $installerCopy.Count | Should -Be 1
+        $manualCopy.Count | Should -Be 1
         if ($installerCopy.Count -eq 1) {
             (Get-NormalizedAstText $installerCopy[0].Extent.Text) |
-                Should Match ([regex]::Escape(
+                Should -Match ([regex]::Escape(
                         '-Destination (Join-Path $stagingRoot $installerPublicFileName)'))
         }
         if ($manualCopy.Count -eq 1) {
             (Get-NormalizedAstText $manualCopy[0].Extent.Text) |
-                Should Match ([regex]::Escape(
+                Should -Match ([regex]::Escape(
                         '-Destination (Join-Path $stagingRoot $manualPublicFileName)'))
         }
     }
@@ -479,8 +479,8 @@ Describe 'Cherrug release bundle contract' {
                 'https://github\.com/qingningmneg/CherrugSerialMonitor/' +
                     'releases/latest/download/(?<name>[^)\s]+)')
 
-            $match.Success | Should Be $true
-            $match.Groups['name'].Value | Should Be $installerPublicFileName
+            $match.Success | Should -Be $true
+            $match.Groups['name'].Value | Should -Be $installerPublicFileName
         }
     }
 
@@ -511,8 +511,8 @@ Describe 'Cherrug release bundle contract' {
             $actualAssets = @($assetMatches | ForEach-Object {
                     $_.Groups['name'].Value
                 })
-            ($actualIndexes -join "`n") | Should Be ((1..6) -join "`n")
-            ($actualAssets -join "`n") | Should Be ($expectedAssets -join "`n")
+            ($actualIndexes -join "`n") | Should -Be ((1..6) -join "`n")
+            ($actualAssets -join "`n") | Should -Be ($expectedAssets -join "`n")
         }
 
         foreach ($relativePath in @(
@@ -521,8 +521,8 @@ Describe 'Cherrug release bundle contract' {
             $text = Get-Content -Raw `
                 -LiteralPath (Join-Path $repoRoot $relativePath) `
                 -Encoding UTF8
-            $text.Contains($installerSourceFileName) | Should Be $false
-            $text.Contains($manualSourceFileName) | Should Be $false
+            $text.Contains($installerSourceFileName) | Should -Be $false
+            $text.Contains($manualSourceFileName) | Should -Be $false
         }
 
         $installerSourcePublicListPattern = '(?m)^\s*\d+\.\s+`' +
@@ -535,11 +535,11 @@ Describe 'Cherrug release bundle contract' {
                 -LiteralPath (Join-Path $repoRoot $relativePath) `
                 -Encoding UTF8
             $text.Contains("artifacts\installer\$installerSourceFileName") |
-                Should Be $true
+                Should -Be $true
             $text.Contains("artifacts\manual\$manualSourceFileName") |
-                Should Be $true
-            $text | Should Not Match $installerSourcePublicListPattern
-            $text | Should Not Match $manualSourcePublicListPattern
+                Should -Be $true
+            $text | Should -Not Match $installerSourcePublicListPattern
+            $text | Should -Not Match $manualSourcePublicListPattern
         }
     }
 
@@ -553,7 +553,7 @@ Describe 'Cherrug release bundle contract' {
                 "-Role 'Project MIT license source'",
                 'Copy-Item -LiteralPath $licenseSource.FullName',
                 '-Destination (Join-Path $stagingRoot $licenseFileName)')) {
-            $text.Contains($required) | Should Be $true
+            $text.Contains($required) | Should -Be $true
         }
     }
 
@@ -570,7 +570,7 @@ Describe 'Cherrug release bundle contract' {
                 '$releaseLicense = Assert-CherrugOrdinaryFile',
                 '-LiteralPath (Join-Path $RootPath $licenseFileName)',
                 'Assert-CherrugMitLicense -LiteralPath $releaseLicense.FullName')) {
-            $text.Contains($required) | Should Be $true
+            $text.Contains($required) | Should -Be $true
         }
     }
 
@@ -579,10 +579,10 @@ Describe 'Cherrug release bundle contract' {
         $assignments = @(Get-ReleaseArrayAssignments `
                 -Ast $ast `
                 -VariableName 'hashedAssetNames')
-        $assignments.Count | Should Be 2
+        $assignments.Count | Should -Be 2
         foreach ($assignment in $assignments) {
             $members = @(Get-ReleaseArrayMemberNames -Assignment $assignment)
-            ($members -join "`n") | Should Be (@(
+            ($members -join "`n") | Should -Be (@(
                     'installerPublicFileName',
                     'manualPublicFileName',
                     'releaseNotesFileName',
@@ -602,8 +602,8 @@ Describe 'Cherrug release bundle contract' {
                     $node.Clauses.Count -gt 0 -and
                     $node.Clauses[0].Item1.Extent.Text -eq '$Create'
                 }, $true))
-        $verifier.Count | Should Be 1
-        ($createPath.Count -ge 1) | Should Be $true
+        $verifier.Count | Should -Be 1
+        ($createPath.Count -ge 1) | Should -Be $true
         if ($assignments.Count -eq 2 -and
             $verifier.Count -eq 1 -and
             $createPath.Count -ge 1) {
@@ -611,7 +611,7 @@ Describe 'Cherrug release bundle contract' {
                     Test-AstContainsAssignment `
                         -Container $verifier[0] `
                         -Assignment $_
-                }).Count | Should Be 1
+                }).Count | Should -Be 1
             @($assignments | Where-Object {
                     $assignment = $_
                     @($createPath | Where-Object {
@@ -619,24 +619,24 @@ Describe 'Cherrug release bundle contract' {
                                 -Container $_ `
                                 -Assignment $assignment
                         }).Count -gt 0
-                }).Count | Should Be 1
+                }).Count | Should -Be 1
         }
 
         $text = Get-Content -Raw -LiteralPath $releaseScriptPath -Encoding UTF8
         $text.Contains(
             'SHA256SUMS.txt does not list exactly the five hashed assets.') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'creates the bundle only after the installer is signed' {
         $text = Get-Content -Raw -LiteralPath $buildInstallerPath -Encoding UTF8
         $signIndex = $text.IndexOf("'Sign-Release.ps1'", [StringComparison]::Ordinal)
         $bundleIndex = $text.IndexOf("'Test-ReleaseBundle.ps1'", [StringComparison]::Ordinal)
-        ($signIndex -ge 0) | Should Be $true
-        ($bundleIndex -gt $signIndex) | Should Be $true
-        $text.Contains('-Create') | Should Be $true
-        $text.Contains('-ExpectedSignerThumbprint') | Should Be $true
-        $text.Contains('-InnoCompilerPath') | Should Be $true
+        ($signIndex -ge 0) | Should -Be $true
+        ($bundleIndex -gt $signIndex) | Should -Be $true
+        $text.Contains('-Create') | Should -Be $true
+        $text.Contains('-ExpectedSignerThumbprint') | Should -Be $true
+        $text.Contains('-InnoCompilerPath') | Should -Be $true
     }
 
     It 'keeps temporary current-user trust through independent bundle verification' {
@@ -649,7 +649,7 @@ Describe 'Cherrug release bundle contract' {
                 '$rootWasPresent',
                 '$publisherWasPresent',
                 'finally')) {
-            $text.Contains($required) | Should Be $true
+            $text.Contains($required) | Should -Be $true
         }
 
         $addIndex = $text.IndexOf(
@@ -664,17 +664,17 @@ Describe 'Cherrug release bundle contract' {
         $removeIndex = $text.LastIndexOf(
             'Remove-CherrugBuildCertificateFromStore',
             [StringComparison]::Ordinal)
-        $signIndex | Should BeGreaterThan $addIndex
-        $bundleIndex | Should BeGreaterThan $signIndex
-        $removeIndex | Should BeGreaterThan $bundleIndex
+        $signIndex | Should -BeGreaterThan $addIndex
+        $bundleIndex | Should -BeGreaterThan $signIndex
+        $removeIndex | Should -BeGreaterThan $bundleIndex
     }
 
     It 'normalizes fixed-width installer version resource strings' {
         $text = Get-Content -Raw -LiteralPath $releaseScriptPath -Encoding UTF8
         $text.Contains('([string]$versionInfo.ProductName).Trim()') |
-            Should Be $true
+            Should -Be $true
         $text.Contains('([string]$versionInfo.ProductVersion).Trim()') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'binds bundle metadata to an explicitly expected clean source revision' {
@@ -689,25 +689,25 @@ Describe 'Cherrug release bundle contract' {
                 'SourceRevision = $ExpectedSourceRevision',
                 'SourceTreeDirty = $false',
                 '-ExpectedSourceRevision $ExpectedSourceRevision')) {
-            $releaseText.Contains($required) | Should Be $true
+            $releaseText.Contains($required) | Should -Be $true
         }
         foreach ($required in @(
                 '$expectedSourceRevision',
                 "'rev-parse'",
                 "'status'",
                 '-ExpectedSourceRevision $expectedSourceRevision')) {
-            $buildText.Contains($required) | Should Be $true
+            $buildText.Contains($required) | Should -Be $true
         }
-        $releaseText.Contains('SourceTreeDirty = -not') | Should Be $false
+        $releaseText.Contains('SourceTreeDirty = -not') | Should -Be $false
     }
 
     It 'requires exact installer product and file versions' {
         $text = Get-Content -Raw -LiteralPath $releaseScriptPath -Encoding UTF8
         $text.Contains('$installerProductVersion -cne $ExpectedVersion') |
-            Should Be $true
+            Should -Be $true
         $text.Contains('$installerFileVersion -cne ($ExpectedVersion + ''.0'')') |
-            Should Be $true
-        $text.Contains('$installerProductVersion.StartsWith(') | Should Be $false
+            Should -Be $true
+        $text.Contains('$installerProductVersion.StartsWith(') | Should -Be $false
     }
 
     It 'verifies the public LICENSE is byte-identical to the canonical source' {
@@ -717,16 +717,16 @@ Describe 'Cherrug release bundle contract' {
                 'Get-FileHash',
                 '$releaseLicenseSha256',
                 'Release MIT license is not byte-identical to the canonical project LICENSE.')) {
-            $text.Contains($required) | Should Be $true
+            $text.Contains($required) | Should -Be $true
         }
     }
 
     It 'embeds examples and the verified manual in setup and exposes the manual from Start' {
         $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
-        $text.Contains('Source: "{#PayloadRoot}\examples\*"') | Should Be $true
-        $text.Contains('Source: "{#PayloadRoot}\manual\*"') | Should Be $true
+        $text.Contains('Source: "{#PayloadRoot}\examples\*"') | Should -Be $true
+        $text.Contains('Source: "{#PayloadRoot}\manual\*"') | Should -Be $true
         $text.Contains(($productName + '-' + $manualWords + '.pdf')) |
-            Should Be $true
-        $text.Contains('{commonprograms}') | Should Be $true
+            Should -Be $true
+        $text.Contains('{commonprograms}') | Should -Be $true
     }
 }

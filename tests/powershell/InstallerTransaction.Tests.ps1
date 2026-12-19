@@ -61,8 +61,8 @@ function Assert-CommMonitorTestThrowsLike {
         $didThrow = $true
         $message = $_.Exception.Message
     }
-    $didThrow | Should Be $true
-    $message | Should Match $MessagePattern
+    $didThrow | Should -Be $true
+    $message | Should -Match $MessagePattern
 }
 
 function Assert-CommMonitorTestThrowsExactly {
@@ -78,11 +78,11 @@ function Assert-CommMonitorTestThrowsExactly {
     catch {
         $errorRecord = $_
     }
-    ($null -ne $errorRecord) | Should Be $true
+    ($null -ne $errorRecord) | Should -Be $true
     [string]::Equals(
         [string]$errorRecord.Exception.Message,
         $Message,
-        [StringComparison]::Ordinal) | Should Be $true
+        [StringComparison]::Ordinal) | Should -Be $true
 }
 
 function Assert-CommMonitorTestNamedParameterNotFound {
@@ -99,19 +99,19 @@ function Assert-CommMonitorTestNamedParameterNotFound {
     catch {
         $errorRecord = $_
     }
-    ($null -ne $errorRecord) | Should Be $true
+    ($null -ne $errorRecord) | Should -Be $true
     [string]::Equals(
         [string]$errorRecord.FullyQualifiedErrorId,
         "NamedParameterNotFound,$CommandName",
-        [StringComparison]::Ordinal) | Should Be $true
+        [StringComparison]::Ordinal) | Should -Be $true
     $errorRecord.Exception.GetType().FullName |
-        Should Be 'System.Management.Automation.ParameterBindingException'
+        Should -Be 'System.Management.Automation.ParameterBindingException'
     [string]::Equals(
         [string]$errorRecord.Exception.ParameterName,
         $ParameterName,
-        [StringComparison]::Ordinal) | Should Be $true
+        [StringComparison]::Ordinal) | Should -Be $true
     $errorRecord.CategoryInfo.Category |
-        Should Be ([Management.Automation.ErrorCategory]::InvalidArgument)
+        Should -Be ([Management.Automation.ErrorCategory]::InvalidArgument)
 }
 
 function Add-CommMonitorTestCodeProperty {
@@ -2242,7 +2242,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
                     Register-CommMonitorOwnershipProbeCapability `
                     -ErrorAction SilentlyContinue)
         }
-        $present | Should Be $false
+        $present | Should -Be $false
     }
 
     It 'does not publish a module-private TestOnly callback capability factory' {
@@ -2252,7 +2252,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
                     New-CommMonitorTestOwnershipProbeCapability `
                     -ErrorAction SilentlyContinue)
         }
-        $present | Should Be $false
+        $present | Should -Be $false
     }
 
     It 'does not publish a module-private callback setter' {
@@ -2262,7 +2262,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
                     Set-CommMonitorTestOwnershipPathProbe `
                     -ErrorAction SilentlyContinue)
         }
-        $present | Should Be $false
+        $present | Should -Be $false
     }
 
     It 'does not publish a binding callback setter' {
@@ -2272,7 +2272,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
                     Set-CommMonitorTestOwnershipPathProbeForBinding `
                     -ErrorAction SilentlyContinue)
         }
-        $present | Should Be $false
+        $present | Should -Be $false
     }
 
     It 'exports an argument-free Windows ownership probe capability factory' {
@@ -2286,15 +2286,15 @@ Describe 'CommMonitor ownership probe capability boundary' {
                     'InformationAction', 'ErrorVariable', 'WarningVariable',
                     'InformationVariable', 'OutVariable', 'OutBuffer',
                     'PipelineVariable')
-            }).Count | Should Be 0
+            }).Count | Should -Be 0
     }
 
     It 'issues only a registered fixed Windows provider capability' {
         $capability = New-CommMonitorWindowsOwnershipProbeCapability
-        $capability.SchemaVersion | Should Be 1
-        $capability.Provider | Should Be 'WindowsNativeOwnershipProbe'
-        $capability.CapabilityId | Should Match '^[0-9a-f-]{36}$'
-        $capability.Epoch | Should Match '^[0-9a-f-]{36}$'
+        $capability.SchemaVersion | Should -Be 1
+        $capability.Provider | Should -Be 'WindowsNativeOwnershipProbe'
+        $capability.CapabilityId | Should -Match '^[0-9a-f-]{36}$'
+        $capability.Epoch | Should -Match '^[0-9a-f-]{36}$'
     }
 
     It 'fails closed when the fixed pre-elevation broker contract is unavailable' {
@@ -2311,7 +2311,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
         $definition = & $module {
             (Get-Command Invoke-CommMonitorWindowsProfileListProbe).Definition
         }
-        $definition | Should Match 'RegistryView\]::Registry64'
+        $definition | Should -Match 'RegistryView\]::Registry64'
     }
 
     It 'reads the raw ProfileImagePath without expanding environment names' {
@@ -2319,7 +2319,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
         $definition = & $module {
             (Get-Command Invoke-CommMonitorWindowsProfileListProbe).Definition
         }
-        $definition | Should Match 'DoNotExpandEnvironmentNames'
+        $definition | Should -Match 'DoNotExpandEnvironmentNames'
     }
 
     It 'does not expand ProfileList values in the elevated process environment' {
@@ -2327,17 +2327,17 @@ Describe 'CommMonitor ownership probe capability boundary' {
         $definition = & $module {
             (Get-Command Invoke-CommMonitorWindowsProfileListProbe).Definition
         }
-        $definition | Should Not Match 'ExpandEnvironmentVariables'
+        $definition | Should -Not Match 'ExpandEnvironmentVariables'
     }
 
     It 'closes the exported raw legacy-marker callback parameter' {
         $command = Get-Command Assert-CommMonitorLegacyDataRootMarker
-        $command.Parameters.ContainsKey('LegacyMarkerProbe') | Should Be $false
+        $command.Parameters.ContainsKey('LegacyMarkerProbe') | Should -Be $false
     }
 
     It 'requires an authorized binding for legacy-marker validation' {
         $command = Get-Command Assert-CommMonitorLegacyDataRootMarker
-        $command.Parameters.ContainsKey('AuthorizedUserBinding') | Should Be $true
+        $command.Parameters.ContainsKey('AuthorizedUserBinding') | Should -Be $true
     }
 
     It 'persists exact ProfileList session and Known Folder audit identity fields' {
@@ -2373,14 +2373,14 @@ Describe 'CommMonitor ownership probe capability boundary' {
             }.GetNewClosure() `
             -AiRelativePath 'CherrugSerialMonitor\AI'
 
-        $binding.Source | Should Be 'ProfileList+WindowsTokenSession+KnownFolder'
-        $binding.ProfileListKeyPath | Should Be $profileKey
-        $binding.ProfileImagePathRaw | Should Be $profile
-        $binding.ProfileImagePathValueKind | Should Be 'String'
-        $binding.ProfileExpansionSource | Should Be 'ExpandEnvironmentStringsForUserW'
-        $binding.ProfileExpansionSid | Should Be $sid
-        $binding.KnownFolderId | Should Be $knownFolderId
-        $binding.KnownFolderSid | Should Be $sid
+        $binding.Source | Should -Be 'ProfileList+WindowsTokenSession+KnownFolder'
+        $binding.ProfileListKeyPath | Should -Be $profileKey
+        $binding.ProfileImagePathRaw | Should -Be $profile
+        $binding.ProfileImagePathValueKind | Should -Be 'String'
+        $binding.ProfileExpansionSource | Should -Be 'ExpandEnvironmentStringsForUserW'
+        $binding.ProfileExpansionSid | Should -Be $sid
+        $binding.KnownFolderId | Should -Be $knownFolderId
+        $binding.KnownFolderSid | Should -Be $sid
     }
 
     It 'rejects an exact property clone of a registered capability' {
@@ -2482,8 +2482,8 @@ Describe 'CommMonitor ownership probe capability boundary' {
             -AuthorizedUserBinding $binding `
             -PathProbe $barrierProbe
 
-        $barrierState.Mutated | Should Be $true
-        $roots.AuthorizedUser.ProfileImagePath | Should Be 'C:\Users\测试 用户'
+        $barrierState.Mutated | Should -Be $true
+        $roots.AuthorizedUser.ProfileImagePath | Should -Be 'C:\Users\测试 用户'
     }
 }
 
@@ -2506,17 +2506,17 @@ Describe 'CommMonitor ownership root resolution' {
             -AuthorizedUserBinding $authorizedBinding `
             -PathProbe (New-CommMonitorTestPathProbe)
 
-        $roots.AppRoot.CanonicalPath | Should Be 'C:\Program Files\Cherrug串口监控'
-        $roots.CoreRoot.CanonicalPath | Should Be 'C:\Program Files\CommMonitor'
-        $roots.DataRoot.CanonicalPath | Should Be 'C:\ProgramData\CommMonitor'
-        $roots.InstallerRoot.CanonicalPath | Should Be 'C:\ProgramData\CherrugSerialMonitor\Installer'
-        $roots.AuthorizedUser.Sid | Should Be $authorizedSid
-        $roots.AuthorizedUser.ProfileImagePath | Should Be $profile
-        $roots.AuthorizedUser.LocalAppDataPath | Should Be $localAppData
-        $roots.AuthorizedUser.AiRoot | Should Be $aiRoot
-        $roots.AppRoot.Active | Should Be $true
-        $roots.AppRoot.FileId.Length | Should Be 32
-        $roots.Platform.Kind | Should Be 'Desktop'
+        $roots.AppRoot.CanonicalPath | Should -Be 'C:\Program Files\Cherrug串口监控'
+        $roots.CoreRoot.CanonicalPath | Should -Be 'C:\Program Files\CommMonitor'
+        $roots.DataRoot.CanonicalPath | Should -Be 'C:\ProgramData\CommMonitor'
+        $roots.InstallerRoot.CanonicalPath | Should -Be 'C:\ProgramData\CherrugSerialMonitor\Installer'
+        $roots.AuthorizedUser.Sid | Should -Be $authorizedSid
+        $roots.AuthorizedUser.ProfileImagePath | Should -Be $profile
+        $roots.AuthorizedUser.LocalAppDataPath | Should -Be $localAppData
+        $roots.AuthorizedUser.AiRoot | Should -Be $aiRoot
+        $roots.AppRoot.Active | Should -Be $true
+        $roots.AppRoot.FileId.Length | Should -Be 32
+        $roots.Platform.Kind | Should -Be 'Desktop'
     }
 
     It 'accepts a safe fixed D drive AppRoot with spaces' {
@@ -2530,8 +2530,8 @@ Describe 'CommMonitor ownership root resolution' {
             -AuthorizedUserBinding $authorizedBinding `
             -PathProbe (New-CommMonitorTestPathProbe)
 
-        $roots.AppRoot.CanonicalPath | Should Be 'D:\Cherrug Apps\串口监控'
-        $roots.AppRoot.VolumeSerialNumber | Should Be '0011223344556677'
+        $roots.AppRoot.CanonicalPath | Should -Be 'D:\Cherrug Apps\串口监控'
+        $roots.AppRoot.VolumeSerialNumber | Should -Be '0011223344556677'
     }
 
     It 'allows a nonexistent protected root to inherit an ordinary parent before creation' {
@@ -2562,9 +2562,9 @@ Describe 'CommMonitor ownership root resolution' {
             -AuthorizedUserBinding $authorizedBinding `
             -PathProbe (New-CommMonitorTestPathProbe $overrides)
 
-        $roots.CoreRoot.CreatedByInstall | Should Be $true
-        $roots.DataRoot.CreatedByInstall | Should Be $true
-        $roots.InstallerRoot.CreatedByInstall | Should Be $true
+        $roots.CoreRoot.CreatedByInstall | Should -Be $true
+        $roots.DataRoot.CreatedByInstall | Should -Be $true
+        $roots.InstallerRoot.CreatedByInstall | Should -Be $true
     }
 
     It 'keeps AppRoot inactive and absent on Server Core' {
@@ -2577,10 +2577,10 @@ Describe 'CommMonitor ownership root resolution' {
             -AuthorizedUserBinding $authorizedBinding `
             -PathProbe (New-CommMonitorTestPathProbe)
 
-        $roots.AppRoot.Active | Should Be $false
-        $roots.AppRoot.Present | Should Be $false
-        $roots.AppRoot.FileId | Should BeNullOrEmpty
-        $roots.Platform.Kind | Should Be 'ServerCore'
+        $roots.AppRoot.Active | Should -Be $false
+        $roots.AppRoot.Present | Should -Be $false
+        $roots.AppRoot.FileId | Should -BeNullOrEmpty
+        $roots.Platform.Kind | Should -Be 'ServerCore'
     }
 
     It 'rejects relative UNC device ADS root and overlap paths' {
@@ -2595,15 +2595,15 @@ Describe 'CommMonitor ownership root resolution' {
         }
 
         { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot 'relative\app' } |
-            Should Throw
+            Should -Throw
         { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot '\\server\share\app' } |
-            Should Throw
+            Should -Throw
         { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot '\\?\C:\unsafe' } |
-            Should Throw
+            Should -Throw
         { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot 'D:\safe:stream' } |
-            Should Throw
+            Should -Throw
         { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot 'C:\Program Files\CommMonitor\child' } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects removable reparse nonempty and identity-changing probes' {
@@ -2634,19 +2634,19 @@ Describe 'CommMonitor ownership root resolution' {
         $removable.VolumeKind = 'Removable'
         { Resolve-CommMonitorTestOwnershipRoots @common `
                 -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $removable}) } |
-            Should Throw
+            Should -Throw
 
         $reparse = $baseProbe.PSObject.Copy()
         $reparse.IsReparse = $true
         { Resolve-CommMonitorTestOwnershipRoots @common `
                 -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $reparse}) } |
-            Should Throw
+            Should -Throw
 
         $nonempty = $baseProbe.PSObject.Copy()
         $nonempty.IsEmpty = $false
         { Resolve-CommMonitorTestOwnershipRoots @common `
                 -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $nonempty}) } |
-            Should Throw
+            Should -Throw
 
         $changing = {
             param($Path, $Pass)
@@ -2672,7 +2672,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -ProgramFilesPath $programFiles `
                 -ProgramDataPath $programData `
                 -AuthorizedUserBinding $overlappingBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe) } | Should -Throw
     }
 
     It 'rejects raw traversal invalid and reserved path segments before canonicalization' {
@@ -2698,7 +2698,7 @@ Describe 'CommMonitor ownership root resolution' {
             catch {
                 $_.Exception.Message
             }
-            $message | Should Match 'unsafe path segment'
+            $message | Should -Match 'unsafe path segment'
         }
     }
 
@@ -2732,7 +2732,7 @@ Describe 'CommMonitor ownership root resolution' {
         catch {
             $_.Exception.Message
         }
-        $message | Should Match 'incomplete identity evidence'
+        $message | Should -Match 'incomplete identity evidence'
     }
 
     It 'rejects safety evidence drift between the two probes' {
@@ -2779,7 +2779,7 @@ Describe 'CommMonitor ownership root resolution' {
         catch {
             $_.Exception.Message
         }
-        $message | Should Match 'identity changed between probes'
+        $message | Should -Match 'identity changed between probes'
     }
 
     It 'rejects a probe with missing ancestor-chain evidence' {
@@ -2798,7 +2798,7 @@ Describe 'CommMonitor ownership root resolution' {
         catch {
             $_.Exception.Message
         }
-        $message | Should Match 'ancestor-chain evidence'
+        $message | Should -Match 'ancestor-chain evidence'
     }
 
     It 'rejects an ancestor-chain array missing exactly one expected element' {
@@ -2826,7 +2826,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should -Throw
     }
 
     It 'rejects ancestor-chain drift between the two probes' {
@@ -2891,7 +2891,7 @@ Describe 'CommMonitor ownership root resolution' {
         catch {
             $_.Exception.Message
         }
-        $message | Should Match 'physical root alias'
+        $message | Should -Match 'physical root alias'
     }
 
     It 'rejects a handle-final candidate below another ownership root' {
@@ -2915,7 +2915,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should -Throw
     }
 
     It 'rejects two existing roots with the same volume and file ID' {
@@ -2929,7 +2929,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $sameIdentity}) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $sameIdentity}) } | Should -Throw
     }
 
     It 'rejects a nonexistent root reached through an aliased nearest parent' {
@@ -2958,7 +2958,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should -Throw
     }
 
     It 'accepts only validated client and server component matrices' {
@@ -2973,22 +2973,22 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformKind Desktop `
                 -PlatformBuild 26200 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') } |
-            Should Throw
+            Should -Throw
         { Resolve-CommMonitorTestOwnershipRoots @clientCommon `
                 -PlatformKind Desktop `
                 -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver') } |
-            Should Throw
+            Should -Throw
         { Resolve-CommMonitorTestOwnershipRoots @clientCommon `
                 -PlatformKind ServerDesktop `
                 -PlatformBuild 20348 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') } |
-            Should Not Throw
+            Should -Not Throw
         { Resolve-CommMonitorTestOwnershipRoots @clientCommon `
                 -PlatformKind ServerDesktop `
                 -PlatformBuild 99999 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') } |
-            Should Throw
+            Should -Throw
     }
 
     It 'accepts the exact Desktop component set regardless of order' {
@@ -2997,7 +2997,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('AI', 'WPF', 'StartMenuShortcut', 'Driver', 'Service') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Not Throw
+                -PathProbe (New-CommMonitorTestPathProbe) } | Should -Not Throw
     }
 
     It 'accepts the exact Server Desktop component set regardless of order' {
@@ -3006,7 +3006,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('Driver', 'StartMenuShortcut', 'AI', 'Service', 'WPF') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Not Throw
+                -PathProbe (New-CommMonitorTestPathProbe) } | Should -Not Throw
     }
 
     It 'accepts the exact Server Core component set regardless of order' {
@@ -3015,7 +3015,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('AI', 'Headless', 'Driver', 'Service') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Not Throw
+                -PathProbe (New-CommMonitorTestPathProbe) } | Should -Not Throw
     }
 
     It 'retains the validated platform component snapshot across root probes' {
@@ -3039,9 +3039,9 @@ Describe 'CommMonitor ownership root resolution' {
             -AuthorizedUserBinding $authorizedBinding `
             -PathProbe $mutatingProbe
 
-        $state.Mutated | Should Be $true
-        ($roots.Platform.Components -contains 'WPF') | Should Be $true
-        ($roots.Platform.Components -contains 'Unknown') | Should Be $false
+        $state.Mutated | Should -Be $true
+        ($roots.Platform.Components -contains 'WPF') | Should -Be $true
+        ($roots.Platform.Components -contains 'Unknown') | Should -Be $false
     }
 
     It 'rejects a Desktop component set with one member missing' {
@@ -3172,27 +3172,27 @@ Describe 'CommMonitor ownership root resolution' {
                 -AuthorizedUserSid $authorizedSid `
                 -ProfileImagePath $profile `
                 -LocalAppDataPath $localAppData `
-                -AiRoot $aiRoot } | Should Throw
+                -AiRoot $aiRoot } | Should -Throw
 
         $tampered = New-CommMonitorTestAuthorizedUserBinding
         $tampered.AiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\Other'
         { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
-                -AuthorizedUserBinding $tampered } | Should Throw
+                -AuthorizedUserBinding $tampered } | Should -Throw
 
         $falseBinding = New-CommMonitorTestAuthorizedUserBinding
         $falseBinding.IdentityVerified = $false
         { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
-                -AuthorizedUserBinding $falseBinding } | Should Throw
+                -AuthorizedUserBinding $falseBinding } | Should -Throw
 
         $extraBinding = New-CommMonitorTestAuthorizedUserBinding
         $extraBinding | Add-Member -NotePropertyName ElevatedSid -NotePropertyValue 'S-1-5-18'
         { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
-                -AuthorizedUserBinding $extraBinding } | Should Throw
+                -AuthorizedUserBinding $extraBinding } | Should -Throw
 
         $missingBinding = New-CommMonitorTestAuthorizedUserBinding
         $missingBinding.PSObject.Properties.Remove('Source')
         { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
-                -AuthorizedUserBinding $missingBinding } | Should Throw
+                -AuthorizedUserBinding $missingBinding } | Should -Throw
 
     }
 
@@ -3208,7 +3208,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $binding -PathProbe (New-CommMonitorTestPathProbe) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects a registered binding whose profile and dependent paths moved together' {
@@ -3221,7 +3221,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $binding -PathProbe (New-CommMonitorTestPathProbe) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects a registered binding whose SID pair changed together' {
@@ -3233,7 +3233,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $binding -PathProbe (New-CommMonitorTestPathProbe) } |
-            Should Throw
+            Should -Throw
     }
 }
 
@@ -3270,7 +3270,7 @@ Describe 'CommMonitor trusted probe invariants' {
             $null
         }
         catch { $_.Exception.Message }
-        $message | Should Match 'Physical root alias: CoreRoot and AppRoot candidates overlap'
+        $message | Should -Match 'Physical root alias: CoreRoot and AppRoot candidates overlap'
     }
 
     It 'rejects a noncanonical uppercase volume serial before identity comparison' {
@@ -3280,7 +3280,7 @@ Describe 'CommMonitor trusted probe invariants' {
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should -Throw
     }
 
     It 'rejects inconsistent physical identity for the same requested shared ancestor' {
@@ -3306,7 +3306,7 @@ Describe 'CommMonitor trusted probe invariants' {
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should -Throw
     }
 
     It 'requires an existing target to be its own nearest existing ancestor' {
@@ -3332,7 +3332,7 @@ Describe 'CommMonitor trusted probe invariants' {
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should -Throw
     }
 
     It 'accepts a fixed-helper proof with a multi-segment unresolved suffix' {
@@ -3356,7 +3356,7 @@ Describe 'CommMonitor trusted probe invariants' {
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
                 -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } |
-            Should Not Throw
+            Should -Not Throw
     }
 
     It 'snapshots pass one before a shared probe object is mutated on pass two' {
@@ -3378,7 +3378,7 @@ Describe 'CommMonitor trusted probe invariants' {
         { Resolve-CommMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
-                -AuthorizedUserBinding $authorizedBinding -PathProbe $sharedProbe } | Should Throw
+                -AuthorizedUserBinding $authorizedBinding -PathProbe $sharedProbe } | Should -Throw
     }
 
     It 'rejects case-confused dictionary fields before ordered conversion can fold them' {
@@ -3540,7 +3540,7 @@ Describe 'CommMonitor trusted probe invariants' {
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
                 -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } |
-            Should Not Throw
+            Should -Not Throw
     }
 
     It 'rejects an existing target that also carries a parent FileId' {
@@ -3700,9 +3700,9 @@ Describe 'CommMonitor DataRoot adoption gate' {
             -InstallMode Migrate `
             -DataRootAdoptionEvidence $evidence
 
-        $roots.DataRoot.OwnershipProof | Should Be 'VerifiedLegacyAdoption'
-        $roots.DataRoot.AdoptionSource.sourceKind | Should Be 'ValidatedLegacyMarker'
-        $roots.DataRoot.AdoptionSource.markerId | Should Be $markerId
+        $roots.DataRoot.OwnershipProof | Should -Be 'VerifiedLegacyAdoption'
+        $roots.DataRoot.AdoptionSource.sourceKind | Should -Be 'ValidatedLegacyMarker'
+        $roots.DataRoot.AdoptionSource.markerId | Should -Be $markerId
     }
 
     It 'rejects a nonempty DataRoot in Fresh mode' {
@@ -3715,7 +3715,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                 -PathProbe (New-CommMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{ IsEmpty = $false }
                     }) `
-                -InstallMode Fresh } | Should Throw
+                -InstallMode Fresh } | Should -Throw
     }
 
     It 'rejects a nonempty DataRoot in Migrate mode without evidence' {
@@ -3728,7 +3728,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                 -PathProbe (New-CommMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{ IsEmpty = $false }
                     }) `
-                -InstallMode Migrate } | Should Throw
+                -InstallMode Migrate } | Should -Throw
     }
 
     It 'rejects a boolean verified flag in place of registered adoption evidence' {
@@ -3742,7 +3742,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                         $dataRoot = [pscustomobject]@{ IsEmpty = $false }
                     }) `
                 -InstallMode Migrate `
-                -DataRootAdoptionEvidence $true } | Should Throw
+                -DataRootAdoptionEvidence $true } | Should -Throw
     }
 
     It 'rejects adoption evidence bound to a different canonical path' {
@@ -3759,7 +3759,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                             IsEmpty = $false
                             InstallIdMarker = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
                         }
-                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should Throw
+                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should -Throw
     }
 
     It 'rejects adoption evidence whose volume differs from the live DataRoot' {
@@ -3796,7 +3796,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                             FileId = 'ffffffffffffffffffffffffffffffff'
                             InstallIdMarker = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
                         }
-                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should Throw
+                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should -Throw
     }
 
     It 'rejects adoption evidence whose ACL differs from the trusted live DataRoot ACL' {
@@ -3820,7 +3820,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                             AclProfile = $alternateProtectedAcl
                             InstallIdMarker = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
                         }
-                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should Throw
+                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should -Throw
     }
 
     It 'rejects adoption evidence whose install marker differs from the live DataRoot' {
@@ -3836,7 +3836,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                             IsEmpty = $false
                             InstallIdMarker = 'dddddddd-dddd-dddd-dddd-dddddddddddd'
                         }
-                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should Throw
+                    }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should -Throw
     }
 
     It 'rejects valid DataRoot proof when another ownership root is nonempty' {
@@ -3856,7 +3856,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
                 -PathProbe (New-CommMonitorTestPathProbe $overrides) `
-                -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should Throw
+                -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should -Throw
     }
 
     It 'rejects fake adoption evidence for an empty DataRoot' {
@@ -3873,7 +3873,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                             InstallIdMarker = $bundle.Marker.markerId
                         }
                     }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects a caller-forged marker and matching digest that bypassed the trusted probe' {
@@ -3881,7 +3881,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
         $forged = $bundle.ValidatedMarker.PSObject.Copy()
         { New-CommMonitorDataRootAdoptionEvidence `
                 -SourceKind ValidatedLegacyMarker `
-                -ValidatedLegacyMarker $forged } | Should Throw
+                -ValidatedLegacyMarker $forged } | Should -Throw
     }
 
     It 'rejects a registered legacy-marker result after self-consistent mutation' {
@@ -3892,7 +3892,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
         $bundle.ValidatedMarker.fileId = 'ffffffffffffffffffffffffffffffff'
         { New-CommMonitorDataRootAdoptionEvidence `
                 -SourceKind ValidatedLegacyMarker `
-                -ValidatedLegacyMarker $bundle.ValidatedMarker } | Should Throw
+                -ValidatedLegacyMarker $bundle.ValidatedMarker } | Should -Throw
     }
 
     It 'rejects registered adoption evidence after self-consistent mutation' {
@@ -3916,7 +3916,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                             InstallIdMarker = 'dddddddd-dddd-dddd-dddd-dddddddddddd'
                         }
                     }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects a stable users-writable DataRoot even with otherwise valid adoption proof' {
@@ -3940,7 +3940,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                             InstallIdMarker = $bundle.Marker.markerId
                         }
                     }) -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects a users-writable CoreRoot ACL even when the root is empty' {
@@ -3957,7 +3957,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                 -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
                 -PathProbe (New-CommMonitorTestPathProbe @{
                         $coreRoot = [pscustomobject]@{ AclProfile = $usersWritableAcl }
-                    }) } | Should Throw
+                    }) } | Should -Throw
     }
 
     It 'rejects a users-writable InstallerRoot ACL even when the root is empty' {
@@ -3974,7 +3974,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                 -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
                 -PathProbe (New-CommMonitorTestPathProbe @{
                         $installerRoot = [pscustomobject]@{ AclProfile = $usersWritableAcl }
-                    }) } | Should Throw
+                    }) } | Should -Throw
     }
 
     It 'does not expose the former global AllowExistingContent bypass' {
@@ -3984,7 +3984,7 @@ Describe 'CommMonitor DataRoot adoption gate' {
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
                 -PathProbe (New-CommMonitorTestPathProbe) `
-                -AllowExistingContent } | Should Throw
+                -AllowExistingContent } | Should -Throw
     }
 }
 
@@ -4035,10 +4035,10 @@ Describe 'CommMonitor authorized interactive user binding' {
             -InteractiveSessionProbe $interactiveSessionProbe `
             -AiRelativePath 'CherrugSerialMonitor\AI'
 
-        $bound.Sid | Should Be $originalSid
-        $bound.ProfileImagePath | Should Be 'C:\Users\测试 用户'
-        $bound.LocalAppDataPath | Should Be 'C:\Users\测试 用户\AppData\Local'
-        $bound.AiRoot | Should Be 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
+        $bound.Sid | Should -Be $originalSid
+        $bound.ProfileImagePath | Should -Be 'C:\Users\测试 用户'
+        $bound.LocalAppDataPath | Should -Be 'C:\Users\测试 用户\AppData\Local'
+        $bound.AiRoot | Should -Be 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     }
 
     It 'rejects a missing ProfileListKeyPath audit field' {
@@ -4108,8 +4108,8 @@ Describe 'CommMonitor authorized interactive user binding' {
         $arguments = New-CommMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{ Path = 'D:\Redirected Local App Data' }
         $binding = Resolve-CommMonitorAuthorizedUserForTest @arguments
-        $binding.LocalAppDataPath | Should Be 'D:\Redirected Local App Data'
-        $binding.AiRoot | Should Be 'D:\Redirected Local App Data\CherrugSerialMonitor\AI'
+        $binding.LocalAppDataPath | Should -Be 'D:\Redirected Local App Data'
+        $binding.AiRoot | Should -Be 'D:\Redirected Local App Data\CherrugSerialMonitor\AI'
     }
 
     It 'rejects an unverified redirected LocalAppData Known Folder path' {
@@ -4198,10 +4198,10 @@ Describe 'CommMonitor authorized interactive user binding' {
             } `
             -ProfilePathExpansionProbe $expansionProbe
         $binding = Resolve-CommMonitorAuthorizedUserForTest @arguments
-        $binding.ProfileImagePathRaw | Should Be $rawPath
-        $binding.ProfileImagePathValueKind | Should Be 'ExpandString'
-        $binding.ProfileImagePath | Should Be 'C:\Users\One'
-        $binding.ProfileExpansionSid | Should Be $sid
+        $binding.ProfileImagePathRaw | Should -Be $rawPath
+        $binding.ProfileImagePathValueKind | Should -Be 'ExpandString'
+        $binding.ProfileImagePath | Should -Be 'C:\Users\One'
+        $binding.ProfileExpansionSid | Should -Be $sid
     }
 
     It 'rejects profile expansion evidence from another API source' {
@@ -4297,8 +4297,8 @@ Describe 'CommMonitor authorized interactive user binding' {
             -KnownFolderProbe $knownFolderProbe `
             -InteractiveSessionProbe $sessionProbe `
             -AiRelativePath 'CherrugSerialMonitor\AI'
-        $binding.Sid | Should Be $sid
-        $binding.LocalAppDataPath | Should Be 'D:\Azure LocalAppData'
+        $binding.Sid | Should -Be $sid
+        $binding.LocalAppDataPath | Should -Be 'D:\Azure LocalAppData'
     }
 
     It 'rejects the LocalSystem well-known SID as a profile user' {
@@ -4570,7 +4570,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                 $_.Exception.Message
             }
             $message | Should Not BeNullOrEmpty
-            $message | Should Not Match 'is not recognized as the name of a cmdlet'
+            $message | Should -Not Match 'is not recognized as the name of a cmdlet'
         }
     }
 }
@@ -4593,10 +4593,10 @@ Describe 'CommMonitor canonical ownership schema' {
         $firstJson = ConvertTo-CommMonitorCanonicalJson -InputObject $first
         $secondJson = ConvertTo-CommMonitorCanonicalJson -InputObject $second
 
-        $firstJson | Should Be '{"a":"first","nested":{"a":true,"b":null},"text":"串口\n监控","z":2}'
-        $secondJson | Should Be $firstJson
-        $firstJson.Contains("`r") | Should Be $false
-        ([Text.UTF8Encoding]::new($false).GetPreamble().Length) | Should Be 0
+        $firstJson | Should -Be '{"a":"first","nested":{"a":true,"b":null},"text":"串口\n监控","z":2}'
+        $secondJson | Should -Be $firstJson
+        $firstJson.Contains("`r") | Should -Be $false
+        ([Text.UTF8Encoding]::new($false).GetPreamble().Length) | Should -Be 0
     }
 
     It 'round-trips strict JSON and rejects duplicate case-confused and unknown fields' {
@@ -4604,8 +4604,8 @@ Describe 'CommMonitor canonical ownership schema' {
             -Json '{"integrity":{"algorithm":"HMAC-SHA256"},"payload":{"revision":1},"schemaVersion":3}' `
             -AllowedRootFields @('integrity', 'payload', 'schemaVersion')
 
-        $parsed.schemaVersion | Should Be 3
-        $parsed.payload.revision | Should Be 1
+        $parsed.schemaVersion | Should -Be 3
+        $parsed.payload.revision | Should -Be 1
 
         foreach ($badJson in @(
                 '{"schemaVersion":3,"schemaVersion":3}',
@@ -4613,7 +4613,7 @@ Describe 'CommMonitor canonical ownership schema' {
                 '{"schemaVersion":3,"unknown":true}')) {
             { ConvertFrom-CommMonitorStrictJson `
                     -Json $badJson `
-                    -AllowedRootFields @('schemaVersion') } | Should Throw
+                    -AllowedRootFields @('schemaVersion') } | Should -Throw
         }
     }
 
@@ -4626,13 +4626,13 @@ Describe 'CommMonitor canonical ownership schema' {
             $parsed = ConvertFrom-CommMonitorStrictJson `
                 -Json $json `
                 -AllowedRootFields @('value')
-            $parsed.value | Should Be 1
+            $parsed.value | Should -Be 1
 
             $primitiveDelimiter = '{"value":1' + $whitespace + '}'
             $parsedDelimiter = ConvertFrom-CommMonitorStrictJson `
                 -Json $primitiveDelimiter `
                 -AllowedRootFields @('value')
-            $parsedDelimiter.value | Should Be 1
+            $parsedDelimiter.value | Should -Be 1
         }
     }
 
@@ -4696,7 +4696,7 @@ Describe 'CommMonitor canonical ownership schema' {
         [string]::Equals(
             [string]$parsed.value,
             $value,
-            [StringComparison]::Ordinal) | Should Be $true
+            [StringComparison]::Ordinal) | Should -Be $true
     }
 
     It 'allows JSON escaped controls and rejects every raw string control' {
@@ -4709,7 +4709,7 @@ Describe 'CommMonitor canonical ownership schema' {
         [string]::Equals(
             [string]$parsed.value,
             $expected,
-            [StringComparison]::Ordinal) | Should Be $true
+            [StringComparison]::Ordinal) | Should -Be $true
 
         foreach ($codePoint in 0x00..0x1f) {
             $control = [string][char]$codePoint
@@ -4762,7 +4762,7 @@ Describe 'CommMonitor canonical ownership schema' {
         $empty = ConvertFrom-CommMonitorStrictJson `
             -Json '{}' `
             -AllowedRootFields ([object[]]@())
-        $empty.Count | Should Be 0
+        $empty.Count | Should -Be 0
     }
 
     It 'rejects duplicate AllowedRootFields using Ordinal equality' {
@@ -5070,8 +5070,8 @@ Describe 'CommMonitor canonical ownership schema' {
 
         foreach ($definition in $definitions) {
             $ownedObject = New-CommMonitorOwnedObject -Definition $definition
-            $ownedObject.objectId | Should Be $definition.objectId
-            $ownedObject.type | Should Be $definition.type
+            $ownedObject.objectId | Should -Be $definition.objectId
+            $ownedObject.type | Should -Be $definition.type
         }
     }
 
@@ -5249,13 +5249,13 @@ Describe 'CommMonitor canonical ownership schema' {
             $bad = [ordered]@{}
             foreach ($key in $base.Keys) { $bad[$key] = $base[$key] }
             $bad.relativePath = $badPath
-            { New-CommMonitorOwnedObject -Definition $bad } | Should Throw
+            { New-CommMonitorOwnedObject -Definition $bad } | Should -Throw
         }
 
         $shared = [ordered]@{}
         foreach ($key in $base.Keys) { $shared[$key] = $base[$key] }
         $shared.ownershipProof = 'PreExistingShared'
-        { New-CommMonitorOwnedObject -Definition $shared } | Should Throw
+        { New-CommMonitorOwnedObject -Definition $shared } | Should -Throw
     }
 
     It 'enforces protected tree and Desktop Server Core layout boundaries' {
@@ -5285,12 +5285,12 @@ Describe 'CommMonitor canonical ownership schema' {
         { Assert-CommMonitorOwnershipLayout `
                 -PlatformKind Desktop `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
-                -OwnedObjects $desktopObjects } | Should Not Throw
+                -OwnedObjects $desktopObjects } | Should -Not Throw
 
         { Assert-CommMonitorOwnershipLayout `
                 -PlatformKind ServerCore `
                 -PlatformComponents @('Headless', 'Service', 'Driver', 'AI') `
-                -OwnedObjects $desktopObjects } | Should Throw
+                -OwnedObjects $desktopObjects } | Should -Throw
 
         $protectedApp = [ordered]@{
             objectId = 'bad-tree'; type = 'Directory'; component = 'Data'; root = 'AppRoot'
@@ -5298,7 +5298,7 @@ Describe 'CommMonitor canonical ownership schema' {
             removeOnUninstall = $true; deletePhase = 90
             contentPolicy = 'ProtectedManagedTree'; identity = [ordered]@{ created = $true }
         }
-        { New-CommMonitorOwnedObject -Definition $protectedApp } | Should Throw
+        { New-CommMonitorOwnedObject -Definition $protectedApp } | Should -Throw
     }
 
     It 'builds a canonical revision-one payload and rejects duplicate paths and IDs' {
@@ -5322,20 +5322,20 @@ Describe 'CommMonitor canonical ownership schema' {
         }
 
         $payload = New-CommMonitorOwnershipPayload @payloadArguments
-        $payload.appId | Should Be 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
-        $payload.installId | Should Be 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
-        $payload.createdUtc | Should Be '2026-07-14T01:02:03.0000000Z'
-        $payload.revision | Should Be 1
-        $payload.previousPayloadSha256 | Should BeNullOrEmpty
-        $payload.state | Should Be 'Committed'
-        $payload.ownedObjects[0].objectId | Should Be 'ai-cli'
+        $payload.appId | Should -Be 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+        $payload.installId | Should -Be 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
+        $payload.createdUtc | Should -Be '2026-07-14T01:02:03.0000000Z'
+        $payload.revision | Should -Be 1
+        $payload.previousPayloadSha256 | Should -BeNullOrEmpty
+        $payload.state | Should -Be 'Committed'
+        $payload.ownedObjects[0].objectId | Should -Be 'ai-cli'
 
         $duplicateIdArguments = @{}
         foreach ($key in $payloadArguments.Keys) {
             $duplicateIdArguments[$key] = $payloadArguments[$key]
         }
         $duplicateIdArguments.OwnedObjects = @($desktopObjects + $desktopObjects[0])
-        { New-CommMonitorOwnershipPayload @duplicateIdArguments } | Should Throw
+        { New-CommMonitorOwnershipPayload @duplicateIdArguments } | Should -Throw
 
         $caseDuplicate = [ordered]@{}
         foreach ($key in $desktopObjects[0].Keys) { $caseDuplicate[$key] = $desktopObjects[0][$key] }
@@ -5347,7 +5347,7 @@ Describe 'CommMonitor canonical ownership schema' {
         }
         $duplicatePathArguments.OwnedObjects = @(
             $desktopObjects + ([pscustomobject]$caseDuplicate))
-        { New-CommMonitorOwnershipPayload @duplicatePathArguments } | Should Throw
+        { New-CommMonitorOwnershipPayload @duplicatePathArguments } | Should -Throw
     }
 
     It 'rejects an unknown Platform signature field in an ownership payload' {
@@ -5485,8 +5485,8 @@ Describe 'CommMonitor canonical ownership schema' {
 
         $arguments.Platform.components[0] = 'Unknown'
 
-        ($payload.platform.components -contains 'WPF') | Should Be $true
-        ($payload.platform.components -contains 'Unknown') | Should Be $false
+        ($payload.platform.components -contains 'WPF') | Should -Be $true
+        ($payload.platform.components -contains 'Unknown') | Should -Be $false
     }
 
     It 'rebuilds the resolver-rich ownership hierarchy as a fresh lower-camel snapshot' {
@@ -5497,16 +5497,16 @@ Describe 'CommMonitor canonical ownership schema' {
         $payload = New-CommMonitorOwnershipPayload @arguments
 
         [string]::Join(',', [string[]]$payload.roots.Keys) |
-            Should Be 'appRoot,coreRoot,dataRoot,installerRoot,aiStateRoot'
-        [string]::Join(',', [string[]]$payload.roots.appRoot.Keys) | Should Be (
+            Should -Be 'appRoot,coreRoot,dataRoot,installerRoot,aiStateRoot'
+        [string]::Join(',', [string[]]$payload.roots.appRoot.Keys) | Should -Be (
             'role,canonicalPath,active,present,createdByInstall,' +
             'volumeSerialNumber,fileId,aclProfile,physicalCandidatePath,' +
             'ownershipProof,adoptionSource,contentPolicy')
         [string]::Join(',', [string[]]$payload.roots.appRoot.aclProfile.Keys) |
-            Should Be (
+            Should -Be (
                 'ownerSid,areAccessRulesProtected,allowedFullControlSids,' +
                 'denyRuleCount,usersWritable')
-        [string]::Join(',', [string[]]$payload.authorizedUser.Keys) | Should Be (
+        [string]::Join(',', [string[]]$payload.authorizedUser.Keys) | Should -Be (
             'sid,profileListKeyPath,profileImagePathRaw,profileImagePathValueKind,' +
             'profileExpansionSource,profileExpansionSid,profileImagePath,' +
             'knownFolderId,knownFolderSid,localAppDataPath,aiRoot')
@@ -5519,14 +5519,14 @@ Describe 'CommMonitor canonical ownership schema' {
         $arguments.OperationState.operationId = '22222222-2222-2222-2222-222222222222'
 
         $payload.roots.appRoot.canonicalPath |
-            Should Be 'C:\Program Files\Cherrug串口监控'
+            Should -Be 'C:\Program Files\Cherrug串口监控'
         $payload.roots.appRoot.aclProfile.allowedFullControlSids[0] |
-            Should Be 'S-1-5-18'
-        $payload.authorizedUser.sid | Should Be 'S-1-5-21-111-222-333-1001'
-        $payload.upperFiltersRollback.present | Should Be $false
-        $payload.keyMetadata.manifest.state | Should Be 'Active'
+            Should -Be 'S-1-5-18'
+        $payload.authorizedUser.sid | Should -Be 'S-1-5-21-111-222-333-1001'
+        $payload.upperFiltersRollback.present | Should -Be $false
+        $payload.keyMetadata.manifest.state | Should -Be 'Active'
         $payload.operationState.operationId |
-            Should Be '11111111-1111-1111-1111-111111111111'
+            Should -Be '11111111-1111-1111-1111-111111111111'
     }
 
     It 'requires the exact five-field ownership roots container' {
@@ -5793,8 +5793,8 @@ Describe 'CommMonitor canonical ownership schema' {
         $dynamic = @($validated.ownedObjects | Where-Object {
                 $_.objectId -eq 'dynamic-authenticated'
             })
-        $dynamic.Count | Should Be 1
-        $dynamic[0].identity.Count | Should Be 0
+        $dynamic.Count | Should -Be 1
+        $dynamic[0].identity.Count | Should -Be 0
     }
 
     It 'rejects role-slot and owned tuple mismatches at every canonical authority' {
@@ -6554,7 +6554,7 @@ Describe 'CommMonitor extended platform ownership policy' {
                 }
             }
         }
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
+        { New-CommMonitorOwnedObject -Definition $definition } | Should -Not Throw
     }
 
     It 'rejects the extended policy mismatch <Name>' `
@@ -6671,7 +6671,7 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
                 -Payload $payload `
                 -Key $layoutSemanticKey `
                 -KeyId $layoutSemanticKeyId
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     $layoutNegativeCases = @(
@@ -6889,7 +6889,7 @@ Describe 'CommMonitor committed ownership state semantics' {
                 -Payload $payload `
                 -Key $committedStateKey `
                 -KeyId $committedStateKeyId
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     It 'does not apply Committed-only closure to an uninstall request' {
@@ -6902,7 +6902,7 @@ Describe 'CommMonitor committed ownership state semantics' {
                 -Payload $payload `
                 -Key $committedStateKey `
                 -KeyId $committedStateKeyId
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     It 'rejects a Committed payload with an active continuation status' {
@@ -6980,7 +6980,7 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
         $arguments.State = 'UninstallRequested'
         $arguments.OperationState =
             New-CommMonitorTestRequestedOperationState
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CommMonitorOwnershipPayload @arguments } | Should -Not Throw
     }
 
     It 'accepts a fully bound UninstallPrepared dynamic snapshot' {
@@ -6993,7 +6993,7 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
             (New-CommMonitorTestPreparedTarget))
         $operation['preparedUtc'] = '2026-07-14T02:04:04.0000000Z'
         $arguments.OperationState = $operation
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CommMonitorOwnershipPayload @arguments } | Should -Not Throw
     }
 
     It 'accepts an Abandoned attempt without prepared targets' {
@@ -7005,7 +7005,7 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
         $operation['abandonedReason'] = 'HelperExited'
         $operation['abandonedUtc'] = '2026-07-14T02:05:04.0000000Z'
         $arguments.OperationState = $operation
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CommMonitorOwnershipPayload @arguments } | Should -Not Throw
     }
 
     It 'accepts a PendingReboot operation with held identity evidence' {
@@ -7020,7 +7020,7 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
         $operation['preparedUtc'] = '2026-07-14T02:04:04.0000000Z'
         $operation['pendingRebootUtc'] = '2026-07-14T02:06:04.0000000Z'
         $arguments.OperationState = $operation
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CommMonitorOwnershipPayload @arguments } | Should -Not Throw
     }
 
     It 'accepts a FinalizingAbsent terminal authority binding' {
@@ -7033,7 +7033,7 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
             terminalEnvelopeSha256 = ('6' * 64)
             finalizingUtc = '2026-07-14T02:07:04.0000000Z'
         }
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CommMonitorOwnershipPayload @arguments } | Should -Not Throw
     }
 
     $requestedOperationMutationCases = @(
@@ -7211,25 +7211,25 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
 
         $payload = New-CommMonitorOwnershipPayload @arguments
         [string]::Join(',', $payload.platform.components) |
-            Should Be 'AI,Driver,Service,StartMenuShortcut,WPF'
+            Should -Be 'AI,Driver,Service,StartMenuShortcut,WPF'
         [string]::Join(
             ',',
             $payload.roots.appRoot.aclProfile.allowedFullControlSids) |
-            Should Be 'S-1-5-18,S-1-5-32-544'
+            Should -Be 'S-1-5-18,S-1-5-32-544'
         [string]::Join(',', $payload.upperFiltersRollback.value) |
-            Should Be 'z-filter,a-filter,z-filter'
+            Should -Be 'z-filter,a-filter,z-filter'
         $registeredValue = @(
             $payload.ownedObjects |
                 Where-Object objectId -eq 'semantic-registry-value')[0]
         [string]::Join(',', $registeredValue.identity.value) |
-            Should Be 'z-value,a-value,z-value'
+            Should -Be 'z-value,a-value,z-value'
 
         $objectIds = [string[]]@(
             $payload.ownedObjects | ForEach-Object { [string]$_.objectId })
         $expectedIds = [string[]]@($objectIds)
         [Array]::Sort($expectedIds, [StringComparer]::Ordinal)
         [string]::Join(',', $objectIds) |
-            Should Be ([string]::Join(',', $expectedIds))
+            Should -Be ([string]::Join(',', $expectedIds))
     }
 
     It 'rejects duplicate ACL set members before authentication' {
@@ -7270,14 +7270,14 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
         $expectedBody = '{"a":1,"z":"串口\n监控"}'
 
         [Text.Encoding]::UTF8.GetString($authenticationBytes) |
-            Should Be $expectedBody
-        $authenticationBytes[0] | Should Not Be 0xef
-        ($authenticationBytes -contains [byte]0x0d) | Should Be $false
-        $diskBytes.Length | Should Be ($authenticationBytes.Length + 1)
-        $diskBytes[$diskBytes.Length - 1] | Should Be 0x0a
+            Should -Be $expectedBody
+        $authenticationBytes[0] | Should -Not Be 0xef
+        ($authenticationBytes -contains [byte]0x0d) | Should -Be $false
+        $diskBytes.Length | Should -Be ($authenticationBytes.Length + 1)
+        $diskBytes[$diskBytes.Length - 1] | Should -Be 0x0a
         [Convert]::ToBase64String(
             $diskBytes[0..($diskBytes.Length - 2)]) |
-            Should Be ([Convert]::ToBase64String($authenticationBytes))
+            Should -Be ([Convert]::ToBase64String($authenticationBytes))
     }
 
     It 'checks in exact auth disk and vector files protected from EOL conversion' {
@@ -7286,12 +7286,12 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
             'disk/** -text',
             'vectors/** -text')
         $attributePath = Join-Path $fixtureRoot '.gitattributes'
-        (Test-Path -LiteralPath $attributePath -PathType Leaf) | Should Be $true
+        (Test-Path -LiteralPath $attributePath -PathType Leaf) | Should -Be $true
         $attributeLines = [IO.File]::ReadAllLines(
             $attributePath,
             [Text.UTF8Encoding]::new($false))
         [string]::Join("`n", $attributeLines) |
-            Should Be ([string]::Join("`n", $expectedAttributes))
+            Should -Be ([string]::Join("`n", $expectedAttributes))
 
         foreach ($relativePath in @(
                 'auth\payload.json',
@@ -7301,7 +7301,7 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
                 'vectors\desktop-v3.json')) {
             (Test-Path `
                     -LiteralPath (Join-Path $fixtureRoot $relativePath) `
-                    -PathType Leaf) | Should Be $true
+                    -PathType Leaf) | Should -Be $true
         }
     }
 
@@ -7319,23 +7319,23 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
         $vectorText = [Text.Encoding]::UTF8.GetString($vectorBytes)
         $vector = $vectorText.TrimEnd("`n") | ConvertFrom-Json
 
-        $vector.schemaVersion | Should Be 3
-        $vector.algorithm | Should Be 'HMAC-SHA256'
-        $vector.keyLength | Should Be 32
-        $vector.keyHex | Should Be (
+        $vector.schemaVersion | Should -Be 3
+        $vector.algorithm | Should -Be 'HMAC-SHA256'
+        $vector.keyLength | Should -Be 32
+        $vector.keyHex | Should -Be (
             '000102030405060708090a0b0c0d0e0f' +
             '101112131415161718191a1b1c1d1e1f')
         [string]::Join(',', [string[]]$vector.cultures) |
-            Should Be 'en-US,tr-TR,zh-CN'
+            Should -Be 'en-US,tr-TR,zh-CN'
 
         foreach ($diskFixture in @($envelopeFixture, $anchorFixture)) {
-            $diskFixture[$diskFixture.Length - 1] | Should Be 0x0a
-            $diskFixture[$diskFixture.Length - 2] | Should Not Be 0x0a
-            ($diskFixture -contains [byte]0x0d) | Should Be $false
+            $diskFixture[$diskFixture.Length - 1] | Should -Be 0x0a
+            $diskFixture[$diskFixture.Length - 2] | Should -Not Be 0x0a
+            ($diskFixture -contains [byte]0x0d) | Should -Be $false
         }
         foreach ($authFixture in @($payloadFixture, $bindingFixture)) {
-            $authFixture[$authFixture.Length - 1] | Should Not Be 0x0a
-            ($authFixture -contains [byte]0x0d) | Should Be $false
+            $authFixture[$authFixture.Length - 1] | Should -Not Be 0x0a
+            ($authFixture -contains [byte]0x0d) | Should -Be $false
         }
 
         $originalCulture = [Globalization.CultureInfo]::CurrentCulture
@@ -7349,38 +7349,38 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
                 $material = New-CommMonitorTestCanonicalFixtureMaterial
 
                 [Convert]::ToBase64String($material.PayloadBytes) |
-                    Should Be ([Convert]::ToBase64String($payloadFixture))
+                    Should -Be ([Convert]::ToBase64String($payloadFixture))
                 [Convert]::ToBase64String($material.AnchorBindingBytes) |
-                    Should Be ([Convert]::ToBase64String($bindingFixture))
+                    Should -Be ([Convert]::ToBase64String($bindingFixture))
                 [Convert]::ToBase64String($material.ManifestDiskBytes) |
-                    Should Be ([Convert]::ToBase64String($envelopeFixture))
+                    Should -Be ([Convert]::ToBase64String($envelopeFixture))
                 [Convert]::ToBase64String($material.AnchorDiskBytes) |
-                    Should Be ([Convert]::ToBase64String($anchorFixture))
+                    Should -Be ([Convert]::ToBase64String($anchorFixture))
 
-                $material.KeyId | Should Be $vector.keyId
-                $material.PayloadBytes.Length | Should Be $vector.payload.authLength
+                $material.KeyId | Should -Be $vector.keyId
+                $material.PayloadBytes.Length | Should -Be $vector.payload.authLength
                 (Get-CommMonitorSha256Hex -Bytes $material.PayloadBytes) |
-                    Should Be $vector.payload.authSha256
+                    Should -Be $vector.payload.authSha256
                 (Get-CommMonitorHmacSha256Hex `
                         -Key $material.Key `
                         -Bytes $material.PayloadBytes) |
-                    Should Be $vector.payload.tag
+                    Should -Be $vector.payload.tag
                 $material.AnchorBindingBytes.Length |
-                    Should Be $vector.anchor.authLength
+                    Should -Be $vector.anchor.authLength
                 (Get-CommMonitorSha256Hex -Bytes $material.AnchorBindingBytes) |
-                    Should Be $vector.anchor.authSha256
+                    Should -Be $vector.anchor.authSha256
                 (Get-CommMonitorHmacSha256Hex `
                         -Key $material.Key `
                         -Bytes $material.AnchorBindingBytes) |
-                    Should Be $vector.anchor.tag
+                    Should -Be $vector.anchor.tag
                 $material.ManifestDiskBytes.Length |
-                    Should Be $vector.manifest.diskLength
+                    Should -Be $vector.manifest.diskLength
                 (Get-CommMonitorSha256Hex -Bytes $material.ManifestDiskBytes) |
-                    Should Be $vector.manifest.diskSha256
+                    Should -Be $vector.manifest.diskSha256
                 $material.AnchorDiskBytes.Length |
-                    Should Be $vector.anchor.diskLength
+                    Should -Be $vector.anchor.diskLength
                 (Get-CommMonitorSha256Hex -Bytes $material.AnchorDiskBytes) |
-                    Should Be $vector.anchor.diskSha256
+                    Should -Be $vector.anchor.diskSha256
             }
         }
         finally {
@@ -7412,7 +7412,7 @@ Describe 'CommMonitor cross-object ownership semantics' {
         [void](Add-CommMonitorTestContinuationSemanticBundle -Payload $arguments)
         [void](Add-CommMonitorTestKeyMetadataSemanticObject -Payload $arguments)
 
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CommMonitorOwnershipPayload @arguments } | Should -Not Throw
     }
 
     It 'accepts a fully bound object graph through NewEnvelope' {
@@ -7436,7 +7436,7 @@ Describe 'CommMonitor cross-object ownership semantics' {
                 -Payload $payload `
                 -Key $crossSemanticKey `
                 -KeyId $crossSemanticKeyId
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     It 'accepts a fully bound ServerCore baseline' {
@@ -7447,7 +7447,7 @@ Describe 'CommMonitor cross-object ownership semantics' {
                 -Payload $payload `
                 -Key $crossSemanticKey `
                 -KeyId $crossSemanticKeyId
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     It 'rejects an immutable marker for another product version through NewPayload' {
@@ -7691,7 +7691,7 @@ Describe 'CommMonitor owned file and registry semantic identities' {
         param($Type)
 
         $definition = New-CommMonitorTestOwnedSemanticDefinition -Type $Type
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
+        { New-CommMonitorOwnedObject -Definition $definition } | Should -Not Throw
 
         $payload = New-CommMonitorTestOwnershipPayloadForPlatform
         if ($Type -eq 'Shortcut') {
@@ -7707,7 +7707,7 @@ Describe 'CommMonitor owned file and registry semantic identities' {
                 -Payload $payload `
                 -Key $ownedSemanticKey `
                 -KeyId $ownedSemanticKeyId
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     $registryKindCases = @(
@@ -7764,7 +7764,7 @@ Describe 'CommMonitor owned file and registry semantic identities' {
         $registeredValue = @(
             $envelope.payload.ownedObjects |
                 Where-Object objectId -eq 'semantic-registry-value')[0]
-        $registeredValue.identity.value.GetType().FullName | Should Be $ExpectedType
+        $registeredValue.identity.value.GetType().FullName | Should -Be $ExpectedType
     }
 
     $ownedSemanticNegativeCases = @(
@@ -7972,7 +7972,7 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
         param($Type)
 
         $definition = New-CommMonitorTestOwnedSemanticDefinition -Type $Type
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
+        { New-CommMonitorOwnedObject -Definition $definition } | Should -Not Throw
         $payload = New-CommMonitorTestOwnershipPayloadForPlatform
         if ($Type -in @('ScheduledTask', 'ContinuationMetadata')) {
             $payload.state = 'PendingReboot'
@@ -8012,7 +8012,7 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
                 -Payload $payload `
                 -Key $systemSemanticKey `
                 -KeyId $systemSemanticKeyId
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     It 'accepts the exact LocalMachine certificate store <Store>' `
@@ -8023,7 +8023,7 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
 
         $definition = New-CommMonitorTestOwnedSemanticDefinition -Type Certificate
         $definition.identity.store = $Store
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
+        { New-CommMonitorOwnedObject -Definition $definition } | Should -Not Throw
     }
 
     $systemSemanticNegativeCases = @(
@@ -8283,32 +8283,32 @@ Describe 'CommMonitor ownership root semantic truth table' {
 
         if ($PlatformKind -eq 'ServerCore') {
             @($envelope.payload.roots.Values | Where-Object active).Count |
-                Should Be 4
+                Should -Be 4
             $appRoot = $envelope.payload.roots.appRoot
-            $appRoot.active | Should Be $false
-            $appRoot.present | Should Be $false
-            $appRoot.createdByInstall | Should Be $false
+            $appRoot.active | Should -Be $false
+            $appRoot.present | Should -Be $false
+            $appRoot.createdByInstall | Should -Be $false
             foreach ($field in @(
                     'volumeSerialNumber', 'fileId', 'aclProfile',
                     'physicalCandidatePath', 'ownershipProof', 'adoptionSource')) {
-                $appRoot[$field] | Should BeNullOrEmpty
+                $appRoot[$field] | Should -BeNullOrEmpty
             }
-            $appRoot.contentPolicy | Should Be 'EmptyAfterOwnedChildren'
+            $appRoot.contentPolicy | Should -Be 'EmptyAfterOwnedChildren'
         }
         else {
             @($envelope.payload.roots.Values | Where-Object active).Count |
-                Should Be 5
+                Should -Be 5
         }
 
         if ($RootMode -eq 'PreExistingCore') {
-            $envelope.payload.roots.coreRoot.createdByInstall | Should Be $false
+            $envelope.payload.roots.coreRoot.createdByInstall | Should -Be $false
             $envelope.payload.roots.coreRoot.ownershipProof |
-                Should Be 'PreExistingShared'
+                Should -Be 'PreExistingShared'
         }
         elseif ($RootMode -eq 'VerifiedData') {
-            $envelope.payload.roots.dataRoot.createdByInstall | Should Be $false
+            $envelope.payload.roots.dataRoot.createdByInstall | Should -Be $false
             $envelope.payload.roots.dataRoot.ownershipProof |
-                Should Be 'VerifiedLegacyAdoption'
+                Should -Be 'VerifiedLegacyAdoption'
             $envelope.payload.roots.dataRoot.adoptionSource |
                 Should Not BeNullOrEmpty
         }
@@ -8731,7 +8731,7 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
                 -CurrentPayload $current `
                 -NextPayload $next `
                 -Actor $Actor
-        } | Should Not Throw
+        } | Should -Not Throw
     }
 
     $wrongActorCases = @(
@@ -8848,7 +8848,7 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
                 -ManifestPath $context.ManifestPath `
                 -Key $context.Key `
                 -KeyId $context.KeyId
-        } | Should Throw
+        } | Should -Throw
     }
 
     It 'rejects a case-confused actor label' {
@@ -9060,26 +9060,26 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -Status Active
 
         [string]::Join(',', [string[]]$envelope.Keys) |
-            Should Be 'integrity,payload,schemaVersion'
-        $envelope.schemaVersion | Should Be 1
-        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should Be (
+            Should -Be 'integrity,payload,schemaVersion'
+        $envelope.schemaVersion | Should -Be 1
+        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should -Be (
             'installId,status,createdUtc,pendingObjectIds,helper,' +
             'finalizer,task,current')
-        $envelope.payload.status | Should Be 'Active'
-        $envelope.payload.current.revision | Should Be 1
+        $envelope.payload.status | Should -Be 'Active'
+        $envelope.payload.current.revision | Should -Be 1
         $envelope.payload.current.payloadSha256 |
-            Should Be $continuationMaterial.CurrentPayloadSha256
-        $envelope.payload.current.state | Should Be 'PendingReboot'
-        $envelope.payload.pendingObjectIds[0] | Should Be 'semantic-dynamic'
-        $envelope.payload.task.runAsSid | Should Be 'S-1-5-18'
-        $envelope.payload.task.trigger | Should Be 'AtStartup'
-        $envelope.payload.task.name | Should Be (
+            Should -Be $continuationMaterial.CurrentPayloadSha256
+        $envelope.payload.current.state | Should -Be 'PendingReboot'
+        $envelope.payload.pendingObjectIds[0] | Should -Be 'semantic-dynamic'
+        $envelope.payload.task.runAsSid | Should -Be 'S-1-5-18'
+        $envelope.payload.task.trigger | Should -Be 'AtStartup'
+        $envelope.payload.task.name | Should -Be (
             '\CherrugSerialMonitor\Uninstall-' +
             $continuationMaterial.CurrentPayload.installId)
         (Assert-CommMonitorContinuationEnvelope `
                 -Envelope $envelope `
                 -Key $continuationMaterial.Key).status |
-            Should Be 'Active'
+            Should -Be 'Active'
     }
 
     It 'resolves an Active PendingReboot pair without admitting helper work' {
@@ -9090,9 +9090,9 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -Material $continuationMaterial `
             -Continuation $envelope
 
-        $resolved.Disposition | Should Be 'ActiveCurrent'
-        $resolved.HelperAdmission | Should Be $false
-        $resolved.CurrentPayload.state | Should Be 'PendingReboot'
+        $resolved.Disposition | Should -Be 'ActiveCurrent'
+        $resolved.HelperAdmission | Should -Be $false
+        $resolved.CurrentPayload.state | Should -Be 'PendingReboot'
     }
 
     It 'admits helper work only for an exact Active fresh Requested pair' {
@@ -9105,10 +9105,10 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -Continuation $envelope `
             -UseSuccessor
 
-        $resolved.Disposition | Should Be 'ActiveCurrent'
-        $resolved.HelperAdmission | Should Be $true
+        $resolved.Disposition | Should -Be 'ActiveCurrent'
+        $resolved.HelperAdmission | Should -Be $true
         $resolved.CurrentPayload.operationState.operationId |
-            Should Be '33333333-3333-3333-3333-333333333333'
+            Should -Be '33333333-3333-3333-3333-333333333333'
     }
 
     It 'creates Prepared authority binding predecessor and complete successor' {
@@ -9116,23 +9116,23 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -Material $continuationMaterial `
             -Status Prepared
 
-        $envelope.payload.status | Should Be 'Prepared'
-        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should Be (
+        $envelope.payload.status | Should -Be 'Prepared'
+        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should -Be (
             'installId,status,createdUtc,pendingObjectIds,helper,' +
             'finalizer,task,predecessor,successor')
-        $envelope.payload.predecessor.revision | Should Be 1
+        $envelope.payload.predecessor.revision | Should -Be 1
         $envelope.payload.predecessor.payloadSha256 |
-            Should Be $continuationMaterial.CurrentPayloadSha256
-        $envelope.payload.predecessor.state | Should Be 'PendingReboot'
-        $envelope.payload.successor.revision | Should Be 2
+            Should -Be $continuationMaterial.CurrentPayloadSha256
+        $envelope.payload.predecessor.state | Should -Be 'PendingReboot'
+        $envelope.payload.successor.revision | Should -Be 2
         $envelope.payload.successor.previousPayloadSha256 |
-            Should Be $continuationMaterial.CurrentPayloadSha256
+            Should -Be $continuationMaterial.CurrentPayloadSha256
         $envelope.payload.successor.payloadSha256 |
-            Should Be $continuationMaterial.SuccessorPayloadSha256
-        $envelope.payload.successor.state | Should Be 'UninstallRequested'
+            Should -Be $continuationMaterial.SuccessorPayloadSha256
+        $envelope.payload.successor.state | Should -Be 'UninstallRequested'
         (ConvertTo-CommMonitorCanonicalJson `
                 -InputObject $envelope.payload.successor.operationState) |
-            Should Be (ConvertTo-CommMonitorCanonicalJson `
+            Should -Be (ConvertTo-CommMonitorCanonicalJson `
                 -InputObject $continuationMaterial.SuccessorPayload.operationState)
     }
 
@@ -9144,8 +9144,8 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -Material $continuationMaterial `
             -Continuation $envelope
 
-        $resolved.Disposition | Should Be 'RecoverPredecessor'
-        $resolved.HelperAdmission | Should Be $false
+        $resolved.Disposition | Should -Be 'RecoverPredecessor'
+        $resolved.HelperAdmission | Should -Be $false
     }
 
     It 'promotes Prepared authority only after the exact successor manifest CAS' {
@@ -9157,8 +9157,8 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -Continuation $envelope `
             -UseSuccessor
 
-        $resolved.Disposition | Should Be 'PromoteSuccessor'
-        $resolved.HelperAdmission | Should Be $false
+        $resolved.Disposition | Should -Be 'PromoteSuccessor'
+        $resolved.HelperAdmission | Should -Be $false
     }
 
     It 'converts a matching Prepared successor into an Active envelope' {
@@ -9174,13 +9174,13 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -ExpectedAppId $continuationMaterial.CurrentPayload.appId `
             -ExpectedInstallId $continuationMaterial.CurrentPayload.installId
 
-        $active.payload.status | Should Be 'Active'
+        $active.payload.status | Should -Be 'Active'
         $active.payload.current.payloadSha256 |
-            Should Be $continuationMaterial.SuccessorPayloadSha256
+            Should -Be $continuationMaterial.SuccessorPayloadSha256
         (Resolve-CommMonitorTestContinuationPair `
                 -Material $continuationMaterial `
                 -Continuation $active `
-                -UseSuccessor).HelperAdmission | Should Be $true
+                -UseSuccessor).HelperAdmission | Should -Be $true
     }
 
     It 'does not promote Prepared authority while the predecessor is current' {
@@ -9204,9 +9204,9 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
 
     It 'does not expose caller-supplied payload as promotion authority' {
         (Get-Command ConvertTo-CommMonitorActiveContinuationEnvelope).
-            Parameters.ContainsKey('CurrentPayload') | Should Be $false
+            Parameters.ContainsKey('CurrentPayload') | Should -Be $false
         (Get-Command ConvertTo-CommMonitorActiveContinuationEnvelope).
-            Parameters.ContainsKey('CurrentPayloadSha256') | Should Be $false
+            Parameters.ContainsKey('CurrentPayloadSha256') | Should -Be $false
     }
 
     It 'rejects an Active continuation paired with another valid manifest' {
@@ -9317,7 +9317,7 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         $envelope.integrity.tag = ('0' * 64)
         { Assert-CommMonitorContinuationEnvelope `
                 -Envelope $envelope `
-                -Key $continuationMaterial.Key } | Should Throw
+                -Key $continuationMaterial.Key } | Should -Throw
     }
 
     It 'rejects a continuation under another key' {
@@ -9326,7 +9326,7 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             -Status Active
         { Assert-CommMonitorContinuationEnvelope `
                 -Envelope $envelope `
-                -Key ([byte[]](31..62)) } | Should Throw
+                -Key ([byte[]](31..62)) } | Should -Throw
     }
 
     $invalidPreparedSuccessorCases = @(
@@ -9419,7 +9419,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -FinalizerRelativePath $terminalMaterial.Finalizer.relativePath `
             -FinalizerSha256 $terminalMaterial.Finalizer.sha256 `
             -DeletePlan $terminalMaterial.DeletePlan |
-            Should Be $terminalMaterial.AuthorityIdentity
+            Should -Be $terminalMaterial.AuthorityIdentity
     }
 
     It 'creates one exact self-contained Prepared terminal envelope' {
@@ -9427,22 +9427,22 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -Material $terminalMaterial
 
         [string]::Join(',', [string[]]$envelope.Keys) |
-            Should Be 'integrity,payload,schemaVersion'
-        $envelope.schemaVersion | Should Be 1
-        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should Be (
+            Should -Be 'integrity,payload,schemaVersion'
+        $envelope.schemaVersion | Should -Be 1
+        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should -Be (
             'installId,status,cleanupId,nonce,createdUtc,key,' +
             'authorityIdentity,finalizer,deletePlan,predecessor,successor')
-        $envelope.payload.status | Should Be 'Prepared'
+        $envelope.payload.status | Should -Be 'Prepared'
         $envelope.payload.authorityIdentity |
-            Should Be $terminalMaterial.AuthorityIdentity
-        $envelope.payload.predecessor.state | Should Be 'UninstallPrepared'
-        $envelope.payload.successor.state | Should Be 'FinalizingAbsent'
+            Should -Be $terminalMaterial.AuthorityIdentity
+        $envelope.payload.predecessor.state | Should -Be 'UninstallPrepared'
+        $envelope.payload.successor.state | Should -Be 'FinalizingAbsent'
         $envelope.payload.successor.payloadSha256 |
-            Should Be $terminalMaterial.SuccessorPayloadSha256
+            Should -Be $terminalMaterial.SuccessorPayloadSha256
         (Assert-CommMonitorTerminalCleanupEnvelope `
                 -Envelope $envelope `
                 -UnprotectScript $terminalMaterial.UnprotectScript).status |
-            Should Be 'Prepared'
+            Should -Be 'Prepared'
     }
 
     It 'never serializes the plaintext terminal cleanup key' {
@@ -9450,7 +9450,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -Material $terminalMaterial
         $json = ConvertTo-CommMonitorCanonicalJson -InputObject $envelope
         $json.Contains([Convert]::ToBase64String(
-                $terminalMaterial.TerminalKey.KeyBytes)) | Should Be $false
+                $terminalMaterial.TerminalKey.KeyBytes)) | Should -Be $false
     }
 
     It 'treats Prepared authority as removable before manifest CAS' {
@@ -9466,8 +9466,8 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -ExpectedAppId $terminalMaterial.CurrentPayload.appId `
             -ExpectedInstallId $terminalMaterial.CurrentPayload.installId
 
-        $resolved.Disposition | Should Be 'RemovePrepared'
-        $resolved.CanDeleteOwnedObjects | Should Be $false
+        $resolved.Disposition | Should -Be 'RemovePrepared'
+        $resolved.CanDeleteOwnedObjects | Should -Be $false
     }
 
     It 'recovers Prepared authority for promotion after manifest CAS' {
@@ -9483,8 +9483,8 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -ExpectedAppId $terminalMaterial.CurrentPayload.appId `
             -ExpectedInstallId $terminalMaterial.CurrentPayload.installId
 
-        $resolved.Disposition | Should Be 'PromoteActive'
-        $resolved.CanDeleteOwnedObjects | Should Be $false
+        $resolved.Disposition | Should -Be 'PromoteActive'
+        $resolved.CanDeleteOwnedObjects | Should -Be $false
     }
 
     It 'promotes the same authority to Active only for its exact successor' {
@@ -9500,11 +9500,11 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -ExpectedInstallId $terminalMaterial.CurrentPayload.installId `
             -UnprotectScript $terminalMaterial.UnprotectScript
 
-        $active.payload.status | Should Be 'Active'
+        $active.payload.status | Should -Be 'Active'
         $active.payload.authorityIdentity |
-            Should Be $prepared.payload.authorityIdentity
+            Should -Be $prepared.payload.authorityIdentity
         $active.payload.key.protectedBlob |
-            Should Be $prepared.payload.key.protectedBlob
+            Should -Be $prepared.payload.key.protectedBlob
         $resolved = Resolve-CommMonitorTerminalCleanupAuthority `
             -Envelope $active `
             -UnprotectScript $terminalMaterial.UnprotectScript `
@@ -9514,8 +9514,8 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -ExpectedManifestPath $terminalMaterial.ManifestPath `
             -ExpectedAppId $terminalMaterial.CurrentPayload.appId `
             -ExpectedInstallId $terminalMaterial.CurrentPayload.installId
-        $resolved.Disposition | Should Be 'ExecuteCleanup'
-        $resolved.CanDeleteOwnedObjects | Should Be $true
+        $resolved.Disposition | Should -Be 'ExecuteCleanup'
+        $resolved.CanDeleteOwnedObjects | Should -Be $true
     }
 
     It 'keeps Active terminal authority valid after manifest state is absent' {
@@ -9534,8 +9534,8 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -Envelope $active `
             -UnprotectScript $terminalMaterial.UnprotectScript
 
-        $resolved.Disposition | Should Be 'ExecuteCleanup'
-        $resolved.CanDeleteOwnedObjects | Should Be $true
+        $resolved.Disposition | Should -Be 'ExecuteCleanup'
+        $resolved.CanDeleteOwnedObjects | Should -Be $true
     }
 
     It 'does not treat Prepared authority as independent cleanup authority' {
@@ -9753,19 +9753,19 @@ Describe 'CommMonitor independent terminal cleanup authority' {
         Test-CommMonitorTerminalPreparationCapability `
             -Capability (
                 $terminalMaterial.TerminalPreparationCapability) |
-            Should Be $true
+            Should -Be $true
         $updated = Invoke-CommMonitorTestTerminalManifestCas `
             -Material $terminalMaterial `
             -TerminalCleanupEnvelope $prepared `
             -TerminalUnprotectScript $terminalMaterial.UnprotectScript
 
-        $updated.ActiveEnvelope.payload.state | Should Be 'FinalizingAbsent'
+        $updated.ActiveEnvelope.payload.state | Should -Be 'FinalizingAbsent'
         $updated.ActiveEnvelope.payload.operationState.terminalEnvelopeSha256 |
-            Should Be $terminalMaterial.AuthorityIdentity
+            Should -Be $terminalMaterial.AuthorityIdentity
         Test-CommMonitorTerminalPreparationCapability `
             -Capability (
                 $terminalMaterial.TerminalPreparationCapability) |
-            Should Be $false
+            Should -Be $false
     }
 
     It 'rejects a copied preparation capability during envelope creation' {
@@ -9930,12 +9930,12 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             -LiveObjects $liveTerminalObjects `
             -UnprotectScript $cleanupMaterial.UnprotectScript
 
-        [string]::Join(',', [string[]]@($actions.objectId)) | Should Be (
+        [string]::Join(',', [string[]]@($actions.objectId)) | Should -Be (
             'continuation,anchor,manifest,manifest-key,terminal-authority')
-        [string]::Join(',', [string[]]@($actions.action)) | Should Be (
+        [string]::Join(',', [string[]]@($actions.action)) | Should -Be (
             'DeleteExactFile,DeleteExactFile,DeleteExactFile,' +
             'DeleteExactFile,DeleteAuthorityLast')
-        $actions[-1].deleteOrder | Should Be ([int]::MaxValue)
+        $actions[-1].deleteOrder | Should -Be ([int]::MaxValue)
     }
 
     It 'skips already absent leading objects without changing remaining order' {
@@ -9951,7 +9951,7 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             -UnprotectScript $cleanupMaterial.UnprotectScript
 
         [string]::Join(',', [string[]]@($actions.objectId)) |
-            Should Be 'manifest,manifest-key,terminal-authority'
+            Should -Be 'manifest,manifest-key,terminal-authority'
     }
 
     It 'removes terminal authority alone after every planned file is absent' {
@@ -9966,9 +9966,9 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             -LiveObjects $liveTerminalObjects `
             -UnprotectScript $cleanupMaterial.UnprotectScript
 
-        $actions.Count | Should Be 1
-        $actions[0].objectId | Should Be 'terminal-authority'
-        $actions[0].action | Should Be 'DeleteAuthorityLast'
+        $actions.Count | Should -Be 1
+        $actions[0].objectId | Should -Be 'terminal-authority'
+        $actions[0].action | Should -Be 'DeleteAuthorityLast'
     }
 
     It 'never emits cleanup actions from Prepared authority' {
@@ -10043,10 +10043,10 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             -Directories $directories
 
         [string]::Join(',', [string[]]@($actions.role)) |
-            Should Be 'StateDirectory,InstallerRoot'
+            Should -Be 'StateDirectory,InstallerRoot'
         @($actions | Where-Object {
                 $_.action -ne 'DeleteEmptyDirectory'
-            }).Count | Should Be 0
+            }).Count | Should -Be 0
     }
 
     It 'skips a fixed container directory that is already absent' {
@@ -10062,8 +10062,8 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             -TerminalAuthorityPresent $false `
             -Directories $directories
 
-        @($actions).Count | Should Be 1
-        $actions[0].role | Should Be 'InstallerRoot'
+        @($actions).Count | Should -Be 1
+        $actions[0].role | Should -Be 'InstallerRoot'
     }
 
     $unsafePostTerminalCases = @(
@@ -10104,7 +10104,7 @@ Describe 'CommMonitor terminal cleanup execution planning' {
     It 'reports complete only when every authority, product root and residual is absent' {
         Test-CommMonitorTerminalCleanupComplete `
             -Observation (New-CommMonitorTestTerminalCompletionObservation) |
-            Should Be $true
+            Should -Be $true
     }
 
     $incompleteTerminalCases = @(
@@ -10129,7 +10129,7 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             $observation[$Field] = $true
         }
         Test-CommMonitorTerminalCleanupComplete -Observation $observation |
-            Should Be $false
+            Should -Be $false
     }
 
     It 'rejects unknown completion observation fields' {
@@ -10167,13 +10167,13 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
             -ExpectedManifestPayloadSha256 $resultMaterial.PayloadSha256 `
             -Key $resultMaterial.Key
 
-        $payload.status | Should Be $Status
-        $payload.exitCode | Should Be $ExitCode
-        $payload.rebootRequired | Should Be $RebootRequired
+        $payload.status | Should -Be $Status
+        $payload.exitCode | Should -Be $ExitCode
+        $payload.rebootRequired | Should -Be $RebootRequired
         $payload.operationId |
-            Should Be $resultMaterial.Payload.operationState.operationId
+            Should -Be $resultMaterial.Payload.operationState.operationId
         $payload.resultRelativePath |
-            Should Be $resultMaterial.Payload.operationState.resultRelativePath
+            Should -Be $resultMaterial.Payload.operationState.resultRelativePath
     }
 
     It 'creates the exact result envelope and payload field sets' {
@@ -10182,15 +10182,15 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
             -Status Completed
 
         [string]::Join(',', [string[]]$envelope.Keys) |
-            Should Be 'integrity,payload,schemaVersion'
-        $envelope.schemaVersion | Should Be 1
-        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should Be (
+            Should -Be 'integrity,payload,schemaVersion'
+        $envelope.schemaVersion | Should -Be 1
+        [string]::Join(',', [string[]]$envelope.payload.Keys) | Should -Be (
             'installId,operationId,resultId,resultRelativePath,nonceSha256,' +
             'manifest,status,exitCode,rebootRequired,createdUtc,helper,outcomes')
         [string]::Join(',', [string[]]$envelope.payload.manifest.Keys) |
-            Should Be 'revision,payloadSha256,state'
+            Should -Be 'revision,payloadSha256,state'
         [string]::Join(',', [string[]]$envelope.payload.helper.Keys) |
-            Should Be 'pid,creationUtc,imageSha256'
+            Should -Be 'pid,creationUtc,imageSha256'
     }
 
     It 'hashes decoded operation nonce bytes instead of serializing the nonce' {
@@ -10203,9 +10203,9 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
         }
 
         $envelope.payload.nonceSha256 |
-            Should Be (Get-CommMonitorSha256Hex -Bytes $nonceBytes)
+            Should -Be (Get-CommMonitorSha256Hex -Bytes $nonceBytes)
         (ConvertTo-CommMonitorCanonicalJson -InputObject $envelope).
-            Contains(('1' * 64)) | Should Be $false
+            Contains(('1' * 64)) | Should -Be $false
     }
 
     $invalidResultMatrixCases = @(
@@ -10402,7 +10402,7 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
                 -Envelope $envelope `
                 -ExpectedManifestPayload $resultMaterial.Payload `
                 -ExpectedManifestPayloadSha256 $resultMaterial.PayloadSha256 `
-                -Key $resultMaterial.Key } | Should Throw
+                -Key $resultMaterial.Key } | Should -Throw
 
         $envelope = New-CommMonitorTestUninstallResultEnvelope `
             -Material $resultMaterial `
@@ -10411,7 +10411,7 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
                 -Envelope $envelope `
                 -ExpectedManifestPayload $resultMaterial.Payload `
                 -ExpectedManifestPayloadSha256 $resultMaterial.PayloadSha256 `
-                -Key ([byte[]](31..62)) } | Should Throw
+                -Key ([byte[]](31..62)) } | Should -Throw
     }
 
     It 'emits deterministic UTF-8 result bytes with one final LF' {
@@ -10429,14 +10429,14 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
                     -Status Completed
                 $bytes = Get-CommMonitorCanonicalStateFileBytes `
                     -InputObject $envelope
-                $bytes[-1] | Should Be 0x0a
-                $bytes[-2] | Should Not Be 0x0a
-                ($bytes -contains [byte]0x0d) | Should Be $false
+                $bytes[-1] | Should -Be 0x0a
+                $bytes[-2] | Should -Not Be 0x0a
+                ($bytes -contains [byte]0x0d) | Should -Be $false
                 if ($null -eq $expected) {
                     $expected = [Convert]::ToBase64String($bytes)
                 }
                 else {
-                    [Convert]::ToBase64String($bytes) | Should Be $expected
+                    [Convert]::ToBase64String($bytes) | Should -Be $expected
                 }
             }
         }
@@ -10467,13 +10467,13 @@ Describe 'CommMonitor one-time terminal preparation capability' {
 
         [string]::Join(
             ',',
-            [string[]]$capability.PSObject.Properties.Name) | Should Be (
+            [string[]]$capability.PSObject.Properties.Name) | Should -Be (
             'schemaVersion,capabilityId,installId,operationId,resultId,' +
             'resultEnvelopeSha256,manifestPayloadSha256,' +
             'residualEvidenceSha256')
-        $capability.schemaVersion | Should Be 1
+        $capability.schemaVersion | Should -Be 1
         Test-CommMonitorTerminalPreparationCapability `
-            -Capability $capability | Should Be $true
+            -Capability $capability | Should -Be $true
     }
 
     It 'rejects a copied or deserialized capability token' {
@@ -10491,7 +10491,7 @@ Describe 'CommMonitor one-time terminal preparation capability' {
             -InputObject $capability
 
         Test-CommMonitorTerminalPreparationCapability `
-            -Capability $copy | Should Be $false
+            -Capability $copy | Should -Be $false
     }
 
     It 'invalidates a registered capability when its token is mutated' {
@@ -10509,7 +10509,7 @@ Describe 'CommMonitor one-time terminal preparation capability' {
             '99999999-9999-9999-9999-999999999999'
 
         Test-CommMonitorTerminalPreparationCapability `
-            -Capability $capability | Should Be $false
+            -Capability $capability | Should -Be $false
     }
 
     $nonCompletedPreparationCases = @(
@@ -10665,13 +10665,13 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
 
     It 'creates one active authenticated slot and one empty inactive slot' {
         [string]::Join(',', [string[]]$dualSlotManifest.Keys) |
-            Should Be 'slots,schemaVersion'
+            Should -Be 'slots,schemaVersion'
         [string]::Join(',', [string[]]$dualSlotManifest.slots.Keys) |
-            Should Be 'A,B'
-        $dualSlotManifest.schemaVersion | Should Be 3
+            Should -Be 'A,B'
+        $dualSlotManifest.schemaVersion | Should -Be 3
         $dualSlotManifest.slots.A | Should Not BeNullOrEmpty
-        $dualSlotManifest.slots.B | Should BeNullOrEmpty
-        $dualSlotAnchor.binding.activeSlot | Should Be 'A'
+        $dualSlotManifest.slots.B | Should -BeNullOrEmpty
+        $dualSlotAnchor.binding.activeSlot | Should -Be 'A'
 
         $resolved = Assert-CommMonitorOwnershipManifestState `
             -Manifest $dualSlotManifest `
@@ -10680,7 +10680,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -ExpectedManifestPath $dualSlotManifestPath `
             -ExpectedAppId $dualSlotPayload.appId `
             -ExpectedInstallId $dualSlotPayload.installId
-        $resolved.revision | Should Be 1
+        $resolved.revision | Should -Be 1
     }
 
     It 'can initialize slot B without changing the manifest contract' {
@@ -10696,7 +10696,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -Key $dualSlotKey `
             -KeyId $dualSlotKeyId `
             -ActiveSlot B
-        $manifest.slots.A | Should BeNullOrEmpty
+        $manifest.slots.A | Should -BeNullOrEmpty
         $manifest.slots.B | Should Not BeNullOrEmpty
         (Assert-CommMonitorOwnershipManifestState `
                 -Manifest $manifest `
@@ -10705,7 +10705,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
                 -ExpectedManifestPath $dualSlotManifestPath `
                 -ExpectedAppId $dualSlotPayload.appId `
                 -ExpectedInstallId $dualSlotPayload.installId).revision |
-            Should Be 1
+            Should -Be 1
     }
 
     It 'writes the inactive slot and flips the signed pointer on CAS' {
@@ -10725,15 +10725,15 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -KeyId $dualSlotKeyId `
             -Actor Task5
 
-        $updated.ActiveSlot | Should Be 'B'
+        $updated.ActiveSlot | Should -Be 'B'
         $updated.Manifest.slots.A.integrity.payloadSha256 |
-            Should Be $dualSlotEnvelope.integrity.payloadSha256
-        $updated.Manifest.slots.B.payload.revision | Should Be 2
+            Should -Be $dualSlotEnvelope.integrity.payloadSha256
+        $updated.Manifest.slots.B.payload.revision | Should -Be 2
         $updated.Manifest.slots.B.payload.previousPayloadSha256 |
-            Should Be $dualSlotEnvelope.integrity.payloadSha256
-        $updated.Anchor.binding.activeSlot | Should Be 'B'
+            Should -Be $dualSlotEnvelope.integrity.payloadSha256
+        $updated.Anchor.binding.activeSlot | Should -Be 'B'
         $updated.Anchor.binding.payloadSha256 |
-            Should Be $updated.Manifest.slots.B.integrity.payloadSha256
+            Should -Be $updated.Manifest.slots.B.integrity.payloadSha256
     }
 
     It 'resolves the predecessor before the anchor linearization point' {
@@ -10760,8 +10760,8 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -ExpectedManifestPath $dualSlotManifestPath `
             -ExpectedAppId $dualSlotPayload.appId `
             -ExpectedInstallId $dualSlotPayload.installId
-        $resolved.revision | Should Be 1
-        $resolved.state | Should Be 'Committed'
+        $resolved.revision | Should -Be 1
+        $resolved.state | Should -Be 'Committed'
     }
 
     It 'resolves the successor after the anchor linearization point' {
@@ -10788,8 +10788,8 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -ExpectedManifestPath $dualSlotManifestPath `
             -ExpectedAppId $dualSlotPayload.appId `
             -ExpectedInstallId $dualSlotPayload.installId
-        $resolved.revision | Should Be 2
-        $resolved.state | Should Be 'UninstallRequested'
+        $resolved.revision | Should -Be 2
+        $resolved.state | Should -Be 'UninstallRequested'
     }
 
     It 'rejects a new anchor paired with the predecessor manifest' {
@@ -10816,7 +10816,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
                 -ExpectedManifestPath $dualSlotManifestPath `
                 -ExpectedAppId $dualSlotPayload.appId `
                 -ExpectedInstallId $dualSlotPayload.installId
-        } | Should Throw
+        } | Should -Throw
     }
 
     It 'alternates back to slot A on the next successful CAS' {
@@ -10856,9 +10856,9 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -KeyId $dualSlotKeyId `
             -Actor Task5
 
-        $second.ActiveSlot | Should Be 'A'
-        $second.Manifest.slots.A.payload.revision | Should Be 3
-        $second.Manifest.slots.B.payload.revision | Should Be 2
+        $second.ActiveSlot | Should -Be 'A'
+        $second.Manifest.slots.A.payload.revision | Should -Be 3
+        $second.Manifest.slots.B.payload.revision | Should -Be 2
         (Assert-CommMonitorOwnershipManifestState `
                 -Manifest $second.Manifest `
                 -Anchor $second.Anchor `
@@ -10866,7 +10866,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
                 -ExpectedManifestPath $dualSlotManifestPath `
                 -ExpectedAppId $dualSlotPayload.appId `
                 -ExpectedInstallId $dualSlotPayload.installId).revision |
-            Should Be 3
+            Should -Be 3
     }
 
     It 'rejects swapping the two authenticated slots under an unchanged anchor' {
@@ -10898,7 +10898,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
                 -ExpectedManifestPath $dualSlotManifestPath `
                 -ExpectedAppId $dualSlotPayload.appId `
                 -ExpectedInstallId $dualSlotPayload.installId
-        } | Should Throw
+        } | Should -Throw
     }
 
     It 'fails closed when a populated inactive slot is corrupted' {
@@ -10926,7 +10926,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
                 -ExpectedManifestPath $dualSlotManifestPath `
                 -ExpectedAppId $dualSlotPayload.appId `
                 -ExpectedInstallId $dualSlotPayload.installId
-        } | Should Throw
+        } | Should -Throw
     }
 
     It 'rejects an anchor active-slot mutation' {
@@ -10939,7 +10939,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
                 -ExpectedManifestPath $dualSlotManifestPath `
                 -ExpectedAppId $dualSlotPayload.appId `
                 -ExpectedInstallId $dualSlotPayload.installId
-        } | Should Throw
+        } | Should -Throw
     }
 
     It 'prevents two stale writers from advancing the same active slot' {
@@ -10969,7 +10969,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
                 -Key $dualSlotKey `
                 -KeyId $dualSlotKeyId `
                 -Actor Task5
-        } | Should Throw
+        } | Should -Throw
     }
 }
 
@@ -11389,15 +11389,15 @@ Describe 'CommMonitor authenticated ownership state' {
             [char]0x4e32 + [char]0x53e3 + [char]0x76d1 + [char]0x63a7
         $bytes = [Text.Encoding]::UTF8.GetBytes($vectorText)
         (Get-CommMonitorSha256Hex -Bytes $bytes) |
-            Should Be '05e64e1181eb2e71a290ce0ef740fc75663290352a3abdbf78192d79ff45fbd8'
+            Should -Be '05e64e1181eb2e71a290ce0ef740fc75663290352a3abdbf78192d79ff45fbd8'
         (Get-CommMonitorHmacSha256Hex -Key $testKey -Bytes $bytes) |
-            Should Be '35af082efb8739025b2a16c8339bd0eebfa9462d68aedc85cdf20dcc8a5511ee'
+            Should -Be '35af082efb8739025b2a16c8339bd0eebfa9462d68aedc85cdf20dcc8a5511ee'
         (Test-CommMonitorFixedTimeEquals `
             -LeftHex ('a' * 64) `
-            -RightHex ('a' * 64)) | Should Be $true
+            -RightHex ('a' * 64)) | Should -Be $true
         (Test-CommMonitorFixedTimeEquals `
             -LeftHex ('a' * 64) `
-            -RightHex (('a' * 63) + 'b')) | Should Be $false
+            -RightHex (('a' * 63) + 'b')) | Should -Be $false
     }
 
     It 'creates a DPAPI key record without serializing the plaintext key' {
@@ -11408,11 +11408,11 @@ Describe 'CommMonitor authenticated ownership state' {
                 return [byte[]]@($Bytes | ForEach-Object { $_ -bxor 0x5a })
             }
 
-        $protected.Record.state | Should Be 'Active'
-        $protected.Record.keyId | Should Be $keyId
-        $protected.Record.scope | Should Be 'LocalMachine'
+        $protected.Record.state | Should -Be 'Active'
+        $protected.Record.keyId | Should -Be $keyId
+        $protected.Record.scope | Should -Be 'LocalMachine'
         (ConvertTo-CommMonitorCanonicalJson $protected.Record).Contains(
-            ([BitConverter]::ToString($testKey)).Replace('-', '')) | Should Be $false
+            ([BitConverter]::ToString($testKey)).Replace('-', '')) | Should -Be $false
 
         $unprotected = Get-CommMonitorManifestKey `
             -Record $protected.Record `
@@ -11420,7 +11420,7 @@ Describe 'CommMonitor authenticated ownership state' {
                 param([byte[]] $Bytes)
                 return [byte[]]@($Bytes | ForEach-Object { $_ -bxor 0x5a })
             }
-        ([BitConverter]::ToString($unprotected)) | Should Be ([BitConverter]::ToString($testKey))
+        ([BitConverter]::ToString($unprotected)) | Should -Be ([BitConverter]::ToString($testKey))
 
         $tampered = ConvertFrom-CommMonitorStrictJson `
             -Json (ConvertTo-CommMonitorCanonicalJson $protected.Record) `
@@ -11430,7 +11430,7 @@ Describe 'CommMonitor authenticated ownership state' {
         $tampered.protectedBlobSha256 = ('0' * 64)
         { Get-CommMonitorManifestKey `
                 -Record $tampered `
-                -UnprotectScript { param($Bytes) $Bytes } } | Should Throw
+                -UnprotectScript { param($Bytes) $Bytes } } | Should -Throw
     }
 
     It 'requires a SYSTEM Administrators only protected key-file ACL' {
@@ -11446,7 +11446,7 @@ Describe 'CommMonitor authenticated ownership state' {
         (Test-CommMonitorKeyFileAcl `
             -OwnerSid 'S-1-5-32-544' `
             -AccessRules $strictRules `
-            -AreAccessRulesProtected $true) | Should Be $true
+            -AreAccessRulesProtected $true) | Should -Be $true
 
         $usersRead = @($strictRules + [pscustomobject]@{
                 IdentitySid = 'S-1-5-32-545'; AccessControlType = 'Allow'
@@ -11455,11 +11455,11 @@ Describe 'CommMonitor authenticated ownership state' {
         (Test-CommMonitorKeyFileAcl `
             -OwnerSid 'S-1-5-32-544' `
             -AccessRules $usersRead `
-            -AreAccessRulesProtected $true) | Should Be $false
+            -AreAccessRulesProtected $true) | Should -Be $false
         (Test-CommMonitorKeyFileAcl `
             -OwnerSid 'S-1-5-32-544' `
             -AccessRules $strictRules `
-            -AreAccessRulesProtected $false) | Should Be $false
+            -AreAccessRulesProtected $false) | Should -Be $false
     }
 
     It 'cross-binds manifest key payload and authoritative Core anchor' {
@@ -11482,7 +11482,7 @@ Describe 'CommMonitor authenticated ownership state' {
             -ExpectedAppId $payload.appId `
             -ExpectedInstallId $payload.installId
 
-        $validated.revision | Should Be 1
+        $validated.revision | Should -Be 1
 
         $tamperedPayload = ConvertFrom-CommMonitorStrictJson `
             -Json (ConvertTo-CommMonitorCanonicalJson $envelope) `
@@ -11494,7 +11494,7 @@ Describe 'CommMonitor authenticated ownership state' {
                 -Key $testKey `
                 -ExpectedManifestPath $manifestPath `
                 -ExpectedAppId $payload.appId `
-                -ExpectedInstallId $payload.installId } | Should Throw
+                -ExpectedInstallId $payload.installId } | Should -Throw
 
         { Assert-CommMonitorOwnershipState `
                 -Envelope $envelope `
@@ -11502,21 +11502,21 @@ Describe 'CommMonitor authenticated ownership state' {
                 -Key ([byte[]](32..63)) `
                 -ExpectedManifestPath $manifestPath `
                 -ExpectedAppId $payload.appId `
-                -ExpectedInstallId $payload.installId } | Should Throw
+                -ExpectedInstallId $payload.installId } | Should -Throw
         { Assert-CommMonitorOwnershipState `
                 -Envelope $envelope `
                 -Anchor $anchor `
                 -Key $testKey `
                 -ExpectedManifestPath 'C:\Program Files\Cherrug串口监控\ownership-manifest.v3.json' `
                 -ExpectedAppId $payload.appId `
-                -ExpectedInstallId $payload.installId } | Should Throw
+                -ExpectedInstallId $payload.installId } | Should -Throw
         { Assert-CommMonitorOwnershipState `
                 -Envelope $envelope `
                 -Anchor $anchor `
                 -Key $testKey `
                 -ExpectedManifestPath $manifestPath `
                 -ExpectedAppId $payload.appId `
-                -ExpectedInstallId 'cccccccc-cccc-cccc-cccc-cccccccccccc' } | Should Throw
+                -ExpectedInstallId 'cccccccc-cccc-cccc-cccc-cccccccccccc' } | Should -Throw
     }
 
     It 'increments CAS revision chains and prevents two stale writers from succeeding' {
@@ -11545,10 +11545,10 @@ Describe 'CommMonitor authenticated ownership state' {
             -Key $testKey `
             -KeyId $keyId
 
-        $updated.Envelope.payload.revision | Should Be 2
+        $updated.Envelope.payload.revision | Should -Be 2
         $updated.Envelope.payload.previousPayloadSha256 |
-            Should Be $envelope.integrity.payloadSha256
-        $updated.Anchor.binding.revision | Should Be 2
+            Should -Be $envelope.integrity.payloadSha256
+        $updated.Anchor.binding.revision | Should -Be 2
 
         { Update-CommMonitorOwnershipStateCas `
                 -CurrentEnvelope $updated.Envelope `
@@ -11558,7 +11558,7 @@ Describe 'CommMonitor authenticated ownership state' {
                 -NextPayload $nextPayload `
                 -ManifestPath $manifestPath `
                 -Key $testKey `
-                -KeyId $keyId } | Should Throw
+                -KeyId $keyId } | Should -Throw
     }
 
     It 'preserves the prior state and removes temporary files on atomic faults' {
@@ -11582,11 +11582,11 @@ Describe 'CommMonitor authenticated ownership state' {
                     -LiteralPath $statePath `
                     -Value 'new-envelope' `
                     -SetStrictAclScript $setAcl `
-                    -FaultStage BeforeReplace } | Should Throw
+                    -FaultStage BeforeReplace } | Should -Throw
 
-            [IO.File]::ReadAllText($statePath) | Should Be 'old-valid-envelope'
-            @(Get-ChildItem -LiteralPath $stateRoot -Force).Count | Should Be 1
-            $aclPaths.Count | Should Be 2
+            [IO.File]::ReadAllText($statePath) | Should -Be 'old-valid-envelope'
+            @(Get-ChildItem -LiteralPath $stateRoot -Force).Count | Should -Be 1
+            $aclPaths.Count | Should -Be 2
         }
     }
 }
@@ -11629,6 +11629,6 @@ Describe 'CommMonitor ownership capability module epochs' {
                     -Capability $candidate)
         } $capability
 
-        $registered | Should Be $true
+        $registered | Should -Be $true
     }
 }
