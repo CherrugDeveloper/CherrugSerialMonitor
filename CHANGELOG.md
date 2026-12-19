@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Completed missing `Build.0` solution configuration entries in `CommMonitor.sln` for `CommMonitor.App`, `CommMonitor.UninstallHelper`, and `CommMonitor.SerialMonitor.AI.Tests`
   - Corrected `Release|x64.ActiveCfg` mappings for `CommMonitor.App.Tests` and `CommMonitor.UninstallHelper` to `Release|x64` instead of `Release|Any CPU`
 
+### Version 0.1.9 - TBD
+#### Fixed
+- Fixed race condition in `ServiceStorageBoundary.VerifySessionPath()` that caused `System.IO.FileNotFoundException` when validating SQLite WAL/SHM/journal files after checkpoint operations
+  - Added `ValidateExistingSqliteAuxiliaryFile()` method for SQLite auxiliary files
+  - SQLite auxiliary files may exist in transient states after `PRAGMA wal_checkpoint(TRUNCATE)`
+  - Ownership validation is skipped for these files to avoid race conditions
+
 ## [0.1.8] - 2026-12-17
 
 ### Security
