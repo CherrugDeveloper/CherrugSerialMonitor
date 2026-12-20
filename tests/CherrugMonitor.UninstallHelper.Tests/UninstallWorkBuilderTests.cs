@@ -6,13 +6,13 @@ public sealed class UninstallWorkBuilderTests : IDisposable
 {
     private readonly string _root = Path.Combine(
         Path.GetTempPath(),
-        "CherrugMonitorUninstallWorkBuilderTests",
+        "CherrugSerialMonitorUninstallWorkBuilderTests",
         Guid.NewGuid().ToString("N"));
 
     public UninstallWorkBuilderTests()
     {
         Directory.CreateDirectory(Path.Combine(_root, "nested"));
-        File.WriteAllText(Path.Combine(_root, "CherrugMonitor.SerialMonitor.exe"), "binary");
+        File.WriteAllText(Path.Combine(_root, "CherrugSerialMonitor.SerialMonitor.exe"), "binary");
         File.WriteAllText(Path.Combine(_root, "nested", "配置.json"), "{}");
     }
 
