@@ -527,7 +527,6 @@ public sealed class AiSessionServiceTests
                 Path.GetTempPath(),
                 "CherrugMonitor-AiSessionServiceTests",
                 Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(root);
             ServiceStorageBoundary boundary = ServiceStorageBoundary.Open(
                 root,
                 Path.Combine(root, "Sessions"),
