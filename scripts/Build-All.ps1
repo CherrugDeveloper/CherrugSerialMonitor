@@ -46,8 +46,8 @@ $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
 $thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party\SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
     'third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.10.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.10.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.11.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.11.en.md'
 $publicDocumentNames = @(
     'INSTALL.md',
     'INSTALL.en.md',
@@ -94,10 +94,10 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.8.en.md',
     'RELEASE_NOTES_0.1.8.it.md',
     'RELEASE_NOTES_0.1.8.zh-CN.md',
-    'RELEASE_NOTES_0.1.10.md',
-    'RELEASE_NOTES_0.1.10.en.md',
-    'RELEASE_NOTES_0.1.10.it.md',
-    'RELEASE_NOTES_0.1.10.zh-CN.md')
+    'RELEASE_NOTES_0.1.11.md',
+    'RELEASE_NOTES_0.1.11.en.md',
+    'RELEASE_NOTES_0.1.11.it.md',
+    'RELEASE_NOTES_0.1.11.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
@@ -361,8 +361,8 @@ function Assert-CherrugPublishedMetadata {
         [Parameter(Mandatory)][string] $ProductName,
         [Parameter(Mandatory)][string] $FileDescription,
         [Parameter(Mandatory)][string] $CompanyName,
-        [string] $FileVersion = '0.1.10.0',
-        [string] $ProductVersion = '0.1.10'
+        [string] $FileVersion = '0.1.11.0',
+        [string] $ProductVersion = '0.1.11'
     )
 
     $normalizedPath = [IO.Path]::GetFullPath($FilePath)
@@ -640,10 +640,10 @@ foreach ($releaseDocumentName in @(
         'RELEASE_NOTES_0.1.8.en.md',
         'RELEASE_NOTES_0.1.8.it.md',
         'RELEASE_NOTES_0.1.8.zh-CN.md',
-        'RELEASE_NOTES_0.1.10.md',
-        'RELEASE_NOTES_0.1.10.en.md',
-        'RELEASE_NOTES_0.1.10.it.md',
-        'RELEASE_NOTES_0.1.10.zh-CN.md')) {
+        'RELEASE_NOTES_0.1.11.md',
+        'RELEASE_NOTES_0.1.11.en.md',
+        'RELEASE_NOTES_0.1.11.it.md',
+        'RELEASE_NOTES_0.1.11.zh-CN.md')) {
     Convert-CherrugPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Added missing wrapper functions for `CherrugSerialMonitor-*` in `scripts/CherrugSerialMonitor.InstallHelpers.psm1` to map them to `CherrugMonitor-*` implementations, resolving 888 Pester test failures.
+- Fixed `AppArchitectureTests.App_assembly_uses_the_CherrugMonitor_publish_identity_without_renaming_its_namespace` by updating all references from 0.1.10 to 0.1.11
 
 ### Changed
 - Updated project version from 0.1.10 to 0.1.11 in all `.csproj` files
