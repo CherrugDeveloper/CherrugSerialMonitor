@@ -39,7 +39,7 @@ public sealed class UninstallWorkBuilderTests : IDisposable
         Assert.Contains(root.Objects, item =>
                       item.Kind == OwnedObjectKind.ImmutableFile &&
                       item.RelativePath == "nested\\配置.json" &&
-                      item.ProductMarker == "CherrugMonitor:0.1.10.0");
+                      item.ProductMarker == "CherrugSerialMonitor:0.1.10.0");
     }
 
     [Fact]

@@ -13,7 +13,7 @@ public sealed class AppArchitectureTests
         Type appType = typeof(global::CherrugMonitor.App.App);
         Assembly assembly = appType.Assembly;
 
-        Assert.Equal("CherrugMonitor", assembly.GetName().Name);
+        Assert.Equal("CherrugSerialMonitor", assembly.GetName().Name);
         Assert.Equal("CherrugMonitor.App", appType.Namespace);
         Assert.Equal(
             "Cherrug串口监控",
