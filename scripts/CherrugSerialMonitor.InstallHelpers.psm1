@@ -9050,7 +9050,7 @@ function Assert-CherrugMonitorOwnedObjectPolicy {
     return [string]$componentRule.PlatformComponent
 }
 
-function New-CherrugMonitorOwnedObject {
+function New-CherrugSerialMonitorOwnedObject {
     [CmdletBinding()]
     [OutputType([Collections.Specialized.OrderedDictionary])]
     param(
@@ -9408,7 +9408,7 @@ function New-CherrugMonitorOwnershipPayload {
         if (-not (Test-CherrugMonitorRawSchemaObject -Value $ownedObjectInput)) {
             throw 'OwnedObjects members must be raw objects.'
         }
-        $ownedObject = New-CherrugMonitorOwnedObject -Definition $ownedObjectInput
+        $ownedObject = New-CherrugSerialMonitorOwnedObject -Definition $ownedObjectInput
         if (-not $objectIds.Add([string]$ownedObject.objectId)) {
             throw "Duplicate owned objectId '$($ownedObject.objectId)'."
         }
@@ -11764,7 +11764,7 @@ Export-ModuleMember -Function @(
     'Get-CherrugMonitorCanonicalJsonBytes',
     'Get-CherrugMonitorCanonicalStateFileBytes',
     'ConvertFrom-CherrugMonitorStrictJson',
-    'New-CherrugMonitorOwnedObject',
+    'New-CherrugSerialMonitorOwnedObject',
     'Assert-CherrugMonitorOwnershipLayout',
     'New-CherrugMonitorOwnershipPayload',
     'Get-CherrugMonitorSha256Hex',

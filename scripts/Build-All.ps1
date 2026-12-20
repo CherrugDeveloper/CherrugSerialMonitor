@@ -455,6 +455,7 @@ try {
             throw 'Pester is required to run the install-safety tests.'
         }
         Import-Module $pester.Path -Force
+        Import-Module "$(Join-Path $repoRoot 'scripts\CherrugSerialMonitor.InstallHelpers.psm1')" -Force
         $pesterResult = Invoke-Pester `
             -Script 'tests\powershell' `
             -PassThru
