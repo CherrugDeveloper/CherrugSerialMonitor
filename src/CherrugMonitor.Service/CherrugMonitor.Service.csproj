@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyName>CherrugMonitor.Service</AssemblyName>
+    <AssemblyName>CherrugSerialMonitor.Service</AssemblyName>
     <Product>Cherrug串口监控服务</Product>
     <Title>Cherrug串口监控服务</Title>
     <AssemblyTitle>Cherrug串口监控服务</AssemblyTitle>
@@ -15,7 +15,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <UserSecretsId>dotnet-CherrugMonitor.Service-a675811f-0622-478d-a2a3-b2eea67eb1c7</UserSecretsId>
+    <UserSecretsId>dotnet-CherrugSerialMonitor.Service-a675811f-0622-478d-a2a3-b2eea67eb1c7</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

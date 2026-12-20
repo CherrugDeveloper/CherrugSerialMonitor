@@ -4,11 +4,11 @@ $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $modulePath = Join-Path $repoRoot 'scripts/CherrugMonitor.InstallHelpers.psm1'
 Import-Module $modulePath -Force
 
-if (-not ('CommMonitorInstallerTestCodeProperty' -as [type])) {
+if (-not ('CherrugSerialMonitorInstallerTestCodeProperty' -as [type])) {
     Add-Type -TypeDefinition @'
 using System.Management.Automation;
 
-public static class CommMonitorInstallerTestCodeProperty
+public static class CherrugSerialMonitorInstallerTestCodeProperty
 {
     public static object GetInjected(PSObject instance)
     {
@@ -18,7 +18,7 @@ public static class CommMonitorInstallerTestCodeProperty
 '@
 }
 
-function Get-CommMonitorTestFileId {
+function Get-CherrugSerialMonitorTestFileId {
     param([Parameter(Mandatory)][string] $Identity)
 
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -32,7 +32,7 @@ function Get-CommMonitorTestFileId {
     }
 }
 
-function Get-CommMonitorTestSha256Hex {
+function Get-CherrugSerialMonitorTestSha256Hex {
     param([Parameter(Mandatory)][string] $Text)
 
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -46,7 +46,7 @@ function Get-CommMonitorTestSha256Hex {
     }
 }
 
-function Assert-CommMonitorTestThrowsLike {
+function Assert-CherrugSerialMonitorTestThrowsLike {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $MessagePattern
@@ -65,7 +65,7 @@ function Assert-CommMonitorTestThrowsLike {
     $message | Should Match $MessagePattern
 }
 
-function Assert-CommMonitorTestThrowsExactly {
+function Assert-CherrugSerialMonitorTestThrowsExactly {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $Message
@@ -85,7 +85,7 @@ function Assert-CommMonitorTestThrowsExactly {
         [StringComparison]::Ordinal) | Should Be $true
 }
 
-function Assert-CommMonitorTestNamedParameterNotFound {
+function Assert-CherrugSerialMonitorTestNamedParameterNotFound {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $ParameterName,
@@ -114,7 +114,7 @@ function Assert-CommMonitorTestNamedParameterNotFound {
         Should Be ([Management.Automation.ErrorCategory]::InvalidArgument)
 }
 
-function Add-CommMonitorTestCodeProperty {
+function Add-CherrugSerialMonitorTestCodeProperty {
     param(
         [Parameter(Mandatory)][object] $InputObject,
         [string] $Name = 'injectedCode'
@@ -123,10 +123,10 @@ function Add-CommMonitorTestCodeProperty {
     $InputObject | Add-Member `
         -MemberType CodeProperty `
         -Name $Name `
-        -Value ([CommMonitorInstallerTestCodeProperty].GetMethod('GetInjected'))
+        -Value ([CherrugSerialMonitorInstallerTestCodeProperty].GetMethod('GetInjected'))
 }
 
-function Copy-CommMonitorTestOrdinalDictionary {
+function Copy-CherrugSerialMonitorTestOrdinalDictionary {
     param([Parameter(Mandatory)][object] $InputObject)
 
     $copy = [Collections.Specialized.OrderedDictionary]::new(
@@ -144,20 +144,20 @@ function Copy-CommMonitorTestOrdinalDictionary {
     return $copy
 }
 
-function New-CommMonitorTestExactSchemaMutations {
+function New-CherrugSerialMonitorTestExactSchemaMutations {
     param(
         [Parameter(Mandatory)][object] $InputObject,
         [Parameter(Mandatory)][string] $RequiredField,
         [Parameter(Mandatory)][string] $WrongCaseField
     )
 
-    $unknown = Copy-CommMonitorTestOrdinalDictionary -InputObject $InputObject
+    $unknown = Copy-CherrugSerialMonitorTestOrdinalDictionary -InputObject $InputObject
     $unknown.Add('unexpected', $true)
 
-    $missing = Copy-CommMonitorTestOrdinalDictionary -InputObject $InputObject
+    $missing = Copy-CherrugSerialMonitorTestOrdinalDictionary -InputObject $InputObject
     $missing.Remove($RequiredField)
 
-    $caseConfused = Copy-CommMonitorTestOrdinalDictionary -InputObject $InputObject
+    $caseConfused = Copy-CherrugSerialMonitorTestOrdinalDictionary -InputObject $InputObject
     $value = $caseConfused[$RequiredField]
     $caseConfused.Remove($RequiredField)
     $caseConfused.Add($WrongCaseField, $value)
@@ -168,28 +168,28 @@ function New-CommMonitorTestExactSchemaMutations {
         [pscustomobject]@{ Kind = 'case-confused'; Value = $caseConfused })
 }
 
-function New-CommMonitorTestSignedEnvelopeUnchecked {
+function New-CherrugSerialMonitorTestSignedEnvelopeUnchecked {
     param(
         [Parameter(Mandatory)][object] $Payload,
         [Parameter(Mandatory)][byte[]] $Key
     )
 
-    $keyId = Get-CommMonitorSha256Hex -Bytes $Key
-    $payloadJson = ConvertTo-CommMonitorCanonicalJson -InputObject $Payload
+    $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $Key
+    $payloadJson = ConvertTo-CherrugSerialMonitorCanonicalJson -InputObject $Payload
     $payloadBytes = [Text.UTF8Encoding]::new($false).GetBytes($payloadJson)
     return [ordered]@{
         integrity = [ordered]@{
             algorithm = 'HMAC-SHA256'
             keyId = $keyId
-            payloadSha256 = Get-CommMonitorSha256Hex -Bytes $payloadBytes
-            tag = Get-CommMonitorHmacSha256Hex -Key $Key -Bytes $payloadBytes
+            payloadSha256 = Get-CherrugSerialMonitorSha256Hex -Bytes $payloadBytes
+            tag = Get-CherrugSerialMonitorHmacSha256Hex -Key $Key -Bytes $payloadBytes
         }
         payload = $Payload
         schemaVersion = 3
     }
 }
 
-function New-CommMonitorTestRawStringCoercions {
+function New-CherrugSerialMonitorTestRawStringCoercions {
     param([Parameter(Mandatory)][string] $ValidValue)
 
     return @(
@@ -206,7 +206,7 @@ function New-CommMonitorTestRawStringCoercions {
         [pscustomobject]@{ Name = 'Int64'; Value = [long]1 })
 }
 
-function New-CommMonitorTestRawInt32Coercions {
+function New-CherrugSerialMonitorTestRawInt32Coercions {
     param([Parameter(Mandatory)][int] $ValidValue)
 
     return @(
@@ -220,7 +220,7 @@ function New-CommMonitorTestRawInt32Coercions {
         [pscustomobject]@{ Name = 'Int64'; Value = [long]$ValidValue })
 }
 
-function New-CommMonitorTestProtectedAclProfile {
+function New-CherrugSerialMonitorTestProtectedAclProfile {
     return [pscustomobject][ordered]@{
         OwnerSid = 'S-1-5-18'
         AreAccessRulesProtected = $true
@@ -230,7 +230,7 @@ function New-CommMonitorTestProtectedAclProfile {
     }
 }
 
-function New-CommMonitorTestProbeRecord {
+function New-CherrugSerialMonitorTestProbeRecord {
     param(
         [Parameter(Mandatory)][string] $Path,
         [Collections.IDictionary] $Overrides = @{},
@@ -367,13 +367,13 @@ function New-CommMonitorTestProbeRecord {
     }
 }
 
-function New-CommMonitorTestPathProbe {
+function New-CherrugSerialMonitorTestPathProbe {
     param([Collections.IDictionary] $Overrides = @{})
 
     $capturedOverrides = $Overrides
-    $capturedProbeBuilder = ${function:New-CommMonitorTestProbeRecord}
-    $capturedFileIdBuilder = ${function:Get-CommMonitorTestFileId}
-    $capturedAclBuilder = ${function:New-CommMonitorTestProtectedAclProfile}
+    $capturedProbeBuilder = ${function:New-CherrugSerialMonitorTestProbeRecord}
+    $capturedFileIdBuilder = ${function:Get-CherrugSerialMonitorTestFileId}
+    $capturedAclBuilder = ${function:New-CherrugSerialMonitorTestProtectedAclProfile}
     return {
         param([string] $Path, [int] $Pass)
 
@@ -398,12 +398,12 @@ function New-CommMonitorTestPathProbe {
     }.GetNewClosure()
 }
 
-function New-CommMonitorRegisteredTestProbeCapability {
+function New-CherrugSerialMonitorRegisteredTestProbeCapability {
     param(
         [Parameter(Mandatory)][scriptblock] $InteractiveSessionProbe,
         [Parameter(Mandatory)][object[]] $ProfileListRecords,
         [Parameter(Mandatory)][scriptblock] $KnownFolderProbe,
-        [scriptblock] $PathProbe = (New-CommMonitorTestPathProbe),
+        [scriptblock] $PathProbe = (New-CherrugSerialMonitorTestPathProbe),
         [scriptblock] $ProfilePathExpansionProbe = {
             param($AuthorizedUserSid, $RawProfileImagePath)
             [pscustomobject][ordered]@{
@@ -451,40 +451,40 @@ function New-CommMonitorRegisteredTestProbeCapability {
         & $capturedLegacyMarkerProbe $ExpectedDataRootPath
     }.GetNewClosure()
     Mock `
-        -CommandName Invoke-CommMonitorWindowsInteractiveSessionProbe `
+        -CommandName Invoke-CherrugSerialMonitorWindowsInteractiveSessionProbe `
         -ModuleName CherrugMonitor.InstallHelpers `
         -MockWith $sessionProbe
     Mock `
-        -CommandName Invoke-CommMonitorWindowsProfileListProbe `
+        -CommandName Invoke-CherrugSerialMonitorWindowsProfileListProbe `
         -ModuleName CherrugMonitor.InstallHelpers `
         -MockWith $profileListProbe
     Mock `
-        -CommandName Invoke-CommMonitorWindowsProfilePathExpansionProbe `
+        -CommandName Invoke-CherrugSerialMonitorWindowsProfilePathExpansionProbe `
         -ModuleName CherrugMonitor.InstallHelpers `
         -MockWith $profilePathExpansionProbeAdapter
     Mock `
-        -CommandName Invoke-CommMonitorWindowsKnownFolderProbe `
+        -CommandName Invoke-CherrugSerialMonitorWindowsKnownFolderProbe `
         -ModuleName CherrugMonitor.InstallHelpers `
         -MockWith $knownFolderProbeAdapter
     Mock `
-        -CommandName Invoke-CommMonitorWindowsPathProbe `
+        -CommandName Invoke-CherrugSerialMonitorWindowsPathProbe `
         -ModuleName CherrugMonitor.InstallHelpers `
         -MockWith $pathProbeAdapter
     Mock `
-        -CommandName Invoke-CommMonitorWindowsLegacyMarkerProbe `
+        -CommandName Invoke-CherrugSerialMonitorWindowsLegacyMarkerProbe `
         -ModuleName CherrugMonitor.InstallHelpers `
         -MockWith $legacyMarkerProbeAdapter
-    return New-CommMonitorWindowsOwnershipProbeCapability
+    return New-CherrugSerialMonitorWindowsOwnershipProbeCapability
 }
 
-function Resolve-CommMonitorAuthorizedUserForTest {
+function Resolve-CherrugSerialMonitorAuthorizedUserForTest {
     param(
         [Parameter(Mandatory)][object] $AuthorizedUserSid,
         [Parameter(Mandatory)][object[]] $ProfileListRecords,
         [Parameter(Mandatory)][scriptblock] $KnownFolderProbe,
         [Parameter(Mandatory)][scriptblock] $InteractiveSessionProbe,
         [Parameter(Mandatory)][object] $AiRelativePath,
-        [scriptblock] $PathProbe = (New-CommMonitorTestPathProbe),
+        [scriptblock] $PathProbe = (New-CherrugSerialMonitorTestPathProbe),
         [scriptblock] $ProfilePathExpansionProbe = {
             param($AuthorizedUserSid, $RawProfileImagePath)
             [pscustomobject][ordered]@{
@@ -500,20 +500,20 @@ function Resolve-CommMonitorAuthorizedUserForTest {
         }
     )
 
-    $capability = New-CommMonitorRegisteredTestProbeCapability `
+    $capability = New-CherrugSerialMonitorRegisteredTestProbeCapability `
         -InteractiveSessionProbe $InteractiveSessionProbe `
         -ProfileListRecords $ProfileListRecords `
         -KnownFolderProbe $KnownFolderProbe `
         -PathProbe $PathProbe `
         -ProfilePathExpansionProbe $ProfilePathExpansionProbe `
         -LegacyMarkerProbe $LegacyMarkerProbe
-    return Resolve-CommMonitorAuthorizedUser `
+    return Resolve-CherrugSerialMonitorAuthorizedUser `
         -AuthorizedUserSid $AuthorizedUserSid `
         -OwnershipProbeCapability $capability `
         -AiRelativePath $AiRelativePath
 }
 
-function Resolve-CommMonitorTestOwnershipRoots {
+function Resolve-CherrugSerialMonitorTestOwnershipRoots {
     param(
         [Parameter(Mandatory)][string] $PlatformKind,
         [Parameter(Mandatory)][int] $PlatformBuild,
@@ -533,10 +533,10 @@ function Resolve-CommMonitorTestOwnershipRoots {
         & $capturedPathProbe $Path $Pass
     }.GetNewClosure()
     Mock `
-        -CommandName Invoke-CommMonitorWindowsPathProbe `
+        -CommandName Invoke-CherrugSerialMonitorWindowsPathProbe `
         -ModuleName CherrugMonitor.InstallHelpers `
         -MockWith $pathProbeAdapter
-    return Resolve-CommMonitorOwnershipRoots `
+    return Resolve-CherrugSerialMonitorOwnershipRoots `
         -PlatformKind $PlatformKind `
         -PlatformBuild $PlatformBuild `
         -PlatformComponents $PlatformComponents `
@@ -548,39 +548,39 @@ function Resolve-CommMonitorTestOwnershipRoots {
         -DataRootAdoptionEvidence $DataRootAdoptionEvidence
 }
 
-function New-CommMonitorTestDesktopOwnedObjects {
+function New-CherrugSerialMonitorTestDesktopOwnedObjects {
     return @(
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'desktop-exe'
             type = 'ImmutableFile'
             component = 'DesktopExecutable'
             root = 'AppRoot'
-            relativePath = 'CommMonitor.App.exe'
+            relativePath = 'CherrugSerialMonitor.App.exe'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 20
             identity = [ordered]@{
                 size = 1
                 sha256 = ('a' * 64)
-                productMarker = 'CommMonitor:0.1.0'
+                productMarker = 'CherrugSerialMonitor:0.1.0'
             }
         })),
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'ai-cli'
             type = 'ImmutableFile'
             component = 'AiCli'
             root = 'AppRoot'
-            relativePath = 'ai\CommMonitor.AI.exe'
+            relativePath = 'ai\CherrugSerialMonitor.AI.exe'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 20
             identity = [ordered]@{
                 size = 1
                 sha256 = ('b' * 64)
-                productMarker = 'CommMonitor:0.1.0'
+                productMarker = 'CherrugSerialMonitor:0.1.0'
             }
         })),
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'start-menu'
             type = 'Shortcut'
             component = 'StartMenuShortcut'
@@ -590,14 +590,14 @@ function New-CommMonitorTestDesktopOwnedObjects {
             removeOnUninstall = $true
             deletePhase = 10
             identity = [ordered]@{
-                target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
+                target = 'C:\Program Files\Cherrug串口监控\CherrugSerialMonitor.App.exe'
                 arguments = ''
                 workingDirectory = 'C:\Program Files\Cherrug串口监控'
                 fileSha256 = ('c' * 64)
                 created = $true
             }
         })),
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'app-root-directory'
             type = 'Directory'
             component = 'RootDirectory'
@@ -609,7 +609,7 @@ function New-CommMonitorTestDesktopOwnedObjects {
             contentPolicy = 'EmptyAfterOwnedChildren'
             identity = [ordered]@{ created = $true }
         })),
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'core-root-directory'
             type = 'Directory'
             component = 'RootDirectory'
@@ -624,7 +624,7 @@ function New-CommMonitorTestDesktopOwnedObjects {
     )
 }
 
-function New-CommMonitorTestOwnershipRootRecord {
+function New-CherrugSerialMonitorTestOwnershipRootRecord {
     param(
         [Parameter(Mandatory)][string] $Role,
         [Parameter(Mandatory)][string] $CanonicalPath,
@@ -639,7 +639,7 @@ function New-CommMonitorTestOwnershipRootRecord {
         CreatedByInstall = $true
         VolumeSerialNumber = '0011223344556677'
         FileId = ('b' * 32)
-        AclProfile = New-CommMonitorTestProtectedAclProfile
+        AclProfile = New-CherrugSerialMonitorTestProtectedAclProfile
         PhysicalCandidatePath = $CanonicalPath
         OwnershipProof = 'CreatedThisInstall'
         AdoptionSource = $null
@@ -647,22 +647,22 @@ function New-CommMonitorTestOwnershipRootRecord {
     }
 }
 
-function New-CommMonitorTestOwnershipRoots {
+function New-CherrugSerialMonitorTestOwnershipRoots {
     $roots = [ordered]@{
-        AppRoot = New-CommMonitorTestOwnershipRootRecord `
+        AppRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role AppRoot `
             -CanonicalPath 'C:\Program Files\Cherrug串口监控'
-        CoreRoot = New-CommMonitorTestOwnershipRootRecord `
+        CoreRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role CoreRoot `
-            -CanonicalPath 'C:\Program Files\CommMonitor'
-        DataRoot = New-CommMonitorTestOwnershipRootRecord `
+            -CanonicalPath 'C:\Program Files\CherrugSerialMonitor'
+        DataRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role DataRoot `
-            -CanonicalPath 'C:\ProgramData\CommMonitor' `
+            -CanonicalPath 'C:\ProgramData\CherrugSerialMonitor' `
             -ContentPolicy ProtectedManagedTree
-        InstallerRoot = New-CommMonitorTestOwnershipRootRecord `
+        InstallerRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role InstallerRoot `
             -CanonicalPath 'C:\ProgramData\CherrugSerialMonitor\Installer'
-        AiStateRoot = New-CommMonitorTestOwnershipRootRecord `
+        AiStateRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role AiStateRoot `
             -CanonicalPath 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     }
@@ -673,7 +673,7 @@ function New-CommMonitorTestOwnershipRoots {
     return $roots
 }
 
-function New-CommMonitorTestManifestAuthorizedUser {
+function New-CherrugSerialMonitorTestManifestAuthorizedUser {
     return [ordered]@{
         Sid = 'S-1-5-21-111-222-333-1001'
         ProfileListKeyPath =
@@ -690,7 +690,7 @@ function New-CommMonitorTestManifestAuthorizedUser {
     }
 }
 
-function New-CommMonitorTestManifestAclProfile {
+function New-CherrugSerialMonitorTestManifestAclProfile {
     return [ordered]@{
         ownerSid = 'S-1-5-18'
         areAccessRulesProtected = $true
@@ -700,7 +700,7 @@ function New-CommMonitorTestManifestAclProfile {
     }
 }
 
-function New-CommMonitorTestLegacyAdoptionSource {
+function New-CherrugSerialMonitorTestLegacyAdoptionSource {
     return [ordered]@{
         schemaVersion = 1
         sourceKind = 'ValidatedLegacyMarker'
@@ -708,29 +708,29 @@ function New-CommMonitorTestLegacyAdoptionSource {
         providerEpoch = '22222222-2222-2222-2222-222222222222'
         markerId = '33333333-3333-3333-3333-333333333333'
         markerDigest = ('a' * 64)
-        canonicalPath = 'C:\ProgramData\CommMonitor'
+        canonicalPath = 'C:\ProgramData\CherrugSerialMonitor'
         volumeSerialNumber = '0011223344556677'
         fileId = ('b' * 32)
-        aclProfile = New-CommMonitorTestManifestAclProfile
+        aclProfile = New-CherrugSerialMonitorTestManifestAclProfile
         ownershipProof = 'VerifiedLegacyAdoption'
     }
 }
 
-function New-CommMonitorTestManifestAdoptionSource {
+function New-CherrugSerialMonitorTestManifestAdoptionSource {
     return [ordered]@{
         schemaVersion = 1
         sourceKind = 'AuthenticatedManifestV3'
         sourceInstallId = '33333333-3333-3333-3333-333333333333'
         sourcePayloadSha256 = ('c' * 64)
-        canonicalPath = 'C:\ProgramData\CommMonitor'
+        canonicalPath = 'C:\ProgramData\CherrugSerialMonitor'
         volumeSerialNumber = '0011223344556677'
         fileId = ('b' * 32)
-        aclProfile = New-CommMonitorTestManifestAclProfile
+        aclProfile = New-CherrugSerialMonitorTestManifestAclProfile
         ownershipProof = 'VerifiedLegacyAdoption'
     }
 }
 
-function New-CommMonitorTestOwnershipPayloadArguments {
+function New-CherrugSerialMonitorTestOwnershipPayloadArguments {
     return @{
         AppId = 'AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA'
         InstallId = 'BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB'
@@ -742,9 +742,9 @@ function New-CommMonitorTestOwnershipPayloadArguments {
             build = 22631
             components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
         }
-        Roots = New-CommMonitorTestOwnershipRoots
-        AuthorizedUser = New-CommMonitorTestManifestAuthorizedUser
-        OwnedObjects = New-CommMonitorTestDesktopOwnedObjects
+        Roots = New-CherrugSerialMonitorTestOwnershipRoots
+        AuthorizedUser = New-CherrugSerialMonitorTestManifestAuthorizedUser
+        OwnedObjects = New-CherrugSerialMonitorTestDesktopOwnedObjects
         UpperFiltersRollback = [ordered]@{ present = $false; value = $null }
         KeyMetadata = [ordered]@{
             manifest = [ordered]@{ state = 'Active'; keyId = ('d' * 64) }
@@ -752,7 +752,7 @@ function New-CommMonitorTestOwnershipPayloadArguments {
     }
 }
 
-function New-CommMonitorTestInactiveAppRootRecord {
+function New-CherrugSerialMonitorTestInactiveAppRootRecord {
     return [ordered]@{
         Role = 'AppRoot'
         CanonicalPath = 'C:\Program Files\Cherrug串口监控'
@@ -769,39 +769,39 @@ function New-CommMonitorTestInactiveAppRootRecord {
     }
 }
 
-function New-CommMonitorTestServerCoreOwnedObjects {
+function New-CherrugSerialMonitorTestServerCoreOwnedObjects {
     return ,([object[]]@(
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'headless-exe'
             type = 'ImmutableFile'
             component = 'Headless'
             root = 'CoreRoot'
-            relativePath = 'CommMonitor.Headless.exe'
+            relativePath = 'CherrugSerialMonitor.Headless.exe'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 20
             identity = [ordered]@{
                 size = 1
                 sha256 = ('a' * 64)
-                productMarker = 'CommMonitor:0.1.0'
+                productMarker = 'CherrugSerialMonitor:0.1.0'
             }
         })),
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'server-core-ai-cli'
             type = 'ImmutableFile'
             component = 'AiCli'
             root = 'CoreRoot'
-            relativePath = 'ai\CommMonitor.AI.exe'
+            relativePath = 'ai\CherrugSerialMonitor.AI.exe'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 20
             identity = [ordered]@{
                 size = 1
                 sha256 = ('b' * 64)
-                productMarker = 'CommMonitor:0.1.0'
+                productMarker = 'CherrugSerialMonitor:0.1.0'
             }
         })),
-        (New-CommMonitorOwnedObject -Definition ([ordered]@{
+        (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'core-root-directory'
             type = 'Directory'
             component = 'RootDirectory'
@@ -815,7 +815,7 @@ function New-CommMonitorTestServerCoreOwnedObjects {
         }))))
 }
 
-function New-CommMonitorTestOwnershipPayloadForPlatform {
+function New-CherrugSerialMonitorTestOwnershipPayloadForPlatform {
     param(
         [ValidateSet('Desktop', 'ServerDesktop', 'ServerCore')]
         [string] $PlatformKind = 'Desktop',
@@ -824,7 +824,7 @@ function New-CommMonitorTestOwnershipPayloadForPlatform {
         [string] $RootMode = 'Created'
     )
 
-    $arguments = New-CommMonitorTestOwnershipPayloadArguments
+    $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
     switch ($PlatformKind) {
         'ServerDesktop' {
             $arguments.Platform.kind = 'ServerDesktop'
@@ -836,8 +836,8 @@ function New-CommMonitorTestOwnershipPayloadForPlatform {
                 build = 20348
                 components = @('Headless', 'Service', 'Driver', 'AI')
             }
-            $arguments.Roots.AppRoot = New-CommMonitorTestInactiveAppRootRecord
-            $arguments.OwnedObjects = New-CommMonitorTestServerCoreOwnedObjects
+            $arguments.Roots.AppRoot = New-CherrugSerialMonitorTestInactiveAppRootRecord
+            $arguments.OwnedObjects = New-CherrugSerialMonitorTestServerCoreOwnedObjects
         }
     }
 
@@ -856,14 +856,14 @@ function New-CommMonitorTestOwnershipPayloadForPlatform {
             $arguments.Roots.DataRoot.CreatedByInstall = $false
             $arguments.Roots.DataRoot.OwnershipProof = 'VerifiedLegacyAdoption'
             $arguments.Roots.DataRoot.AdoptionSource =
-                New-CommMonitorTestLegacyAdoptionSource
+                New-CherrugSerialMonitorTestLegacyAdoptionSource
         }
     }
 
-    return New-CommMonitorOwnershipPayload @arguments
+    return New-CherrugSerialMonitorOwnershipPayload @arguments
 }
 
-function Add-CommMonitorTestContinuationMetadataObject {
+function Add-CherrugSerialMonitorTestContinuationMetadataObject {
     param([Parameter(Mandatory)][object] $Payload)
 
     $ownedObject = [ordered]@{
@@ -885,7 +885,7 @@ function Add-CommMonitorTestContinuationMetadataObject {
     return $ownedObject
 }
 
-function Add-CommMonitorTestRegistryValueObject {
+function Add-CherrugSerialMonitorTestRegistryValueObject {
     param(
         [Parameter(Mandatory)][object] $Payload,
         [AllowNull()][object] $Value
@@ -913,7 +913,7 @@ function Add-CommMonitorTestRegistryValueObject {
     return $ownedObject
 }
 
-function New-CommMonitorTestOwnedSemanticDefinition {
+function New-CherrugSerialMonitorTestOwnedSemanticDefinition {
     param(
         [Parameter(Mandatory)]
         [ValidateSet(
@@ -938,7 +938,7 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 identity = [ordered]@{
                     size = [long]7
                     sha256 = ('4' * 64)
-                    productMarker = 'CommMonitor:0.1.0'
+                    productMarker = 'CherrugSerialMonitor:0.1.0'
                 }
             }
         }
@@ -980,7 +980,7 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 removeOnUninstall = $true
                 deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
+                    target = 'C:\Program Files\Cherrug串口监控\CherrugSerialMonitor.App.exe'
                     arguments = ''
                     workingDirectory = 'C:\Program Files\Cherrug串口监控'
                     fileSha256 = ('5' * 64)
@@ -1035,9 +1035,9 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 removeOnUninstall = $true
                 deletePhase = 50
                 identity = [ordered]@{
-                    name = 'CommMonitorService'
+                    name = 'CherrugSerialMonitorService'
                     serviceType = 'Win32OwnProcess'
-                    imagePath = 'C:\Program Files\CommMonitor\service\CommMonitor.Service.exe'
+                    imagePath = 'C:\Program Files\CherrugSerialMonitor\service\CherrugSerialMonitor.Service.exe'
                     arguments = '--service'
                     accountSid = 'S-1-5-18'
                     creationProof = 'CreatedThisInstall'
@@ -1055,7 +1055,7 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 deletePhase = 60
                 identity = [ordered]@{
                     publishedName = 'oem42.inf'
-                    originalInfPath = 'C:\Windows\INF\CommMonitor.Driver.inf'
+                    originalInfPath = 'C:\Windows\INF\CherrugSerialMonitor.Driver.inf'
                     originalInfSha256 = ('6' * 64)
                     creationProof = 'CreatedThisInstall'
                 }
@@ -1089,11 +1089,11 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 deletePhase = 45
                 identity = [ordered]@{
                     log = 'Application'
-                    source = 'CommMonitorService'
+                    source = 'CherrugSerialMonitorService'
                     registrationPath =
-                        'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\Application\CommMonitorService'
+                        'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\Application\CherrugSerialMonitorService'
                     messageFile =
-                        'C:\Program Files\CommMonitor\service\CommMonitor.Service.exe'
+                        'C:\Program Files\CherrugSerialMonitor\service\CherrugSerialMonitor.Service.exe'
                     creationProof = 'CreatedThisInstall'
                 }
             }
@@ -1130,7 +1130,7 @@ function New-CommMonitorTestOwnedSemanticDefinition {
                 identity = [ordered]@{
                     classKey = '{4D36E978-E325-11CE-BFC1-08002BE10318}'
                     valueName = 'UpperFilters'
-                    entry = 'CommMonitorFilter'
+                    entry = 'CherrugSerialMonitorFilter'
                     added = $true
                 }
             }
@@ -1172,7 +1172,7 @@ function New-CommMonitorTestOwnedSemanticDefinition {
     }
 }
 
-function Add-CommMonitorTestOwnedSemanticDefinition {
+function Add-CherrugSerialMonitorTestOwnedSemanticDefinition {
     param(
         [Parameter(Mandatory)][object] $Payload,
         [Parameter(Mandatory)][object] $Definition
@@ -1181,11 +1181,11 @@ function Add-CommMonitorTestOwnedSemanticDefinition {
     $Payload.ownedObjects = [object[]]@($Payload.ownedObjects + $Definition)
 }
 
-function Add-CommMonitorTestRegistrySemanticBundle {
+function Add-CherrugSerialMonitorTestRegistrySemanticBundle {
     param([Parameter(Mandatory)][object] $Payload)
 
-    $valueObject = New-CommMonitorTestOwnedSemanticDefinition -Type RegistryValue
-    $keyObject = New-CommMonitorTestOwnedSemanticDefinition -Type RegistryKey
+    $valueObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type RegistryValue
+    $keyObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type RegistryKey
     $Payload.ownedObjects = [object[]]@(
         $Payload.ownedObjects + $valueObject + $keyObject)
     return [pscustomobject]@{
@@ -1194,15 +1194,15 @@ function Add-CommMonitorTestRegistrySemanticBundle {
     }
 }
 
-function Add-CommMonitorTestServiceSemanticBundle {
+function Add-CherrugSerialMonitorTestServiceSemanticBundle {
     param([Parameter(Mandatory)][object] $Payload)
 
-    $binaryObject = New-CommMonitorTestOwnedSemanticDefinition -Type ImmutableFile
+    $binaryObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ImmutableFile
     $binaryObject.objectId = 'semantic-service-binary'
     $binaryObject.component = 'Service'
-    $binaryObject.relativePath = 'service\CommMonitor.Service.exe'
-    $serviceObject = New-CommMonitorTestOwnedSemanticDefinition -Type Service
-    $eventObject = New-CommMonitorTestOwnedSemanticDefinition -Type EventSource
+    $binaryObject.relativePath = 'service\CherrugSerialMonitor.Service.exe'
+    $serviceObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type Service
+    $eventObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type EventSource
     $Payload.ownedObjects = [object[]]@(
         $Payload.ownedObjects + $binaryObject + $serviceObject + $eventObject)
     return [pscustomobject]@{
@@ -1212,26 +1212,26 @@ function Add-CommMonitorTestServiceSemanticBundle {
     }
 }
 
-function Add-CommMonitorTestContinuationSemanticBundle {
+function Add-CherrugSerialMonitorTestContinuationSemanticBundle {
     param([Parameter(Mandatory)][object] $Payload)
 
-    $helperObject = New-CommMonitorTestOwnedSemanticDefinition -Type ImmutableFile
+    $helperObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ImmutableFile
     $helperObject.objectId = 'semantic-continuation-helper'
     $helperObject.component = 'Uninstall'
     $helperObject.root = 'InstallerRoot'
     $helperObject.relativePath = 'helper.exe'
     $helperObject.identity.sha256 = ('b' * 64)
 
-    $finalizerObject = New-CommMonitorTestOwnedSemanticDefinition -Type ImmutableFile
+    $finalizerObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ImmutableFile
     $finalizerObject.objectId = 'semantic-continuation-finalizer'
     $finalizerObject.component = 'Uninstall'
     $finalizerObject.root = 'InstallerRoot'
     $finalizerObject.relativePath = 'finalizer.exe'
     $finalizerObject.identity.sha256 = ('c' * 64)
 
-    $taskObject = New-CommMonitorTestOwnedSemanticDefinition -Type ScheduledTask
+    $taskObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ScheduledTask
     $metadataObject =
-        New-CommMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
+        New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
     $Payload.ownedObjects = [object[]]@(
         $Payload.ownedObjects +
         $helperObject +
@@ -1246,27 +1246,27 @@ function Add-CommMonitorTestContinuationSemanticBundle {
     }
 }
 
-function Add-CommMonitorTestKeyMetadataSemanticObject {
+function Add-CherrugSerialMonitorTestKeyMetadataSemanticObject {
     param([Parameter(Mandatory)][object] $Payload)
 
-    $keyObject = New-CommMonitorTestOwnedSemanticDefinition -Type KeyMetadata
+    $keyObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type KeyMetadata
     $keyObject.identity.keyId = ('d' * 64)
     $Payload.ownedObjects = [object[]]@($Payload.ownedObjects + $keyObject)
     return $keyObject
 }
 
-function New-CommMonitorTestCanonicalFixtureMaterial {
+function New-CherrugSerialMonitorTestCanonicalFixtureMaterial {
     $key = [byte[]](0..31)
-    $keyId = Get-CommMonitorSha256Hex -Bytes $key
-    $arguments = New-CommMonitorTestOwnershipPayloadArguments
-    $payload = New-CommMonitorOwnershipPayload @arguments
-    $manifest = New-CommMonitorOwnershipManifest `
+    $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
+    $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+    $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
+    $manifest = New-CherrugSerialMonitorOwnershipManifest `
         -Payload $payload `
         -Key $key `
         -KeyId $keyId `
         -ActiveSlot A
     $envelope = $manifest.slots.A
-    $anchor = New-CommMonitorOwnershipAnchor `
+    $anchor = New-CherrugSerialMonitorOwnershipAnchor `
         -Payload $payload `
         -PayloadSha256 $envelope.integrity.payloadSha256 `
         -ManifestPath (
@@ -1281,17 +1281,17 @@ function New-CommMonitorTestCanonicalFixtureMaterial {
         Manifest = $manifest
         Envelope = $envelope
         Anchor = $anchor
-        PayloadBytes = Get-CommMonitorCanonicalJsonBytes -InputObject $payload
-        AnchorBindingBytes = Get-CommMonitorCanonicalJsonBytes `
+        PayloadBytes = Get-CherrugSerialMonitorCanonicalJsonBytes -InputObject $payload
+        AnchorBindingBytes = Get-CherrugSerialMonitorCanonicalJsonBytes `
             -InputObject $anchor.binding
-        ManifestDiskBytes = Get-CommMonitorCanonicalStateFileBytes `
+        ManifestDiskBytes = Get-CherrugSerialMonitorCanonicalStateFileBytes `
             -InputObject $manifest
-        AnchorDiskBytes = Get-CommMonitorCanonicalStateFileBytes `
+        AnchorDiskBytes = Get-CherrugSerialMonitorCanonicalStateFileBytes `
             -InputObject $anchor
     }
 }
 
-function New-CommMonitorTestRequestedOperationState {
+function New-CherrugSerialMonitorTestRequestedOperationState {
     param(
         [string] $OperationId =
             '11111111-1111-1111-1111-111111111111',
@@ -1313,7 +1313,7 @@ function New-CommMonitorTestRequestedOperationState {
     }
 }
 
-function New-CommMonitorTestPreparedTarget {
+function New-CherrugSerialMonitorTestPreparedTarget {
     param([string] $ObjectId = 'semantic-dynamic')
 
     return [ordered]@{
@@ -1325,18 +1325,18 @@ function New-CommMonitorTestPreparedTarget {
     }
 }
 
-function Add-CommMonitorTestDynamicOperationObject {
+function Add-CherrugSerialMonitorTestDynamicOperationObject {
     param([Parameter(Mandatory)][object] $Payload)
 
     $dynamicObject =
-        New-CommMonitorTestOwnedSemanticDefinition -Type DynamicFile
-    Add-CommMonitorTestOwnedSemanticDefinition `
+        New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type DynamicFile
+    Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
         -Payload $Payload `
         -Definition $dynamicObject
     return $dynamicObject
 }
 
-function New-CommMonitorTestOperationPayloadForState {
+function New-CherrugSerialMonitorTestOperationPayloadForState {
     param(
         [Parameter(Mandatory)]
         [ValidateSet(
@@ -1352,10 +1352,10 @@ function New-CommMonitorTestOperationPayloadForState {
         [switch] $ActiveContinuation
     )
 
-    $arguments = New-CommMonitorTestOwnershipPayloadArguments
-    [void](Add-CommMonitorTestDynamicOperationObject -Payload $arguments)
+    $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+    [void](Add-CherrugSerialMonitorTestDynamicOperationObject -Payload $arguments)
     $arguments.State = $State
-    $operation = New-CommMonitorTestRequestedOperationState `
+    $operation = New-CherrugSerialMonitorTestRequestedOperationState `
         -OperationId $OperationId `
         -Nonce $Nonce `
         -HelperSha256 $HelperSha256 `
@@ -1370,14 +1370,14 @@ function New-CommMonitorTestOperationPayloadForState {
         }
         'UninstallPrepared' {
             $operation['preparedTargets'] = [object[]]@(
-                (New-CommMonitorTestPreparedTarget))
+                (New-CherrugSerialMonitorTestPreparedTarget))
             $operation['preparedUtc'] = '2026-07-14T02:04:04.0000000Z'
             $arguments.OperationState = $operation
         }
         'PendingReboot' {
             $arguments.ContinuationState = [ordered]@{ status = 'Active' }
             $operation['preparedTargets'] = [object[]]@(
-                (New-CommMonitorTestPreparedTarget))
+                (New-CherrugSerialMonitorTestPreparedTarget))
             $operation['preparedUtc'] = '2026-07-14T02:04:04.0000000Z'
             $operation['pendingRebootUtc'] =
                 '2026-07-14T02:06:04.0000000Z'
@@ -1390,7 +1390,7 @@ function New-CommMonitorTestOperationPayloadForState {
             }
             else {
                 $operation['preparedTargets'] = [object[]]@(
-                    (New-CommMonitorTestPreparedTarget))
+                    (New-CherrugSerialMonitorTestPreparedTarget))
                 $operation['preparedUtc'] =
                     '2026-07-14T02:04:04.0000000Z'
             }
@@ -1413,23 +1413,23 @@ function New-CommMonitorTestOperationPayloadForState {
     if ($ActiveContinuation) {
         $arguments.ContinuationState = [ordered]@{ status = 'Active' }
     }
-    return New-CommMonitorOwnershipPayload @arguments
+    return New-CherrugSerialMonitorOwnershipPayload @arguments
 }
 
-function New-CommMonitorTestManifestTransitionContext {
+function New-CherrugSerialMonitorTestManifestTransitionContext {
     param([Parameter(Mandatory)][object] $CurrentPayload)
 
     $key = [byte[]](0..31)
-    $keyId = Get-CommMonitorSha256Hex -Bytes $key
+    $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
     $manifestPath =
         'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
-    $manifest = New-CommMonitorOwnershipManifest `
+    $manifest = New-CherrugSerialMonitorOwnershipManifest `
         -Payload $CurrentPayload `
         -Key $key `
         -KeyId $keyId `
         -ActiveSlot A
     $envelope = $manifest.slots.A
-    $anchor = New-CommMonitorOwnershipAnchor `
+    $anchor = New-CherrugSerialMonitorOwnershipAnchor `
         -Payload $CurrentPayload `
         -PayloadSha256 $envelope.integrity.payloadSha256 `
         -ManifestPath $manifestPath `
@@ -1446,16 +1446,16 @@ function New-CommMonitorTestManifestTransitionContext {
     }
 }
 
-function Invoke-CommMonitorTestManifestTransition {
+function Invoke-CherrugSerialMonitorTestManifestTransition {
     param(
         [Parameter(Mandatory)][object] $CurrentPayload,
         [Parameter(Mandatory)][object] $NextPayload,
         [Parameter(Mandatory)][string] $Actor
     )
 
-    $context = New-CommMonitorTestManifestTransitionContext `
+    $context = New-CherrugSerialMonitorTestManifestTransitionContext `
         -CurrentPayload $CurrentPayload
-    return Update-CommMonitorOwnershipManifestCas `
+    return Update-CherrugSerialMonitorOwnershipManifestCas `
         -CurrentManifest $context.Manifest `
         -CurrentAnchor $context.Anchor `
         -ExpectedRevision $CurrentPayload.revision `
@@ -1467,12 +1467,12 @@ function Invoke-CommMonitorTestManifestTransition {
         -Actor $Actor
 }
 
-function New-CommMonitorTestContinuationRecoveryMaterial {
-    $current = New-CommMonitorTestOperationPayloadForState `
+function New-CherrugSerialMonitorTestContinuationRecoveryMaterial {
+    $current = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State PendingReboot
-    $currentContext = New-CommMonitorTestManifestTransitionContext `
+    $currentContext = New-CherrugSerialMonitorTestManifestTransitionContext `
         -CurrentPayload $current
-    $successor = New-CommMonitorTestOperationPayloadForState `
+    $successor = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State UninstallRequested `
         -OperationId '33333333-3333-3333-3333-333333333333' `
         -Nonce ('7' * 64) `
@@ -1481,7 +1481,7 @@ function New-CommMonitorTestContinuationRecoveryMaterial {
     $successor.revision = 2
     $successor.previousPayloadSha256 =
         $currentContext.Envelope.integrity.payloadSha256
-    $successorContext = New-CommMonitorTestManifestTransitionContext `
+    $successorContext = New-CherrugSerialMonitorTestManifestTransitionContext `
         -CurrentPayload $successor
     return [pscustomobject]@{
         Key = $currentContext.Key
@@ -1508,7 +1508,7 @@ function New-CommMonitorTestContinuationRecoveryMaterial {
     }
 }
 
-function New-CommMonitorTestContinuationEnvelopeForMaterial {
+function New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial {
     param(
         [Parameter(Mandatory)][object] $Material,
         [Parameter(Mandatory)][ValidateSet('Active', 'Prepared')]
@@ -1544,10 +1544,10 @@ function New-CommMonitorTestContinuationEnvelopeForMaterial {
             $Material.CurrentPayloadSha256
         $arguments.SuccessorPayload = $Material.SuccessorPayload
     }
-    return New-CommMonitorContinuationEnvelope @arguments
+    return New-CherrugSerialMonitorContinuationEnvelope @arguments
 }
 
-function Resolve-CommMonitorTestContinuationPair {
+function Resolve-CherrugSerialMonitorTestContinuationPair {
     param(
         [Parameter(Mandatory)][object] $Material,
         [Parameter(Mandatory)][object] $Continuation,
@@ -1566,7 +1566,7 @@ function Resolve-CommMonitorTestContinuationPair {
     else {
         $Material.CurrentAnchor
     }
-    return Resolve-CommMonitorContinuationPair `
+    return Resolve-CherrugSerialMonitorContinuationPair `
         -Manifest $manifest `
         -Anchor $anchor `
         -Continuation $Continuation `
@@ -1576,24 +1576,24 @@ function Resolve-CommMonitorTestContinuationPair {
         -ExpectedInstallId $Material.CurrentPayload.installId
 }
 
-function Update-CommMonitorTestContinuationIntegrity {
+function Update-CherrugSerialMonitorTestContinuationIntegrity {
     param(
         [Parameter(Mandatory)][object] $Envelope,
         [Parameter(Mandatory)][byte[]] $Key
     )
 
-    $bytes = Get-CommMonitorCanonicalJsonBytes `
+    $bytes = Get-CherrugSerialMonitorCanonicalJsonBytes `
         -InputObject $Envelope.payload
     $Envelope.integrity.payloadSha256 =
-        Get-CommMonitorSha256Hex -Bytes $bytes
+        Get-CherrugSerialMonitorSha256Hex -Bytes $bytes
     $Envelope.integrity.tag =
-        Get-CommMonitorHmacSha256Hex -Key $Key -Bytes $bytes
+        Get-CherrugSerialMonitorHmacSha256Hex -Key $Key -Bytes $bytes
 }
 
-function New-CommMonitorTestTerminalCleanupMaterial {
-    $current = New-CommMonitorTestOperationPayloadForState `
+function New-CherrugSerialMonitorTestTerminalCleanupMaterial {
+    $current = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State UninstallPrepared
-    $currentContext = New-CommMonitorTestManifestTransitionContext `
+    $currentContext = New-CherrugSerialMonitorTestManifestTransitionContext `
         -CurrentPayload $current
     $resultMaterial = [pscustomobject]@{
         Payload = $current
@@ -1605,14 +1605,14 @@ function New-CommMonitorTestTerminalCleanupMaterial {
         HelperCreationUtc = '2026-07-14T02:03:30.0000000Z'
         CreatedUtc = '2026-07-14T02:11:04.0000000Z'
     }
-    $completedResult = New-CommMonitorTestUninstallResultEnvelope `
+    $completedResult = New-CherrugSerialMonitorTestUninstallResultEnvelope `
         -Material $resultMaterial `
         -Status Completed
     $residualObservation =
-        New-CommMonitorTestTerminalResidualObservation `
+        New-CherrugSerialMonitorTestTerminalResidualObservation `
             -ResultEnvelope $completedResult
     $terminalPreparationCapability =
-        New-CommMonitorTerminalPreparationCapability `
+        New-CherrugSerialMonitorTerminalPreparationCapability `
             -CompletedResultEnvelope $completedResult `
             -ManifestPayload $current `
             -ManifestPayloadSha256 (
@@ -1635,7 +1635,7 @@ function New-CommMonitorTestTerminalCleanupMaterial {
         }
         return $plain
     }
-    $terminalKey = New-CommMonitorManifestKey `
+    $terminalKey = New-CherrugSerialMonitorManifestKey `
         -KeyBytes ([byte[]](64..95)) `
         -ProtectScript $protect
     $cleanupId = '55555555-5555-5555-5555-555555555555'
@@ -1696,9 +1696,9 @@ function New-CommMonitorTestTerminalCleanupMaterial {
         finalizer = $finalizer
         deletePlan = $deletePlan
     }
-    $authorityIdentity = Get-CommMonitorSha256Hex -Bytes (
-        Get-CommMonitorCanonicalJsonBytes -InputObject $descriptor)
-    $successor = New-CommMonitorTestOperationPayloadForState `
+    $authorityIdentity = Get-CherrugSerialMonitorSha256Hex -Bytes (
+        Get-CherrugSerialMonitorCanonicalJsonBytes -InputObject $descriptor)
+    $successor = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State FinalizingAbsent
     $successor.operationState.terminalCleanupId = $cleanupId
     $successor.operationState.terminalKeyId = $terminalKey.Record.keyId
@@ -1706,7 +1706,7 @@ function New-CommMonitorTestTerminalCleanupMaterial {
     $successor.revision = 2
     $successor.previousPayloadSha256 =
         $currentContext.Envelope.integrity.payloadSha256
-    $successorContext = New-CommMonitorTestManifestTransitionContext `
+    $successorContext = New-CherrugSerialMonitorTestManifestTransitionContext `
         -CurrentPayload $successor
     return [pscustomobject]@{
         CurrentPayload = $current
@@ -1736,7 +1736,7 @@ function New-CommMonitorTestTerminalCleanupMaterial {
     }
 }
 
-function New-CommMonitorTestTerminalCleanupEnvelopeForMaterial {
+function New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial {
     param(
         [Parameter(Mandatory)][object] $Material,
         [ValidateSet('Prepared', 'Active')][string] $Status = 'Prepared',
@@ -1749,7 +1749,7 @@ function New-CommMonitorTestTerminalCleanupEnvelopeForMaterial {
             $Material.TerminalPreparationCapability
     }
 
-    return New-CommMonitorTerminalCleanupEnvelope `
+    return New-CherrugSerialMonitorTerminalCleanupEnvelope `
         -Status $Status `
         -PredecessorPayload $Material.CurrentPayload `
         -PredecessorPayloadSha256 $Material.CurrentPayloadSha256 `
@@ -1766,20 +1766,20 @@ function New-CommMonitorTestTerminalCleanupEnvelopeForMaterial {
         -TerminalPreparationCapability $TerminalPreparationCapability
 }
 
-function Update-CommMonitorTestTerminalCleanupIntegrity {
+function Update-CherrugSerialMonitorTestTerminalCleanupIntegrity {
     param(
         [Parameter(Mandatory)][object] $Envelope,
         [Parameter(Mandatory)][byte[]] $Key
     )
 
-    $bytes = Get-CommMonitorCanonicalJsonBytes -InputObject $Envelope.payload
+    $bytes = Get-CherrugSerialMonitorCanonicalJsonBytes -InputObject $Envelope.payload
     $Envelope.integrity.payloadSha256 =
-        Get-CommMonitorSha256Hex -Bytes $bytes
+        Get-CherrugSerialMonitorSha256Hex -Bytes $bytes
     $Envelope.integrity.tag =
-        Get-CommMonitorHmacSha256Hex -Key $Key -Bytes $bytes
+        Get-CherrugSerialMonitorHmacSha256Hex -Key $Key -Bytes $bytes
 }
 
-function Invoke-CommMonitorTestTerminalManifestCas {
+function Invoke-CherrugSerialMonitorTestTerminalManifestCas {
     param(
         [Parameter(Mandatory)][object] $Material,
         [AllowNull()][object] $NextPayload,
@@ -1805,7 +1805,7 @@ function Invoke-CommMonitorTestTerminalManifestCas {
         NextPayload = $NextPayload
         ManifestPath = $Material.ManifestPath
         Key = $Material.CurrentManifestKey
-        KeyId = Get-CommMonitorSha256Hex `
+        KeyId = Get-CherrugSerialMonitorSha256Hex `
             -Bytes $Material.CurrentManifestKey
         Actor = 'Task5'
     }
@@ -1815,10 +1815,10 @@ function Invoke-CommMonitorTestTerminalManifestCas {
         $arguments.TerminalPreparationCapability =
             $TerminalPreparationCapability
     }
-    return Update-CommMonitorOwnershipManifestCas @arguments
+    return Update-CherrugSerialMonitorOwnershipManifestCas @arguments
 }
 
-function New-CommMonitorTestTerminalLiveObjects {
+function New-CherrugSerialMonitorTestTerminalLiveObjects {
     param([Parameter(Mandatory)][object] $Material)
 
     $items = [Collections.Generic.List[object]]::new()
@@ -1838,7 +1838,7 @@ function New-CommMonitorTestTerminalLiveObjects {
     return ,([object[]]$items.ToArray())
 }
 
-function New-CommMonitorTestPostTerminalDirectoryObservations {
+function New-CherrugSerialMonitorTestPostTerminalDirectoryObservations {
     return [object[]]@(
         [ordered]@{
             role = 'StateDirectory'
@@ -1862,7 +1862,7 @@ function New-CommMonitorTestPostTerminalDirectoryObservations {
         })
 }
 
-function New-CommMonitorTestTerminalCompletionObservation {
+function New-CherrugSerialMonitorTestTerminalCompletionObservation {
     return [ordered]@{
         terminalAuthorityPresent = $false
         stateDirectoryPresent = $false
@@ -1881,10 +1881,10 @@ function New-CommMonitorTestTerminalCompletionObservation {
     }
 }
 
-function New-CommMonitorTestUninstallResultMaterial {
-    $payload = New-CommMonitorTestOperationPayloadForState `
+function New-CherrugSerialMonitorTestUninstallResultMaterial {
+    $payload = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State UninstallPrepared
-    $context = New-CommMonitorTestManifestTransitionContext `
+    $context = New-CherrugSerialMonitorTestManifestTransitionContext `
         -CurrentPayload $payload
     return [pscustomobject]@{
         Payload = $payload
@@ -1899,7 +1899,7 @@ function New-CommMonitorTestUninstallResultMaterial {
     }
 }
 
-function New-CommMonitorTestUninstallResultEnvelope {
+function New-CherrugSerialMonitorTestUninstallResultEnvelope {
     param(
         [Parameter(Mandatory)][object] $Material,
         [Parameter(Mandatory)]
@@ -1937,7 +1937,7 @@ function New-CommMonitorTestUninstallResultEnvelope {
                 win32Code = $win32Code
             })
     }
-    return New-CommMonitorUninstallResultEnvelope `
+    return New-CherrugSerialMonitorUninstallResultEnvelope `
         -ManifestPayload $Material.Payload `
         -ManifestPayloadSha256 $Material.PayloadSha256 `
         -ResultId $Material.ResultId `
@@ -1953,20 +1953,20 @@ function New-CommMonitorTestUninstallResultEnvelope {
         -KeyId $Material.KeyId
 }
 
-function Update-CommMonitorTestUninstallResultIntegrity {
+function Update-CherrugSerialMonitorTestUninstallResultIntegrity {
     param(
         [Parameter(Mandatory)][object] $Envelope,
         [Parameter(Mandatory)][byte[]] $Key
     )
 
-    $bytes = Get-CommMonitorCanonicalJsonBytes -InputObject $Envelope.payload
+    $bytes = Get-CherrugSerialMonitorCanonicalJsonBytes -InputObject $Envelope.payload
     $Envelope.integrity.payloadSha256 =
-        Get-CommMonitorSha256Hex -Bytes $bytes
+        Get-CherrugSerialMonitorSha256Hex -Bytes $bytes
     $Envelope.integrity.tag =
-        Get-CommMonitorHmacSha256Hex -Key $Key -Bytes $bytes
+        Get-CherrugSerialMonitorHmacSha256Hex -Key $Key -Bytes $bytes
 }
 
-function New-CommMonitorTestTerminalResidualObservation {
+function New-CherrugSerialMonitorTestTerminalResidualObservation {
     param([Parameter(Mandatory)][object] $ResultEnvelope)
 
     return [ordered]@{
@@ -1985,13 +1985,13 @@ function New-CommMonitorTestTerminalResidualObservation {
     }
 }
 
-function New-CommMonitorTestTerminalPreparationMaterial {
-    $resultMaterial = New-CommMonitorTestUninstallResultMaterial
-    $completedResult = New-CommMonitorTestUninstallResultEnvelope `
+function New-CherrugSerialMonitorTestTerminalPreparationMaterial {
+    $resultMaterial = New-CherrugSerialMonitorTestUninstallResultMaterial
+    $completedResult = New-CherrugSerialMonitorTestUninstallResultEnvelope `
         -Material $resultMaterial `
         -Status Completed
     $residualObservation =
-        New-CommMonitorTestTerminalResidualObservation `
+        New-CherrugSerialMonitorTestTerminalResidualObservation `
             -ResultEnvelope $completedResult
     return [pscustomobject]@{
         ResultMaterial = $resultMaterial
@@ -2000,7 +2000,7 @@ function New-CommMonitorTestTerminalPreparationMaterial {
     }
 }
 
-function New-CommMonitorTestRootDirectoryDefinition {
+function New-CherrugSerialMonitorTestRootDirectoryDefinition {
     param(
         [Parameter(Mandatory)]
         [ValidateSet('AppRoot', 'CoreRoot')]
@@ -2026,7 +2026,7 @@ function New-CommMonitorTestRootDirectoryDefinition {
     }
 }
 
-function New-CommMonitorTestDesktopShortcutDefinition {
+function New-CherrugSerialMonitorTestDesktopShortcutDefinition {
     param(
         [string] $ObjectId = 'desktop-shortcut-test',
         [string] $RelativePath = 'Cherrug串口监控.lnk'
@@ -2042,7 +2042,7 @@ function New-CommMonitorTestDesktopShortcutDefinition {
         removeOnUninstall = $true
         deletePhase = 10
         identity = [ordered]@{
-            target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
+            target = 'C:\Program Files\Cherrug串口监控\CherrugSerialMonitor.App.exe'
             arguments = ''
             workingDirectory = 'C:\Program Files\Cherrug串口监控'
             fileSha256 = ('d' * 64)
@@ -2051,7 +2051,7 @@ function New-CommMonitorTestDesktopShortcutDefinition {
     }
 }
 
-function New-CommMonitorTestDocsDefinition {
+function New-CherrugSerialMonitorTestDocsDefinition {
     param(
         [Parameter(Mandatory)]
         [ValidateSet('AppRoot', 'CoreRoot')]
@@ -2071,12 +2071,12 @@ function New-CommMonitorTestDocsDefinition {
         identity = [ordered]@{
             size = 1
             sha256 = ('e' * 64)
-            productMarker = 'CommMonitor:0.1.0'
+            productMarker = 'CherrugSerialMonitor:0.1.0'
         }
     }
 }
 
-function New-CommMonitorTestAuthorizedUserBinding {
+function New-CherrugSerialMonitorTestAuthorizedUserBinding {
     param(
         [string] $Sid = 'S-1-5-21-111-222-333-1001',
         [string] $ProfileImagePath = 'C:\Users\测试 用户',
@@ -2103,7 +2103,7 @@ function New-CommMonitorTestAuthorizedUserBinding {
             IdentityVerified = $true
         }
     }.GetNewClosure()
-    return Resolve-CommMonitorAuthorizedUserForTest `
+    return Resolve-CherrugSerialMonitorAuthorizedUserForTest `
         -AuthorizedUserSid $Sid `
         -ProfileListRecords @([pscustomobject]@{
                 Sid = $Sid
@@ -2118,7 +2118,7 @@ function New-CommMonitorTestAuthorizedUserBinding {
         -LegacyMarkerProbe $LegacyMarkerProbe
 }
 
-function New-CommMonitorTestAuthorizedUserArguments {
+function New-CherrugSerialMonitorTestAuthorizedUserArguments {
     param(
         [Collections.IDictionary] $ProfileOverrides = @{},
         [string[]] $RemoveProfileFields = @(),
@@ -2182,9 +2182,9 @@ function New-CommMonitorTestAuthorizedUserArguments {
     }
 }
 
-function New-CommMonitorTestLegacyAdoptionEvidence {
+function New-CherrugSerialMonitorTestLegacyAdoptionEvidence {
     param(
-        [string] $DataRoot = 'C:\ProgramData\CommMonitor',
+        [string] $DataRoot = 'C:\ProgramData\CherrugSerialMonitor',
         [string] $MarkerId = 'cccccccc-cccc-cccc-cccc-cccccccccccc',
         [string] $VolumeSerialNumber = '0011223344556677',
         [string] $FileId,
@@ -2192,10 +2192,10 @@ function New-CommMonitorTestLegacyAdoptionEvidence {
     )
 
     if ([string]::IsNullOrEmpty($FileId)) {
-        $FileId = Get-CommMonitorTestFileId -Identity $DataRoot
+        $FileId = Get-CherrugSerialMonitorTestFileId -Identity $DataRoot
     }
     if ($null -eq $AclProfile) {
-        $AclProfile = New-CommMonitorTestProtectedAclProfile
+        $AclProfile = New-CherrugSerialMonitorTestProtectedAclProfile
     }
     $marker = [ordered]@{
         schemaVersion = 1
@@ -2206,8 +2206,8 @@ function New-CommMonitorTestLegacyAdoptionEvidence {
         aclProfile = $AclProfile
         ownershipProof = 'VerifiedLegacyAdoption'
     }
-    $markerDigest = Get-CommMonitorTestSha256Hex -Text (
-        ConvertTo-CommMonitorCanonicalJson -InputObject $marker)
+    $markerDigest = Get-CherrugSerialMonitorTestSha256Hex -Text (
+        ConvertTo-CherrugSerialMonitorCanonicalJson -InputObject $marker)
     $protectedProbe = {
         param($expectedPath)
         [pscustomobject][ordered]@{
@@ -2217,12 +2217,12 @@ function New-CommMonitorTestLegacyAdoptionEvidence {
             ProtectedExpectedDigest = $markerDigest
         }
     }.GetNewClosure()
-    $binding = New-CommMonitorTestAuthorizedUserBinding `
+    $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding `
         -LegacyMarkerProbe $protectedProbe
-    $validatedMarker = Assert-CommMonitorLegacyDataRootMarker `
+    $validatedMarker = Assert-CherrugSerialMonitorLegacyDataRootMarker `
         -ExpectedDataRootPath $DataRoot `
         -AuthorizedUserBinding $binding
-    $evidence = New-CommMonitorDataRootAdoptionEvidence `
+    $evidence = New-CherrugSerialMonitorDataRootAdoptionEvidence `
         -SourceKind ValidatedLegacyMarker `
         -ValidatedLegacyMarker $validatedMarker
     return [pscustomobject]@{
@@ -2234,12 +2234,12 @@ function New-CommMonitorTestLegacyAdoptionEvidence {
     }
 }
 
-Describe 'CommMonitor ownership probe capability boundary' {
+Describe 'CherrugSerialMonitor ownership probe capability boundary' {
     It 'does not publish a module-private callback capability registrar' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $present = & $module {
             $null -ne (Get-Command `
-                    Register-CommMonitorOwnershipProbeCapability `
+                    Register-CherrugSerialMonitorOwnershipProbeCapability `
                     -ErrorAction SilentlyContinue)
         }
         $present | Should Be $false
@@ -2249,7 +2249,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $present = & $module {
             $null -ne (Get-Command `
-                    New-CommMonitorTestOwnershipProbeCapability `
+                    New-CherrugSerialMonitorTestOwnershipProbeCapability `
                     -ErrorAction SilentlyContinue)
         }
         $present | Should Be $false
@@ -2259,7 +2259,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $present = & $module {
             $null -ne (Get-Command `
-                    Set-CommMonitorTestOwnershipPathProbe `
+                    Set-CherrugSerialMonitorTestOwnershipPathProbe `
                     -ErrorAction SilentlyContinue)
         }
         $present | Should Be $false
@@ -2269,7 +2269,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $present = & $module {
             $null -ne (Get-Command `
-                    Set-CommMonitorTestOwnershipPathProbeForBinding `
+                    Set-CherrugSerialMonitorTestOwnershipPathProbeForBinding `
                     -ErrorAction SilentlyContinue)
         }
         $present | Should Be $false
@@ -2277,7 +2277,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
 
     It 'exports an argument-free Windows ownership probe capability factory' {
         $command = Get-Command `
-            -Name New-CommMonitorWindowsOwnershipProbeCapability `
+            -Name New-CherrugSerialMonitorWindowsOwnershipProbeCapability `
             -ErrorAction SilentlyContinue
         $command | Should Not BeNullOrEmpty
         @($command.Parameters.Keys | Where-Object {
@@ -2290,7 +2290,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'issues only a registered fixed Windows provider capability' {
-        $capability = New-CommMonitorWindowsOwnershipProbeCapability
+        $capability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         $capability.SchemaVersion | Should Be 1
         $capability.Provider | Should Be 'WindowsNativeOwnershipProbe'
         $capability.CapabilityId | Should Match '^[0-9a-f-]{36}$'
@@ -2298,18 +2298,18 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'fails closed when the fixed pre-elevation broker contract is unavailable' {
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -MessagePattern 'fixed pre-elevation interactive-session broker contract is unavailable' `
             -Action {
                 $module = Get-Module CherrugMonitor.InstallHelpers
-                & $module { Invoke-CommMonitorWindowsInteractiveSessionProbe }
+                & $module { Invoke-CherrugSerialMonitorWindowsInteractiveSessionProbe }
             }
     }
 
     It 'reads ProfileList through the fixed Registry64 view' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $definition = & $module {
-            (Get-Command Invoke-CommMonitorWindowsProfileListProbe).Definition
+            (Get-Command Invoke-CherrugSerialMonitorWindowsProfileListProbe).Definition
         }
         $definition | Should Match 'RegistryView\]::Registry64'
     }
@@ -2317,7 +2317,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
     It 'reads the raw ProfileImagePath without expanding environment names' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $definition = & $module {
-            (Get-Command Invoke-CommMonitorWindowsProfileListProbe).Definition
+            (Get-Command Invoke-CherrugSerialMonitorWindowsProfileListProbe).Definition
         }
         $definition | Should Match 'DoNotExpandEnvironmentNames'
     }
@@ -2325,18 +2325,18 @@ Describe 'CommMonitor ownership probe capability boundary' {
     It 'does not expand ProfileList values in the elevated process environment' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $definition = & $module {
-            (Get-Command Invoke-CommMonitorWindowsProfileListProbe).Definition
+            (Get-Command Invoke-CherrugSerialMonitorWindowsProfileListProbe).Definition
         }
         $definition | Should Not Match 'ExpandEnvironmentVariables'
     }
 
     It 'closes the exported raw legacy-marker callback parameter' {
-        $command = Get-Command Assert-CommMonitorLegacyDataRootMarker
+        $command = Get-Command Assert-CherrugSerialMonitorLegacyDataRootMarker
         $command.Parameters.ContainsKey('LegacyMarkerProbe') | Should Be $false
     }
 
     It 'requires an authorized binding for legacy-marker validation' {
-        $command = Get-Command Assert-CommMonitorLegacyDataRootMarker
+        $command = Get-Command Assert-CherrugSerialMonitorLegacyDataRootMarker
         $command.Parameters.ContainsKey('AuthorizedUserBinding') | Should Be $true
     }
 
@@ -2355,7 +2355,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
                 IdentityVerified = $true
             }
         }.GetNewClosure()
-        $binding = Resolve-CommMonitorAuthorizedUserForTest `
+        $binding = Resolve-CherrugSerialMonitorAuthorizedUserForTest `
             -AuthorizedUserSid $sid `
             -ProfileListRecords @([pscustomobject][ordered]@{
                     Sid = $sid
@@ -2384,10 +2384,10 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'rejects an exact property clone of a registered capability' {
-        $capability = New-CommMonitorWindowsOwnershipProbeCapability
+        $capability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         $clone = $capability.PSObject.Copy()
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUser `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $clone `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
@@ -2395,10 +2395,10 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'rejects a serialized and reimported capability' {
-        $capability = New-CommMonitorWindowsOwnershipProbeCapability
+        $capability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         $reimported = $capability | ConvertTo-Json | ConvertFrom-Json
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUser `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $reimported `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
@@ -2406,13 +2406,13 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'rejects a capability whose canonicalization surface gained executable code' {
-        $capability = New-CommMonitorWindowsOwnershipProbeCapability
+        $capability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         $capability | Add-Member `
             -MemberType ScriptProperty `
             -Name CanonicalTrap `
             -Value { throw 'canonical capability trap executed' }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUser `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $capability `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
@@ -2420,10 +2420,10 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'rejects an exact property clone of a registered binding' {
-        $binding = New-CommMonitorTestAuthorizedUserBinding
+        $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $clone = $binding.PSObject.Copy()
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -ProgramFilesPath 'C:\Program Files' `
@@ -2433,10 +2433,10 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'rejects a serialized and reimported binding' {
-        $binding = New-CommMonitorTestAuthorizedUserBinding
+        $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $reimported = $binding | ConvertTo-Json | ConvertFrom-Json
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -ProgramFilesPath 'C:\Program Files' `
@@ -2446,13 +2446,13 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'rejects a binding whose canonicalization surface gained executable code' {
-        $binding = New-CommMonitorTestAuthorizedUserBinding
+        $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $binding | Add-Member `
             -MemberType ScriptProperty `
             -Name CanonicalTrap `
             -Value { throw 'canonical binding trap executed' }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -ProgramFilesPath 'C:\Program Files' `
@@ -2462,8 +2462,8 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 
     It 'uses the frozen binding record across a deterministic post-check mutation barrier' {
-        $binding = New-CommMonitorTestAuthorizedUserBinding
-        $defaultProbe = New-CommMonitorTestPathProbe
+        $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding
+        $defaultProbe = New-CherrugSerialMonitorTestPathProbe
         $barrierState = [pscustomobject]@{ Mutated = $false }
         $barrierProbe = {
             param($Path, $Pass)
@@ -2474,7 +2474,7 @@ Describe 'CommMonitor ownership probe capability boundary' {
             }
             & $defaultProbe $Path $Pass
         }.GetNewClosure()
-        $roots = Resolve-CommMonitorTestOwnershipRoots `
+        $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
             -PlatformKind Desktop -PlatformBuild 22631 `
             -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
             -ProgramFilesPath 'C:\Program Files' `
@@ -2487,28 +2487,28 @@ Describe 'CommMonitor ownership probe capability boundary' {
     }
 }
 
-Describe 'CommMonitor ownership root resolution' {
+Describe 'CherrugSerialMonitor ownership root resolution' {
     $programFiles = 'C:\Program Files'
     $programData = 'C:\ProgramData'
     $profile = 'C:\Users\测试 用户'
     $localAppData = 'C:\Users\测试 用户\AppData\Local'
     $aiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     $authorizedSid = 'S-1-5-21-111-222-333-1001'
-    $authorizedBinding = New-CommMonitorTestAuthorizedUserBinding
+    $authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
 
     It 'computes the four fixed roles and binds the original interactive user' {
-        $roots = Resolve-CommMonitorTestOwnershipRoots `
+        $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
             -PlatformKind Desktop `
             -PlatformBuild 26100 `
             -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
             -ProgramFilesPath $programFiles `
             -ProgramDataPath $programData `
             -AuthorizedUserBinding $authorizedBinding `
-            -PathProbe (New-CommMonitorTestPathProbe)
+            -PathProbe (New-CherrugSerialMonitorTestPathProbe)
 
         $roots.AppRoot.CanonicalPath | Should Be 'C:\Program Files\Cherrug串口监控'
-        $roots.CoreRoot.CanonicalPath | Should Be 'C:\Program Files\CommMonitor'
-        $roots.DataRoot.CanonicalPath | Should Be 'C:\ProgramData\CommMonitor'
+        $roots.CoreRoot.CanonicalPath | Should Be 'C:\Program Files\CherrugSerialMonitor'
+        $roots.DataRoot.CanonicalPath | Should Be 'C:\ProgramData\CherrugSerialMonitor'
         $roots.InstallerRoot.CanonicalPath | Should Be 'C:\ProgramData\CherrugSerialMonitor\Installer'
         $roots.AuthorizedUser.Sid | Should Be $authorizedSid
         $roots.AuthorizedUser.ProfileImagePath | Should Be $profile
@@ -2520,7 +2520,7 @@ Describe 'CommMonitor ownership root resolution' {
     }
 
     It 'accepts a safe fixed D drive AppRoot with spaces' {
-        $roots = Resolve-CommMonitorTestOwnershipRoots `
+        $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
             -PlatformKind Desktop `
             -PlatformBuild 22631 `
             -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
@@ -2528,7 +2528,7 @@ Describe 'CommMonitor ownership root resolution' {
             -ProgramFilesPath $programFiles `
             -ProgramDataPath $programData `
             -AuthorizedUserBinding $authorizedBinding `
-            -PathProbe (New-CommMonitorTestPathProbe)
+            -PathProbe (New-CherrugSerialMonitorTestPathProbe)
 
         $roots.AppRoot.CanonicalPath | Should Be 'D:\Cherrug Apps\串口监控'
         $roots.AppRoot.VolumeSerialNumber | Should Be '0011223344556677'
@@ -2544,8 +2544,8 @@ Describe 'CommMonitor ownership root resolution' {
         }
         $overrides = @{}
         foreach ($path in @(
-                'C:\Program Files\CommMonitor',
-                'C:\ProgramData\CommMonitor',
+                'C:\Program Files\CherrugSerialMonitor',
+                'C:\ProgramData\CherrugSerialMonitor',
                 'C:\ProgramData\CherrugSerialMonitor\Installer')) {
             $overrides[$path] = [pscustomobject]@{
                 Exists = $false
@@ -2553,14 +2553,14 @@ Describe 'CommMonitor ownership root resolution' {
             }
         }
 
-        $roots = Resolve-CommMonitorTestOwnershipRoots `
+        $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
             -PlatformKind Desktop `
             -PlatformBuild 22631 `
             -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
             -ProgramFilesPath $programFiles `
             -ProgramDataPath $programData `
             -AuthorizedUserBinding $authorizedBinding `
-            -PathProbe (New-CommMonitorTestPathProbe $overrides)
+            -PathProbe (New-CherrugSerialMonitorTestPathProbe $overrides)
 
         $roots.CoreRoot.CreatedByInstall | Should Be $true
         $roots.DataRoot.CreatedByInstall | Should Be $true
@@ -2568,14 +2568,14 @@ Describe 'CommMonitor ownership root resolution' {
     }
 
     It 'keeps AppRoot inactive and absent on Server Core' {
-        $roots = Resolve-CommMonitorTestOwnershipRoots `
+        $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
             -PlatformKind ServerCore `
             -PlatformBuild 20348 `
             -PlatformComponents @('Service', 'Driver', 'AI', 'Headless') `
             -ProgramFilesPath $programFiles `
             -ProgramDataPath $programData `
             -AuthorizedUserBinding $authorizedBinding `
-            -PathProbe (New-CommMonitorTestPathProbe)
+            -PathProbe (New-CherrugSerialMonitorTestPathProbe)
 
         $roots.AppRoot.Active | Should Be $false
         $roots.AppRoot.Present | Should Be $false
@@ -2591,18 +2591,18 @@ Describe 'CommMonitor ownership root resolution' {
             ProgramFilesPath = $programFiles
             ProgramDataPath = $programData
             AuthorizedUserBinding = $authorizedBinding
-            PathProbe = (New-CommMonitorTestPathProbe)
+            PathProbe = (New-CherrugSerialMonitorTestPathProbe)
         }
 
-        { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot 'relative\app' } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common -AppRoot 'relative\app' } |
             Should Throw
-        { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot '\\server\share\app' } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common -AppRoot '\\server\share\app' } |
             Should Throw
-        { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot '\\?\C:\unsafe' } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common -AppRoot '\\?\C:\unsafe' } |
             Should Throw
-        { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot 'D:\safe:stream' } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common -AppRoot 'D:\safe:stream' } |
             Should Throw
-        { Resolve-CommMonitorTestOwnershipRoots @common -AppRoot 'C:\Program Files\CommMonitor\child' } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common -AppRoot 'C:\Program Files\CherrugSerialMonitor\child' } |
             Should Throw
     }
 
@@ -2618,7 +2618,7 @@ Describe 'CommMonitor ownership root resolution' {
             IsReparse = $false
             FileId = '0123456789abcdef0123456789abcdef'
             ExistingParentFileId = $null
-            AclProfile = New-CommMonitorTestProtectedAclProfile
+            AclProfile = New-CherrugSerialMonitorTestProtectedAclProfile
         }
         $common = @{
             PlatformKind = 'Desktop'
@@ -2632,20 +2632,20 @@ Describe 'CommMonitor ownership root resolution' {
 
         $removable = $baseProbe.PSObject.Copy()
         $removable.VolumeKind = 'Removable'
-        { Resolve-CommMonitorTestOwnershipRoots @common `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $removable}) } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $removable}) } |
             Should Throw
 
         $reparse = $baseProbe.PSObject.Copy()
         $reparse.IsReparse = $true
-        { Resolve-CommMonitorTestOwnershipRoots @common `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $reparse}) } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $reparse}) } |
             Should Throw
 
         $nonempty = $baseProbe.PSObject.Copy()
         $nonempty.IsEmpty = $false
-        { Resolve-CommMonitorTestOwnershipRoots @common `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $nonempty}) } |
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @common `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $nonempty}) } |
             Should Throw
 
         $changing = {
@@ -2656,23 +2656,23 @@ Describe 'CommMonitor ownership root resolution' {
             }
             return $result
         }.GetNewClosure()
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots @common `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $changing}) } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots @common `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $changing}) } `
             -MessagePattern 'identity changed between probes'
     }
 
     It 'rejects a user AI root overlapping any product root' {
-        $overlappingBinding = New-CommMonitorTestAuthorizedUserBinding `
-            -ProfileImagePath 'C:\ProgramData\CommMonitor'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $overlappingBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding `
+            -ProfileImagePath 'C:\ProgramData\CherrugSerialMonitor'
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop `
                 -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath $programFiles `
                 -ProgramDataPath $programData `
                 -AuthorizedUserBinding $overlappingBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe) } | Should Throw
     }
 
     It 'rejects raw traversal invalid and reserved path segments before canonicalization' {
@@ -2683,7 +2683,7 @@ Describe 'CommMonitor ownership root resolution' {
             ProgramFilesPath = $programFiles
             ProgramDataPath = $programData
             AuthorizedUserBinding = $authorizedBinding
-            PathProbe = (New-CommMonitorTestPathProbe)
+            PathProbe = (New-CherrugSerialMonitorTestPathProbe)
         }
 
         foreach ($unsafePath in @(
@@ -2692,7 +2692,7 @@ Describe 'CommMonitor ownership root resolution' {
                 'D:\safe\bad?name',
                 'D:\safe\NUL.txt')) {
             $message = try {
-                Resolve-CommMonitorTestOwnershipRoots @common -AppRoot $unsafePath
+                Resolve-CherrugSerialMonitorTestOwnershipRoots @common -AppRoot $unsafePath
                 $null
             }
             catch {
@@ -2714,11 +2714,11 @@ Describe 'CommMonitor ownership root resolution' {
             IsReparse = $false
             FileId = $null
             ExistingParentFileId = 'not-a-file-id'
-            AclProfile = New-CommMonitorTestProtectedAclProfile
+            AclProfile = New-CherrugSerialMonitorTestProtectedAclProfile
         }
 
         $message = try {
-            Resolve-CommMonitorTestOwnershipRoots `
+            Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop `
                 -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
@@ -2726,7 +2726,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -ProgramFilesPath $programFiles `
                 -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $missing})
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $missing})
             $null
         }
         catch {
@@ -2750,7 +2750,7 @@ Describe 'CommMonitor ownership root resolution' {
                 FileId = '0123456789abcdef0123456789abcdef'
                 ExistingParentFileId = $null
                 AclProfile = if ($Pass -eq 1) {
-                    New-CommMonitorTestProtectedAclProfile
+                    New-CherrugSerialMonitorTestProtectedAclProfile
                 }
                 else {
                     [pscustomobject][ordered]@{
@@ -2765,7 +2765,7 @@ Describe 'CommMonitor ownership root resolution' {
         }
 
         $message = try {
-            Resolve-CommMonitorTestOwnershipRoots `
+            Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop `
                 -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
@@ -2773,7 +2773,7 @@ Describe 'CommMonitor ownership root resolution' {
                 -ProgramFilesPath $programFiles `
                 -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $drifting})
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $drifting})
             $null
         }
         catch {
@@ -2784,15 +2784,15 @@ Describe 'CommMonitor ownership root resolution' {
 
     It 'rejects a probe with missing ancestor-chain evidence' {
         $appRoot = 'D:\Evidence App'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $record.Ancestors = $null
         $message = try {
-            Resolve-CommMonitorTestOwnershipRoots `
+            Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record})
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record})
             $null
         }
         catch {
@@ -2803,35 +2803,35 @@ Describe 'CommMonitor ownership root resolution' {
 
     It 'rejects an ancestor-chain array missing exactly one expected element' {
         $appRoot = 'D:\Short Evidence App'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $record.Ancestors = @($record.Ancestors | Select-Object -Skip 1)
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'incomplete ancestor-chain evidence'
     }
 
     It 'rejects an intermediate ancestor with a nonzero reparse tag' {
         $appRoot = 'D:\Reparse Evidence App'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $ancestors = @($record.Ancestors | ForEach-Object { $_.PSObject.Copy() })
         $ancestors[1].ReparseTag = 0xA0000003
         $record.Ancestors = $ancestors
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
     }
 
     It 'rejects ancestor-chain drift between the two probes' {
         $appRoot = 'D:\Drifting Evidence App'
-        $capturedProbe = New-CommMonitorTestPathProbe
+        $capturedProbe = New-CherrugSerialMonitorTestPathProbe
         $driftingChain = {
             param($Path, $Pass)
             $record = & $capturedProbe $Path $Pass
@@ -2845,22 +2845,22 @@ Describe 'CommMonitor ownership root resolution' {
             }
             return $record
         }.GetNewClosure()
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $driftingChain}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $driftingChain}) } `
             -MessagePattern 'identity changed between probes'
     }
 
     It 'rejects an 8.3 spelling that resolves to another ownership root' {
-        $appRoot = 'C:\PROGRA~9\CommMonitor'
-        $coreRoot = 'C:\Program Files\CommMonitor'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $appRoot = 'C:\PROGRA~9\CherrugSerialMonitor'
+        $coreRoot = 'C:\Program Files\CherrugSerialMonitor'
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $record.FinalPath = $coreRoot
-        $record.FileId = Get-CommMonitorTestFileId -Identity $coreRoot
+        $record.FileId = Get-CherrugSerialMonitorTestFileId -Identity $coreRoot
         $record.NearestExistingAncestor = [pscustomobject][ordered]@{
             RequestedPath = $appRoot; FinalPath = $coreRoot
             VolumeSerial = $record.VolumeSerialNumber; FileId = $record.FileId
@@ -2868,24 +2868,24 @@ Describe 'CommMonitor ownership root resolution' {
         $record.Ancestors = @(
             [pscustomobject][ordered]@{
                 RequestedPath = 'C:\'; FinalPath = 'C:\'; VolumeSerial = $record.VolumeSerialNumber
-                FileId = Get-CommMonitorTestFileId -Identity 'C:\'; ReparseTag = 0
+                FileId = Get-CherrugSerialMonitorTestFileId -Identity 'C:\'; ReparseTag = 0
             },
             [pscustomobject][ordered]@{
                 RequestedPath = 'C:\PROGRA~9'; FinalPath = 'C:\Program Files'
                 VolumeSerial = $record.VolumeSerialNumber
-                FileId = Get-CommMonitorTestFileId -Identity 'C:\Program Files'; ReparseTag = 0
+                FileId = Get-CherrugSerialMonitorTestFileId -Identity 'C:\Program Files'; ReparseTag = 0
             },
             [pscustomobject][ordered]@{
                 RequestedPath = $appRoot; FinalPath = $coreRoot; VolumeSerial = $record.VolumeSerialNumber
                 FileId = $record.FileId; ReparseTag = 0
             })
         $message = try {
-            Resolve-CommMonitorTestOwnershipRoots `
+            Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record})
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record})
             $null
         }
         catch {
@@ -2896,10 +2896,10 @@ Describe 'CommMonitor ownership root resolution' {
 
     It 'rejects a handle-final candidate below another ownership root' {
         $appRoot = 'C:\Alias Application'
-        $finalPath = 'C:\ProgramData\CommMonitor\NestedApp'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $finalPath = 'C:\ProgramData\CherrugSerialMonitor\NestedApp'
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $record.FinalPath = $finalPath
-        $record.FileId = Get-CommMonitorTestFileId -Identity $finalPath
+        $record.FileId = Get-CherrugSerialMonitorTestFileId -Identity $finalPath
         $record.NearestExistingAncestor = [pscustomobject][ordered]@{
             RequestedPath = $appRoot; FinalPath = $finalPath
             VolumeSerial = $record.VolumeSerialNumber; FileId = $record.FileId
@@ -2910,31 +2910,31 @@ Describe 'CommMonitor ownership root resolution' {
                 RequestedPath = $appRoot; FinalPath = $finalPath; VolumeSerial = $record.VolumeSerialNumber
                 FileId = $record.FileId; ReparseTag = 0
             })
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
     }
 
     It 'rejects two existing roots with the same volume and file ID' {
         $appRoot = 'C:\Different Root'
-        $coreRoot = 'C:\Program Files\CommMonitor'
+        $coreRoot = 'C:\Program Files\CherrugSerialMonitor'
         $sameIdentity = [pscustomobject]@{
-            FileId = Get-CommMonitorTestFileId -Identity $coreRoot
+            FileId = Get-CherrugSerialMonitorTestFileId -Identity $coreRoot
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $sameIdentity}) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $sameIdentity}) } | Should Throw
     }
 
     It 'rejects a nonexistent root reached through an aliased nearest parent' {
         $appRoot = 'C:\AliasParent\New App'
-        $programFilesId = Get-CommMonitorTestFileId -Identity 'C:\Program Files'
+        $programFilesId = Get-CherrugSerialMonitorTestFileId -Identity 'C:\Program Files'
         $record = [pscustomobject]@{
             Exists = $false; FinalPath = $null; FileId = $null
             ExistingParentFileId = $programFilesId
@@ -2946,19 +2946,19 @@ Describe 'CommMonitor ownership root resolution' {
             Ancestors = @(
                 [pscustomobject][ordered]@{
                     RequestedPath = 'C:\'; FinalPath = 'C:\'; VolumeSerial = '0011223344556677'
-                    FileId = Get-CommMonitorTestFileId -Identity 'C:\'; ReparseTag = 0
+                    FileId = Get-CherrugSerialMonitorTestFileId -Identity 'C:\'; ReparseTag = 0
                 },
                 [pscustomobject][ordered]@{
                     RequestedPath = 'C:\AliasParent'; FinalPath = 'C:\Program Files'
                     VolumeSerial = '0011223344556677'; FileId = $programFilesId; ReparseTag = 0
                 })
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
     }
 
     It 'accepts only validated client and server component matrices' {
@@ -2966,25 +2966,25 @@ Describe 'CommMonitor ownership root resolution' {
             ProgramFilesPath = $programFiles
             ProgramDataPath = $programData
             AuthorizedUserBinding = $authorizedBinding
-            PathProbe = (New-CommMonitorTestPathProbe)
+            PathProbe = (New-CherrugSerialMonitorTestPathProbe)
         }
 
-        { Resolve-CommMonitorTestOwnershipRoots @clientCommon `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @clientCommon `
                 -PlatformKind Desktop `
                 -PlatformBuild 26200 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') } |
             Should Throw
-        { Resolve-CommMonitorTestOwnershipRoots @clientCommon `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @clientCommon `
                 -PlatformKind Desktop `
                 -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver') } |
             Should Throw
-        { Resolve-CommMonitorTestOwnershipRoots @clientCommon `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @clientCommon `
                 -PlatformKind ServerDesktop `
                 -PlatformBuild 20348 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') } |
             Should Not Throw
-        { Resolve-CommMonitorTestOwnershipRoots @clientCommon `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @clientCommon `
                 -PlatformKind ServerDesktop `
                 -PlatformBuild 99999 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') } |
@@ -2992,36 +2992,36 @@ Describe 'CommMonitor ownership root resolution' {
     }
 
     It 'accepts the exact Desktop component set regardless of order' {
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('AI', 'WPF', 'StartMenuShortcut', 'Driver', 'Service') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Not Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe) } | Should Not Throw
     }
 
     It 'accepts the exact Server Desktop component set regardless of order' {
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind ServerDesktop -PlatformBuild 20348 `
                 -PlatformComponents @('Driver', 'StartMenuShortcut', 'AI', 'Service', 'WPF') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Not Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe) } | Should Not Throw
     }
 
     It 'accepts the exact Server Core component set regardless of order' {
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind ServerCore -PlatformBuild 20348 `
                 -PlatformComponents @('AI', 'Headless', 'Driver', 'Service') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe) } | Should Not Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe) } | Should Not Throw
     }
 
     It 'retains the validated platform component snapshot across root probes' {
         $components = [string[]]@(
             'WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
-        $defaultProbe = New-CommMonitorTestPathProbe
+        $defaultProbe = New-CherrugSerialMonitorTestPathProbe
         $state = [pscustomobject]@{ Mutated = $false }
         $mutatingProbe = {
             param($Path, $Pass)
@@ -3032,7 +3032,7 @@ Describe 'CommMonitor ownership root resolution' {
             & $defaultProbe $Path $Pass
         }.GetNewClosure()
 
-        $roots = Resolve-CommMonitorTestOwnershipRoots `
+        $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
             -PlatformKind Desktop -PlatformBuild 22631 `
             -PlatformComponents $components `
             -ProgramFilesPath $programFiles -ProgramDataPath $programData `
@@ -3045,116 +3045,116 @@ Describe 'CommMonitor ownership root resolution' {
     }
 
     It 'rejects a Desktop component set with one member missing' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'StartMenuShortcut') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'Desktop requires the exact component set'
     }
 
     It 'rejects an unknown extra Desktop component' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @(
                         'WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut', 'Unknown') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'Desktop requires the exact component set'
     }
 
     It 'rejects a duplicate Desktop component' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @(
                         'WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut', 'AI') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'Desktop requires the exact component set'
     }
 
     It 'rejects a wrong-case Desktop component' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('wpf', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'Desktop requires the exact component set'
     }
 
     It 'rejects a Desktop set mixed with a Server Core component' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @(
                         'WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut', 'Headless') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'Desktop requires the exact component set'
     }
 
     It 'rejects a Server Desktop set mixed with a Server Core component' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind ServerDesktop -PlatformBuild 20348 `
                     -PlatformComponents @(
                         'WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut', 'Headless') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'ServerDesktop requires the exact component set'
     }
 
     It 'rejects a Server Core component set with one member missing' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind ServerCore -PlatformBuild 20348 `
                     -PlatformComponents @('Headless', 'Service', 'Driver') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'ServerCore requires the exact component set'
     }
 
     It 'rejects a duplicate Server Core component' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind ServerCore -PlatformBuild 20348 `
                     -PlatformComponents @('Headless', 'Service', 'Driver', 'AI', 'AI') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'ServerCore requires the exact component set'
     }
 
     It 'rejects a wrong-case Server Core component' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind ServerCore -PlatformBuild 20348 `
                     -PlatformComponents @('headless', 'Service', 'Driver', 'AI') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'ServerCore requires the exact component set'
     }
 
     It 'rejects a Server Core set mixed with Desktop components' {
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind ServerCore -PlatformBuild 20348 `
                     -PlatformComponents @('Headless', 'Service', 'Driver', 'AI', 'WPF') `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -MessagePattern 'ServerCore requires the exact component set'
     }
 
@@ -3165,87 +3165,87 @@ Describe 'CommMonitor ownership root resolution' {
             PlatformComponents = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
             ProgramFilesPath = $programFiles
             ProgramDataPath = $programData
-            PathProbe = (New-CommMonitorTestPathProbe)
+            PathProbe = (New-CherrugSerialMonitorTestPathProbe)
         }
 
-        { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @rootArguments `
                 -AuthorizedUserSid $authorizedSid `
                 -ProfileImagePath $profile `
                 -LocalAppDataPath $localAppData `
                 -AiRoot $aiRoot } | Should Throw
 
-        $tampered = New-CommMonitorTestAuthorizedUserBinding
+        $tampered = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $tampered.AiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\Other'
-        { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @rootArguments `
                 -AuthorizedUserBinding $tampered } | Should Throw
 
-        $falseBinding = New-CommMonitorTestAuthorizedUserBinding
+        $falseBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $falseBinding.IdentityVerified = $false
-        { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @rootArguments `
                 -AuthorizedUserBinding $falseBinding } | Should Throw
 
-        $extraBinding = New-CommMonitorTestAuthorizedUserBinding
+        $extraBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $extraBinding | Add-Member -NotePropertyName ElevatedSid -NotePropertyValue 'S-1-5-18'
-        { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @rootArguments `
                 -AuthorizedUserBinding $extraBinding } | Should Throw
 
-        $missingBinding = New-CommMonitorTestAuthorizedUserBinding
+        $missingBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $missingBinding.PSObject.Properties.Remove('Source')
-        { Resolve-CommMonitorTestOwnershipRoots @rootArguments `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots @rootArguments `
                 -AuthorizedUserBinding $missingBinding } | Should Throw
 
     }
 
     It 'rejects a registered binding whose complete identity was rewritten consistently' {
-        $binding = New-CommMonitorTestAuthorizedUserBinding
+        $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $binding.Sid = 'S-1-5-21-111-222-333-1002'
         $binding.OriginalInteractiveSid = $binding.Sid
         $binding.ProfileImagePath = 'D:\Users\Other'
         $binding.LocalAppDataPath = 'D:\Users\Other\AppData\Local'
         $binding.AiRoot = 'D:\Users\Other\AppData\Local\CherrugSerialMonitor\AI'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
-                -AuthorizedUserBinding $binding -PathProbe (New-CommMonitorTestPathProbe) } |
+                -AuthorizedUserBinding $binding -PathProbe (New-CherrugSerialMonitorTestPathProbe) } |
             Should Throw
     }
 
     It 'rejects a registered binding whose profile and dependent paths moved together' {
-        $binding = New-CommMonitorTestAuthorizedUserBinding
+        $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $binding.ProfileImagePath = 'D:\Users\Moved'
         $binding.LocalAppDataPath = 'D:\Users\Moved\AppData\Local'
         $binding.AiRoot = 'D:\Users\Moved\AppData\Local\CherrugSerialMonitor\AI'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
-                -AuthorizedUserBinding $binding -PathProbe (New-CommMonitorTestPathProbe) } |
+                -AuthorizedUserBinding $binding -PathProbe (New-CherrugSerialMonitorTestPathProbe) } |
             Should Throw
     }
 
     It 'rejects a registered binding whose SID pair changed together' {
-        $binding = New-CommMonitorTestAuthorizedUserBinding
+        $binding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $binding.Sid = 'S-1-5-21-111-222-333-1002'
         $binding.OriginalInteractiveSid = $binding.Sid
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath $programFiles -ProgramDataPath $programData `
-                -AuthorizedUserBinding $binding -PathProbe (New-CommMonitorTestPathProbe) } |
+                -AuthorizedUserBinding $binding -PathProbe (New-CherrugSerialMonitorTestPathProbe) } |
             Should Throw
     }
 }
 
-Describe 'CommMonitor trusted probe invariants' {
+Describe 'CherrugSerialMonitor trusted probe invariants' {
     $programFiles = 'C:\Program Files'
     $programData = 'C:\ProgramData'
-    $authorizedBinding = New-CommMonitorTestAuthorizedUserBinding
+    $authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
     $components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
 
     It 'rejects a handle-final volume root that contains the other ownership roots' {
         $appRoot = 'C:\AliasVolume'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $record.FinalPath = 'C:\'
         $record.FileId = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
         $record.NearestExistingAncestor = [pscustomobject][ordered]@{
@@ -3255,18 +3255,18 @@ Describe 'CommMonitor trusted probe invariants' {
         $record.Ancestors = @(
             [pscustomobject][ordered]@{
                 RequestedPath = 'C:\'; FinalPath = 'C:\'; VolumeSerial = $record.VolumeSerialNumber
-                FileId = Get-CommMonitorTestFileId -Identity 'C:\'; ReparseTag = 0
+                FileId = Get-CherrugSerialMonitorTestFileId -Identity 'C:\'; ReparseTag = 0
             },
             [pscustomobject][ordered]@{
                 RequestedPath = $appRoot; FinalPath = 'C:\'; VolumeSerial = $record.VolumeSerialNumber
                 FileId = $record.FileId; ReparseTag = 0
             })
         $message = try {
-            Resolve-CommMonitorTestOwnershipRoots `
+            Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record})
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record})
             $null
         }
         catch { $_.Exception.Message }
@@ -3276,19 +3276,19 @@ Describe 'CommMonitor trusted probe invariants' {
     It 'rejects a noncanonical uppercase volume serial before identity comparison' {
         $appRoot = 'D:\Uppercase Volume App'
         $record = [pscustomobject]@{ VolumeSerialNumber = '001122334455667A' }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
     }
 
     It 'rejects inconsistent physical identity for the same requested shared ancestor' {
         $appRoot = 'C:\IndependentApp'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $finalPath = 'D:\IndependentApp'
         $record.FinalPath = $finalPath
-        $record.FileId = Get-CommMonitorTestFileId -Identity $finalPath
+        $record.FileId = Get-CherrugSerialMonitorTestFileId -Identity $finalPath
         $record.NearestExistingAncestor = [pscustomobject][ordered]@{
             RequestedPath = $appRoot; FinalPath = $finalPath
             VolumeSerial = $record.VolumeSerialNumber; FileId = $record.FileId
@@ -3296,25 +3296,25 @@ Describe 'CommMonitor trusted probe invariants' {
         $record.Ancestors = @(
             [pscustomobject][ordered]@{
                 RequestedPath = 'C:\'; FinalPath = 'D:\'; VolumeSerial = $record.VolumeSerialNumber
-                FileId = Get-CommMonitorTestFileId -Identity 'D:\'; ReparseTag = 0
+                FileId = Get-CherrugSerialMonitorTestFileId -Identity 'D:\'; ReparseTag = 0
             },
             [pscustomobject][ordered]@{
                 RequestedPath = $appRoot; FinalPath = $finalPath; VolumeSerial = $record.VolumeSerialNumber
                 FileId = $record.FileId; ReparseTag = 0
             })
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
     }
 
     It 'requires an existing target to be its own nearest existing ancestor' {
         $appRoot = 'D:\TargetApp'
         $finalPath = 'D:\PhysicalTargetApp'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $record.FinalPath = $finalPath
-        $record.FileId = Get-CommMonitorTestFileId -Identity $finalPath
+        $record.FileId = Get-CherrugSerialMonitorTestFileId -Identity $finalPath
         $record.NearestExistingAncestor = [pscustomobject][ordered]@{
             RequestedPath = 'D:\OtherApp'; FinalPath = $finalPath
             VolumeSerial = $record.VolumeSerialNumber; FileId = $record.FileId
@@ -3322,22 +3322,22 @@ Describe 'CommMonitor trusted probe invariants' {
         $record.Ancestors = @(
             [pscustomobject][ordered]@{
                 RequestedPath = 'D:\'; FinalPath = 'D:\'; VolumeSerial = $record.VolumeSerialNumber
-                FileId = Get-CommMonitorTestFileId -Identity 'D:\'; ReparseTag = 0
+                FileId = Get-CherrugSerialMonitorTestFileId -Identity 'D:\'; ReparseTag = 0
             },
             [pscustomobject][ordered]@{
                 RequestedPath = 'D:\OtherApp'; FinalPath = $finalPath
                 VolumeSerial = $record.VolumeSerialNumber; FileId = $record.FileId; ReparseTag = 0
             })
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } | Should Throw
     }
 
     It 'accepts a fixed-helper proof with a multi-segment unresolved suffix' {
         $appRoot = 'D:\Existing\Child\NewApp'
-        $rootId = Get-CommMonitorTestFileId -Identity 'D:\'
+        $rootId = Get-CherrugSerialMonitorTestFileId -Identity 'D:\'
         $record = [pscustomobject]@{
             Exists = $false; FinalPath = $null; FileId = $null
             ExistingParentFileId = $rootId
@@ -3351,17 +3351,17 @@ Describe 'CommMonitor trusted probe invariants' {
                     VolumeSerial = '0011223344556677'; FileId = $rootId; ReparseTag = 0
                 })
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } |
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } |
             Should Not Throw
     }
 
     It 'snapshots pass one before a shared probe object is mutated on pass two' {
         $appRoot = 'D:\Shared Probe App'
-        $defaultProbe = New-CommMonitorTestPathProbe
+        $defaultProbe = New-CherrugSerialMonitorTestPathProbe
         $shared = & $defaultProbe $appRoot 1
         $sharedProbe = {
             param($Path, $Pass)
@@ -3375,7 +3375,7 @@ Describe 'CommMonitor trusted probe invariants' {
             }
             return $shared
         }.GetNewClosure()
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding -PathProbe $sharedProbe } | Should Throw
@@ -3401,8 +3401,8 @@ Describe 'CommMonitor trusted probe invariants' {
                 IdentityVerified = $true
             }
         }.GetNewClosure()
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest `
                     -AuthorizedUserSid $sid -ProfileListRecords @($record) `
                     -KnownFolderProbe $knownFolderProbe -InteractiveSessionProbe $sessionProbe `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
@@ -3425,39 +3425,39 @@ Describe 'CommMonitor trusted probe invariants' {
                 IdentityVerified = $true
             }
         }.GetNewClosure()
-        Assert-CommMonitorTestNamedParameterNotFound `
-            -Action { Resolve-CommMonitorAuthorizedUser `
+        Assert-CherrugSerialMonitorTestNamedParameterNotFound `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
                     -AuthorizedUserSid $sid `
                     -ProfileListRecords @([pscustomobject]@{ Sid = $sid; ProfileImagePath = $profile }) `
                     -KnownFolderProbe $knownFolderProbe -InteractiveSessionProbe $sessionProbe `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -ParameterName 'ProfileListRecords' `
-            -CommandName 'Resolve-CommMonitorAuthorizedUser'
+            -CommandName 'Resolve-CherrugSerialMonitorAuthorizedUser'
     }
 
     It 'rejects a caller-supplied raw path probe without a trusted capability' {
-        Assert-CommMonitorTestNamedParameterNotFound `
-            -Action { Resolve-CommMonitorOwnershipRoots `
+        Assert-CherrugSerialMonitorTestNamedParameterNotFound `
+            -Action { Resolve-CherrugSerialMonitorOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe) } `
             -ParameterName 'PathProbe' `
-            -CommandName 'Resolve-CommMonitorOwnershipRoots'
+            -CommandName 'Resolve-CherrugSerialMonitorOwnershipRoots'
     }
 
     It 'rejects a boolean ReparseTag instead of a raw integer tag' {
         $appRoot = 'D:\Boolean Tag App'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $ancestors = @($record.Ancestors | ForEach-Object { $_.PSObject.Copy() })
         $ancestors[1].ReparseTag = $false
         $record.Ancestors = $ancestors
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'ancestor-chain uses coerced evidence types'
     }
 
@@ -3466,12 +3466,12 @@ Describe 'CommMonitor trusted probe invariants' {
         $record = [pscustomobject]@{
             Provider = [Text.StringBuilder]::new('FileSystem')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'AppRoot path probe uses coerced evidence types'
     }
 
@@ -3480,12 +3480,12 @@ Describe 'CommMonitor trusted probe invariants' {
         $record = [pscustomobject]@{
             VolumeKind = [Text.StringBuilder]::new('Fixed')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'AppRoot path probe uses coerced evidence types'
     }
 
@@ -3494,12 +3494,12 @@ Describe 'CommMonitor trusted probe invariants' {
         $record = [pscustomobject]@{
             VolumeSerialNumber = [Text.StringBuilder]::new('0011223344556677')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'AppRoot path probe uses coerced evidence types'
     }
 
@@ -3508,12 +3508,12 @@ Describe 'CommMonitor trusted probe invariants' {
         $record = [pscustomobject]@{
             RequestedPath = [Text.StringBuilder]::new($appRoot)
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'AppRoot path probe uses coerced evidence types'
     }
 
@@ -3521,25 +3521,25 @@ Describe 'CommMonitor trusted probe invariants' {
         $appRoot = 'D:\String File Id App'
         $record = [pscustomobject]@{
             FileId = [Text.StringBuilder]::new(
-                (Get-CommMonitorTestFileId -Identity $appRoot))
+                (Get-CherrugSerialMonitorTestFileId -Identity $appRoot))
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'AppRoot path probe uses coerced evidence types'
     }
 
     It 'accepts an existing target only with FileId and no parent FileId' {
         $appRoot = 'D:\Mutually Exclusive Existing Id'
         $record = [pscustomobject]@{ ExistingParentFileId = $null }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                 -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                 -AuthorizedUserBinding $authorizedBinding `
-                -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } |
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } |
             Should Not Throw
     }
 
@@ -3548,12 +3548,12 @@ Describe 'CommMonitor trusted probe invariants' {
         $record = [pscustomobject]@{
             ExistingParentFileId = 'ffeeddccbbaa99887766554433221100'
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'existing target must not carry ExistingParentFileId'
     }
 
@@ -3563,110 +3563,110 @@ Describe 'CommMonitor trusted probe invariants' {
             Exists = $false
             FileId = 'ffffffffffffffffffffffffffffffff'
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'nonexistent target must not carry FileId'
     }
 
     It 'rejects a non-array ancestor-chain container' {
         $appRoot = 'D:\List Ancestors App'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $list = [Collections.Generic.List[object]]::new()
         foreach ($ancestor in @($record.Ancestors)) { $list.Add($ancestor) }
         $record.Ancestors = $list
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'ancestor-chain.*container must be an array'
     }
 
     It 'rejects a non-integer ancestor reparse tag independently' {
         $appRoot = 'D:\String Tag App'
-        $record = & (New-CommMonitorTestPathProbe) $appRoot 1
+        $record = & (New-CherrugSerialMonitorTestPathProbe) $appRoot 1
         $record.Ancestors[1].ReparseTag = [Text.StringBuilder]::new('0')
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -AppRoot $appRoot -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{$appRoot = $record}) } `
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$appRoot = $record}) } `
             -MessagePattern 'ancestor-chain uses coerced evidence types'
     }
 
     It 'rejects a non-string protected ACL owner SID' {
-        $coreRoot = 'C:\Program Files\CommMonitor'
-        $acl = New-CommMonitorTestProtectedAclProfile
+        $coreRoot = 'C:\Program Files\CherrugSerialMonitor'
+        $acl = New-CherrugSerialMonitorTestProtectedAclProfile
         $acl.OwnerSid = [Text.StringBuilder]::new('S-1-5-18')
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                             $coreRoot = [pscustomobject]@{ AclProfile = $acl }
                         }) } `
             -MessagePattern 'ACL profile uses coerced evidence types'
     }
 
     It 'rejects a non-string protected ACL allowed SID element' {
-        $coreRoot = 'C:\Program Files\CommMonitor'
-        $acl = New-CommMonitorTestProtectedAclProfile
+        $coreRoot = 'C:\Program Files\CherrugSerialMonitor'
+        $acl = New-CherrugSerialMonitorTestProtectedAclProfile
         $acl.AllowedFullControlSids = @(
             [Text.StringBuilder]::new('S-1-5-18'),
             'S-1-5-32-544')
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                             $coreRoot = [pscustomobject]@{ AclProfile = $acl }
                         }) } `
             -MessagePattern 'ACL profile uses coerced evidence types'
     }
 
     It 'rejects a non-array protected ACL allowed SID container' {
-        $coreRoot = 'C:\Program Files\CommMonitor'
-        $acl = New-CommMonitorTestProtectedAclProfile
+        $coreRoot = 'C:\Program Files\CherrugSerialMonitor'
+        $acl = New-CherrugSerialMonitorTestProtectedAclProfile
         $sidList = [Collections.Generic.List[string]]::new()
         $sidList.Add('S-1-5-18')
         $sidList.Add('S-1-5-32-544')
         $acl.AllowedFullControlSids = $sidList
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 -PlatformComponents $components `
                     -ProgramFilesPath $programFiles -ProgramDataPath $programData `
                     -AuthorizedUserBinding $authorizedBinding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                             $coreRoot = [pscustomobject]@{ AclProfile = $acl }
                         }) } `
             -MessagePattern 'ACL profile uses coerced evidence types'
     }
 }
 
-Describe 'CommMonitor DataRoot adoption gate' {
+Describe 'CherrugSerialMonitor DataRoot adoption gate' {
     It 'adopts a nonempty DataRoot only from a validated legacy marker in Migrate mode' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
         $markerId = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
-        $aclProfile = New-CommMonitorTestProtectedAclProfile
+        $aclProfile = New-CherrugSerialMonitorTestProtectedAclProfile
         $marker = [ordered]@{
             schemaVersion = 1
             markerId = $markerId
             canonicalPath = $dataRoot
             volumeSerialNumber = '0011223344556677'
-            fileId = Get-CommMonitorTestFileId -Identity $dataRoot
+            fileId = Get-CherrugSerialMonitorTestFileId -Identity $dataRoot
             aclProfile = $aclProfile
             ownershipProof = 'VerifiedLegacyAdoption'
         }
-        $markerJson = ConvertTo-CommMonitorCanonicalJson -InputObject $marker
-        $markerDigest = Get-CommMonitorTestSha256Hex -Text $markerJson
+        $markerJson = ConvertTo-CherrugSerialMonitorCanonicalJson -InputObject $marker
+        $markerDigest = Get-CherrugSerialMonitorTestSha256Hex -Text $markerJson
         $protectedProbe = {
             param($expectedPath)
             [pscustomobject][ordered]@{
@@ -3676,12 +3676,12 @@ Describe 'CommMonitor DataRoot adoption gate' {
                 ProtectedExpectedDigest = $markerDigest
             }
         }.GetNewClosure()
-        $authorizedBinding = New-CommMonitorTestAuthorizedUserBinding `
+        $authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding `
             -LegacyMarkerProbe $protectedProbe
-        $validatedMarker = Assert-CommMonitorLegacyDataRootMarker `
+        $validatedMarker = Assert-CherrugSerialMonitorLegacyDataRootMarker `
             -ExpectedDataRootPath $dataRoot `
             -AuthorizedUserBinding $authorizedBinding
-        $evidence = New-CommMonitorDataRootAdoptionEvidence `
+        $evidence = New-CherrugSerialMonitorDataRootAdoptionEvidence `
             -SourceKind ValidatedLegacyMarker `
             -ValidatedLegacyMarker $validatedMarker
 
@@ -3689,14 +3689,14 @@ Describe 'CommMonitor DataRoot adoption gate' {
             IsEmpty = $false
             InstallIdMarker = $markerId
         }
-        $roots = Resolve-CommMonitorTestOwnershipRoots `
+        $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
             -PlatformKind Desktop `
             -PlatformBuild 22631 `
             -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
             -ProgramFilesPath 'C:\Program Files' `
             -ProgramDataPath 'C:\ProgramData' `
             -AuthorizedUserBinding $authorizedBinding `
-            -PathProbe (New-CommMonitorTestPathProbe @{$dataRoot = $dataProbe}) `
+            -PathProbe (New-CherrugSerialMonitorTestPathProbe @{$dataRoot = $dataProbe}) `
             -InstallMode Migrate `
             -DataRootAdoptionEvidence $evidence
 
@@ -3706,39 +3706,39 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects a nonempty DataRoot in Fresh mode' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
-                -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -AuthorizedUserBinding (New-CherrugSerialMonitorTestAuthorizedUserBinding) `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{ IsEmpty = $false }
                     }) `
                 -InstallMode Fresh } | Should Throw
     }
 
     It 'rejects a nonempty DataRoot in Migrate mode without evidence' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
-                -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -AuthorizedUserBinding (New-CherrugSerialMonitorTestAuthorizedUserBinding) `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{ IsEmpty = $false }
                     }) `
                 -InstallMode Migrate } | Should Throw
     }
 
     It 'rejects a boolean verified flag in place of registered adoption evidence' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
-                -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -AuthorizedUserBinding (New-CherrugSerialMonitorTestAuthorizedUserBinding) `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{ IsEmpty = $false }
                     }) `
                 -InstallMode Migrate `
@@ -3746,15 +3746,15 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects adoption evidence bound to a different canonical path' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence `
-            -DataRoot 'D:\Legacy\CommMonitor'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence `
+            -DataRoot 'D:\Legacy\CherrugSerialMonitor'
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{
                             IsEmpty = $false
                             InstallIdMarker = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
@@ -3763,16 +3763,16 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects adoption evidence whose volume differs from the live DataRoot' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence `
             -VolumeSerialNumber '8899aabbccddeeff'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorTestOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                     -AuthorizedUserBinding $bundle.Binding `
-                    -PathProbe (New-CommMonitorTestPathProbe @{
+                    -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                             $dataRoot = [pscustomobject]@{
                                 IsEmpty = $false
                                 InstallIdMarker = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
@@ -3783,14 +3783,14 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects adoption evidence whose file ID differs from the live DataRoot' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{
                             IsEmpty = $false
                             FileId = 'ffffffffffffffffffffffffffffffff'
@@ -3800,8 +3800,8 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects adoption evidence whose ACL differs from the trusted live DataRoot ACL' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
         $alternateProtectedAcl = [pscustomobject][ordered]@{
             OwnerSid = 'S-1-5-32-544'
             AreAccessRulesProtected = $true
@@ -3809,12 +3809,12 @@ Describe 'CommMonitor DataRoot adoption gate' {
             DenyRuleCount = 0
             UsersWritable = $false
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{
                             IsEmpty = $false
                             AclProfile = $alternateProtectedAcl
@@ -3824,14 +3824,14 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects adoption evidence whose install marker differs from the live DataRoot' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{
                             IsEmpty = $false
                             InstallIdMarker = 'dddddddd-dddd-dddd-dddd-dddddddddddd'
@@ -3840,9 +3840,9 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects valid DataRoot proof when another ownership root is nonempty' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
         $appRoot = 'C:\Program Files\Cherrug串口监控'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
         $overrides = @{
             $dataRoot = [pscustomobject]@{
                 IsEmpty = $false
@@ -3850,24 +3850,24 @@ Describe 'CommMonitor DataRoot adoption gate' {
             }
             $appRoot = [pscustomobject]@{ IsEmpty = $false }
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe $overrides) `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe $overrides) `
                 -InstallMode Migrate -DataRootAdoptionEvidence $bundle.Evidence } | Should Throw
     }
 
     It 'rejects fake adoption evidence for an empty DataRoot' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
-        { Resolve-CommMonitorTestOwnershipRoots `
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{
                             IsEmpty = $true
                             InstallIdMarker = $bundle.Marker.markerId
@@ -3877,38 +3877,38 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects a caller-forged marker and matching digest that bypassed the trusted probe' {
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
         $forged = $bundle.ValidatedMarker.PSObject.Copy()
-        { New-CommMonitorDataRootAdoptionEvidence `
+        { New-CherrugSerialMonitorDataRootAdoptionEvidence `
                 -SourceKind ValidatedLegacyMarker `
                 -ValidatedLegacyMarker $forged } | Should Throw
     }
 
     It 'rejects a registered legacy-marker result after self-consistent mutation' {
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
         $bundle.ValidatedMarker.markerId = 'dddddddd-dddd-dddd-dddd-dddddddddddd'
-        $bundle.ValidatedMarker.canonicalPath = 'D:\Other\CommMonitor'
+        $bundle.ValidatedMarker.canonicalPath = 'D:\Other\CherrugSerialMonitor'
         $bundle.ValidatedMarker.volumeSerialNumber = '8899aabbccddeeff'
         $bundle.ValidatedMarker.fileId = 'ffffffffffffffffffffffffffffffff'
-        { New-CommMonitorDataRootAdoptionEvidence `
+        { New-CherrugSerialMonitorDataRootAdoptionEvidence `
                 -SourceKind ValidatedLegacyMarker `
                 -ValidatedLegacyMarker $bundle.ValidatedMarker } | Should Throw
     }
 
     It 'rejects registered adoption evidence after self-consistent mutation' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
         $bundle.Evidence.markerId = 'dddddddd-dddd-dddd-dddd-dddddddddddd'
         $bundle.Evidence.markerDigest = ('a' * 64)
-        $bundle.Evidence.canonicalPath = 'D:\Other\CommMonitor'
+        $bundle.Evidence.canonicalPath = 'D:\Other\CherrugSerialMonitor'
         $bundle.Evidence.volumeSerialNumber = '8899aabbccddeeff'
         $bundle.Evidence.fileId = 'ffffffffffffffffffffffffffffffff'
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{
                             IsEmpty = $false
                             VolumeSerialNumber = '8899aabbccddeeff'
@@ -3920,8 +3920,8 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects a stable users-writable DataRoot even with otherwise valid adoption proof' {
-        $dataRoot = 'C:\ProgramData\CommMonitor'
-        $bundle = New-CommMonitorTestLegacyAdoptionEvidence
+        $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
+        $bundle = New-CherrugSerialMonitorTestLegacyAdoptionEvidence
         $usersWritableAcl = [pscustomobject][ordered]@{
             OwnerSid = 'S-1-5-32-545'
             AreAccessRulesProtected = $false
@@ -3929,12 +3929,12 @@ Describe 'CommMonitor DataRoot adoption gate' {
             DenyRuleCount = 0
             UsersWritable = $true
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
                 -AuthorizedUserBinding $bundle.Binding `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $dataRoot = [pscustomobject]@{
                             IsEmpty = $false; AclProfile = $usersWritableAcl
                             InstallIdMarker = $bundle.Marker.markerId
@@ -3944,18 +3944,18 @@ Describe 'CommMonitor DataRoot adoption gate' {
     }
 
     It 'rejects a users-writable CoreRoot ACL even when the root is empty' {
-        $coreRoot = 'C:\Program Files\CommMonitor'
+        $coreRoot = 'C:\Program Files\CherrugSerialMonitor'
         $usersWritableAcl = [pscustomobject][ordered]@{
             OwnerSid = 'S-1-5-32-545'; AreAccessRulesProtected = $false
             AllowedFullControlSids = @('S-1-5-32-545'); DenyRuleCount = 0
             UsersWritable = $true
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
-                -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -AuthorizedUserBinding (New-CherrugSerialMonitorTestAuthorizedUserBinding) `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $coreRoot = [pscustomobject]@{ AclProfile = $usersWritableAcl }
                     }) } | Should Throw
     }
@@ -3967,28 +3967,28 @@ Describe 'CommMonitor DataRoot adoption gate' {
             AllowedFullControlSids = @('S-1-5-32-545'); DenyRuleCount = 0
             UsersWritable = $true
         }
-        { Resolve-CommMonitorTestOwnershipRoots `
+        { Resolve-CherrugSerialMonitorTestOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
-                -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
-                -PathProbe (New-CommMonitorTestPathProbe @{
+                -AuthorizedUserBinding (New-CherrugSerialMonitorTestAuthorizedUserBinding) `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe @{
                         $installerRoot = [pscustomobject]@{ AclProfile = $usersWritableAcl }
                     }) } | Should Throw
     }
 
     It 'does not expose the former global AllowExistingContent bypass' {
-        { Resolve-CommMonitorOwnershipRoots `
+        { Resolve-CherrugSerialMonitorOwnershipRoots `
                 -PlatformKind Desktop -PlatformBuild 22631 `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -ProgramFilesPath 'C:\Program Files' -ProgramDataPath 'C:\ProgramData' `
-                -AuthorizedUserBinding (New-CommMonitorTestAuthorizedUserBinding) `
-                -PathProbe (New-CommMonitorTestPathProbe) `
+                -AuthorizedUserBinding (New-CherrugSerialMonitorTestAuthorizedUserBinding) `
+                -PathProbe (New-CherrugSerialMonitorTestPathProbe) `
                 -AllowExistingContent } | Should Throw
     }
 }
 
-Describe 'CommMonitor authorized interactive user binding' {
+Describe 'CherrugSerialMonitor authorized interactive user binding' {
     It 'binds ProfileList data for the original SID instead of the elevated administrator' {
         $originalSid = 'S-1-5-21-111-222-333-1001'
         $administratorSid = 'S-1-5-21-111-222-333-500'
@@ -4028,7 +4028,7 @@ Describe 'CommMonitor authorized interactive user binding' {
             }
         }.GetNewClosure()
 
-        $bound = Resolve-CommMonitorAuthorizedUserForTest `
+        $bound = Resolve-CherrugSerialMonitorAuthorizedUserForTest `
             -AuthorizedUserSid $originalSid `
             -ProfileListRecords $records `
             -KnownFolderProbe $knownFolderProbe `
@@ -4042,139 +4042,139 @@ Describe 'CommMonitor authorized interactive user binding' {
     }
 
     It 'rejects a missing ProfileListKeyPath audit field' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -RemoveProfileFields ProfileListKeyPath
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern "ProfileList record is missing required field 'ProfileListKeyPath'"
     }
 
     It 'rejects an extra ProfileList audit field' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{ ProfileHive = 'HKU' }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern "ProfileList record contains unknown field 'ProfileHive'"
     }
 
     It 'rejects a ProfileListKeyPath for another registry key' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{
                 ProfileListKeyPath =
                     'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-111-222-333-1002'
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'exact authorized SID registry key'
     }
 
     It 'rejects a missing KnownFolderId audit field' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -RemoveKnownFolderFields KnownFolderId
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern "Known Folder evidence is missing required field 'KnownFolderId'"
     }
 
     It 'rejects an extra Known Folder audit field' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{ Api = 'SHGetKnownFolderPath' }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern "Known Folder evidence contains unknown field 'Api'"
     }
 
     It 'rejects a noncanonical LocalAppData KnownFolderId' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
                 KnownFolderId = '{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}'
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'Known Folder evidence is not bound to the authorized SID'
     }
 
     It 'rejects a Known Folder audit SID different from the authorized SID' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
                 Sid = 'S-1-5-21-111-222-333-1002'
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'Known Folder evidence is not bound to the authorized SID'
     }
 
     It 'accepts a token-verified redirected LocalAppData Known Folder path' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{ Path = 'D:\Redirected Local App Data' }
-        $binding = Resolve-CommMonitorAuthorizedUserForTest @arguments
+        $binding = Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments
         $binding.LocalAppDataPath | Should Be 'D:\Redirected Local App Data'
         $binding.AiRoot | Should Be 'D:\Redirected Local App Data\CherrugSerialMonitor\AI'
     }
 
     It 'rejects an unverified redirected LocalAppData Known Folder path' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
                 Path = 'D:\Unverified Local App Data'
                 IdentityVerified = $false
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'Known Folder evidence is not bound to the authorized SID'
     }
 
     It 'rejects a non-string ProfileList Sid evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{
                 Sid = [Text.StringBuilder]::new('S-1-5-21-111-222-333-1001')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'ProfileList record values must be raw strings'
     }
 
     It 'rejects a non-string ProfileListKeyPath evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{
                 ProfileListKeyPath = [Text.StringBuilder]::new(
                     'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-111-222-333-1001')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'ProfileList record values must be raw strings'
     }
 
     It 'rejects a non-string ProfileImagePath evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{
                 ProfileImagePath = [Text.StringBuilder]::new('C:\Users\One')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'ProfileList record values must be raw strings'
     }
 
     It 'rejects a missing ProfileImagePath Registry64 value kind' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -RemoveProfileFields ProfileImagePathValueKind
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern "ProfileList record is missing required field 'ProfileImagePathValueKind'"
     }
 
     It 'rejects a non-string ProfileImagePath Registry64 value kind' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{ ProfileImagePathValueKind = [int]1 }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'ProfileList record values must be raw strings'
     }
 
     It 'rejects an unsupported ProfileImagePath Registry64 value kind' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{ ProfileImagePathValueKind = 'DWord' }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'unsupported Registry64 value kind'
     }
 
@@ -4191,13 +4191,13 @@ Describe 'CommMonitor authorized interactive user binding' {
                 IdentityVerified = $true
             }
         }
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{
                 ProfileImagePath = $rawPath
                 ProfileImagePathValueKind = 'ExpandString'
             } `
             -ProfilePathExpansionProbe $expansionProbe
-        $binding = Resolve-CommMonitorAuthorizedUserForTest @arguments
+        $binding = Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments
         $binding.ProfileImagePathRaw | Should Be $rawPath
         $binding.ProfileImagePathValueKind | Should Be 'ExpandString'
         $binding.ProfileImagePath | Should Be 'C:\Users\One'
@@ -4213,10 +4213,10 @@ Describe 'CommMonitor authorized interactive user binding' {
                 Path = 'C:\Users\One'; IdentityVerified = $true
             }
         }
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfilePathExpansionProbe $expansionProbe
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'expansion evidence is not bound to the authorized user token'
     }
 
@@ -4229,10 +4229,10 @@ Describe 'CommMonitor authorized interactive user binding' {
                 Path = 'C:\Users\One'; IdentityVerified = $true
             }
         }
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfilePathExpansionProbe $expansionProbe
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'expansion evidence is not bound to the authorized user token'
     }
 
@@ -4245,10 +4245,10 @@ Describe 'CommMonitor authorized interactive user binding' {
                 Path = 'C:\Users\One'; IdentityVerified = $true
             }
         }
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfilePathExpansionProbe $expansionProbe
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'expansion evidence is not bound to the authorized user token'
     }
 
@@ -4261,10 +4261,10 @@ Describe 'CommMonitor authorized interactive user binding' {
                 Path = 'C:\Users\One'; IdentityVerified = $false
             }
         }
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfilePathExpansionProbe $expansionProbe
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'expansion evidence is not bound to the authorized user token'
     }
 
@@ -4285,7 +4285,7 @@ Describe 'CommMonitor authorized interactive user binding' {
                 IdentityVerified = $true
             }
         }.GetNewClosure()
-        $binding = Resolve-CommMonitorAuthorizedUserForTest `
+        $binding = Resolve-CherrugSerialMonitorAuthorizedUserForTest `
             -AuthorizedUserSid $sid `
             -ProfileListRecords @([pscustomobject][ordered]@{
                     Sid = $sid
@@ -4302,112 +4302,112 @@ Describe 'CommMonitor authorized interactive user binding' {
     }
 
     It 'rejects the LocalSystem well-known SID as a profile user' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments
         $arguments.AuthorizedUserSid = 'S-1-5-18'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'profile user'
     }
 
     It 'rejects a service SID as a profile user' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments
         $arguments.AuthorizedUserSid = 'S-1-5-80-1-2-3-4-5'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'profile user'
     }
 
     It 'rejects a logon SID as a profile user' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments
         $arguments.AuthorizedUserSid = 'S-1-5-5-1-2'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'profile user'
     }
 
     It 'rejects a non-string session Source evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -SessionOverrides @{
                 Source = [Text.StringBuilder]::new('WindowsTokenSessionProbe')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'not the independently verified original interactive SID'
     }
 
     It 'rejects a non-string session SID evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -SessionOverrides @{
                 OriginalInteractiveSid =
                     [Text.StringBuilder]::new('S-1-5-21-111-222-333-1001')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'not the independently verified original interactive SID'
     }
 
     It 'rejects a non-string Known Folder Sid evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
                 Sid = [Text.StringBuilder]::new('S-1-5-21-111-222-333-1001')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'Known Folder evidence is not bound to the authorized SID'
     }
 
     It 'rejects a non-string Known Folder name evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
                 KnownFolder = [Text.StringBuilder]::new('LocalAppData')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'Known Folder evidence is not bound to the authorized SID'
     }
 
     It 'rejects a non-string KnownFolderId evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
                 KnownFolderId = [Text.StringBuilder]::new(
                     '{f1b32785-6fba-4fcf-9d55-7b8e7f157091}')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'Known Folder evidence is not bound to the authorized SID'
     }
 
     It 'rejects a non-string Known Folder Path evidence value' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments `
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
                 Path = [Text.StringBuilder]::new('C:\Users\One\AppData\Local')
             }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'Known Folder evidence is not bound to the authorized SID'
     }
 
     It 'rejects a regex-shaped SID that is not in canonical SecurityIdentifier form' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments
         $noncanonicalSid = 'S-1-5-21-000000111-222-333-1001'
         $arguments.AuthorizedUserSid = $noncanonicalSid
         $arguments.ProfileListRecords[0].Sid = $noncanonicalSid
         $arguments.ProfileListRecords[0].ProfileListKeyPath =
             "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$noncanonicalSid"
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'canonical Windows SecurityIdentifier'
     }
 
     It 'rejects a regex-shaped SID with an out-of-range subauthority' {
-        $arguments = New-CommMonitorTestAuthorizedUserArguments
+        $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments
         $invalidSid = 'S-1-5-21-4294967296-222-333-1001'
         $arguments.AuthorizedUserSid = $invalidSid
         $arguments.ProfileListRecords[0].Sid = $invalidSid
         $arguments.ProfileListRecords[0].ProfileListKeyPath =
             "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$invalidSid"
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUserForTest @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
             -MessagePattern 'canonical Windows SecurityIdentifier'
     }
 
@@ -4563,7 +4563,7 @@ Describe 'CommMonitor authorized interactive user binding' {
         foreach ($case in $cases) {
             $message = try {
                 $arguments = $case.Arguments
-                Resolve-CommMonitorAuthorizedUserForTest @arguments
+                Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments
                 $null
             }
             catch {
@@ -4575,7 +4575,7 @@ Describe 'CommMonitor authorized interactive user binding' {
     }
 }
 
-Describe 'CommMonitor canonical ownership schema' {
+Describe 'CherrugSerialMonitor canonical ownership schema' {
     It 'serializes dictionaries deterministically with ordinal keys and exact escapes' {
         $first = [ordered]@{
             z = 2
@@ -4590,8 +4590,8 @@ Describe 'CommMonitor canonical ownership schema' {
             z = 2
         }
 
-        $firstJson = ConvertTo-CommMonitorCanonicalJson -InputObject $first
-        $secondJson = ConvertTo-CommMonitorCanonicalJson -InputObject $second
+        $firstJson = ConvertTo-CherrugSerialMonitorCanonicalJson -InputObject $first
+        $secondJson = ConvertTo-CherrugSerialMonitorCanonicalJson -InputObject $second
 
         $firstJson | Should Be '{"a":"first","nested":{"a":true,"b":null},"text":"串口\n监控","z":2}'
         $secondJson | Should Be $firstJson
@@ -4600,7 +4600,7 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'round-trips strict JSON and rejects duplicate case-confused and unknown fields' {
-        $parsed = ConvertFrom-CommMonitorStrictJson `
+        $parsed = ConvertFrom-CherrugSerialMonitorStrictJson `
             -Json '{"integrity":{"algorithm":"HMAC-SHA256"},"payload":{"revision":1},"schemaVersion":3}' `
             -AllowedRootFields @('integrity', 'payload', 'schemaVersion')
 
@@ -4611,7 +4611,7 @@ Describe 'CommMonitor canonical ownership schema' {
                 '{"schemaVersion":3,"schemaVersion":3}',
                 '{"schemaVersion":3,"SchemaVersion":3}',
                 '{"schemaVersion":3,"unknown":true}')) {
-            { ConvertFrom-CommMonitorStrictJson `
+            { ConvertFrom-CherrugSerialMonitorStrictJson `
                     -Json $badJson `
                     -AllowedRootFields @('schemaVersion') } | Should Throw
         }
@@ -4623,13 +4623,13 @@ Describe 'CommMonitor canonical ownership schema' {
             $json = $whitespace + '{' + $whitespace + '"value"' +
                 $whitespace + ':' + $whitespace + '1' + $whitespace + '}' +
                 $whitespace
-            $parsed = ConvertFrom-CommMonitorStrictJson `
+            $parsed = ConvertFrom-CherrugSerialMonitorStrictJson `
                 -Json $json `
                 -AllowedRootFields @('value')
             $parsed.value | Should Be 1
 
             $primitiveDelimiter = '{"value":1' + $whitespace + '}'
-            $parsedDelimiter = ConvertFrom-CommMonitorStrictJson `
+            $parsedDelimiter = ConvertFrom-CherrugSerialMonitorStrictJson `
                 -Json $primitiveDelimiter `
                 -AllowedRootFields @('value')
             $parsedDelimiter.value | Should Be 1
@@ -4639,9 +4639,9 @@ Describe 'CommMonitor canonical ownership schema' {
     It 'rejects non-RFC whitespace before an authoritative JSON object' {
         foreach ($codePoint in @(0x000b, 0x000c, 0x0085, 0x00a0, 0xfeff)) {
             $invalid = [string][char]$codePoint
-            Assert-CommMonitorTestThrowsExactly `
+            Assert-CherrugSerialMonitorTestThrowsExactly `
                 -Action {
-                    ConvertFrom-CommMonitorStrictJson `
+                    ConvertFrom-CherrugSerialMonitorStrictJson `
                         -Json ($invalid + '{"value":1}') `
                         -AllowedRootFields @('value')
                 } `
@@ -4652,9 +4652,9 @@ Describe 'CommMonitor canonical ownership schema' {
     It 'rejects non-RFC whitespace between authoritative JSON tokens' {
         foreach ($codePoint in @(0x000b, 0x000c, 0x0085, 0x00a0, 0xfeff)) {
             $invalid = [string][char]$codePoint
-            Assert-CommMonitorTestThrowsExactly `
+            Assert-CherrugSerialMonitorTestThrowsExactly `
                 -Action {
-                    ConvertFrom-CommMonitorStrictJson `
+                    ConvertFrom-CherrugSerialMonitorStrictJson `
                         -Json ('{"value"' + $invalid + ':1}') `
                         -AllowedRootFields @('value')
                 } `
@@ -4665,9 +4665,9 @@ Describe 'CommMonitor canonical ownership schema' {
     It 'rejects non-RFC whitespace after an authoritative JSON object' {
         foreach ($codePoint in @(0x000b, 0x000c, 0x0085, 0x00a0, 0xfeff)) {
             $invalid = [string][char]$codePoint
-            Assert-CommMonitorTestThrowsExactly `
+            Assert-CherrugSerialMonitorTestThrowsExactly `
                 -Action {
-                    ConvertFrom-CommMonitorStrictJson `
+                    ConvertFrom-CherrugSerialMonitorStrictJson `
                         -Json ('{"value":1}' + $invalid) `
                         -AllowedRootFields @('value')
                 } `
@@ -4678,9 +4678,9 @@ Describe 'CommMonitor canonical ownership schema' {
     It 'rejects non-RFC whitespace used as a primitive delimiter' {
         foreach ($codePoint in @(0x000b, 0x000c, 0x0085, 0x00a0, 0xfeff)) {
             $invalid = [string][char]$codePoint
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    ConvertFrom-CommMonitorStrictJson `
+                    ConvertFrom-CherrugSerialMonitorStrictJson `
                         -Json ('{"value":1' + $invalid + '}') `
                         -AllowedRootFields @('value')
                 } `
@@ -4690,7 +4690,7 @@ Describe 'CommMonitor canonical ownership schema' {
 
     It 'allows non-RFC whitespace code points inside JSON strings' {
         $value = -join @([char]0x0085, [char]0x00a0, [char]0xfeff)
-        $parsed = ConvertFrom-CommMonitorStrictJson `
+        $parsed = ConvertFrom-CherrugSerialMonitorStrictJson `
             -Json ('{"value":"' + $value + '"}') `
             -AllowedRootFields @('value')
         [string]::Equals(
@@ -4700,7 +4700,7 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'allows JSON escaped controls and rejects every raw string control' {
-        $parsed = ConvertFrom-CommMonitorStrictJson `
+        $parsed = ConvertFrom-CherrugSerialMonitorStrictJson `
             -Json '{"value":"\b\f\n\r\t\u0000\u001f"}' `
             -AllowedRootFields @('value')
         $expected = -join @(
@@ -4713,9 +4713,9 @@ Describe 'CommMonitor canonical ownership schema' {
 
         foreach ($codePoint in 0x00..0x1f) {
             $control = [string][char]$codePoint
-            Assert-CommMonitorTestThrowsExactly `
+            Assert-CherrugSerialMonitorTestThrowsExactly `
                 -Action {
-                    ConvertFrom-CommMonitorStrictJson `
+                    ConvertFrom-CherrugSerialMonitorStrictJson `
                         -Json ('{"value":"' + $control + '"}') `
                         -AllowedRootFields @('value')
                 } `
@@ -4725,9 +4725,9 @@ Describe 'CommMonitor canonical ownership schema' {
 
     It 'requires an object at the authoritative JSON root' {
         foreach ($json in @('[]', '"value"', 'true', 'false', 'null', '0')) {
-            Assert-CommMonitorTestThrowsExactly `
+            Assert-CherrugSerialMonitorTestThrowsExactly `
                 -Action {
-                    ConvertFrom-CommMonitorStrictJson `
+                    ConvertFrom-CherrugSerialMonitorStrictJson `
                         -Json $json `
                         -AllowedRootFields @()
                 } `
@@ -4742,33 +4742,33 @@ Describe 'CommMonitor canonical ownership schema' {
                 [Text.StringBuilder]::new('value'),
                 $null)) {
             $allowed = [object[]]@('value', $invalidField)
-            Assert-CommMonitorTestThrowsExactly `
+            Assert-CherrugSerialMonitorTestThrowsExactly `
                 -Action {
-                    ConvertFrom-CommMonitorStrictJson `
+                    ConvertFrom-CherrugSerialMonitorStrictJson `
                         -Json '{"value":1}' `
                         -AllowedRootFields $allowed
                 } `
                 -Message 'AllowedRootFields entries must be raw strings.'
         }
 
-        Assert-CommMonitorTestThrowsExactly `
+        Assert-CherrugSerialMonitorTestThrowsExactly `
             -Action {
-                ConvertFrom-CommMonitorStrictJson `
+                ConvertFrom-CherrugSerialMonitorStrictJson `
                     -Json '{}' `
                     -AllowedRootFields $null
             } `
             -Message 'AllowedRootFields must not be null.'
 
-        $empty = ConvertFrom-CommMonitorStrictJson `
+        $empty = ConvertFrom-CherrugSerialMonitorStrictJson `
             -Json '{}' `
             -AllowedRootFields ([object[]]@())
         $empty.Count | Should Be 0
     }
 
     It 'rejects duplicate AllowedRootFields using Ordinal equality' {
-        Assert-CommMonitorTestThrowsExactly `
+        Assert-CherrugSerialMonitorTestThrowsExactly `
             -Action {
-                ConvertFrom-CommMonitorStrictJson `
+                ConvertFrom-CherrugSerialMonitorStrictJson `
                     -Json '{"value":1}' `
                     -AllowedRootFields @('value', 'value')
             } `
@@ -4776,16 +4776,16 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'rejects case-confused AllowedRootFields while retaining Ordinal admission' {
-        Assert-CommMonitorTestThrowsExactly `
+        Assert-CherrugSerialMonitorTestThrowsExactly `
             -Action {
-                ConvertFrom-CommMonitorStrictJson `
+                ConvertFrom-CherrugSerialMonitorStrictJson `
                     -Json '{"value":1}' `
                     -AllowedRootFields @('value', 'Value')
             } `
             -Message "AllowedRootFields contains case-confused field 'Value'."
-        Assert-CommMonitorTestThrowsExactly `
+        Assert-CherrugSerialMonitorTestThrowsExactly `
             -Action {
-                ConvertFrom-CommMonitorStrictJson `
+                ConvertFrom-CherrugSerialMonitorStrictJson `
                     -Json '{"value":1}' `
                     -AllowedRootFields @('Value')
             } `
@@ -4793,16 +4793,16 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'rejects escaped-equivalent duplicate and case-confused JSON field names' {
-        Assert-CommMonitorTestThrowsExactly `
+        Assert-CherrugSerialMonitorTestThrowsExactly `
             -Action {
-                ConvertFrom-CommMonitorStrictJson `
+                ConvertFrom-CherrugSerialMonitorStrictJson `
                     -Json '{"schemaVersion":3,"schema\u0056ersion":3}' `
                     -AllowedRootFields @('schemaVersion')
             } `
             -Message "Duplicate JSON field 'schemaVersion'."
-        Assert-CommMonitorTestThrowsExactly `
+        Assert-CherrugSerialMonitorTestThrowsExactly `
             -Action {
-                ConvertFrom-CommMonitorStrictJson `
+                ConvertFrom-CherrugSerialMonitorStrictJson `
                     -Json '{"schemaVersion":3,"\u0053chemaVersion":3}' `
                     -AllowedRootFields @('schemaVersion')
             } `
@@ -4825,8 +4825,8 @@ Describe 'CommMonitor canonical ownership schema' {
             -MemberType AliasProperty `
             -Name injectedAlias `
             -Value objectId
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'unsupported property member type.*AliasProperty'
     }
 
@@ -4846,8 +4846,8 @@ Describe 'CommMonitor canonical ownership schema' {
             -MemberType ScriptProperty `
             -Name injectedScript `
             -Value { throw 'dynamic schema code executed' }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'unsupported property member type.*ScriptProperty'
     }
 
@@ -4858,14 +4858,14 @@ Describe 'CommMonitor canonical ownership schema' {
                 type = 'ImmutableFile'
                 component = 'Headless'
                 root = 'CoreRoot'
-                relativePath = 'bin\CommMonitor.Headless.exe'
+                relativePath = 'bin\CherrugSerialMonitor.Headless.exe'
                 ownershipProof = 'CreatedThisInstall'
                 removeOnUninstall = $true
                 deletePhase = 30
                 identity = [ordered]@{
                     size = 1024
                     sha256 = ('a' * 64)
-                    productMarker = 'CommMonitor:0.1.0'
+                    productMarker = 'CherrugSerialMonitor:0.1.0'
                 }
             },
             [ordered]@{
@@ -4901,7 +4901,7 @@ Describe 'CommMonitor canonical ownership schema' {
                 removeOnUninstall = $true
                 deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
+                    target = 'C:\Program Files\Cherrug串口监控\CherrugSerialMonitor.App.exe'
                     arguments = ''
                     workingDirectory = 'C:\Program Files\Cherrug串口监控'
                     fileSha256 = ('b' * 64)
@@ -4950,9 +4950,9 @@ Describe 'CommMonitor canonical ownership schema' {
                 removeOnUninstall = $true
                 deletePhase = 50
                 identity = [ordered]@{
-                    name = 'CommMonitorService'
+                    name = 'CherrugSerialMonitorService'
                     serviceType = 'Win32OwnProcess'
-                    imagePath = 'C:\Program Files\CommMonitor\service\CommMonitor.Service.exe'
+                    imagePath = 'C:\Program Files\CherrugSerialMonitor\service\CherrugSerialMonitor.Service.exe'
                     arguments = '--service'
                     accountSid = 'S-1-5-18'
                     creationProof = 'CreatedThisInstall'
@@ -4968,7 +4968,7 @@ Describe 'CommMonitor canonical ownership schema' {
                 deletePhase = 60
                 identity = [ordered]@{
                     publishedName = 'oem42.inf'
-                    originalInfPath = 'C:\Windows\INF\CommMonitor.Driver.inf'
+                    originalInfPath = 'C:\Windows\INF\CherrugSerialMonitor.Driver.inf'
                     originalInfSha256 = ('c' * 64)
                     creationProof = 'VerifiedLegacyAdoption'
                 }
@@ -4998,9 +4998,9 @@ Describe 'CommMonitor canonical ownership schema' {
                 deletePhase = 45
                 identity = [ordered]@{
                     log = 'Application'
-                    source = 'CommMonitorService'
-                    registrationPath = 'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\Application\CommMonitorService'
-                    messageFile = 'C:\Program Files\CommMonitor\service\CommMonitor.Service.exe'
+                    source = 'CherrugSerialMonitorService'
+                    registrationPath = 'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\Application\CherrugSerialMonitorService'
+                    messageFile = 'C:\Program Files\CherrugSerialMonitor\service\CherrugSerialMonitor.Service.exe'
                     creationProof = 'CreatedThisInstall'
                 }
             },
@@ -5032,7 +5032,7 @@ Describe 'CommMonitor canonical ownership schema' {
                 identity = [ordered]@{
                     classKey = '{4D36E978-E325-11CE-BFC1-08002BE10318}'
                     valueName = 'UpperFilters'
-                    entry = 'CommMonitorFilter'
+                    entry = 'CherrugSerialMonitorFilter'
                     added = $true
                 }
             },
@@ -5069,7 +5069,7 @@ Describe 'CommMonitor canonical ownership schema' {
         )
 
         foreach ($definition in $definitions) {
-            $ownedObject = New-CommMonitorOwnedObject -Definition $definition
+            $ownedObject = New-CherrugSerialMonitorOwnedObject -Definition $definition
             $ownedObject.objectId | Should Be $definition.objectId
             $ownedObject.type | Should Be $definition.type
         }
@@ -5087,8 +5087,8 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'owned-object type/root policy'
     }
 
@@ -5104,8 +5104,8 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'owned-object type/root policy'
     }
 
@@ -5121,8 +5121,8 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'owned-object component policy'
     }
 
@@ -5138,8 +5138,8 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'owned-object component policy'
     }
 
@@ -5155,8 +5155,8 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'owned-object component policy'
     }
 
@@ -5172,30 +5172,30 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'owned-object component policy'
     }
 
     It 'revalidates the central type-root policy at the ownership layout boundary' {
-        $ownedObject = New-CommMonitorOwnedObject -Definition ([ordered]@{
+        $ownedObject = New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'headless-exe'
             type = 'ImmutableFile'
             component = 'Headless'
             root = 'CoreRoot'
-            relativePath = 'CommMonitor.Headless.exe'
+            relativePath = 'CherrugSerialMonitor.Headless.exe'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 20
             identity = [ordered]@{
                 size = 1
                 sha256 = ('a' * 64)
-                productMarker = 'CommMonitor:0.1.0'
+                productMarker = 'CherrugSerialMonitor:0.1.0'
             }
         })
         $ownedObject.root = 'System'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Assert-CommMonitorOwnershipLayout `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Assert-CherrugSerialMonitorOwnershipLayout `
                     -PlatformKind ServerCore `
                     -PlatformComponents @('Headless', 'Service', 'Driver', 'AI') `
                     -OwnedObjects @($ownedObject) } `
@@ -5203,24 +5203,24 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'revalidates the central component policy at the ownership layout boundary' {
-        $ownedObject = New-CommMonitorOwnedObject -Definition ([ordered]@{
+        $ownedObject = New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'headless-exe'
             type = 'ImmutableFile'
             component = 'Headless'
             root = 'CoreRoot'
-            relativePath = 'CommMonitor.Headless.exe'
+            relativePath = 'CherrugSerialMonitor.Headless.exe'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 20
             identity = [ordered]@{
                 size = 1
                 sha256 = ('a' * 64)
-                productMarker = 'CommMonitor:0.1.0'
+                productMarker = 'CherrugSerialMonitor:0.1.0'
             }
         })
         $ownedObject.component = 'AiState'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Assert-CommMonitorOwnershipLayout `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Assert-CherrugSerialMonitorOwnershipLayout `
                     -PlatformKind ServerCore `
                     -PlatformComponents @('Headless', 'Service', 'Driver', 'AI') `
                     -OwnedObjects @($ownedObject) } `
@@ -5249,45 +5249,45 @@ Describe 'CommMonitor canonical ownership schema' {
             $bad = [ordered]@{}
             foreach ($key in $base.Keys) { $bad[$key] = $base[$key] }
             $bad.relativePath = $badPath
-            { New-CommMonitorOwnedObject -Definition $bad } | Should Throw
+            { New-CherrugSerialMonitorOwnedObject -Definition $bad } | Should Throw
         }
 
         $shared = [ordered]@{}
         foreach ($key in $base.Keys) { $shared[$key] = $base[$key] }
         $shared.ownershipProof = 'PreExistingShared'
-        { New-CommMonitorOwnedObject -Definition $shared } | Should Throw
+        { New-CherrugSerialMonitorOwnedObject -Definition $shared } | Should Throw
     }
 
     It 'enforces protected tree and Desktop Server Core layout boundaries' {
         $desktopObjects = @(
-            (New-CommMonitorOwnedObject -Definition ([ordered]@{
+            (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
                 objectId = 'desktop-exe'; type = 'ImmutableFile'; component = 'DesktopExecutable'
-                root = 'AppRoot'; relativePath = 'CommMonitor.App.exe'
+                root = 'AppRoot'; relativePath = 'CherrugSerialMonitor.App.exe'
                 ownershipProof = 'CreatedThisInstall'; removeOnUninstall = $true; deletePhase = 20
-                identity = [ordered]@{ size = 1; sha256 = ('a' * 64); productMarker = 'CommMonitor:0.1.0' }
+                identity = [ordered]@{ size = 1; sha256 = ('a' * 64); productMarker = 'CherrugSerialMonitor:0.1.0' }
             })),
-            (New-CommMonitorOwnedObject -Definition ([ordered]@{
+            (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
                 objectId = 'ai-cli'; type = 'ImmutableFile'; component = 'AiCli'
-                root = 'AppRoot'; relativePath = 'ai\CommMonitor.AI.exe'
+                root = 'AppRoot'; relativePath = 'ai\CherrugSerialMonitor.AI.exe'
                 ownershipProof = 'CreatedThisInstall'; removeOnUninstall = $true; deletePhase = 20
-                identity = [ordered]@{ size = 1; sha256 = ('b' * 64); productMarker = 'CommMonitor:0.1.0' }
+                identity = [ordered]@{ size = 1; sha256 = ('b' * 64); productMarker = 'CherrugSerialMonitor:0.1.0' }
             })),
-            (New-CommMonitorOwnedObject -Definition ([ordered]@{
+            (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
                 objectId = 'start-menu'; type = 'Shortcut'; component = 'StartMenuShortcut'
                 root = 'StartMenu'; relativePath = 'Cherrug串口监控.lnk'
                 ownershipProof = 'CreatedThisInstall'; removeOnUninstall = $true; deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'; arguments = ''
+                    target = 'C:\Program Files\Cherrug串口监控\CherrugSerialMonitor.App.exe'; arguments = ''
                     workingDirectory = 'C:\Program Files\Cherrug串口监控'; fileSha256 = ('c' * 64); created = $true
                 }
             }))
         )
-        { Assert-CommMonitorOwnershipLayout `
+        { Assert-CherrugSerialMonitorOwnershipLayout `
                 -PlatformKind Desktop `
                 -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                 -OwnedObjects $desktopObjects } | Should Not Throw
 
-        { Assert-CommMonitorOwnershipLayout `
+        { Assert-CherrugSerialMonitorOwnershipLayout `
                 -PlatformKind ServerCore `
                 -PlatformComponents @('Headless', 'Service', 'Driver', 'AI') `
                 -OwnedObjects $desktopObjects } | Should Throw
@@ -5298,11 +5298,11 @@ Describe 'CommMonitor canonical ownership schema' {
             removeOnUninstall = $true; deletePhase = 90
             contentPolicy = 'ProtectedManagedTree'; identity = [ordered]@{ created = $true }
         }
-        { New-CommMonitorOwnedObject -Definition $protectedApp } | Should Throw
+        { New-CherrugSerialMonitorOwnedObject -Definition $protectedApp } | Should Throw
     }
 
     It 'builds a canonical revision-one payload and rejects duplicate paths and IDs' {
-        $desktopObjects = New-CommMonitorTestDesktopOwnedObjects
+        $desktopObjects = New-CherrugSerialMonitorTestDesktopOwnedObjects
         $payloadArguments = @{
             AppId = 'AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA'
             InstallId = 'BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB'
@@ -5314,14 +5314,14 @@ Describe 'CommMonitor canonical ownership schema' {
                 build = 22631
                 components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
             }
-            Roots = New-CommMonitorTestOwnershipRoots
-            AuthorizedUser = New-CommMonitorTestManifestAuthorizedUser
+            Roots = New-CherrugSerialMonitorTestOwnershipRoots
+            AuthorizedUser = New-CherrugSerialMonitorTestManifestAuthorizedUser
             OwnedObjects = $desktopObjects
             UpperFiltersRollback = [ordered]@{ present = $false; value = $null }
             KeyMetadata = [ordered]@{ manifest = [ordered]@{ state = 'Active'; keyId = ('d' * 64) } }
         }
 
-        $payload = New-CommMonitorOwnershipPayload @payloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @payloadArguments
         $payload.appId | Should Be 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
         $payload.installId | Should Be 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
         $payload.createdUtc | Should Be '2026-07-14T01:02:03.0000000Z'
@@ -5335,7 +5335,7 @@ Describe 'CommMonitor canonical ownership schema' {
             $duplicateIdArguments[$key] = $payloadArguments[$key]
         }
         $duplicateIdArguments.OwnedObjects = @($desktopObjects + $desktopObjects[0])
-        { New-CommMonitorOwnershipPayload @duplicateIdArguments } | Should Throw
+        { New-CherrugSerialMonitorOwnershipPayload @duplicateIdArguments } | Should Throw
 
         $caseDuplicate = [ordered]@{}
         foreach ($key in $desktopObjects[0].Keys) { $caseDuplicate[$key] = $desktopObjects[0][$key] }
@@ -5347,141 +5347,141 @@ Describe 'CommMonitor canonical ownership schema' {
         }
         $duplicatePathArguments.OwnedObjects = @(
             $desktopObjects + ([pscustomobject]$caseDuplicate))
-        { New-CommMonitorOwnershipPayload @duplicatePathArguments } | Should Throw
+        { New-CherrugSerialMonitorOwnershipPayload @duplicatePathArguments } | Should Throw
     }
 
     It 'rejects an unknown Platform signature field in an ownership payload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'Desktop'
             build = 22631
             components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
             edition = 'Professional'
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern "Platform signature contains unknown field 'edition'"
     }
 
     It 'rejects a Platform signature missing kind' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             build = 22631
             components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern "Platform signature is missing required field 'kind'"
     }
 
     It 'rejects a Platform signature missing build' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'Desktop'
             components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern "Platform signature is missing required field 'build'"
     }
 
     It 'rejects a Platform signature missing components' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'Desktop'
             build = 22631
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern "Platform signature is missing required field 'components'"
     }
 
     It 'rejects a wrong-case Platform kind in an ownership payload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'desktop'
             build = 22631
             components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Platform kind must be an exact supported value'
     }
 
     It 'rejects a non-integer Platform build in an ownership payload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'Desktop'
             build = '22631'
             components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Platform build must be a raw integer'
     }
 
     It 'rejects a scalar Platform components value in an ownership payload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'Desktop'
             build = 22631
             components = 'WPF'
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Platform components must be a raw array of exact strings'
     }
 
     It 'rejects a non-string member of Platform components in an ownership payload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'Desktop'
             build = 22631
             components = @('WPF', 'Service', 'Driver', 'AI', 7)
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Platform components must be a raw array of exact strings'
     }
 
     It 'revalidates duplicate Platform components in an ownership payload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform = [ordered]@{
             kind = 'Desktop'
             build = 22631
             components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut', 'AI')
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Desktop requires the exact component set'
     }
 
     It 'rejects an owned object whose required component is absent from the payload platform' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $headless = New-CommMonitorOwnedObject -Definition ([ordered]@{
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $headless = New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'headless-exe'
             type = 'ImmutableFile'
             component = 'Headless'
             root = 'CoreRoot'
-            relativePath = 'CommMonitor.Headless.exe'
+            relativePath = 'CherrugSerialMonitor.Headless.exe'
             ownershipProof = 'CreatedThisInstall'
             removeOnUninstall = $true
             deletePhase = 20
             identity = [ordered]@{
                 size = 1
                 sha256 = ('e' * 64)
-                productMarker = 'CommMonitor:0.1.0'
+                productMarker = 'CherrugSerialMonitor:0.1.0'
             }
         })
         $arguments.OwnedObjects = @($arguments.OwnedObjects + $headless)
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern "requires platform component 'Headless'"
     }
 
     It 'returns a payload bound to a validated platform component snapshot' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
 
         $arguments.Platform.components[0] = 'Unknown'
 
@@ -5490,11 +5490,11 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'rebuilds the resolver-rich ownership hierarchy as a fresh lower-camel snapshot' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallRequested'
         $arguments.OperationState =
-            New-CommMonitorTestRequestedOperationState
-        $payload = New-CommMonitorOwnershipPayload @arguments
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
 
         [string]::Join(',', [string[]]$payload.roots.Keys) |
             Should Be 'appRoot,coreRoot,dataRoot,installerRoot,aiStateRoot'
@@ -5530,71 +5530,71 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'requires the exact five-field ownership roots container' {
-        $baseline = New-CommMonitorTestOwnershipRoots
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        $baseline = New-CherrugSerialMonitorTestOwnershipRoots
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $baseline `
                 -RequiredField AiStateRoot `
                 -WrongCaseField aiStateRoot)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.Roots = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'Ownership roots (contains|is missing)'
         }
     }
 
     It 'requires every resolver-rich root record to use one exact field set' {
-        $baseline = (New-CommMonitorTestOwnershipRoots).AppRoot
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        $baseline = (New-CherrugSerialMonitorTestOwnershipRoots).AppRoot
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $baseline `
                 -RequiredField CanonicalPath `
                 -WrongCaseField canonicalPath)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.Roots.AppRoot = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'AppRoot record (contains|is missing)'
         }
     }
 
     It 'requires an exact ACL profile nested in every non-null root ACL' {
-        $baseline = New-CommMonitorTestProtectedAclProfile
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        $baseline = New-CherrugSerialMonitorTestProtectedAclProfile
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $baseline `
                 -RequiredField OwnerSid `
                 -WrongCaseField ownerSid)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.Roots.AppRoot.AclProfile = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'AppRoot ACL profile (contains|is missing)'
         }
     }
 
     It 'requires the exact resolver authorized-user evidence fields' {
-        $baseline = New-CommMonitorTestManifestAuthorizedUser
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        $baseline = New-CherrugSerialMonitorTestManifestAuthorizedUser
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $baseline `
                 -RequiredField Sid `
                 -WrongCaseField sid)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.AuthorizedUser = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'Authorized user (contains|is missing)'
         }
     }
 
     It 'requires exact UpperFilters rollback metadata' {
         $baseline = [ordered]@{ present = $false; value = $null }
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $baseline `
                 -RequiredField present `
                 -WrongCaseField Present)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.UpperFiltersRollback = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'UpperFilters rollback (contains|is missing)'
         }
     }
@@ -5603,50 +5603,50 @@ Describe 'CommMonitor canonical ownership schema' {
         $outer = [ordered]@{
             manifest = [ordered]@{ state = 'Active'; keyId = ('d' * 64) }
         }
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $outer `
                 -RequiredField manifest `
                 -WrongCaseField Manifest)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.KeyMetadata = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'Key metadata (contains|is missing)'
         }
 
         $inner = [ordered]@{ state = 'Active'; keyId = ('d' * 64) }
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $inner `
                 -RequiredField state `
                 -WrongCaseField State)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.KeyMetadata.manifest = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'Manifest key metadata (contains|is missing)'
         }
     }
 
     It 'requires exact continuation and operation state records' {
         $continuation = [ordered]@{ status = 'None' }
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $continuation `
                 -RequiredField status `
                 -WrongCaseField Status)) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.ContinuationState = $case.Value
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'Continuation state (contains|is missing)'
         }
 
         foreach ($operation in @(
                 [ordered]@{ unexpected = $true },
                 [ordered]@{ OperationId = '11111111-1111-1111-1111-111111111111' })) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.OperationState = $operation
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'Operation state contains'
         }
     }
@@ -5654,47 +5654,47 @@ Describe 'CommMonitor canonical ownership schema' {
     It 'requires exact lower-camel legacy and manifest adoption-source unions' {
         foreach ($sourceCase in @(
                 [pscustomobject]@{
-                    Source = New-CommMonitorTestLegacyAdoptionSource
+                    Source = New-CherrugSerialMonitorTestLegacyAdoptionSource
                     RequiredField = 'markerId'
                     WrongCaseField = 'MarkerId'
                 },
                 [pscustomobject]@{
-                    Source = New-CommMonitorTestManifestAdoptionSource
+                    Source = New-CherrugSerialMonitorTestManifestAdoptionSource
                     RequiredField = 'sourceInstallId'
                     WrongCaseField = 'SourceInstallId'
                 })) {
-            foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+            foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                     -InputObject $sourceCase.Source `
                     -RequiredField $sourceCase.RequiredField `
                     -WrongCaseField $sourceCase.WrongCaseField)) {
-                $arguments = New-CommMonitorTestOwnershipPayloadArguments
+                $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
                 $arguments.Roots.DataRoot.AdoptionSource = $case.Value
-                Assert-CommMonitorTestThrowsLike `
-                    -Action { New-CommMonitorOwnershipPayload @arguments } `
+                Assert-CherrugSerialMonitorTestThrowsLike `
+                    -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                     -MessagePattern 'adoption source (contains|is missing)'
             }
         }
     }
 
     It 'rejects wrong-case recursive schema discriminators without normalizing them' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Roots.DataRoot.AdoptionSource =
-            New-CommMonitorTestLegacyAdoptionSource
+            New-CherrugSerialMonitorTestLegacyAdoptionSource
         $arguments.Roots.DataRoot.AdoptionSource.sourceKind =
             'validatedlegacymarker'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'adoption source has an unknown sourceKind'
 
-        $validArguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @validArguments
+        $validArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @validArguments
         $payload.ownedObjects[0].type =
             ([string]$payload.ownedObjects[0].type).ToLowerInvariant()
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
-        Assert-CommMonitorTestThrowsLike `
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $key `
                     -KeyId $keyId
@@ -5712,8 +5712,8 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $proof } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $proof } `
             -MessagePattern 'Invalid ownership proof'
 
         $contentPolicy = [ordered]@{
@@ -5728,35 +5728,35 @@ Describe 'CommMonitor canonical ownership schema' {
             contentPolicy = 'protectedmanagedtree'
             identity = [ordered]@{ created = $true }
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $contentPolicy } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $contentPolicy } `
             -MessagePattern 'Directory requires a supported contentPolicy'
 
-        $stateArguments = New-CommMonitorTestOwnershipPayloadArguments
+        $stateArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $stateArguments.State = 'committed'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @stateArguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @stateArguments } `
             -MessagePattern 'Ownership state must be an exact supported value'
 
-        $platformArguments = New-CommMonitorTestOwnershipPayloadArguments
-        $platformPayload = New-CommMonitorOwnershipPayload @platformArguments
+        $platformArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $platformPayload = New-CherrugSerialMonitorOwnershipPayload @platformArguments
         $platformPayload.platform.kind = 'desktop'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $platformPayload `
                     -Key $key `
                     -KeyId $keyId
             } `
             -MessagePattern 'Platform kind must be an exact supported value'
 
-        $componentArguments = New-CommMonitorTestOwnershipPayloadArguments
-        $componentPayload = New-CommMonitorOwnershipPayload @componentArguments
+        $componentArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $componentPayload = New-CherrugSerialMonitorOwnershipPayload @componentArguments
         $componentPayload.ownedObjects[0].component =
             ([string]$componentPayload.ownedObjects[0].component).ToLowerInvariant()
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $componentPayload `
                     -Key $key `
                     -KeyId $keyId
@@ -5765,7 +5765,7 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'preserves a valid DynamicFile empty identity through canonical authentication' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $dynamicFile = [ordered]@{
             objectId = 'dynamic-authenticated'
             type = 'DynamicFile'
@@ -5778,15 +5778,15 @@ Describe 'CommMonitor canonical ownership schema' {
             identity = [ordered]@{}
         }
         $arguments.OwnedObjects = @($arguments.OwnedObjects + $dynamicFile)
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
 
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $key `
             -KeyId $keyId
-        $validated = Assert-CommMonitorOwnershipEnvelope `
+        $validated = Assert-CherrugSerialMonitorOwnershipEnvelope `
             -Envelope $envelope `
             -Key $key
 
@@ -5798,10 +5798,10 @@ Describe 'CommMonitor canonical ownership schema' {
     }
 
     It 'rejects role-slot and owned tuple mismatches at every canonical authority' {
-        $roleArguments = New-CommMonitorTestOwnershipPayloadArguments
+        $roleArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $roleArguments.Roots.AppRoot.Role = 'CoreRoot'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @roleArguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @roleArguments } `
             -MessagePattern "AppRoot record role must be exactly 'AppRoot'"
 
         $invalidCases = @(
@@ -5825,44 +5825,44 @@ Describe 'CommMonitor canonical ownership schema' {
                 }
             })
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
         $manifestPath =
             'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
 
         foreach ($case in $invalidCases) {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
-            $invalidPayload = New-CommMonitorOwnershipPayload @arguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+            $invalidPayload = New-CherrugSerialMonitorOwnershipPayload @arguments
             & $case.Mutate $invalidPayload
 
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    New-CommMonitorOwnershipEnvelope `
+                    New-CherrugSerialMonitorOwnershipEnvelope `
                         -Payload $invalidPayload `
                         -Key $key `
                         -KeyId $keyId
                 } `
                 -MessagePattern $case.Pattern
 
-            $uncheckedEnvelope = New-CommMonitorTestSignedEnvelopeUnchecked `
+            $uncheckedEnvelope = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                 -Payload $invalidPayload `
                 -Key $key
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorOwnershipEnvelope `
+                    Assert-CherrugSerialMonitorOwnershipEnvelope `
                         -Envelope $uncheckedEnvelope `
                         -Key $key
                 } `
                 -MessagePattern $case.Pattern
 
-            $anchor = New-CommMonitorOwnershipAnchor `
+            $anchor = New-CherrugSerialMonitorOwnershipAnchor `
                 -Payload $invalidPayload `
                 -PayloadSha256 $uncheckedEnvelope.integrity.payloadSha256 `
                 -ManifestPath $manifestPath `
                 -Key $key `
                 -KeyId $keyId
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorOwnershipState `
+                    Assert-CherrugSerialMonitorOwnershipState `
                         -Envelope $uncheckedEnvelope `
                         -Anchor $anchor `
                         -Key $key `
@@ -5872,24 +5872,24 @@ Describe 'CommMonitor canonical ownership schema' {
                 } `
                 -MessagePattern $case.Pattern
 
-            $currentArguments = New-CommMonitorTestOwnershipPayloadArguments
-            $currentPayload = New-CommMonitorOwnershipPayload @currentArguments
-            $currentEnvelope = New-CommMonitorOwnershipEnvelope `
+            $currentArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+            $currentPayload = New-CherrugSerialMonitorOwnershipPayload @currentArguments
+            $currentEnvelope = New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $currentPayload `
                 -Key $key `
                 -KeyId $keyId
-            $currentAnchor = New-CommMonitorOwnershipAnchor `
+            $currentAnchor = New-CherrugSerialMonitorOwnershipAnchor `
                 -Payload $currentPayload `
                 -PayloadSha256 $currentEnvelope.integrity.payloadSha256 `
                 -ManifestPath $manifestPath `
                 -Key $key `
                 -KeyId $keyId
-            $nextArguments = New-CommMonitorTestOwnershipPayloadArguments
-            $nextPayload = New-CommMonitorOwnershipPayload @nextArguments
+            $nextArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+            $nextPayload = New-CherrugSerialMonitorOwnershipPayload @nextArguments
             & $case.Mutate $nextPayload
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Update-CommMonitorOwnershipStateCas `
+                    Update-CherrugSerialMonitorOwnershipStateCas `
                         -CurrentEnvelope $currentEnvelope `
                         -CurrentAnchor $currentAnchor `
                         -ExpectedRevision 1 `
@@ -5925,8 +5925,8 @@ Describe 'CommMonitor canonical ownership schema' {
         -TestCases $scalarContainerAuthorityCases {
         param($Field, $Authority)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         switch ($Field) {
             'platform.components' {
                 $payload.platform.components = 'WPF'
@@ -5941,15 +5941,15 @@ Describe 'CommMonitor canonical ownership schema' {
         }
 
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
         $manifestPath =
             'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
 
         switch ($Authority) {
             'NewEnvelope' {
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        New-CommMonitorOwnershipEnvelope `
+                        New-CherrugSerialMonitorOwnershipEnvelope `
                             -Payload $payload `
                             -Key $key `
                             -KeyId $keyId
@@ -5957,30 +5957,30 @@ Describe 'CommMonitor canonical ownership schema' {
                     -MessagePattern 'must be a raw System.Array'
             }
             'AssertEnvelope' {
-                $uncheckedEnvelope = New-CommMonitorTestSignedEnvelopeUnchecked `
+                $uncheckedEnvelope = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                     -Payload $payload `
                     -Key $key
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        Assert-CommMonitorOwnershipEnvelope `
+                        Assert-CherrugSerialMonitorOwnershipEnvelope `
                             -Envelope $uncheckedEnvelope `
                             -Key $key
                     } `
                     -MessagePattern 'must be a raw System.Array'
             }
             'AssertState' {
-                $uncheckedEnvelope = New-CommMonitorTestSignedEnvelopeUnchecked `
+                $uncheckedEnvelope = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                     -Payload $payload `
                     -Key $key
-                $anchor = New-CommMonitorOwnershipAnchor `
+                $anchor = New-CherrugSerialMonitorOwnershipAnchor `
                     -Payload $payload `
                     -PayloadSha256 $uncheckedEnvelope.integrity.payloadSha256 `
                     -ManifestPath $manifestPath `
                     -Key $key `
                     -KeyId $keyId
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        Assert-CommMonitorOwnershipState `
+                        Assert-CherrugSerialMonitorOwnershipState `
                             -Envelope $uncheckedEnvelope `
                             -Anchor $anchor `
                             -Key $key `
@@ -5991,21 +5991,21 @@ Describe 'CommMonitor canonical ownership schema' {
                     -MessagePattern 'must be a raw System.Array'
             }
             'CAS' {
-                $currentArguments = New-CommMonitorTestOwnershipPayloadArguments
-                $currentPayload = New-CommMonitorOwnershipPayload @currentArguments
-                $currentEnvelope = New-CommMonitorOwnershipEnvelope `
+                $currentArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+                $currentPayload = New-CherrugSerialMonitorOwnershipPayload @currentArguments
+                $currentEnvelope = New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $currentPayload `
                     -Key $key `
                     -KeyId $keyId
-                $currentAnchor = New-CommMonitorOwnershipAnchor `
+                $currentAnchor = New-CherrugSerialMonitorOwnershipAnchor `
                     -Payload $currentPayload `
                     -PayloadSha256 $currentEnvelope.integrity.payloadSha256 `
                     -ManifestPath $manifestPath `
                     -Key $key `
                     -KeyId $keyId
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        Update-CommMonitorOwnershipStateCas `
+                        Update-CherrugSerialMonitorOwnershipStateCas `
                             -CurrentEnvelope $currentEnvelope `
                             -CurrentAnchor $currentAnchor `
                             -ExpectedRevision 1 `
@@ -6046,8 +6046,8 @@ Describe 'CommMonitor canonical ownership schema' {
         -TestCases $rawArrayShapeCases {
         param($Name, $Target, $Pattern)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         switch ($Target) {
             'components-arraylist' {
                 $list = [Collections.ArrayList]::new()
@@ -6097,13 +6097,13 @@ Describe 'CommMonitor canonical ownership schema' {
             }
             'adoption-acl-scalar' {
                 $payload.roots.dataRoot.adoptionSource =
-                    New-CommMonitorTestLegacyAdoptionSource
+                    New-CherrugSerialMonitorTestLegacyAdoptionSource
                 $payload.roots.dataRoot.adoptionSource.aclProfile.allowedFullControlSids =
                     'S-1-5-18'
             }
             'adoption-acl-member' {
                 $payload.roots.dataRoot.adoptionSource =
-                    New-CommMonitorTestLegacyAdoptionSource
+                    New-CherrugSerialMonitorTestLegacyAdoptionSource
                 $payload.roots.dataRoot.adoptionSource.aclProfile.allowedFullControlSids =
                     [object[]]@('S-1-5-18', [Text.StringBuilder]::new('S-1-5-32-544'))
             }
@@ -6120,39 +6120,39 @@ Describe 'CommMonitor canonical ownership schema' {
                     [object[]]@([Text.StringBuilder]::new('serenum'))
             }
             'pending-scalar' {
-                $owned = Add-CommMonitorTestContinuationMetadataObject -Payload $payload
+                $owned = Add-CherrugSerialMonitorTestContinuationMetadataObject -Payload $payload
                 $owned.identity.pendingObjectIds = 'desktop-exe'
             }
             'pending-arraylist' {
-                $owned = Add-CommMonitorTestContinuationMetadataObject -Payload $payload
+                $owned = Add-CherrugSerialMonitorTestContinuationMetadataObject -Payload $payload
                 $list = [Collections.ArrayList]::new()
                 [void]$list.Add('desktop-exe')
                 $owned.identity.pendingObjectIds = $list
             }
             'pending-member' {
-                $owned = Add-CommMonitorTestContinuationMetadataObject -Payload $payload
+                $owned = Add-CherrugSerialMonitorTestContinuationMetadataObject -Payload $payload
                 $owned.identity.pendingObjectIds =
                     [object[]]@([Text.StringBuilder]::new('desktop-exe'))
             }
             'registry-arraylist' {
                 $list = [Collections.ArrayList]::new()
                 [void]$list.Add('one')
-                [void](Add-CommMonitorTestRegistryValueObject `
+                [void](Add-CherrugSerialMonitorTestRegistryValueObject `
                         -Payload $payload `
                         -Value $list)
             }
             'registry-member' {
-                [void](Add-CommMonitorTestRegistryValueObject `
+                [void](Add-CherrugSerialMonitorTestRegistryValueObject `
                         -Payload $payload `
                         -Value ([object[]]@([Text.StringBuilder]::new('one'))))
             }
         }
 
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
-        Assert-CommMonitorTestThrowsLike `
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $key `
                     -KeyId $keyId
@@ -6180,8 +6180,8 @@ Describe 'CommMonitor canonical ownership schema' {
         -TestCases $rawObjectContainerCases {
         param($Name, $Target)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         switch ($Target) {
             'platform' { $payload.platform = 'Desktop' }
             'roots' { $payload.roots = 7 }
@@ -6198,10 +6198,10 @@ Describe 'CommMonitor canonical ownership schema' {
         }
         $candidatePayload = if ($Target -eq 'payload') { 'payload' } else { $payload }
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
-        Assert-CommMonitorTestThrowsLike `
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $candidatePayload `
                     -Key $key `
                     -KeyId $keyId
@@ -6241,8 +6241,8 @@ Describe 'CommMonitor canonical ownership schema' {
         -TestCases $rawPrimitiveCases {
         param($Name, $Target, $Pattern)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         switch ($Target) {
             'app-id' {
                 $payload.appId = [Text.StringBuilder]::new($payload.appId)
@@ -6267,7 +6267,7 @@ Describe 'CommMonitor canonical ownership schema' {
             }
             'adoption-source' {
                 $payload.roots.dataRoot.adoptionSource =
-                    New-CommMonitorTestLegacyAdoptionSource
+                    New-CherrugSerialMonitorTestLegacyAdoptionSource
                 $payload.roots.dataRoot.adoptionSource.sourceKind =
                     [Text.StringBuilder]::new('ValidatedLegacyMarker')
             }
@@ -6294,7 +6294,7 @@ Describe 'CommMonitor canonical ownership schema' {
             'operation-id' {
                 $payload.state = 'UninstallRequested'
                 $payload.operationState =
-                    New-CommMonitorTestRequestedOperationState
+                    New-CherrugSerialMonitorTestRequestedOperationState
                 $payload.operationState.operationId =
                     [Text.StringBuilder]::new(
                         '11111111-1111-1111-1111-111111111111')
@@ -6313,7 +6313,7 @@ Describe 'CommMonitor canonical ownership schema' {
             }
             'adoption-schema' {
                 $payload.roots.dataRoot.adoptionSource =
-                    New-CommMonitorTestLegacyAdoptionSource
+                    New-CherrugSerialMonitorTestLegacyAdoptionSource
                 $payload.roots.dataRoot.adoptionSource.schemaVersion = $true
             }
             'owned-delete' { $payload.ownedObjects[0].deletePhase = '20' }
@@ -6321,10 +6321,10 @@ Describe 'CommMonitor canonical ownership schema' {
         }
 
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
-        Assert-CommMonitorTestThrowsLike `
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $key `
                     -KeyId $keyId
@@ -6345,7 +6345,7 @@ Describe 'CommMonitor canonical ownership schema' {
         -TestCases $publicPayloadBinderCases {
         param($Name, $Target, $Pattern)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         switch ($Target) {
             'app-id' {
                 $arguments.AppId = [Text.StringBuilder]::new($arguments.AppId)
@@ -6361,8 +6361,8 @@ Describe 'CommMonitor canonical ownership schema' {
                 $arguments.State = [Text.StringBuilder]::new('Committed')
             }
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern $Pattern
     }
 
@@ -6380,8 +6380,8 @@ Describe 'CommMonitor canonical ownership schema' {
         -TestCases $registryValueUnionRejectCases {
         param($Name, $Target)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         $value = switch ($Target) {
             'bool' { $true }
             'double' { [double]7 }
@@ -6391,14 +6391,14 @@ Describe 'CommMonitor canonical ownership schema' {
             'null' { $null }
             'builder' { [Text.StringBuilder]::new('value') }
         }
-        [void](Add-CommMonitorTestRegistryValueObject `
+        [void](Add-CherrugSerialMonitorTestRegistryValueObject `
                 -Payload $payload `
                 -Value $value)
         $key = [byte[]](0..31)
-        $keyId = Get-CommMonitorSha256Hex -Bytes $key
-        Assert-CommMonitorTestThrowsLike `
+        $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $key `
                     -KeyId $keyId
@@ -6419,41 +6419,41 @@ Describe 'CommMonitor canonical ownership schema' {
             contentPolicy = 'EmptyAfterOwnedChildren'
             identity = [ordered]@{}
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern "Owned object contains unknown field 'contentPolicy'"
     }
 
     It 'rejects AliasProperty at a newly authoritative nested record' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $record = [pscustomobject]$arguments.Roots.AppRoot
         $record | Add-Member -MemberType AliasProperty -Name injectedAlias -Value Role
         $arguments.Roots.AppRoot = $record
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'unsupported property member type.*AliasProperty'
     }
 
     It 'rejects ScriptProperty at a newly authoritative nested record without invoking it' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $record = [pscustomobject]$arguments.Roots.AppRoot
         $record | Add-Member `
             -MemberType ScriptProperty `
             -Name injectedScript `
             -Value { throw 'dynamic schema code executed' }
         $arguments.Roots.AppRoot = $record
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'unsupported property member type.*ScriptProperty'
     }
 
     It 'rejects CodeProperty at newly authoritative records and owned identities' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $record = [pscustomobject]$arguments.Roots.AppRoot
-        Add-CommMonitorTestCodeProperty -InputObject $record
+        Add-CherrugSerialMonitorTestCodeProperty -InputObject $record
         $arguments.Roots.AppRoot = $record
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'unsupported property member type.*CodeProperty'
 
         $definition = [ordered]@{
@@ -6467,14 +6467,14 @@ Describe 'CommMonitor canonical ownership schema' {
             deletePhase = 20
             identity = [pscustomobject]@{}
         }
-        Add-CommMonitorTestCodeProperty -InputObject $definition.identity
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Add-CherrugSerialMonitorTestCodeProperty -InputObject $definition.identity
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'unsupported property member type.*CodeProperty'
     }
 }
 
-Describe 'CommMonitor extended platform ownership policy' {
+Describe 'CherrugSerialMonitor extended platform ownership policy' {
     $extendedPolicyPositiveCases = @(
         @{
             Name = 'AppRoot root directory'
@@ -6523,7 +6523,7 @@ Describe 'CommMonitor extended platform ownership policy' {
                     removeOnUninstall = $true; deletePhase = 20
                     identity = [ordered]@{
                         size = 1; sha256 = ('1' * 64)
-                        productMarker = 'CommMonitor:0.1.0'
+                        productMarker = 'CherrugSerialMonitor:0.1.0'
                     }
                 }
             }
@@ -6546,7 +6546,7 @@ Describe 'CommMonitor extended platform ownership policy' {
                     ownershipProof = 'CreatedThisInstall'
                     removeOnUninstall = $true; deletePhase = 10
                     identity = [ordered]@{
-                        target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
+                        target = 'C:\Program Files\Cherrug串口监控\CherrugSerialMonitor.App.exe'
                         arguments = ''
                         workingDirectory = 'C:\Program Files\Cherrug串口监控'
                         fileSha256 = ('2' * 64); created = $true
@@ -6554,7 +6554,7 @@ Describe 'CommMonitor extended platform ownership policy' {
                 }
             }
         }
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
+        { New-CherrugSerialMonitorOwnedObject -Definition $definition } | Should Not Throw
     }
 
     It 'rejects the extended policy mismatch <Name>' `
@@ -6588,7 +6588,7 @@ Describe 'CommMonitor extended platform ownership policy' {
                 relativePath = 'bad.lnk'; ownershipProof = 'CreatedThisInstall'
                 removeOnUninstall = $true; deletePhase = 10
                 identity = [ordered]@{
-                    target = 'C:\Program Files\Cherrug串口监控\CommMonitor.App.exe'
+                    target = 'C:\Program Files\Cherrug串口监控\CherrugSerialMonitor.App.exe'
                     arguments = ''; workingDirectory = 'C:\Program Files\Cherrug串口监控'
                     fileSha256 = ('3' * 64); created = $true
                 }
@@ -6612,20 +6612,20 @@ Describe 'CommMonitor extended platform ownership policy' {
                 removeOnUninstall = $true; deletePhase = 20
                 identity = [ordered]@{
                     size = 1; sha256 = ('4' * 64)
-                    productMarker = 'CommMonitor:0.1.0'
+                    productMarker = 'CherrugSerialMonitor:0.1.0'
                 }
             }
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnedObject -Definition $definition } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
             -MessagePattern 'owned-object (?:type/root|component) policy'
     }
 }
 
-Describe 'CommMonitor closed platform ownership layout semantics' {
+Describe 'CherrugSerialMonitor closed platform ownership layout semantics' {
     BeforeEach {
         $layoutSemanticKey = [byte[]](0..31)
-        $layoutSemanticKeyId = Get-CommMonitorSha256Hex -Bytes $layoutSemanticKey
+        $layoutSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $layoutSemanticKey
     }
 
     $layoutPositiveCases = @(
@@ -6658,16 +6658,16 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
     It 'accepts the complete <Name> ownership layout' -TestCases $layoutPositiveCases {
         param($Name, $PlatformKind, $RootMode, $DesktopShortcut)
 
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform `
             -PlatformKind $PlatformKind `
             -RootMode $RootMode
         if ($DesktopShortcut) {
-            Add-CommMonitorTestOwnedSemanticDefinition `
+            Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                 -Payload $payload `
-                -Definition (New-CommMonitorTestDesktopShortcutDefinition)
+                -Definition (New-CherrugSerialMonitorTestDesktopShortcutDefinition)
         }
         {
-            New-CommMonitorOwnershipEnvelope `
+            New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $layoutSemanticKey `
                 -KeyId $layoutSemanticKeyId
@@ -6702,7 +6702,7 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
         param($Name, $Scenario)
 
         $serverCore = $Scenario -like 'server-*'
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform `
             -PlatformKind $(if ($serverCore) { 'ServerCore' } else { 'Desktop' })
         switch ($Scenario) {
             'missing-app-root' {
@@ -6716,16 +6716,16 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
                         Where-Object objectId -ne 'core-root-directory')
             }
             'duplicate-app-root' {
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
-                    -Definition (New-CommMonitorTestRootDirectoryDefinition `
+                    -Definition (New-CherrugSerialMonitorTestRootDirectoryDefinition `
                         -Root AppRoot `
                         -ObjectId 'duplicate-app-root-directory')
             }
             'server-app-root' {
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
-                    -Definition (New-CommMonitorTestRootDirectoryDefinition `
+                    -Definition (New-CherrugSerialMonitorTestRootDirectoryDefinition `
                         -Root AppRoot `
                         -ObjectId 'server-app-root-directory')
             }
@@ -6783,21 +6783,21 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
                         Where-Object component -ne 'DesktopExecutable')
             }
             'desktop-shortcut-duplicate' {
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
-                    -Definition (New-CommMonitorTestDesktopShortcutDefinition `
+                    -Definition (New-CherrugSerialMonitorTestDesktopShortcutDefinition `
                         -ObjectId 'desktop-shortcut-one' `
                         -RelativePath 'One.lnk')
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
-                    -Definition (New-CommMonitorTestDesktopShortcutDefinition `
+                    -Definition (New-CherrugSerialMonitorTestDesktopShortcutDefinition `
                         -ObjectId 'desktop-shortcut-two' `
                         -RelativePath 'Two.lnk')
             }
             'server-shortcut' {
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
-                    -Definition (New-CommMonitorTestDesktopShortcutDefinition)
+                    -Definition (New-CherrugSerialMonitorTestDesktopShortcutDefinition)
             }
             'start-missing' {
                 $payload.ownedObjects = [object[]]@(
@@ -6805,37 +6805,37 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
                         Where-Object component -ne 'StartMenuShortcut')
             }
             'start-duplicate' {
-                $duplicate = Copy-CommMonitorTestOrdinalDictionary -InputObject @(
+                $duplicate = Copy-CherrugSerialMonitorTestOrdinalDictionary -InputObject @(
                     $payload.ownedObjects | Where-Object objectId -eq 'start-menu')[0]
                 $duplicate.objectId = 'start-menu-duplicate'
                 $duplicate.relativePath = 'Cherrug串口监控-重复.lnk'
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
                     -Definition $duplicate
             }
             'desktop-docs-core' {
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
-                    -Definition (New-CommMonitorTestDocsDefinition -Root CoreRoot)
+                    -Definition (New-CherrugSerialMonitorTestDocsDefinition -Root CoreRoot)
             }
             'server-docs-app' {
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
-                    -Definition (New-CommMonitorTestDocsDefinition -Root AppRoot)
+                    -Definition (New-CherrugSerialMonitorTestDocsDefinition -Root AppRoot)
             }
             'server-app-file' {
-                $definition = New-CommMonitorTestDocsDefinition `
+                $definition = New-CherrugSerialMonitorTestDocsDefinition `
                     -Root AppRoot `
                     -ObjectId 'server-app-file'
                 $definition.component = 'Docs'
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
                     -Definition $definition
             }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $layoutSemanticKey `
                     -KeyId $layoutSemanticKeyId
@@ -6850,22 +6850,22 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
         param($Authority)
 
         if ($Authority -eq 'NewPayload') {
-            $arguments = New-CommMonitorTestOwnershipPayloadArguments
+            $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
             $arguments.OwnedObjects = [object[]]@(
                 $arguments.OwnedObjects |
                     Where-Object objectId -ne 'app-root-directory')
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnershipPayload @arguments } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                 -MessagePattern 'Ownership layout semantics'
         }
         else {
-            $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+            $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
             $payload.ownedObjects = [object[]]@(
                 $payload.ownedObjects |
                     Where-Object objectId -ne 'app-root-directory')
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    New-CommMonitorOwnershipEnvelope `
+                    New-CherrugSerialMonitorOwnershipEnvelope `
                         -Payload $payload `
                         -Key $layoutSemanticKey `
                         -KeyId $layoutSemanticKeyId
@@ -6875,17 +6875,17 @@ Describe 'CommMonitor closed platform ownership layout semantics' {
     }
 }
 
-Describe 'CommMonitor committed ownership state semantics' {
+Describe 'CherrugSerialMonitor committed ownership state semantics' {
     BeforeEach {
         $committedStateKey = [byte[]](0..31)
-        $committedStateKeyId = Get-CommMonitorSha256Hex -Bytes $committedStateKey
+        $committedStateKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $committedStateKey
     }
 
     It 'accepts the closed Committed baseline through both constructors' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         {
-            New-CommMonitorOwnershipEnvelope `
+            New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $committedStateKey `
                 -KeyId $committedStateKeyId
@@ -6893,12 +6893,12 @@ Describe 'CommMonitor committed ownership state semantics' {
     }
 
     It 'does not apply Committed-only closure to an uninstall request' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $payload.state = 'UninstallRequested'
         $payload.operationState =
-            New-CommMonitorTestRequestedOperationState
+            New-CherrugSerialMonitorTestRequestedOperationState
         {
-            New-CommMonitorOwnershipEnvelope `
+            New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $committedStateKey `
                 -KeyId $committedStateKeyId
@@ -6906,66 +6906,66 @@ Describe 'CommMonitor committed ownership state semantics' {
     }
 
     It 'rejects a Committed payload with an active continuation status' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.ContinuationState = [ordered]@{ status = 'Prepared' }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership state semantics'
     }
 
     It 'rejects a Committed payload with an operation identity' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.OperationState = [ordered]@{
             operationId = '11111111-1111-1111-1111-111111111111'
         }
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership operation semantics'
     }
 
     It 'rejects continuation metadata in a Committed snapshot' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $metadata =
-            New-CommMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
-        Add-CommMonitorTestOwnedSemanticDefinition `
+            New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $arguments `
             -Definition $metadata
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership state semantics'
     }
 
     It 'rejects a continuation task in a Committed snapshot' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        [void](Add-CommMonitorTestContinuationSemanticBundle `
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        [void](Add-CherrugSerialMonitorTestContinuationSemanticBundle `
                 -Payload $arguments)
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership state semantics'
     }
 
     It 'rejects a non-Active manifest key state' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.KeyMetadata.manifest.state = 'Retired'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership state semantics'
     }
 
     It 'rejects a noncanonical manifest key identifier' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.KeyMetadata.manifest.keyId = ('D' * 64)
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership state semantics'
     }
 
     It 'wires Committed closure through NewEnvelope' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $payload.continuationState.status = 'Prepared'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $committedStateKey `
                     -KeyId $committedStateKeyId
@@ -6974,57 +6974,57 @@ Describe 'CommMonitor committed ownership state semantics' {
     }
 }
 
-Describe 'CommMonitor authenticated uninstall operation schema' {
+Describe 'CherrugSerialMonitor authenticated uninstall operation schema' {
     It 'accepts a fully bound UninstallRequested operation' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallRequested'
         $arguments.OperationState =
-            New-CommMonitorTestRequestedOperationState
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+            New-CherrugSerialMonitorTestRequestedOperationState
+        { New-CherrugSerialMonitorOwnershipPayload @arguments } | Should Not Throw
     }
 
     It 'accepts a fully bound UninstallPrepared dynamic snapshot' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallPrepared'
-        [void](Add-CommMonitorTestDynamicOperationObject -Payload $arguments)
-        $operation = New-CommMonitorTestRequestedOperationState `
+        [void](Add-CherrugSerialMonitorTestDynamicOperationObject -Payload $arguments)
+        $operation = New-CherrugSerialMonitorTestRequestedOperationState `
             -PendingObjectIds ([string[]]@('semantic-dynamic'))
         $operation['preparedTargets'] = [object[]]@(
-            (New-CommMonitorTestPreparedTarget))
+            (New-CherrugSerialMonitorTestPreparedTarget))
         $operation['preparedUtc'] = '2026-07-14T02:04:04.0000000Z'
         $arguments.OperationState = $operation
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CherrugSerialMonitorOwnershipPayload @arguments } | Should Not Throw
     }
 
     It 'accepts an Abandoned attempt without prepared targets' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'Abandoned'
-        $operation = New-CommMonitorTestRequestedOperationState
+        $operation = New-CherrugSerialMonitorTestRequestedOperationState
         $operation['preparedTargets'] = [object[]]@()
         $operation['preparedUtc'] = $null
         $operation['abandonedReason'] = 'HelperExited'
         $operation['abandonedUtc'] = '2026-07-14T02:05:04.0000000Z'
         $arguments.OperationState = $operation
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CherrugSerialMonitorOwnershipPayload @arguments } | Should Not Throw
     }
 
     It 'accepts a PendingReboot operation with held identity evidence' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'PendingReboot'
         $arguments.ContinuationState = [ordered]@{ status = 'Active' }
-        [void](Add-CommMonitorTestDynamicOperationObject -Payload $arguments)
-        $operation = New-CommMonitorTestRequestedOperationState `
+        [void](Add-CherrugSerialMonitorTestDynamicOperationObject -Payload $arguments)
+        $operation = New-CherrugSerialMonitorTestRequestedOperationState `
             -PendingObjectIds ([string[]]@('semantic-dynamic'))
         $operation['preparedTargets'] = [object[]]@(
-            (New-CommMonitorTestPreparedTarget))
+            (New-CherrugSerialMonitorTestPreparedTarget))
         $operation['preparedUtc'] = '2026-07-14T02:04:04.0000000Z'
         $operation['pendingRebootUtc'] = '2026-07-14T02:06:04.0000000Z'
         $arguments.OperationState = $operation
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CherrugSerialMonitorOwnershipPayload @arguments } | Should Not Throw
     }
 
     It 'accepts a FinalizingAbsent terminal authority binding' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'FinalizingAbsent'
         $arguments.OperationState = [ordered]@{
             operationId = '11111111-1111-1111-1111-111111111111'
@@ -7033,7 +7033,7 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
             terminalEnvelopeSha256 = ('6' * 64)
             finalizingUtc = '2026-07-14T02:07:04.0000000Z'
         }
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CherrugSerialMonitorOwnershipPayload @arguments } | Should Not Throw
     }
 
     $requestedOperationMutationCases = @(
@@ -7051,9 +7051,9 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
         -TestCases $requestedOperationMutationCases {
         param($Name, $Scenario)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallRequested'
-        $operation = New-CommMonitorTestRequestedOperationState
+        $operation = New-CherrugSerialMonitorTestRequestedOperationState
         switch ($Scenario) {
             'missing-nonce' { [void]$operation.Remove('nonce') }
             'unknown' { $operation['unexpected'] = $true }
@@ -7083,36 +7083,36 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
             }
         }
         $arguments.OperationState = $operation
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership operation semantics'
     }
 
     It 'rejects an operation pending object that is absent' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallRequested'
         $arguments.OperationState =
-            New-CommMonitorTestRequestedOperationState `
+            New-CherrugSerialMonitorTestRequestedOperationState `
                 -PendingObjectIds ([string[]]@('missing-object'))
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership operation semantics'
     }
 
     It 'rejects an operation pending object that is not removable' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform `
             -RootMode PreExistingCore
         $payload.state = 'UninstallRequested'
         $payload.operationState =
-            New-CommMonitorTestRequestedOperationState `
+            New-CherrugSerialMonitorTestRequestedOperationState `
                 -PendingObjectIds ([string[]]@('core-root-directory'))
         $key = [byte[]](0..31)
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $key `
-                    -KeyId (Get-CommMonitorSha256Hex -Bytes $key)
+                    -KeyId (Get-CherrugSerialMonitorSha256Hex -Bytes $key)
             } `
             -MessagePattern 'Ownership operation semantics'
     }
@@ -7130,25 +7130,25 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
         -TestCases $preparedTargetMutationCases {
         param($Name, $Scenario)
 
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallPrepared'
-        [void](Add-CommMonitorTestDynamicOperationObject -Payload $arguments)
-        $operation = New-CommMonitorTestRequestedOperationState `
+        [void](Add-CherrugSerialMonitorTestDynamicOperationObject -Payload $arguments)
+        $operation = New-CherrugSerialMonitorTestRequestedOperationState `
             -PendingObjectIds ([string[]]@('semantic-dynamic'))
-        $target = New-CommMonitorTestPreparedTarget
+        $target = New-CherrugSerialMonitorTestPreparedTarget
         $operation['preparedTargets'] = [object[]]@($target)
         $operation['preparedUtc'] = '2026-07-14T02:04:04.0000000Z'
         switch ($Scenario) {
             'missing' { $operation.preparedTargets = [object[]]@() }
             'extra' {
                 $operation.preparedTargets = [object[]]@(
-                    (New-CommMonitorTestPreparedTarget `
+                    (New-CherrugSerialMonitorTestPreparedTarget `
                         -ObjectId 'desktop-exe'))
             }
             'duplicate' {
                 $operation.preparedTargets = [object[]]@(
                     $target,
-                    (New-CommMonitorTestPreparedTarget))
+                    (New-CherrugSerialMonitorTestPreparedTarget))
             }
             'volume' { $target.volumeSerialNumber = ('0' * 14) }
             'file-id' { $target.fileId = ('3' * 30) }
@@ -7156,31 +7156,31 @@ Describe 'CommMonitor authenticated uninstall operation schema' {
             'sha' { $target.sha256 = ('A' * 64) }
         }
         $arguments.OperationState = $operation
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership operation semantics'
     }
 
     It 'wires operation semantics through NewEnvelope' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         $payload.state = 'UninstallRequested'
-        $payload.operationState = New-CommMonitorTestRequestedOperationState
+        $payload.operationState = New-CherrugSerialMonitorTestRequestedOperationState
         $payload.operationState.resultRelativePath =
             'state\results\wrong.v1.json'
         $key = [byte[]](0..31)
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $key `
-                    -KeyId (Get-CommMonitorSha256Hex -Bytes $key)
+                    -KeyId (Get-CherrugSerialMonitorSha256Hex -Bytes $key)
             } `
             -MessagePattern 'Ownership operation semantics'
     }
 }
 
-Describe 'CommMonitor canonical ownership fixture vectors' {
+Describe 'CherrugSerialMonitor canonical ownership fixture vectors' {
     BeforeEach {
         $fixtureRoot = Join-Path `
             $repoRoot `
@@ -7188,7 +7188,7 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
     }
 
     It 'sorts schema set arrays and owned objects while preserving ordered arrays' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Platform.components = [string[]]@(
             'StartMenuShortcut', 'WPF', 'AI', 'Driver', 'Service')
         $arguments.Roots.AppRoot.AclProfile.AllowedFullControlSids =
@@ -7201,15 +7201,15 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
             value = [string[]]@('z-filter', 'a-filter', 'z-filter')
         }
         $registryValue =
-            New-CommMonitorTestOwnedSemanticDefinition -Type RegistryValue
+            New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type RegistryValue
         $registryValue.identity.kind = 'MultiString'
         $registryValue.identity.value =
             [string[]]@('z-value', 'a-value', 'z-value')
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $arguments `
             -Definition $registryValue
 
-        $payload = New-CommMonitorOwnershipPayload @arguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @arguments
         [string]::Join(',', $payload.platform.components) |
             Should Be 'AI,Driver,Service,StartMenuShortcut,WPF'
         [string]::Join(
@@ -7233,40 +7233,40 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
     }
 
     It 'rejects duplicate ACL set members before authentication' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.Roots.AppRoot.AclProfile.AllowedFullControlSids =
             [string[]]@('S-1-5-18', 'S-1-5-18')
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'canonical set.*duplicate'
     }
 
     It 'rejects duplicate continuation pending-object set members' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallPrepared'
         $arguments.OperationState =
-            New-CommMonitorTestRequestedOperationState
+            New-CherrugSerialMonitorTestRequestedOperationState
         $arguments.OperationState['preparedTargets'] = [object[]]@()
         $arguments.OperationState['preparedUtc'] =
             '2026-07-14T02:04:04.0000000Z'
         $metadata =
-            New-CommMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
+            New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
         $metadata.identity.pendingObjectIds =
             [string[]]@('desktop-exe', 'desktop-exe')
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $arguments `
             -Definition $metadata
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'canonical set.*duplicate'
     }
 
     It 'emits no-newline authentication bytes and single-LF state-file bytes' {
         $sample = [ordered]@{ z = "串口`n监控"; a = 1 }
         $authenticationBytes =
-            Get-CommMonitorCanonicalJsonBytes -InputObject $sample
+            Get-CherrugSerialMonitorCanonicalJsonBytes -InputObject $sample
         $diskBytes =
-            Get-CommMonitorCanonicalStateFileBytes -InputObject $sample
+            Get-CherrugSerialMonitorCanonicalStateFileBytes -InputObject $sample
         $expectedBody = '{"a":1,"z":"串口\n监控"}'
 
         [Text.Encoding]::UTF8.GetString($authenticationBytes) |
@@ -7346,7 +7346,7 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
                     [Globalization.CultureInfo]::GetCultureInfo($cultureName)
                 [Globalization.CultureInfo]::CurrentUICulture =
                     [Globalization.CultureInfo]::GetCultureInfo($cultureName)
-                $material = New-CommMonitorTestCanonicalFixtureMaterial
+                $material = New-CherrugSerialMonitorTestCanonicalFixtureMaterial
 
                 [Convert]::ToBase64String($material.PayloadBytes) |
                     Should Be ([Convert]::ToBase64String($payloadFixture))
@@ -7359,27 +7359,27 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
 
                 $material.KeyId | Should Be $vector.keyId
                 $material.PayloadBytes.Length | Should Be $vector.payload.authLength
-                (Get-CommMonitorSha256Hex -Bytes $material.PayloadBytes) |
+                (Get-CherrugSerialMonitorSha256Hex -Bytes $material.PayloadBytes) |
                     Should Be $vector.payload.authSha256
-                (Get-CommMonitorHmacSha256Hex `
+                (Get-CherrugSerialMonitorHmacSha256Hex `
                         -Key $material.Key `
                         -Bytes $material.PayloadBytes) |
                     Should Be $vector.payload.tag
                 $material.AnchorBindingBytes.Length |
                     Should Be $vector.anchor.authLength
-                (Get-CommMonitorSha256Hex -Bytes $material.AnchorBindingBytes) |
+                (Get-CherrugSerialMonitorSha256Hex -Bytes $material.AnchorBindingBytes) |
                     Should Be $vector.anchor.authSha256
-                (Get-CommMonitorHmacSha256Hex `
+                (Get-CherrugSerialMonitorHmacSha256Hex `
                         -Key $material.Key `
                         -Bytes $material.AnchorBindingBytes) |
                     Should Be $vector.anchor.tag
                 $material.ManifestDiskBytes.Length |
                     Should Be $vector.manifest.diskLength
-                (Get-CommMonitorSha256Hex -Bytes $material.ManifestDiskBytes) |
+                (Get-CherrugSerialMonitorSha256Hex -Bytes $material.ManifestDiskBytes) |
                     Should Be $vector.manifest.diskSha256
                 $material.AnchorDiskBytes.Length |
                     Should Be $vector.anchor.diskLength
-                (Get-CommMonitorSha256Hex -Bytes $material.AnchorDiskBytes) |
+                (Get-CherrugSerialMonitorSha256Hex -Bytes $material.AnchorDiskBytes) |
                     Should Be $vector.anchor.diskSha256
             }
         }
@@ -7390,49 +7390,49 @@ Describe 'CommMonitor canonical ownership fixture vectors' {
     }
 }
 
-Describe 'CommMonitor cross-object ownership semantics' {
+Describe 'CherrugSerialMonitor cross-object ownership semantics' {
     BeforeEach {
         $crossSemanticKey = [byte[]](0..31)
-        $crossSemanticKeyId = Get-CommMonitorSha256Hex -Bytes $crossSemanticKey
+        $crossSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $crossSemanticKey
     }
 
     It 'accepts a fully bound object graph through NewPayload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'PendingReboot'
         $arguments.ContinuationState = [ordered]@{ status = 'Active' }
         $arguments.OperationState =
-            New-CommMonitorTestRequestedOperationState
+            New-CherrugSerialMonitorTestRequestedOperationState
         $arguments.OperationState['preparedTargets'] = [object[]]@()
         $arguments.OperationState['preparedUtc'] =
             '2026-07-14T02:04:04.0000000Z'
         $arguments.OperationState['pendingRebootUtc'] =
             '2026-07-14T02:06:04.0000000Z'
-        [void](Add-CommMonitorTestRegistrySemanticBundle -Payload $arguments)
-        [void](Add-CommMonitorTestServiceSemanticBundle -Payload $arguments)
-        [void](Add-CommMonitorTestContinuationSemanticBundle -Payload $arguments)
-        [void](Add-CommMonitorTestKeyMetadataSemanticObject -Payload $arguments)
+        [void](Add-CherrugSerialMonitorTestRegistrySemanticBundle -Payload $arguments)
+        [void](Add-CherrugSerialMonitorTestServiceSemanticBundle -Payload $arguments)
+        [void](Add-CherrugSerialMonitorTestContinuationSemanticBundle -Payload $arguments)
+        [void](Add-CherrugSerialMonitorTestKeyMetadataSemanticObject -Payload $arguments)
 
-        { New-CommMonitorOwnershipPayload @arguments } | Should Not Throw
+        { New-CherrugSerialMonitorOwnershipPayload @arguments } | Should Not Throw
     }
 
     It 'accepts a fully bound object graph through NewEnvelope' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $payload.state = 'PendingReboot'
         $payload.continuationState = [ordered]@{ status = 'Active' }
         $payload.operationState =
-            New-CommMonitorTestRequestedOperationState
+            New-CherrugSerialMonitorTestRequestedOperationState
         $payload.operationState['preparedTargets'] = [object[]]@()
         $payload.operationState['preparedUtc'] =
             '2026-07-14T02:04:04.0000000Z'
         $payload.operationState['pendingRebootUtc'] =
             '2026-07-14T02:06:04.0000000Z'
-        [void](Add-CommMonitorTestRegistrySemanticBundle -Payload $payload)
-        [void](Add-CommMonitorTestServiceSemanticBundle -Payload $payload)
-        [void](Add-CommMonitorTestContinuationSemanticBundle -Payload $payload)
-        [void](Add-CommMonitorTestKeyMetadataSemanticObject -Payload $payload)
+        [void](Add-CherrugSerialMonitorTestRegistrySemanticBundle -Payload $payload)
+        [void](Add-CherrugSerialMonitorTestServiceSemanticBundle -Payload $payload)
+        [void](Add-CherrugSerialMonitorTestContinuationSemanticBundle -Payload $payload)
+        [void](Add-CherrugSerialMonitorTestKeyMetadataSemanticObject -Payload $payload)
 
         {
-            New-CommMonitorOwnershipEnvelope `
+            New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $crossSemanticKey `
                 -KeyId $crossSemanticKeyId
@@ -7440,10 +7440,10 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'accepts a fully bound ServerCore baseline' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform `
             -PlatformKind ServerCore
         {
-            New-CommMonitorOwnershipEnvelope `
+            New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $crossSemanticKey `
                 -KeyId $crossSemanticKeyId
@@ -7451,25 +7451,25 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects an immutable marker for another product version through NewPayload' {
-        $arguments = New-CommMonitorTestOwnershipPayloadArguments
+        $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $desktopExecutable = @(
             $arguments.OwnedObjects |
                 Where-Object objectId -eq 'desktop-exe')[0]
-        $desktopExecutable.identity.productMarker = 'CommMonitor:9.9.9'
-        Assert-CommMonitorTestThrowsLike `
-            -Action { New-CommMonitorOwnershipPayload @arguments } `
+        $desktopExecutable.identity.productMarker = 'CherrugSerialMonitor:9.9.9'
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
             -MessagePattern 'Ownership cross-object semantics'
     }
 
     It 'rejects an immutable marker for another product version through NewEnvelope' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $desktopExecutable = @(
             $payload.ownedObjects |
                 Where-Object objectId -eq 'desktop-exe')[0]
-        $desktopExecutable.identity.productMarker = 'CommMonitor:9.9.9'
-        Assert-CommMonitorTestThrowsLike `
+        $desktopExecutable.identity.productMarker = 'CherrugSerialMonitor:9.9.9'
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7478,15 +7478,15 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a shortcut target that is not an owned immutable file' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $shortcut = @(
             $payload.ownedObjects |
                 Where-Object type -eq 'Shortcut')[0]
         $shortcut.identity.target =
             'C:\Program Files\Cherrug串口监控\missing.exe'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7495,14 +7495,14 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a shortcut working directory outside its target root' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $shortcut = @(
             $payload.ownedObjects |
                 Where-Object type -eq 'Shortcut')[0]
-        $shortcut.identity.workingDirectory = 'C:\Program Files\CommMonitor'
-        Assert-CommMonitorTestThrowsLike `
+        $shortcut.identity.workingDirectory = 'C:\Program Files\CherrugSerialMonitor'
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7511,12 +7511,12 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a registry key deleted before a value under that key' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $bundle = Add-CommMonitorTestRegistrySemanticBundle -Payload $payload
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $bundle = Add-CherrugSerialMonitorTestRegistrySemanticBundle -Payload $payload
         $bundle.KeyObject.deletePhase = $bundle.ValueObject.deletePhase
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7525,13 +7525,13 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a service image that is not an owned Service immutable file' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $bundle = Add-CommMonitorTestServiceSemanticBundle -Payload $payload
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $bundle = Add-CherrugSerialMonitorTestServiceSemanticBundle -Payload $payload
         $bundle.ServiceObject.identity.imagePath =
-            'C:\Program Files\CommMonitor\service\missing.exe'
-        Assert-CommMonitorTestThrowsLike `
+            'C:\Program Files\CherrugSerialMonitor\service\missing.exe'
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7540,14 +7540,14 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects an event source not bound to an owned service name' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $bundle = Add-CommMonitorTestServiceSemanticBundle -Payload $payload
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $bundle = Add-CherrugSerialMonitorTestServiceSemanticBundle -Payload $payload
         $bundle.EventObject.identity.source = 'AnotherService'
         $bundle.EventObject.identity.registrationPath =
             'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\Application\AnotherService'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7556,13 +7556,13 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects an event message file not bound to its service image' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $bundle = Add-CommMonitorTestServiceSemanticBundle -Payload $payload
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $bundle = Add-CherrugSerialMonitorTestServiceSemanticBundle -Payload $payload
         $bundle.EventObject.identity.messageFile =
-            'C:\Program Files\CommMonitor\service\missing.exe'
-        Assert-CommMonitorTestThrowsLike `
+            'C:\Program Files\CherrugSerialMonitor\service\missing.exe'
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7571,13 +7571,13 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a continuation task for another install identity' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $bundle = Add-CommMonitorTestContinuationSemanticBundle -Payload $payload
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $bundle = Add-CherrugSerialMonitorTestContinuationSemanticBundle -Payload $payload
         $bundle.TaskObject.identity.name =
             'CherrugSerialMonitor-cccccccc-cccc-cccc-cccc-cccccccccccc'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7586,13 +7586,13 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a continuation task whose finalizer is not owned' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $bundle = Add-CommMonitorTestContinuationSemanticBundle -Payload $payload
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $bundle = Add-CherrugSerialMonitorTestContinuationSemanticBundle -Payload $payload
         $bundle.TaskObject.identity.finalizerPath =
             'C:\ProgramData\CherrugSerialMonitor\Installer\missing.exe'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7601,12 +7601,12 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects owned key metadata that differs from payload key metadata' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $keyObject = Add-CommMonitorTestKeyMetadataSemanticObject -Payload $payload
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $keyObject = Add-CherrugSerialMonitorTestKeyMetadataSemanticObject -Payload $payload
         $keyObject.identity.keyId = ('e' * 64)
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7615,16 +7615,16 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a continuation pending object that does not exist' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $metadata =
-            New-CommMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
+            New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
         $metadata.identity.pendingObjectIds = [string[]]@('missing-object')
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $payload `
             -Definition $metadata
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7633,18 +7633,18 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects a continuation pending object that is not removable' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform `
             -RootMode PreExistingCore
         $metadata =
-            New-CommMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
+            New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
         $metadata.identity.pendingObjectIds =
             [string[]]@('core-root-directory')
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $payload `
             -Definition $metadata
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7653,17 +7653,17 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 
     It 'rejects continuation metadata that lists itself as pending' {
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         $metadata =
-            New-CommMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
+            New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ContinuationMetadata
         $metadata.identity.pendingObjectIds =
             [string[]]@('semantic-continuation-metadata')
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $payload `
             -Definition $metadata
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $crossSemanticKey `
                     -KeyId $crossSemanticKeyId
@@ -7672,10 +7672,10 @@ Describe 'CommMonitor cross-object ownership semantics' {
     }
 }
 
-Describe 'CommMonitor owned file and registry semantic identities' {
+Describe 'CherrugSerialMonitor owned file and registry semantic identities' {
     BeforeEach {
         $ownedSemanticKey = [byte[]](0..31)
-        $ownedSemanticKeyId = Get-CommMonitorSha256Hex -Bytes $ownedSemanticKey
+        $ownedSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $ownedSemanticKey
     }
 
     $ownedSemanticPositiveTypes = @(
@@ -7690,20 +7690,20 @@ Describe 'CommMonitor owned file and registry semantic identities' {
         -TestCases $ownedSemanticPositiveTypes {
         param($Type)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type $Type
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type $Type
+        { New-CherrugSerialMonitorOwnedObject -Definition $definition } | Should Not Throw
 
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         if ($Type -eq 'Shortcut') {
             $payload.ownedObjects = [object[]]@(
                 $payload.ownedObjects |
                     Where-Object objectId -ne 'start-menu')
         }
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $payload `
             -Definition $definition
         {
-            New-CommMonitorOwnershipEnvelope `
+            New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $ownedSemanticKey `
                 -KeyId $ownedSemanticKeyId
@@ -7744,7 +7744,7 @@ Describe 'CommMonitor owned file and registry semantic identities' {
         -TestCases $registryKindCases {
         param($Name, $Kind, $ValueCase, $ExpectedType)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type RegistryValue
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type RegistryValue
         $definition.identity.kind = $Kind
         $definition.identity.value = switch ($ValueCase) {
             'String' { 'value' }
@@ -7753,11 +7753,11 @@ Describe 'CommMonitor owned file and registry semantic identities' {
             'StringArray' { [string[]]@('one', 'two', 'one') }
             'Hex' { '00ff10' }
         }
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $payload `
             -Definition $definition
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $ownedSemanticKey `
             -KeyId $ownedSemanticKeyId
@@ -7848,7 +7848,7 @@ Describe 'CommMonitor owned file and registry semantic identities' {
         -TestCases $ownedSemanticNegativeCases {
         param($Name, $Type, $Scenario)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type $Type
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type $Type
         switch ($Scenario) {
             'object-id' { $definition.objectId = 'Semantic-Immutable' }
             'delete-phase' { $definition.deletePhase = -1 }
@@ -7872,7 +7872,7 @@ Describe 'CommMonitor owned file and registry semantic identities' {
                 $definition.identity.created = $true
             }
             'shortcut-created' { $definition.identity.created = $false }
-            'shortcut-target' { $definition.identity.target = 'CommMonitor.App.exe' }
+            'shortcut-target' { $definition.identity.target = 'CherrugSerialMonitor.App.exe' }
             'shortcut-working' { $definition.identity.workingDirectory = 'bin' }
             'shortcut-hash' { $definition.identity.fileSha256 = ('F' * 64) }
             'rv-hive' { $definition.identity.hive = 'HKCU' }
@@ -7904,13 +7904,13 @@ Describe 'CommMonitor owned file and registry semantic identities' {
             'rk-view' { $definition.identity.view = 'Registry32' }
             'rk-created' { $definition.identity.created = $false }
         }
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $payload `
             -Definition $definition
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $ownedSemanticKey `
                     -KeyId $ownedSemanticKeyId
@@ -7926,22 +7926,22 @@ Describe 'CommMonitor owned file and registry semantic identities' {
         -TestCases $ownedSemanticAuthorityCases {
         param($Name, $Authority)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type ImmutableFile
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ImmutableFile
         $definition.ownershipProof = 'PreExistingShared'
         $definition.removeOnUninstall = $true
         if ($Authority -eq 'NewOwnedObject') {
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnedObject -Definition $definition } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
                 -MessagePattern 'Owned object semantics'
         }
         else {
-            $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-            Add-CommMonitorTestOwnedSemanticDefinition `
+            $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+            Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                 -Payload $payload `
                 -Definition $definition
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    New-CommMonitorOwnershipEnvelope `
+                    New-CherrugSerialMonitorOwnershipEnvelope `
                         -Payload $payload `
                         -Key $ownedSemanticKey `
                         -KeyId $ownedSemanticKeyId
@@ -7951,10 +7951,10 @@ Describe 'CommMonitor owned file and registry semantic identities' {
     }
 }
 
-Describe 'CommMonitor owned system and metadata semantic identities' {
+Describe 'CherrugSerialMonitor owned system and metadata semantic identities' {
     BeforeEach {
         $systemSemanticKey = [byte[]](0..31)
-        $systemSemanticKeyId = Get-CommMonitorSha256Hex -Bytes $systemSemanticKey
+        $systemSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $systemSemanticKey
     }
 
     $systemSemanticPositiveTypes = @(
@@ -7971,14 +7971,14 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
         -TestCases $systemSemanticPositiveTypes {
         param($Type)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type $Type
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type $Type
+        { New-CherrugSerialMonitorOwnedObject -Definition $definition } | Should Not Throw
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         if ($Type -in @('ScheduledTask', 'ContinuationMetadata')) {
             $payload.state = 'PendingReboot'
             $payload.continuationState = [ordered]@{ status = 'Active' }
             $payload.operationState =
-                New-CommMonitorTestRequestedOperationState
+                New-CherrugSerialMonitorTestRequestedOperationState
             $payload.operationState['preparedTargets'] = [object[]]@()
             $payload.operationState['preparedUtc'] =
                 '2026-07-14T02:04:04.0000000Z'
@@ -7987,28 +7987,28 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
         }
         switch ($Type) {
             { $_ -in @('Service', 'EventSource') } {
-                [void](Add-CommMonitorTestServiceSemanticBundle `
+                [void](Add-CherrugSerialMonitorTestServiceSemanticBundle `
                         -Payload $payload)
                 break
             }
             'ScheduledTask' {
-                [void](Add-CommMonitorTestContinuationSemanticBundle `
+                [void](Add-CherrugSerialMonitorTestContinuationSemanticBundle `
                         -Payload $payload)
                 break
             }
             'KeyMetadata' {
-                [void](Add-CommMonitorTestKeyMetadataSemanticObject `
+                [void](Add-CherrugSerialMonitorTestKeyMetadataSemanticObject `
                         -Payload $payload)
                 break
             }
             default {
-                Add-CommMonitorTestOwnedSemanticDefinition `
+                Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                     -Payload $payload `
                     -Definition $definition
             }
         }
         {
-            New-CommMonitorOwnershipEnvelope `
+            New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $systemSemanticKey `
                 -KeyId $systemSemanticKeyId
@@ -8021,9 +8021,9 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
             @{ Store = 'LocalMachine\Root' }) {
         param($Store)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type Certificate
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type Certificate
         $definition.identity.store = $Store
-        { New-CommMonitorOwnedObject -Definition $definition } | Should Not Throw
+        { New-CherrugSerialMonitorOwnedObject -Definition $definition } | Should Not Throw
     }
 
     $systemSemanticNegativeCases = @(
@@ -8129,7 +8129,7 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
         -TestCases $systemSemanticNegativeCases {
         param($Name, $Type, $Scenario)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type $Type
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type $Type
         switch ($Scenario) {
             'service-type' { $definition.identity.serviceType = 'KernelDriver' }
             'service-account' { $definition.identity.accountSid = 'S-1-5-19' }
@@ -8195,13 +8195,13 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
                 $definition.ownershipProof = 'VerifiedLegacyAdoption'
             }
         }
-        $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-        Add-CommMonitorTestOwnedSemanticDefinition `
+        $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
             -Payload $payload `
             -Definition $definition
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorOwnershipEnvelope `
+                New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $payload `
                     -Key $systemSemanticKey `
                     -KeyId $systemSemanticKeyId
@@ -8215,21 +8215,21 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
             @{ Authority = 'NewEnvelope' }) {
         param($Authority)
 
-        $definition = New-CommMonitorTestOwnedSemanticDefinition -Type Service
+        $definition = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type Service
         $definition.identity.creationProof = 'PreExistingShared'
         if ($Authority -eq 'NewOwnedObject') {
-            Assert-CommMonitorTestThrowsLike `
-                -Action { New-CommMonitorOwnedObject -Definition $definition } `
+            Assert-CherrugSerialMonitorTestThrowsLike `
+                -Action { New-CherrugSerialMonitorOwnedObject -Definition $definition } `
                 -MessagePattern 'Owned object semantics'
         }
         else {
-            $payload = New-CommMonitorTestOwnershipPayloadForPlatform
-            Add-CommMonitorTestOwnedSemanticDefinition `
+            $payload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+            Add-CherrugSerialMonitorTestOwnedSemanticDefinition `
                 -Payload $payload `
                 -Definition $definition
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    New-CommMonitorOwnershipEnvelope `
+                    New-CherrugSerialMonitorOwnershipEnvelope `
                         -Payload $payload `
                         -Key $systemSemanticKey `
                         -KeyId $systemSemanticKeyId
@@ -8239,10 +8239,10 @@ Describe 'CommMonitor owned system and metadata semantic identities' {
     }
 }
 
-Describe 'CommMonitor ownership root semantic truth table' {
+Describe 'CherrugSerialMonitor ownership root semantic truth table' {
     BeforeEach {
         $rootTestKey = [byte[]](0..31)
-        $rootKeyId = Get-CommMonitorSha256Hex -Bytes $rootTestKey
+        $rootKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $rootTestKey
         $rootManifestPath =
             'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
     }
@@ -8273,10 +8273,10 @@ Describe 'CommMonitor ownership root semantic truth table' {
     It 'accepts the <Name> truth-table row' -TestCases $positiveRootSemanticCases {
         param($Name, $PlatformKind, $RootMode)
 
-        $candidate = New-CommMonitorTestOwnershipPayloadForPlatform `
+        $candidate = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform `
             -PlatformKind $PlatformKind `
             -RootMode $RootMode
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $candidate `
             -Key $rootTestKey `
             -KeyId $rootKeyId
@@ -8386,9 +8386,9 @@ Describe 'CommMonitor ownership root semantic truth table' {
 
         $assertRejected = {
             param($Candidate)
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    New-CommMonitorOwnershipEnvelope `
+                    New-CherrugSerialMonitorOwnershipEnvelope `
                         -Payload $Candidate `
                         -Key $rootTestKey `
                         -KeyId $rootKeyId
@@ -8400,7 +8400,7 @@ Describe 'CommMonitor ownership root semantic truth table' {
             foreach ($field in @(
                     'volumeSerialNumber', 'fileId', 'aclProfile',
                     'physicalCandidatePath', 'ownershipProof', 'adoptionSource')) {
-                $variant = New-CommMonitorTestOwnershipPayloadForPlatform `
+                $variant = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform `
                     -PlatformKind ServerCore
                 switch ($field) {
                     'volumeSerialNumber' {
@@ -8409,7 +8409,7 @@ Describe 'CommMonitor ownership root semantic truth table' {
                     'fileId' { $variant.roots.appRoot[$field] = ('b' * 32) }
                     'aclProfile' {
                         $variant.roots.appRoot[$field] =
-                            New-CommMonitorTestManifestAclProfile
+                            New-CherrugSerialMonitorTestManifestAclProfile
                     }
                     'physicalCandidatePath' {
                         $variant.roots.appRoot[$field] =
@@ -8420,7 +8420,7 @@ Describe 'CommMonitor ownership root semantic truth table' {
                     }
                     'adoptionSource' {
                         $variant.roots.appRoot[$field] =
-                            New-CommMonitorTestLegacyAdoptionSource
+                            New-CherrugSerialMonitorTestLegacyAdoptionSource
                     }
                 }
                 & $assertRejected $variant
@@ -8430,7 +8430,7 @@ Describe 'CommMonitor ownership root semantic truth table' {
 
         if ($Scenario -eq 'active-evidence-bundle') {
             foreach ($field in @('aclProfile', 'physicalCandidatePath', 'ownershipProof')) {
-                $variant = New-CommMonitorTestOwnershipPayloadForPlatform
+                $variant = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
                 $variant.roots.coreRoot[$field] = $null
                 & $assertRejected $variant
             }
@@ -8438,42 +8438,42 @@ Describe 'CommMonitor ownership root semantic truth table' {
         }
 
         if ($Scenario -eq 'root-acl-bundle') {
-            $unprotected = New-CommMonitorTestOwnershipPayloadForPlatform
+            $unprotected = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
             $unprotected.roots.appRoot.aclProfile.areAccessRulesProtected = $false
             & $assertRejected $unprotected
 
-            $writable = New-CommMonitorTestOwnershipPayloadForPlatform
+            $writable = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
             $writable.roots.coreRoot.aclProfile.usersWritable = $true
             & $assertRejected $writable
             return
         }
 
         if ($Scenario -eq 'unsafe-path-bundle') {
-            $unsafeCanonical = New-CommMonitorTestOwnershipPayloadForPlatform
+            $unsafeCanonical = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
             $unsafeCanonical.roots.coreRoot.canonicalPath =
-                'C:\Program Files\..\CommMonitor'
+                'C:\Program Files\..\CherrugSerialMonitor'
             & $assertRejected $unsafeCanonical
 
-            $unsafePhysical = New-CommMonitorTestOwnershipPayloadForPlatform
+            $unsafePhysical = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
             $unsafePhysical.roots.coreRoot.physicalCandidatePath =
-                'C:\Program Files\CommMonitor\..\Else'
+                'C:\Program Files\CherrugSerialMonitor\..\Else'
             & $assertRejected $unsafePhysical
             return
         }
 
         $candidate = if ($Scenario -like 'inactive-*' -or
             $Scenario -eq 'server-core-active') {
-            New-CommMonitorTestOwnershipPayloadForPlatform -PlatformKind ServerCore
+            New-CherrugSerialMonitorTestOwnershipPayloadForPlatform -PlatformKind ServerCore
         }
         elseif ($Scenario -like 'preexisting-*') {
-            New-CommMonitorTestOwnershipPayloadForPlatform -RootMode PreExistingCore
+            New-CherrugSerialMonitorTestOwnershipPayloadForPlatform -RootMode PreExistingCore
         }
         elseif ($Scenario -like 'verified-*' -and
             $Scenario -ne 'verified-nondata') {
-            New-CommMonitorTestOwnershipPayloadForPlatform -RootMode VerifiedData
+            New-CherrugSerialMonitorTestOwnershipPayloadForPlatform -RootMode VerifiedData
         }
         else {
-            New-CommMonitorTestOwnershipPayloadForPlatform
+            New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
         }
 
         switch ($Scenario) {
@@ -8497,13 +8497,13 @@ Describe 'CommMonitor ownership root semantic truth table' {
             }
             'preexisting-adoption' {
                 $candidate.roots.coreRoot.adoptionSource =
-                    New-CommMonitorTestLegacyAdoptionSource
+                    New-CherrugSerialMonitorTestLegacyAdoptionSource
             }
             'verified-nondata' {
                 $root = $candidate.roots.coreRoot
                 $root.createdByInstall = $false
                 $root.ownershipProof = 'VerifiedLegacyAdoption'
-                $source = New-CommMonitorTestLegacyAdoptionSource
+                $source = New-CherrugSerialMonitorTestLegacyAdoptionSource
                 $source.canonicalPath = $root.canonicalPath
                 $source.volumeSerialNumber = $root.volumeSerialNumber
                 $source.fileId = $root.fileId
@@ -8558,18 +8558,18 @@ Describe 'CommMonitor ownership root semantic truth table' {
 
         switch ($Authority) {
             'NewPayload' {
-                $arguments = New-CommMonitorTestOwnershipPayloadArguments
+                $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
                 $arguments.Roots.DataRoot.ContentPolicy = 'EmptyAfterOwnedChildren'
-                Assert-CommMonitorTestThrowsLike `
-                    -Action { New-CommMonitorOwnershipPayload @arguments } `
+                Assert-CherrugSerialMonitorTestThrowsLike `
+                    -Action { New-CherrugSerialMonitorOwnershipPayload @arguments } `
                     -MessagePattern 'Ownership root semantics'
             }
             'NewEnvelope' {
-                $candidate = New-CommMonitorTestOwnershipPayloadForPlatform
+                $candidate = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
                 $candidate.roots.installerRoot.aclProfile.usersWritable = $true
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        New-CommMonitorOwnershipEnvelope `
+                        New-CherrugSerialMonitorOwnershipEnvelope `
                             -Payload $candidate `
                             -Key $rootTestKey `
                             -KeyId $rootKeyId
@@ -8577,36 +8577,36 @@ Describe 'CommMonitor ownership root semantic truth table' {
                     -MessagePattern 'Ownership root semantics'
             }
             'AssertEnvelope' {
-                $candidate = New-CommMonitorTestOwnershipPayloadForPlatform
+                $candidate = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
                 $candidate.roots.aiStateRoot.canonicalPath =
                     'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI-Other'
-                $unchecked = New-CommMonitorTestSignedEnvelopeUnchecked `
+                $unchecked = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                     -Payload $candidate `
                     -Key $rootTestKey
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        Assert-CommMonitorOwnershipEnvelope `
+                        Assert-CherrugSerialMonitorOwnershipEnvelope `
                             -Envelope $unchecked `
                             -Key $rootTestKey
                     } `
                     -MessagePattern 'Ownership root semantics'
             }
             'AssertState' {
-                $candidate = New-CommMonitorTestOwnershipPayloadForPlatform
+                $candidate = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
                 $candidate.roots.coreRoot.canonicalPath =
                     $candidate.roots.appRoot.canonicalPath + '\Nested'
-                $unchecked = New-CommMonitorTestSignedEnvelopeUnchecked `
+                $unchecked = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                     -Payload $candidate `
                     -Key $rootTestKey
-                $anchor = New-CommMonitorOwnershipAnchor `
+                $anchor = New-CherrugSerialMonitorOwnershipAnchor `
                     -Payload $candidate `
                     -PayloadSha256 $unchecked.integrity.payloadSha256 `
                     -ManifestPath $rootManifestPath `
                     -Key $rootTestKey `
                     -KeyId $rootKeyId
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        Assert-CommMonitorOwnershipState `
+                        Assert-CherrugSerialMonitorOwnershipState `
                             -Envelope $unchecked `
                             -Anchor $anchor `
                             -Key $rootTestKey `
@@ -8617,23 +8617,23 @@ Describe 'CommMonitor ownership root semantic truth table' {
                     -MessagePattern 'Ownership root semantics'
             }
             'CAS' {
-                $current = New-CommMonitorTestOwnershipPayloadForPlatform
-                $envelope = New-CommMonitorOwnershipEnvelope `
+                $current = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+                $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
                     -Payload $current `
                     -Key $rootTestKey `
                     -KeyId $rootKeyId
-                $anchor = New-CommMonitorOwnershipAnchor `
+                $anchor = New-CherrugSerialMonitorOwnershipAnchor `
                     -Payload $current `
                     -PayloadSha256 $envelope.integrity.payloadSha256 `
                     -ManifestPath $rootManifestPath `
                     -Key $rootTestKey `
                     -KeyId $rootKeyId
-                $next = Copy-CommMonitorTestOrdinalDictionary -InputObject $current
+                $next = Copy-CherrugSerialMonitorTestOrdinalDictionary -InputObject $current
                 $next.roots.coreRoot.physicalCandidatePath =
                     $next.roots.appRoot.physicalCandidatePath + '\Nested'
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        Update-CommMonitorOwnershipStateCas `
+                        Update-CherrugSerialMonitorOwnershipStateCas `
                             -CurrentEnvelope $envelope `
                             -CurrentAnchor $anchor `
                             -ExpectedRevision 1 `
@@ -8646,18 +8646,18 @@ Describe 'CommMonitor ownership root semantic truth table' {
                     -MessagePattern 'Ownership root semantics'
             }
             'DataRootConsumer' {
-                $candidate = New-CommMonitorTestOwnershipPayloadForPlatform
+                $candidate = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
                 $candidate.roots.dataRoot.present = $false
                 $module = Get-Module CherrugMonitor.InstallHelpers
                 $registered = & $module {
                     param($Payload)
-                    Register-CommMonitorAuthenticatedOwnershipPayload `
+                    Register-CherrugSerialMonitorAuthenticatedOwnershipPayload `
                         -Payload $Payload `
                         -PayloadSha256 ('a' * 64)
                 } $candidate
-                Assert-CommMonitorTestThrowsLike `
+                Assert-CherrugSerialMonitorTestThrowsLike `
                     -Action {
-                        New-CommMonitorDataRootAdoptionEvidence `
+                        New-CherrugSerialMonitorDataRootAdoptionEvidence `
                             -SourceKind AuthenticatedManifestV3 `
                             -AuthenticatedPayload $registered
                     } `
@@ -8667,7 +8667,7 @@ Describe 'CommMonitor ownership root semantic truth table' {
     }
 }
 
-Describe 'CommMonitor authenticated uninstall transition authority' {
+Describe 'CherrugSerialMonitor authenticated uninstall transition authority' {
     $legalTransitionCases = @(
         @{
             Name = 'Committed to Requested'; From = 'Committed'
@@ -8709,7 +8709,7 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
         if ($From -eq 'Abandoned' -and $AbandonedWithoutPreparation) {
             $currentArguments.AbandonedWithoutPreparation = $true
         }
-        $current = New-CommMonitorTestOperationPayloadForState @currentArguments
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState @currentArguments
         $nextArguments = @{ State = $To }
         if ($To -eq 'Abandoned' -and $AbandonedWithoutPreparation) {
             $nextArguments.AbandonedWithoutPreparation = $true
@@ -8724,10 +8724,10 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
         if ($From -eq 'PendingReboot' -and $To -eq 'UninstallRequested') {
             $nextArguments.ActiveContinuation = $true
         }
-        $next = New-CommMonitorTestOperationPayloadForState @nextArguments
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState @nextArguments
 
         {
-            Invoke-CommMonitorTestManifestTransition `
+            Invoke-CherrugSerialMonitorTestManifestTransition `
                 -CurrentPayload $current `
                 -NextPayload $next `
                 -Actor $Actor
@@ -8775,7 +8775,7 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
             $AbandonedWithoutPreparation
         )
 
-        $current = New-CommMonitorTestOperationPayloadForState -State $From
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState -State $From
         $nextArguments = @{ State = $To }
         if ($To -eq 'Abandoned' -and $AbandonedWithoutPreparation) {
             $nextArguments.AbandonedWithoutPreparation = $true
@@ -8790,10 +8790,10 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
         if ($From -eq 'PendingReboot' -and $To -eq 'UninstallRequested') {
             $nextArguments.ActiveContinuation = $true
         }
-        $next = New-CommMonitorTestOperationPayloadForState @nextArguments
-        Assert-CommMonitorTestThrowsLike `
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState @nextArguments
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor $Actor
@@ -8819,11 +8819,11 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     It 'rejects illegal edge <Name>' -TestCases $illegalTransitionCases {
         param($Name, $From, $To, $Actor)
 
-        $current = New-CommMonitorTestOperationPayloadForState -State $From
-        $next = New-CommMonitorTestOperationPayloadForState -State $To
-        Assert-CommMonitorTestThrowsLike `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState -State $From
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState -State $To
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor $Actor
@@ -8832,13 +8832,13 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     }
 
     It 'requires an explicit actor at the public CAS boundary' {
-        $current = New-CommMonitorTestOperationPayloadForState -State Committed
-        $next = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState -State Committed
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested
-        $context = New-CommMonitorTestManifestTransitionContext `
+        $context = New-CherrugSerialMonitorTestManifestTransitionContext `
             -CurrentPayload $current
         {
-            Update-CommMonitorOwnershipManifestCas `
+            Update-CherrugSerialMonitorOwnershipManifestCas `
                 -CurrentManifest $context.Manifest `
                 -CurrentAnchor $context.Anchor `
                 -ExpectedRevision $current.revision `
@@ -8852,12 +8852,12 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     }
 
     It 'rejects a case-confused actor label' {
-        $current = New-CommMonitorTestOperationPayloadForState -State Committed
-        $next = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState -State Committed
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor task5
@@ -8866,12 +8866,12 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     }
 
     It 'rejects a non-actor label' {
-        $current = New-CommMonitorTestOperationPayloadForState -State Committed
-        $next = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState -State Committed
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor Installer
@@ -8891,9 +8891,9 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
         -TestCases $immutableOperationCases {
         param($Name, $Scenario)
 
-        $current = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested
-        $next = New-CommMonitorTestOperationPayloadForState `
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallPrepared
         switch ($Scenario) {
             'operation' {
@@ -8914,9 +8914,9 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
                     '2026-07-14T02:03:05.0000000Z'
             }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor Helper
@@ -8925,14 +8925,14 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     }
 
     It 'preserves prepared target identity through PendingReboot' {
-        $current = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallPrepared
-        $next = New-CommMonitorTestOperationPayloadForState `
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State PendingReboot
         $next.operationState.preparedTargets[0].sha256 = ('9' * 64)
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor Helper
@@ -8941,14 +8941,14 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     }
 
     It 'preserves prepared target identity when Task5 abandons an attempt' {
-        $current = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallPrepared
-        $next = New-CommMonitorTestOperationPayloadForState -State Abandoned
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState -State Abandoned
         $next.operationState.preparedUtc =
             '2026-07-14T02:04:05.0000000Z'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor Task5
@@ -8965,15 +8965,15 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
         -TestCases $replayedRetryCases {
         param($Name, $From)
 
-        $current = New-CommMonitorTestOperationPayloadForState -State $From
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState -State $From
         $nextArguments = @{ State = 'UninstallRequested' }
         if ($From -eq 'PendingReboot') {
             $nextArguments.ActiveContinuation = $true
         }
-        $next = New-CommMonitorTestOperationPayloadForState @nextArguments
-        Assert-CommMonitorTestThrowsLike `
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState @nextArguments
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor Task5
@@ -8994,9 +8994,9 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
         -TestCases $immutableInstallSnapshotCases {
         param($Name, $Scenario)
 
-        $current = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested
-        $next = New-CommMonitorTestOperationPayloadForState `
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallPrepared
         switch ($Scenario) {
             'app-id' {
@@ -9019,9 +9019,9 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
                 $desktop.identity.sha256 = ('9' * 64)
             }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor Helper
@@ -9030,16 +9030,16 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     }
 
     It 'keeps an Active continuation bound across a PendingReboot retry CAS' {
-        $current = New-CommMonitorTestOperationPayloadForState `
+        $current = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State PendingReboot
-        $next = New-CommMonitorTestOperationPayloadForState `
+        $next = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested `
             -OperationId '33333333-3333-3333-3333-333333333333' `
             -Nonce ('7' * 64) `
             -RequestedUtc '2026-07-14T02:08:04.0000000Z'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestManifestTransition `
+                Invoke-CherrugSerialMonitorTestManifestTransition `
                     -CurrentPayload $current `
                     -NextPayload $next `
                     -Actor Task5
@@ -9048,14 +9048,14 @@ Describe 'CommMonitor authenticated uninstall transition authority' {
     }
 }
 
-Describe 'CommMonitor recoverable reboot continuation protocol' {
+Describe 'CherrugSerialMonitor recoverable reboot continuation protocol' {
     BeforeEach {
         $continuationMaterial =
-            New-CommMonitorTestContinuationRecoveryMaterial
+            New-CherrugSerialMonitorTestContinuationRecoveryMaterial
     }
 
     It 'creates an exact authenticated Active envelope for PendingReboot' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Active
 
@@ -9076,17 +9076,17 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         $envelope.payload.task.name | Should Be (
             '\CherrugSerialMonitor\Uninstall-' +
             $continuationMaterial.CurrentPayload.installId)
-        (Assert-CommMonitorContinuationEnvelope `
+        (Assert-CherrugSerialMonitorContinuationEnvelope `
                 -Envelope $envelope `
                 -Key $continuationMaterial.Key).status |
             Should Be 'Active'
     }
 
     It 'resolves an Active PendingReboot pair without admitting helper work' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Active
-        $resolved = Resolve-CommMonitorTestContinuationPair `
+        $resolved = Resolve-CherrugSerialMonitorTestContinuationPair `
             -Material $continuationMaterial `
             -Continuation $envelope
 
@@ -9096,11 +9096,11 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'admits helper work only for an exact Active fresh Requested pair' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Active `
             -UseSuccessor
-        $resolved = Resolve-CommMonitorTestContinuationPair `
+        $resolved = Resolve-CherrugSerialMonitorTestContinuationPair `
             -Material $continuationMaterial `
             -Continuation $envelope `
             -UseSuccessor
@@ -9112,7 +9112,7 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'creates Prepared authority binding predecessor and complete successor' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Prepared
 
@@ -9130,17 +9130,17 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         $envelope.payload.successor.payloadSha256 |
             Should Be $continuationMaterial.SuccessorPayloadSha256
         $envelope.payload.successor.state | Should Be 'UninstallRequested'
-        (ConvertTo-CommMonitorCanonicalJson `
+        (ConvertTo-CherrugSerialMonitorCanonicalJson `
                 -InputObject $envelope.payload.successor.operationState) |
-            Should Be (ConvertTo-CommMonitorCanonicalJson `
+            Should Be (ConvertTo-CherrugSerialMonitorCanonicalJson `
                 -InputObject $continuationMaterial.SuccessorPayload.operationState)
     }
 
     It 'recovers Prepared authority to the exact predecessor before manifest CAS' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Prepared
-        $resolved = Resolve-CommMonitorTestContinuationPair `
+        $resolved = Resolve-CherrugSerialMonitorTestContinuationPair `
             -Material $continuationMaterial `
             -Continuation $envelope
 
@@ -9149,10 +9149,10 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'promotes Prepared authority only after the exact successor manifest CAS' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Prepared
-        $resolved = Resolve-CommMonitorTestContinuationPair `
+        $resolved = Resolve-CherrugSerialMonitorTestContinuationPair `
             -Material $continuationMaterial `
             -Continuation $envelope `
             -UseSuccessor
@@ -9162,10 +9162,10 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'converts a matching Prepared successor into an Active envelope' {
-        $prepared = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Prepared
-        $active = ConvertTo-CommMonitorActiveContinuationEnvelope `
+        $active = ConvertTo-CherrugSerialMonitorActiveContinuationEnvelope `
             -PreparedEnvelope $prepared `
             -Manifest $continuationMaterial.SuccessorManifest `
             -Anchor $continuationMaterial.SuccessorAnchor `
@@ -9177,19 +9177,19 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         $active.payload.status | Should Be 'Active'
         $active.payload.current.payloadSha256 |
             Should Be $continuationMaterial.SuccessorPayloadSha256
-        (Resolve-CommMonitorTestContinuationPair `
+        (Resolve-CherrugSerialMonitorTestContinuationPair `
                 -Material $continuationMaterial `
                 -Continuation $active `
                 -UseSuccessor).HelperAdmission | Should Be $true
     }
 
     It 'does not promote Prepared authority while the predecessor is current' {
-        $prepared = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Prepared
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                ConvertTo-CommMonitorActiveContinuationEnvelope `
+                ConvertTo-CherrugSerialMonitorActiveContinuationEnvelope `
                     -PreparedEnvelope $prepared `
                     -Manifest $continuationMaterial.CurrentManifest `
                     -Anchor $continuationMaterial.CurrentAnchor `
@@ -9203,19 +9203,19 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'does not expose caller-supplied payload as promotion authority' {
-        (Get-Command ConvertTo-CommMonitorActiveContinuationEnvelope).
+        (Get-Command ConvertTo-CherrugSerialMonitorActiveContinuationEnvelope).
             Parameters.ContainsKey('CurrentPayload') | Should Be $false
-        (Get-Command ConvertTo-CommMonitorActiveContinuationEnvelope).
+        (Get-Command ConvertTo-CherrugSerialMonitorActiveContinuationEnvelope).
             Parameters.ContainsKey('CurrentPayloadSha256') | Should Be $false
     }
 
     It 'rejects an Active continuation paired with another valid manifest' {
-        $active = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $active = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Active
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Resolve-CommMonitorTestContinuationPair `
+                Resolve-CherrugSerialMonitorTestContinuationPair `
                     -Material $continuationMaterial `
                     -Continuation $active `
                     -UseSuccessor
@@ -9224,10 +9224,10 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'rejects a Prepared continuation paired with an unrelated manifest' {
-        $prepared = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Prepared
-        $unrelated = New-CommMonitorTestOperationPayloadForState `
+        $unrelated = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested `
             -OperationId '44444444-4444-4444-4444-444444444444' `
             -Nonce ('9' * 64) `
@@ -9236,11 +9236,11 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         $unrelated.revision = 2
         $unrelated.previousPayloadSha256 =
             $continuationMaterial.CurrentPayloadSha256
-        $context = New-CommMonitorTestManifestTransitionContext `
+        $context = New-CherrugSerialMonitorTestManifestTransitionContext `
             -CurrentPayload $unrelated
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Resolve-CommMonitorContinuationPair `
+                Resolve-CherrugSerialMonitorContinuationPair `
                     -Manifest $context.Manifest `
                     -Anchor $context.Anchor `
                     -Continuation $prepared `
@@ -9265,7 +9265,7 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         -TestCases $resignedContinuationMutationCases {
         param($Name, $Scenario)
 
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Active
         switch ($Scenario) {
@@ -9287,22 +9287,22 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             }
             'revision' { $envelope.payload.current.revision = 2 }
         }
-        Update-CommMonitorTestContinuationIntegrity `
+        Update-CherrugSerialMonitorTestContinuationIntegrity `
             -Envelope $envelope `
             -Key $continuationMaterial.Key
         if ($Scenario -in @('pending', 'revision')) {
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Resolve-CommMonitorTestContinuationPair `
+                    Resolve-CherrugSerialMonitorTestContinuationPair `
                         -Material $continuationMaterial `
                         -Continuation $envelope
                 } `
                 -MessagePattern 'Continuation recovery semantics'
         }
         else {
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorContinuationEnvelope `
+                    Assert-CherrugSerialMonitorContinuationEnvelope `
                         -Envelope $envelope `
                         -Key $continuationMaterial.Key
                 } `
@@ -9311,20 +9311,20 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'rejects continuation HMAC tamper' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Active
         $envelope.integrity.tag = ('0' * 64)
-        { Assert-CommMonitorContinuationEnvelope `
+        { Assert-CherrugSerialMonitorContinuationEnvelope `
                 -Envelope $envelope `
                 -Key $continuationMaterial.Key } | Should Throw
     }
 
     It 'rejects a continuation under another key' {
-        $envelope = New-CommMonitorTestContinuationEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial `
             -Material $continuationMaterial `
             -Status Active
-        { Assert-CommMonitorContinuationEnvelope `
+        { Assert-CherrugSerialMonitorContinuationEnvelope `
                 -Envelope $envelope `
                 -Key ([byte[]](31..62)) } | Should Throw
     }
@@ -9341,13 +9341,13 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
         -TestCases $invalidPreparedSuccessorCases {
         param($Name, $Scenario)
 
-        $successor = Copy-CommMonitorTestOrdinalDictionary `
+        $successor = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $continuationMaterial.SuccessorPayload
         switch ($Scenario) {
             'revision' { $successor.revision = 1 }
             'previous' { $successor.previousPayloadSha256 = ('9' * 64) }
             'state' {
-                $successor = New-CommMonitorTestOperationPayloadForState `
+                $successor = New-CherrugSerialMonitorTestOperationPayloadForState `
                     -State UninstallPrepared `
                     -ActiveContinuation
                 $successor.revision = 2
@@ -9359,13 +9359,13 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
             }
             'operation' {
                 $successor.operationState =
-                    New-CommMonitorTestRequestedOperationState `
+                    New-CherrugSerialMonitorTestRequestedOperationState `
                         -PendingObjectIds ([string[]]@('semantic-dynamic'))
             }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorContinuationEnvelope `
+                New-CherrugSerialMonitorContinuationEnvelope `
                     -Status Prepared `
                     -PredecessorPayload $continuationMaterial.CurrentPayload `
                     -PredecessorPayloadSha256 (
@@ -9385,9 +9385,9 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 
     It 'rejects Active authority when helper hash differs from the operation' {
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorContinuationEnvelope `
+                New-CherrugSerialMonitorContinuationEnvelope `
                     -Status Active `
                     -CurrentPayload $continuationMaterial.CurrentPayload `
                     -CurrentPayloadSha256 (
@@ -9406,13 +9406,13 @@ Describe 'CommMonitor recoverable reboot continuation protocol' {
     }
 }
 
-Describe 'CommMonitor independent terminal cleanup authority' {
+Describe 'CherrugSerialMonitor independent terminal cleanup authority' {
     BeforeEach {
-        $terminalMaterial = New-CommMonitorTestTerminalCleanupMaterial
+        $terminalMaterial = New-CherrugSerialMonitorTestTerminalCleanupMaterial
     }
 
     It 'derives the stable terminal authority identity from the exact descriptor' {
-        Get-CommMonitorTerminalCleanupAuthorityIdentity `
+        Get-CherrugSerialMonitorTerminalCleanupAuthorityIdentity `
             -CleanupId $terminalMaterial.CleanupId `
             -Nonce $terminalMaterial.Nonce `
             -TerminalKeyRecord $terminalMaterial.TerminalKey.Record `
@@ -9423,7 +9423,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'creates one exact self-contained Prepared terminal envelope' {
-        $envelope = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
 
         [string]::Join(',', [string[]]$envelope.Keys) |
@@ -9439,24 +9439,24 @@ Describe 'CommMonitor independent terminal cleanup authority' {
         $envelope.payload.successor.state | Should Be 'FinalizingAbsent'
         $envelope.payload.successor.payloadSha256 |
             Should Be $terminalMaterial.SuccessorPayloadSha256
-        (Assert-CommMonitorTerminalCleanupEnvelope `
+        (Assert-CherrugSerialMonitorTerminalCleanupEnvelope `
                 -Envelope $envelope `
                 -UnprotectScript $terminalMaterial.UnprotectScript).status |
             Should Be 'Prepared'
     }
 
     It 'never serializes the plaintext terminal cleanup key' {
-        $envelope = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $json = ConvertTo-CommMonitorCanonicalJson -InputObject $envelope
+        $json = ConvertTo-CherrugSerialMonitorCanonicalJson -InputObject $envelope
         $json.Contains([Convert]::ToBase64String(
                 $terminalMaterial.TerminalKey.KeyBytes)) | Should Be $false
     }
 
     It 'treats Prepared authority as removable before manifest CAS' {
-        $envelope = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $resolved = Resolve-CommMonitorTerminalCleanupAuthority `
+        $resolved = Resolve-CherrugSerialMonitorTerminalCleanupAuthority `
             -Envelope $envelope `
             -UnprotectScript $terminalMaterial.UnprotectScript `
             -Manifest $terminalMaterial.CurrentManifest `
@@ -9471,9 +9471,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'recovers Prepared authority for promotion after manifest CAS' {
-        $envelope = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $resolved = Resolve-CommMonitorTerminalCleanupAuthority `
+        $resolved = Resolve-CherrugSerialMonitorTerminalCleanupAuthority `
             -Envelope $envelope `
             -UnprotectScript $terminalMaterial.UnprotectScript `
             -Manifest $terminalMaterial.SuccessorManifest `
@@ -9488,9 +9488,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'promotes the same authority to Active only for its exact successor' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $active = ConvertTo-CommMonitorActiveTerminalCleanupEnvelope `
+        $active = ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope `
             -PreparedEnvelope $prepared `
             -Manifest $terminalMaterial.SuccessorManifest `
             -Anchor $terminalMaterial.SuccessorAnchor `
@@ -9505,7 +9505,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             Should Be $prepared.payload.authorityIdentity
         $active.payload.key.protectedBlob |
             Should Be $prepared.payload.key.protectedBlob
-        $resolved = Resolve-CommMonitorTerminalCleanupAuthority `
+        $resolved = Resolve-CherrugSerialMonitorTerminalCleanupAuthority `
             -Envelope $active `
             -UnprotectScript $terminalMaterial.UnprotectScript `
             -Manifest $terminalMaterial.SuccessorManifest `
@@ -9519,9 +9519,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'keeps Active terminal authority valid after manifest state is absent' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $active = ConvertTo-CommMonitorActiveTerminalCleanupEnvelope `
+        $active = ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope `
             -PreparedEnvelope $prepared `
             -Manifest $terminalMaterial.SuccessorManifest `
             -Anchor $terminalMaterial.SuccessorAnchor `
@@ -9530,7 +9530,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -ExpectedAppId $terminalMaterial.CurrentPayload.appId `
             -ExpectedInstallId $terminalMaterial.CurrentPayload.installId `
             -UnprotectScript $terminalMaterial.UnprotectScript
-        $resolved = Resolve-CommMonitorTerminalCleanupAuthority `
+        $resolved = Resolve-CherrugSerialMonitorTerminalCleanupAuthority `
             -Envelope $active `
             -UnprotectScript $terminalMaterial.UnprotectScript
 
@@ -9539,11 +9539,11 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'does not treat Prepared authority as independent cleanup authority' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Resolve-CommMonitorTerminalCleanupAuthority `
+                Resolve-CherrugSerialMonitorTerminalCleanupAuthority `
                     -Envelope $prepared `
                     -UnprotectScript $terminalMaterial.UnprotectScript
             } `
@@ -9551,9 +9551,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects Active authority while the predecessor manifest is current' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $active = ConvertTo-CommMonitorActiveTerminalCleanupEnvelope `
+        $active = ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope `
             -PreparedEnvelope $prepared `
             -Manifest $terminalMaterial.SuccessorManifest `
             -Anchor $terminalMaterial.SuccessorAnchor `
@@ -9562,9 +9562,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -ExpectedAppId $terminalMaterial.CurrentPayload.appId `
             -ExpectedInstallId $terminalMaterial.CurrentPayload.installId `
             -UnprotectScript $terminalMaterial.UnprotectScript
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Resolve-CommMonitorTerminalCleanupAuthority `
+                Resolve-CherrugSerialMonitorTerminalCleanupAuthority `
                     -Envelope $active `
                     -UnprotectScript $terminalMaterial.UnprotectScript `
                     -Manifest $terminalMaterial.CurrentManifest `
@@ -9578,16 +9578,16 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects terminal authority paired with an unrelated manifest' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $unrelated = New-CommMonitorTestOperationPayloadForState `
+        $unrelated = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallPrepared
         $unrelated.operationState.preparedTargets[0].sha256 = ('9' * 64)
-        $context = New-CommMonitorTestManifestTransitionContext `
+        $context = New-CherrugSerialMonitorTestManifestTransitionContext `
             -CurrentPayload $unrelated
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Resolve-CommMonitorTerminalCleanupAuthority `
+                Resolve-CherrugSerialMonitorTerminalCleanupAuthority `
                     -Envelope $prepared `
                     -UnprotectScript $terminalMaterial.UnprotectScript `
                     -Manifest $context.Manifest `
@@ -9611,7 +9611,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
         -TestCases $terminalIntegrityMutationCases {
         param($Name, $Scenario)
 
-        $envelope = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
         switch ($Scenario) {
             'blob' { $envelope.payload.key.protectedBlob = 'AA==' }
@@ -9621,9 +9621,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             'key-id' { $envelope.payload.key.keyId = ('0' * 64) }
             'hmac' { $envelope.integrity.tag = ('0' * 64) }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Assert-CommMonitorTerminalCleanupEnvelope `
+                Assert-CherrugSerialMonitorTerminalCleanupEnvelope `
                     -Envelope $envelope `
                     -UnprotectScript $terminalMaterial.UnprotectScript
             } `
@@ -9631,11 +9631,11 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'fails closed when DPAPI unprotect fails' {
-        $envelope = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Assert-CommMonitorTerminalCleanupEnvelope `
+                Assert-CherrugSerialMonitorTerminalCleanupEnvelope `
                     -Envelope $envelope `
                     -UnprotectScript { throw 'DPAPI unavailable' }
             } `
@@ -9656,7 +9656,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
         -TestCases $resignedTerminalMutationCases {
         param($Name, $Scenario)
 
-        $envelope = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $envelope = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
         switch ($Scenario) {
             'unknown' { $envelope.payload['unexpected'] = $true }
@@ -9684,12 +9684,12 @@ Describe 'CommMonitor independent terminal cleanup authority' {
                 $envelope.payload.authorityIdentity = ('0' * 64)
             }
         }
-        Update-CommMonitorTestTerminalCleanupIntegrity `
+        Update-CherrugSerialMonitorTestTerminalCleanupIntegrity `
             -Envelope $envelope `
             -Key $terminalMaterial.TerminalKey.KeyBytes
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Assert-CommMonitorTerminalCleanupEnvelope `
+                Assert-CherrugSerialMonitorTerminalCleanupEnvelope `
                     -Envelope $envelope `
                     -UnprotectScript $terminalMaterial.UnprotectScript
             } `
@@ -9708,7 +9708,7 @@ Describe 'CommMonitor independent terminal cleanup authority' {
         -TestCases $invalidTerminalSuccessorCases {
         param($Name, $Scenario)
 
-        $successor = Copy-CommMonitorTestOrdinalDictionary `
+        $successor = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $terminalMaterial.SuccessorPayload
         switch ($Scenario) {
             'revision' { $successor.revision = 1 }
@@ -9724,9 +9724,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
                 $successor.operationState.terminalEnvelopeSha256 = ('9' * 64)
             }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTerminalCleanupEnvelope `
+                New-CherrugSerialMonitorTerminalCleanupEnvelope `
                     -Status Prepared `
                     -PredecessorPayload $terminalMaterial.CurrentPayload `
                     -PredecessorPayloadSha256 (
@@ -9748,13 +9748,13 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'authorizes the terminal manifest CAS only with matching Prepared authority' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        Test-CommMonitorTerminalPreparationCapability `
+        Test-CherrugSerialMonitorTerminalPreparationCapability `
             -Capability (
                 $terminalMaterial.TerminalPreparationCapability) |
             Should Be $true
-        $updated = Invoke-CommMonitorTestTerminalManifestCas `
+        $updated = Invoke-CherrugSerialMonitorTestTerminalManifestCas `
             -Material $terminalMaterial `
             -TerminalCleanupEnvelope $prepared `
             -TerminalUnprotectScript $terminalMaterial.UnprotectScript
@@ -9762,19 +9762,19 @@ Describe 'CommMonitor independent terminal cleanup authority' {
         $updated.ActiveEnvelope.payload.state | Should Be 'FinalizingAbsent'
         $updated.ActiveEnvelope.payload.operationState.terminalEnvelopeSha256 |
             Should Be $terminalMaterial.AuthorityIdentity
-        Test-CommMonitorTerminalPreparationCapability `
+        Test-CherrugSerialMonitorTerminalPreparationCapability `
             -Capability (
                 $terminalMaterial.TerminalPreparationCapability) |
             Should Be $false
     }
 
     It 'rejects a copied preparation capability during envelope creation' {
-        $copy = Copy-CommMonitorTestOrdinalDictionary `
+        $copy = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject (
                 $terminalMaterial.TerminalPreparationCapability)
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+                New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
                     -Material $terminalMaterial `
                     -TerminalPreparationCapability $copy
             } `
@@ -9782,14 +9782,14 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects a copied preparation capability during terminal CAS' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $copy = Copy-CommMonitorTestOrdinalDictionary `
+        $copy = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject (
                 $terminalMaterial.TerminalPreparationCapability)
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestTerminalManifestCas `
+                Invoke-CherrugSerialMonitorTestTerminalManifestCas `
                     -Material $terminalMaterial `
                     -TerminalCleanupEnvelope $prepared `
                     -TerminalUnprotectScript (
@@ -9800,16 +9800,16 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects replay after the preparation capability is consumed' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        [void](Invoke-CommMonitorTestTerminalManifestCas `
+        [void](Invoke-CherrugSerialMonitorTestTerminalManifestCas `
             -Material $terminalMaterial `
             -TerminalCleanupEnvelope $prepared `
             -TerminalUnprotectScript $terminalMaterial.UnprotectScript)
 
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestTerminalManifestCas `
+                Invoke-CherrugSerialMonitorTestTerminalManifestCas `
                     -Material $terminalMaterial `
                     -TerminalCleanupEnvelope $prepared `
                     -TerminalUnprotectScript (
@@ -9819,9 +9819,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects terminal manifest CAS without Prepared authority' {
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestTerminalManifestCas `
+                Invoke-CherrugSerialMonitorTestTerminalManifestCas `
                     -Material $terminalMaterial `
                     -OmitTerminalAuthority
             } `
@@ -9829,17 +9829,17 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects Prepared authority bound to another terminal successor' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $next = Copy-CommMonitorTestOrdinalDictionary `
+        $next = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $terminalMaterial.SuccessorPayload
-        $next.operationState = Copy-CommMonitorTestOrdinalDictionary `
+        $next.operationState = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $terminalMaterial.SuccessorPayload.operationState
         $next.operationState.finalizingUtc =
             '2026-07-14T02:07:05.0000000Z'
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestTerminalManifestCas `
+                Invoke-CherrugSerialMonitorTestTerminalManifestCas `
                     -Material $terminalMaterial `
                     -NextPayload $next `
                     -TerminalCleanupEnvelope $prepared `
@@ -9850,9 +9850,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects Active authority as input to terminal manifest CAS' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        $active = ConvertTo-CommMonitorActiveTerminalCleanupEnvelope `
+        $active = ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope `
             -PreparedEnvelope $prepared `
             -Manifest $terminalMaterial.SuccessorManifest `
             -Anchor $terminalMaterial.SuccessorAnchor `
@@ -9861,9 +9861,9 @@ Describe 'CommMonitor independent terminal cleanup authority' {
             -ExpectedAppId $terminalMaterial.CurrentPayload.appId `
             -ExpectedInstallId $terminalMaterial.CurrentPayload.installId `
             -UnprotectScript $terminalMaterial.UnprotectScript
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestTerminalManifestCas `
+                Invoke-CherrugSerialMonitorTestTerminalManifestCas `
                     -Material $terminalMaterial `
                     -TerminalCleanupEnvelope $active `
                     -TerminalUnprotectScript (
@@ -9873,11 +9873,11 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'rejects terminal manifest CAS when cleanup key unprotect fails' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Invoke-CommMonitorTestTerminalManifestCas `
+                Invoke-CherrugSerialMonitorTestTerminalManifestCas `
                     -Material $terminalMaterial `
                     -TerminalCleanupEnvelope $prepared `
                     -TerminalUnprotectScript { throw 'DPAPI unavailable' }
@@ -9886,11 +9886,11 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 
     It 'does not promote terminal authority against the predecessor payload' {
-        $prepared = New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+        $prepared = New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
             -Material $terminalMaterial
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                ConvertTo-CommMonitorActiveTerminalCleanupEnvelope `
+                ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope `
                     -PreparedEnvelope $prepared `
                     -Manifest $terminalMaterial.CurrentManifest `
                     -Anchor $terminalMaterial.CurrentAnchor `
@@ -9905,13 +9905,13 @@ Describe 'CommMonitor independent terminal cleanup authority' {
     }
 }
 
-Describe 'CommMonitor terminal cleanup execution planning' {
+Describe 'CherrugSerialMonitor terminal cleanup execution planning' {
     BeforeEach {
-        $cleanupMaterial = New-CommMonitorTestTerminalCleanupMaterial
+        $cleanupMaterial = New-CherrugSerialMonitorTestTerminalCleanupMaterial
         $cleanupPrepared =
-            New-CommMonitorTestTerminalCleanupEnvelopeForMaterial `
+            New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial `
                 -Material $cleanupMaterial
-        $cleanupActive = ConvertTo-CommMonitorActiveTerminalCleanupEnvelope `
+        $cleanupActive = ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope `
             -PreparedEnvelope $cleanupPrepared `
             -Manifest $cleanupMaterial.SuccessorManifest `
             -Anchor $cleanupMaterial.SuccessorAnchor `
@@ -9921,11 +9921,11 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             -ExpectedInstallId $cleanupMaterial.CurrentPayload.installId `
             -UnprotectScript $cleanupMaterial.UnprotectScript
         $liveTerminalObjects =
-            New-CommMonitorTestTerminalLiveObjects -Material $cleanupMaterial
+            New-CherrugSerialMonitorTestTerminalLiveObjects -Material $cleanupMaterial
     }
 
     It 'emits exact identity-held deletes followed by terminal authority last' {
-        $actions = Get-CommMonitorTerminalCleanupActions `
+        $actions = Get-CherrugSerialMonitorTerminalCleanupActions `
             -ActiveEnvelope $cleanupActive `
             -LiveObjects $liveTerminalObjects `
             -UnprotectScript $cleanupMaterial.UnprotectScript
@@ -9945,7 +9945,7 @@ Describe 'CommMonitor terminal cleanup execution planning' {
         $liveTerminalObjects[1] = [ordered]@{
             objectId = 'anchor'; status = 'Absent'
         }
-        $actions = Get-CommMonitorTerminalCleanupActions `
+        $actions = Get-CherrugSerialMonitorTerminalCleanupActions `
             -ActiveEnvelope $cleanupActive `
             -LiveObjects $liveTerminalObjects `
             -UnprotectScript $cleanupMaterial.UnprotectScript
@@ -9961,7 +9961,7 @@ Describe 'CommMonitor terminal cleanup execution planning' {
                 status = 'Absent'
             }
         }
-        $actions = Get-CommMonitorTerminalCleanupActions `
+        $actions = Get-CherrugSerialMonitorTerminalCleanupActions `
             -ActiveEnvelope $cleanupActive `
             -LiveObjects $liveTerminalObjects `
             -UnprotectScript $cleanupMaterial.UnprotectScript
@@ -9972,9 +9972,9 @@ Describe 'CommMonitor terminal cleanup execution planning' {
     }
 
     It 'never emits cleanup actions from Prepared authority' {
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Get-CommMonitorTerminalCleanupActions `
+                Get-CherrugSerialMonitorTerminalCleanupActions `
                     -ActiveEnvelope $cleanupPrepared `
                     -LiveObjects $liveTerminalObjects `
                     -UnprotectScript $cleanupMaterial.UnprotectScript
@@ -10025,9 +10025,9 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             'size' { $liveTerminalObjects[0].size = [long]999 }
             'hash' { $liveTerminalObjects[0].sha256 = ('9' * 64) }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Get-CommMonitorTerminalCleanupActions `
+                Get-CherrugSerialMonitorTerminalCleanupActions `
                     -ActiveEnvelope $cleanupActive `
                     -LiveObjects $liveTerminalObjects `
                     -UnprotectScript $cleanupMaterial.UnprotectScript
@@ -10037,8 +10037,8 @@ Describe 'CommMonitor terminal cleanup execution planning' {
 
     It 'removes only the exact empty state directory before InstallerRoot' {
         $directories =
-            New-CommMonitorTestPostTerminalDirectoryObservations
-        $actions = Get-CommMonitorPostTerminalDirectoryCleanupActions `
+            New-CherrugSerialMonitorTestPostTerminalDirectoryObservations
+        $actions = Get-CherrugSerialMonitorPostTerminalDirectoryCleanupActions `
             -TerminalAuthorityPresent $false `
             -Directories $directories
 
@@ -10051,14 +10051,14 @@ Describe 'CommMonitor terminal cleanup execution planning' {
 
     It 'skips a fixed container directory that is already absent' {
         $directories =
-            New-CommMonitorTestPostTerminalDirectoryObservations
+            New-CherrugSerialMonitorTestPostTerminalDirectoryObservations
         $directories[0] = [ordered]@{
             role = 'StateDirectory'
             canonicalPath =
                 'C:\ProgramData\CherrugSerialMonitor\Installer\state'
             exists = $false
         }
-        $actions = Get-CommMonitorPostTerminalDirectoryCleanupActions `
+        $actions = Get-CherrugSerialMonitorPostTerminalDirectoryCleanupActions `
             -TerminalAuthorityPresent $false `
             -Directories $directories
 
@@ -10081,7 +10081,7 @@ Describe 'CommMonitor terminal cleanup execution planning' {
         param($Name, $Scenario)
 
         $directories =
-            New-CommMonitorTestPostTerminalDirectoryObservations
+            New-CherrugSerialMonitorTestPostTerminalDirectoryObservations
         $authorityPresent = $false
         switch ($Scenario) {
             'authority' { $authorityPresent = $true }
@@ -10092,9 +10092,9 @@ Describe 'CommMonitor terminal cleanup execution planning' {
             'path' { $directories[0].canonicalPath = 'C:\Other\state' }
             'missing' { $directories = [object[]]@($directories[0]) }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Get-CommMonitorPostTerminalDirectoryCleanupActions `
+                Get-CherrugSerialMonitorPostTerminalDirectoryCleanupActions `
                     -TerminalAuthorityPresent $authorityPresent `
                     -Directories $directories
             } `
@@ -10102,8 +10102,8 @@ Describe 'CommMonitor terminal cleanup execution planning' {
     }
 
     It 'reports complete only when every authority, product root and residual is absent' {
-        Test-CommMonitorTerminalCleanupComplete `
-            -Observation (New-CommMonitorTestTerminalCompletionObservation) |
+        Test-CherrugSerialMonitorTerminalCleanupComplete `
+            -Observation (New-CherrugSerialMonitorTestTerminalCompletionObservation) |
             Should Be $true
     }
 
@@ -10121,32 +10121,32 @@ Describe 'CommMonitor terminal cleanup execution planning' {
         -TestCases $incompleteTerminalCases {
         param($Name, $Field)
 
-        $observation = New-CommMonitorTestTerminalCompletionObservation
+        $observation = New-CherrugSerialMonitorTestTerminalCompletionObservation
         if ($Field -eq 'residualObjectIds') {
             $observation[$Field] = [object[]]@('helper-exe')
         }
         else {
             $observation[$Field] = $true
         }
-        Test-CommMonitorTerminalCleanupComplete -Observation $observation |
+        Test-CherrugSerialMonitorTerminalCleanupComplete -Observation $observation |
             Should Be $false
     }
 
     It 'rejects unknown completion observation fields' {
-        $observation = New-CommMonitorTestTerminalCompletionObservation
+        $observation = New-CherrugSerialMonitorTestTerminalCompletionObservation
         $observation['unexpected'] = $true
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Test-CommMonitorTerminalCleanupComplete `
+                Test-CherrugSerialMonitorTerminalCleanupComplete `
                     -Observation $observation
             } `
             -MessagePattern 'Terminal completion schema'
     }
 }
 
-Describe 'CommMonitor authenticated uninstall result protocol' {
+Describe 'CherrugSerialMonitor authenticated uninstall result protocol' {
     BeforeEach {
-        $resultMaterial = New-CommMonitorTestUninstallResultMaterial
+        $resultMaterial = New-CherrugSerialMonitorTestUninstallResultMaterial
     }
 
     $validResultCases = @(
@@ -10158,10 +10158,10 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     It 'accepts exact <Status> result matrix' -TestCases $validResultCases {
         param($Status, $ExitCode, $RebootRequired)
 
-        $envelope = New-CommMonitorTestUninstallResultEnvelope `
+        $envelope = New-CherrugSerialMonitorTestUninstallResultEnvelope `
             -Material $resultMaterial `
             -Status $Status
-        $payload = Assert-CommMonitorUninstallResultEnvelope `
+        $payload = Assert-CherrugSerialMonitorUninstallResultEnvelope `
             -Envelope $envelope `
             -ExpectedManifestPayload $resultMaterial.Payload `
             -ExpectedManifestPayloadSha256 $resultMaterial.PayloadSha256 `
@@ -10177,7 +10177,7 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     }
 
     It 'creates the exact result envelope and payload field sets' {
-        $envelope = New-CommMonitorTestUninstallResultEnvelope `
+        $envelope = New-CherrugSerialMonitorTestUninstallResultEnvelope `
             -Material $resultMaterial `
             -Status Completed
 
@@ -10194,7 +10194,7 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     }
 
     It 'hashes decoded operation nonce bytes instead of serializing the nonce' {
-        $envelope = New-CommMonitorTestUninstallResultEnvelope `
+        $envelope = New-CherrugSerialMonitorTestUninstallResultEnvelope `
             -Material $resultMaterial `
             -Status Completed
         $nonceBytes = [byte[]]::new(32)
@@ -10203,8 +10203,8 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
         }
 
         $envelope.payload.nonceSha256 |
-            Should Be (Get-CommMonitorSha256Hex -Bytes $nonceBytes)
-        (ConvertTo-CommMonitorCanonicalJson -InputObject $envelope).
+            Should Be (Get-CherrugSerialMonitorSha256Hex -Bytes $nonceBytes)
+        (ConvertTo-CherrugSerialMonitorCanonicalJson -InputObject $envelope).
             Contains(('1' * 64)) | Should Be $false
     }
 
@@ -10221,9 +10221,9 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     It 'rejects result matrix <Name>' -TestCases $invalidResultMatrixCases {
         param($Name, $Status, $ExitCode, $Reboot)
 
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTestUninstallResultEnvelope `
+                New-CherrugSerialMonitorTestUninstallResultEnvelope `
                     -Material $resultMaterial `
                     -Status $Status `
                     -ExitCode $ExitCode `
@@ -10282,9 +10282,9 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
                     })
             }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTestUninstallResultEnvelope `
+                New-CherrugSerialMonitorTestUninstallResultEnvelope `
                     -Material $resultMaterial `
                     -Status $Status `
                     -Outcomes $outcomes
@@ -10293,9 +10293,9 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     }
 
     It 'rejects helper image hash not bound to the operation' {
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorUninstallResultEnvelope `
+                New-CherrugSerialMonitorUninstallResultEnvelope `
                     -ManifestPayload $resultMaterial.Payload `
                     -ManifestPayloadSha256 $resultMaterial.PayloadSha256 `
                     -ResultId $resultMaterial.ResultId `
@@ -10317,9 +10317,9 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     }
 
     It 'rejects result creation before UninstallPrepared' {
-        $requested = New-CommMonitorTestOperationPayloadForState `
+        $requested = New-CherrugSerialMonitorTestOperationPayloadForState `
             -State UninstallRequested
-        $context = New-CommMonitorTestManifestTransitionContext `
+        $context = New-CherrugSerialMonitorTestManifestTransitionContext `
             -CurrentPayload $requested
         $copy = [pscustomobject]@{
             Payload = $requested
@@ -10331,9 +10331,9 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
             HelperCreationUtc = $resultMaterial.HelperCreationUtc
             CreatedUtc = $resultMaterial.CreatedUtc
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTestUninstallResultEnvelope `
+                New-CherrugSerialMonitorTestUninstallResultEnvelope `
                     -Material $copy `
                     -Status Completed
             } `
@@ -10353,7 +10353,7 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
         -TestCases $resignedResultMutationCases {
         param($Name, $Scenario)
 
-        $envelope = New-CommMonitorTestUninstallResultEnvelope `
+        $envelope = New-CherrugSerialMonitorTestUninstallResultEnvelope `
             -Material $resultMaterial `
             -Status Completed
         switch ($Scenario) {
@@ -10378,12 +10378,12 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
                 $envelope.payload.outcomes[0].outcome = 'Unknown'
             }
         }
-        Update-CommMonitorTestUninstallResultIntegrity `
+        Update-CherrugSerialMonitorTestUninstallResultIntegrity `
             -Envelope $envelope `
             -Key $resultMaterial.Key
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Assert-CommMonitorUninstallResultEnvelope `
+                Assert-CherrugSerialMonitorUninstallResultEnvelope `
                     -Envelope $envelope `
                     -ExpectedManifestPayload $resultMaterial.Payload `
                     -ExpectedManifestPayloadSha256 (
@@ -10394,20 +10394,20 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     }
 
     It 'rejects result HMAC tamper and another manifest key' {
-        $envelope = New-CommMonitorTestUninstallResultEnvelope `
+        $envelope = New-CherrugSerialMonitorTestUninstallResultEnvelope `
             -Material $resultMaterial `
             -Status Completed
         $envelope.integrity.tag = ('0' * 64)
-        { Assert-CommMonitorUninstallResultEnvelope `
+        { Assert-CherrugSerialMonitorUninstallResultEnvelope `
                 -Envelope $envelope `
                 -ExpectedManifestPayload $resultMaterial.Payload `
                 -ExpectedManifestPayloadSha256 $resultMaterial.PayloadSha256 `
                 -Key $resultMaterial.Key } | Should Throw
 
-        $envelope = New-CommMonitorTestUninstallResultEnvelope `
+        $envelope = New-CherrugSerialMonitorTestUninstallResultEnvelope `
             -Material $resultMaterial `
             -Status Completed
-        { Assert-CommMonitorUninstallResultEnvelope `
+        { Assert-CherrugSerialMonitorUninstallResultEnvelope `
                 -Envelope $envelope `
                 -ExpectedManifestPayload $resultMaterial.Payload `
                 -ExpectedManifestPayloadSha256 $resultMaterial.PayloadSha256 `
@@ -10424,10 +10424,10 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
                     [Globalization.CultureInfo]::GetCultureInfo($cultureName)
                 [Globalization.CultureInfo]::CurrentUICulture =
                     [Globalization.CultureInfo]::GetCultureInfo($cultureName)
-                $envelope = New-CommMonitorTestUninstallResultEnvelope `
+                $envelope = New-CherrugSerialMonitorTestUninstallResultEnvelope `
                     -Material $resultMaterial `
                     -Status Completed
-                $bytes = Get-CommMonitorCanonicalStateFileBytes `
+                $bytes = Get-CherrugSerialMonitorCanonicalStateFileBytes `
                     -InputObject $envelope
                 $bytes[-1] | Should Be 0x0a
                 $bytes[-2] | Should Not Be 0x0a
@@ -10447,14 +10447,14 @@ Describe 'CommMonitor authenticated uninstall result protocol' {
     }
 }
 
-Describe 'CommMonitor one-time terminal preparation capability' {
+Describe 'CherrugSerialMonitor one-time terminal preparation capability' {
     BeforeEach {
         $preparationMaterial =
-            New-CommMonitorTestTerminalPreparationMaterial
+            New-CherrugSerialMonitorTestTerminalPreparationMaterial
     }
 
     It 'creates an opaque registered capability from completed evidence' {
-        $capability = New-CommMonitorTerminalPreparationCapability `
+        $capability = New-CherrugSerialMonitorTerminalPreparationCapability `
             -CompletedResultEnvelope (
                 $preparationMaterial.CompletedResult) `
             -ManifestPayload (
@@ -10472,12 +10472,12 @@ Describe 'CommMonitor one-time terminal preparation capability' {
             'resultEnvelopeSha256,manifestPayloadSha256,' +
             'residualEvidenceSha256')
         $capability.schemaVersion | Should Be 1
-        Test-CommMonitorTerminalPreparationCapability `
+        Test-CherrugSerialMonitorTerminalPreparationCapability `
             -Capability $capability | Should Be $true
     }
 
     It 'rejects a copied or deserialized capability token' {
-        $capability = New-CommMonitorTerminalPreparationCapability `
+        $capability = New-CherrugSerialMonitorTerminalPreparationCapability `
             -CompletedResultEnvelope (
                 $preparationMaterial.CompletedResult) `
             -ManifestPayload (
@@ -10487,15 +10487,15 @@ Describe 'CommMonitor one-time terminal preparation capability' {
             -ManifestKey $preparationMaterial.ResultMaterial.Key `
             -ResidualObservation (
                 $preparationMaterial.ResidualObservation)
-        $copy = Copy-CommMonitorTestOrdinalDictionary `
+        $copy = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $capability
 
-        Test-CommMonitorTerminalPreparationCapability `
+        Test-CherrugSerialMonitorTerminalPreparationCapability `
             -Capability $copy | Should Be $false
     }
 
     It 'invalidates a registered capability when its token is mutated' {
-        $capability = New-CommMonitorTerminalPreparationCapability `
+        $capability = New-CherrugSerialMonitorTerminalPreparationCapability `
             -CompletedResultEnvelope (
                 $preparationMaterial.CompletedResult) `
             -ManifestPayload (
@@ -10508,7 +10508,7 @@ Describe 'CommMonitor one-time terminal preparation capability' {
         $capability.capabilityId =
             '99999999-9999-9999-9999-999999999999'
 
-        Test-CommMonitorTerminalPreparationCapability `
+        Test-CherrugSerialMonitorTerminalPreparationCapability `
             -Capability $capability | Should Be $false
     }
 
@@ -10521,14 +10521,14 @@ Describe 'CommMonitor one-time terminal preparation capability' {
         -TestCases $nonCompletedPreparationCases {
         param($Status)
 
-        $result = New-CommMonitorTestUninstallResultEnvelope `
+        $result = New-CherrugSerialMonitorTestUninstallResultEnvelope `
             -Material $preparationMaterial.ResultMaterial `
             -Status $Status
-        $observation = New-CommMonitorTestTerminalResidualObservation `
+        $observation = New-CherrugSerialMonitorTestTerminalResidualObservation `
             -ResultEnvelope $result
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTerminalPreparationCapability `
+                New-CherrugSerialMonitorTerminalPreparationCapability `
                     -CompletedResultEnvelope $result `
                     -ManifestPayload (
                         $preparationMaterial.ResultMaterial.Payload) `
@@ -10559,7 +10559,7 @@ Describe 'CommMonitor one-time terminal preparation capability' {
         -TestCases $unsafeResidualCases {
         param($Name, $Scenario)
 
-        $observation = New-CommMonitorTestTerminalResidualObservation `
+        $observation = New-CherrugSerialMonitorTestTerminalResidualObservation `
             -ResultEnvelope $preparationMaterial.CompletedResult
         switch ($Scenario) {
             'writer' { $observation.productWriterCount = 1 }
@@ -10581,9 +10581,9 @@ Describe 'CommMonitor one-time terminal preparation capability' {
             }
             default { $observation[$Scenario] = $true }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTerminalPreparationCapability `
+                New-CherrugSerialMonitorTerminalPreparationCapability `
                     -CompletedResultEnvelope (
                         $preparationMaterial.CompletedResult) `
                     -ManifestPayload (
@@ -10608,7 +10608,7 @@ Describe 'CommMonitor one-time terminal preparation capability' {
         -TestCases $residualSchemaCases {
         param($Name, $Scenario)
 
-        $observation = New-CommMonitorTestTerminalResidualObservation `
+        $observation = New-CherrugSerialMonitorTestTerminalResidualObservation `
             -ResultEnvelope $preparationMaterial.CompletedResult
         switch ($Scenario) {
             'unknown' { $observation['unexpected'] = $false }
@@ -10625,9 +10625,9 @@ Describe 'CommMonitor one-time terminal preparation capability' {
                 $observation.appRootPresent = 'false'
             }
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorTerminalPreparationCapability `
+                New-CherrugSerialMonitorTerminalPreparationCapability `
                     -CompletedResultEnvelope (
                         $preparationMaterial.CompletedResult) `
                     -ManifestPayload (
@@ -10641,20 +10641,20 @@ Describe 'CommMonitor one-time terminal preparation capability' {
     }
 }
 
-Describe 'CommMonitor dual-slot ownership manifest recovery' {
+Describe 'CherrugSerialMonitor dual-slot ownership manifest recovery' {
     BeforeEach {
         $dualSlotKey = [byte[]](0..31)
-        $dualSlotKeyId = Get-CommMonitorSha256Hex -Bytes $dualSlotKey
+        $dualSlotKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $dualSlotKey
         $dualSlotManifestPath =
             'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
-        $dualSlotPayload = New-CommMonitorTestOwnershipPayloadForPlatform
-        $dualSlotManifest = New-CommMonitorOwnershipManifest `
+        $dualSlotPayload = New-CherrugSerialMonitorTestOwnershipPayloadForPlatform
+        $dualSlotManifest = New-CherrugSerialMonitorOwnershipManifest `
             -Payload $dualSlotPayload `
             -Key $dualSlotKey `
             -KeyId $dualSlotKeyId `
             -ActiveSlot A
         $dualSlotEnvelope = $dualSlotManifest.slots.A
-        $dualSlotAnchor = New-CommMonitorOwnershipAnchor `
+        $dualSlotAnchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $dualSlotPayload `
             -PayloadSha256 $dualSlotEnvelope.integrity.payloadSha256 `
             -ManifestPath $dualSlotManifestPath `
@@ -10673,7 +10673,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
         $dualSlotManifest.slots.B | Should BeNullOrEmpty
         $dualSlotAnchor.binding.activeSlot | Should Be 'A'
 
-        $resolved = Assert-CommMonitorOwnershipManifestState `
+        $resolved = Assert-CherrugSerialMonitorOwnershipManifestState `
             -Manifest $dualSlotManifest `
             -Anchor $dualSlotAnchor `
             -Key $dualSlotKey `
@@ -10684,12 +10684,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'can initialize slot B without changing the manifest contract' {
-        $manifest = New-CommMonitorOwnershipManifest `
+        $manifest = New-CherrugSerialMonitorOwnershipManifest `
             -Payload $dualSlotPayload `
             -Key $dualSlotKey `
             -KeyId $dualSlotKeyId `
             -ActiveSlot B
-        $anchor = New-CommMonitorOwnershipAnchor `
+        $anchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $dualSlotPayload `
             -PayloadSha256 $manifest.slots.B.integrity.payloadSha256 `
             -ManifestPath $dualSlotManifestPath `
@@ -10698,7 +10698,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -ActiveSlot B
         $manifest.slots.A | Should BeNullOrEmpty
         $manifest.slots.B | Should Not BeNullOrEmpty
-        (Assert-CommMonitorOwnershipManifestState `
+        (Assert-CherrugSerialMonitorOwnershipManifestState `
                 -Manifest $manifest `
                 -Anchor $anchor `
                 -Key $dualSlotKey `
@@ -10709,12 +10709,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'writes the inactive slot and flips the signed pointer on CAS' {
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary `
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10737,12 +10737,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'resolves the predecessor before the anchor linearization point' {
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary `
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10753,7 +10753,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -KeyId $dualSlotKeyId `
             -Actor Task5
 
-        $resolved = Assert-CommMonitorOwnershipManifestState `
+        $resolved = Assert-CherrugSerialMonitorOwnershipManifestState `
             -Manifest $updated.Manifest `
             -Anchor $dualSlotAnchor `
             -Key $dualSlotKey `
@@ -10765,12 +10765,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'resolves the successor after the anchor linearization point' {
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary `
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10781,7 +10781,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -KeyId $dualSlotKeyId `
             -Actor Task5
 
-        $resolved = Assert-CommMonitorOwnershipManifestState `
+        $resolved = Assert-CherrugSerialMonitorOwnershipManifestState `
             -Manifest $updated.Manifest `
             -Anchor $updated.Anchor `
             -Key $dualSlotKey `
@@ -10793,12 +10793,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'rejects a new anchor paired with the predecessor manifest' {
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary `
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10809,7 +10809,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -KeyId $dualSlotKeyId `
             -Actor Task5
         {
-            Assert-CommMonitorOwnershipManifestState `
+            Assert-CherrugSerialMonitorOwnershipManifestState `
                 -Manifest $dualSlotManifest `
                 -Anchor $updated.Anchor `
                 -Key $dualSlotKey `
@@ -10820,12 +10820,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'alternates back to slot A on the next successful CAS' {
-        $requested = Copy-CommMonitorTestOrdinalDictionary `
+        $requested = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $requested.state = 'UninstallRequested'
         $requested.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $first = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $first = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10835,17 +10835,17 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -Key $dualSlotKey `
             -KeyId $dualSlotKeyId `
             -Actor Task5
-        $abandoned = Copy-CommMonitorTestOrdinalDictionary `
+        $abandoned = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $first.Manifest.slots.B.payload
         $abandoned.state = 'Abandoned'
         $abandoned.operationState =
-            New-CommMonitorTestRequestedOperationState
+            New-CherrugSerialMonitorTestRequestedOperationState
         $abandoned.operationState['preparedTargets'] = [object[]]@()
         $abandoned.operationState['preparedUtc'] = $null
         $abandoned.operationState['abandonedReason'] = 'HelperExited'
         $abandoned.operationState['abandonedUtc'] =
             '2026-07-14T02:05:04.0000000Z'
-        $second = Update-CommMonitorOwnershipManifestCas `
+        $second = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $first.Manifest `
             -CurrentAnchor $first.Anchor `
             -ExpectedRevision 2 `
@@ -10859,7 +10859,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
         $second.ActiveSlot | Should Be 'A'
         $second.Manifest.slots.A.payload.revision | Should Be 3
         $second.Manifest.slots.B.payload.revision | Should Be 2
-        (Assert-CommMonitorOwnershipManifestState `
+        (Assert-CherrugSerialMonitorOwnershipManifestState `
                 -Manifest $second.Manifest `
                 -Anchor $second.Anchor `
                 -Key $dualSlotKey `
@@ -10870,12 +10870,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'rejects swapping the two authenticated slots under an unchanged anchor' {
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary `
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10885,13 +10885,13 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -Key $dualSlotKey `
             -KeyId $dualSlotKeyId `
             -Actor Task5
-        $swapped = Copy-CommMonitorTestOrdinalDictionary `
+        $swapped = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $updated.Manifest
         $temporary = $swapped.slots.A
         $swapped.slots.A = $swapped.slots.B
         $swapped.slots.B = $temporary
         {
-            Assert-CommMonitorOwnershipManifestState `
+            Assert-CherrugSerialMonitorOwnershipManifestState `
                 -Manifest $swapped `
                 -Anchor $updated.Anchor `
                 -Key $dualSlotKey `
@@ -10902,12 +10902,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'fails closed when a populated inactive slot is corrupted' {
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary `
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10919,7 +10919,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -Actor Task5
         $updated.Manifest.slots.A.integrity.tag = ('0' * 64)
         {
-            Assert-CommMonitorOwnershipManifestState `
+            Assert-CherrugSerialMonitorOwnershipManifestState `
                 -Manifest $updated.Manifest `
                 -Anchor $updated.Anchor `
                 -Key $dualSlotKey `
@@ -10932,7 +10932,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     It 'rejects an anchor active-slot mutation' {
         $dualSlotAnchor.binding.activeSlot = 'B'
         {
-            Assert-CommMonitorOwnershipManifestState `
+            Assert-CherrugSerialMonitorOwnershipManifestState `
                 -Manifest $dualSlotManifest `
                 -Anchor $dualSlotAnchor `
                 -Key $dualSlotKey `
@@ -10943,12 +10943,12 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 
     It 'prevents two stale writers from advancing the same active slot' {
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary `
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary `
             -InputObject $dualSlotPayload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipManifestCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipManifestCas `
             -CurrentManifest $dualSlotManifest `
             -CurrentAnchor $dualSlotAnchor `
             -ExpectedRevision 1 `
@@ -10959,7 +10959,7 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
             -KeyId $dualSlotKeyId `
             -Actor Task5
         {
-            Update-CommMonitorOwnershipManifestCas `
+            Update-CherrugSerialMonitorOwnershipManifestCas `
                 -CurrentManifest $updated.Manifest `
                 -CurrentAnchor $updated.Anchor `
                 -ExpectedRevision 1 `
@@ -10973,13 +10973,13 @@ Describe 'CommMonitor dual-slot ownership manifest recovery' {
     }
 }
 
-Describe 'CommMonitor authenticated ownership state' {
+Describe 'CherrugSerialMonitor authenticated ownership state' {
     BeforeEach {
         $testKey = [byte[]](0..31)
         $keyId = '630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abC1b8581bd710dd'.ToLowerInvariant()
         $manifestPath = 'C:\ProgramData\CherrugSerialMonitor\Installer\state\ownership-manifest.v3.json'
-        $payloadArguments = New-CommMonitorTestOwnershipPayloadArguments
-        $payload = New-CommMonitorOwnershipPayload @payloadArguments
+        $payloadArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $payload = New-CherrugSerialMonitorOwnershipPayload @payloadArguments
     }
 
     $envelopeObjectCases = @(
@@ -10990,7 +10990,7 @@ Describe 'CommMonitor authenticated ownership state' {
         -TestCases $envelopeObjectCases {
         param($Name, $Target)
 
-        $envelope = New-CommMonitorTestSignedEnvelopeUnchecked `
+        $envelope = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
             -Payload $payload `
             -Key $testKey
         if ($Target -eq 'integrity') {
@@ -10999,9 +10999,9 @@ Describe 'CommMonitor authenticated ownership state' {
         else {
             $envelope = 'envelope'
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Assert-CommMonitorOwnershipEnvelope `
+                Assert-CherrugSerialMonitorOwnershipEnvelope `
                     -Envelope $envelope `
                     -Key $testKey
             } `
@@ -11009,14 +11009,14 @@ Describe 'CommMonitor authenticated ownership state' {
     }
 
     It 'requires envelope schemaVersion to be a raw Int32' {
-        foreach ($case in @(New-CommMonitorTestRawInt32Coercions -ValidValue 3)) {
-            $envelope = New-CommMonitorTestSignedEnvelopeUnchecked `
+        foreach ($case in @(New-CherrugSerialMonitorTestRawInt32Coercions -ValidValue 3)) {
+            $envelope = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                 -Payload $payload `
                 -Key $testKey
             $envelope.schemaVersion = $case.Value
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorOwnershipEnvelope `
+                    Assert-CherrugSerialMonitorOwnershipEnvelope `
                         -Envelope $envelope `
                         -Key $testKey
                 } `
@@ -11034,17 +11034,17 @@ Describe 'CommMonitor authenticated ownership state' {
         -TestCases $envelopeStringCases {
         param($Name, $Field)
 
-        foreach ($case in @(New-CommMonitorTestRawStringCoercions `
-                -ValidValue ([string](New-CommMonitorTestSignedEnvelopeUnchecked `
+        foreach ($case in @(New-CherrugSerialMonitorTestRawStringCoercions `
+                -ValidValue ([string](New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                         -Payload $payload `
                         -Key $testKey).integrity[$Field]))) {
-            $envelope = New-CommMonitorTestSignedEnvelopeUnchecked `
+            $envelope = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                 -Payload $payload `
                 -Key $testKey
             $envelope.integrity[$Field] = $case.Value
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorOwnershipEnvelope `
+                    Assert-CherrugSerialMonitorOwnershipEnvelope `
                         -Envelope $envelope `
                         -Key $testKey
                 } `
@@ -11061,11 +11061,11 @@ Describe 'CommMonitor authenticated ownership state' {
         -TestCases $anchorObjectCases {
         param($Name, $Target)
 
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $testKey `
             -KeyId $keyId
-        $anchor = New-CommMonitorOwnershipAnchor `
+        $anchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $payload `
             -PayloadSha256 $envelope.integrity.payloadSha256 `
             -ManifestPath $manifestPath `
@@ -11080,9 +11080,9 @@ Describe 'CommMonitor authenticated ownership state' {
         else {
             $anchor = 'anchor'
         }
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Assert-CommMonitorOwnershipState `
+                Assert-CherrugSerialMonitorOwnershipState `
                     -Envelope $envelope `
                     -Anchor $anchor `
                     -Key $testKey `
@@ -11101,13 +11101,13 @@ Describe 'CommMonitor authenticated ownership state' {
         -TestCases $anchorInt32Cases {
         param($Name, $Target)
 
-        foreach ($case in @(New-CommMonitorTestRawInt32Coercions `
+        foreach ($case in @(New-CherrugSerialMonitorTestRawInt32Coercions `
                 -ValidValue $(if ($Target -eq 'schema') { 3 } else { 1 }))) {
-            $envelope = New-CommMonitorOwnershipEnvelope `
+            $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $testKey `
                 -KeyId $keyId
-            $anchor = New-CommMonitorOwnershipAnchor `
+            $anchor = New-CherrugSerialMonitorOwnershipAnchor `
                 -Payload $payload `
                 -PayloadSha256 $envelope.integrity.payloadSha256 `
                 -ManifestPath $manifestPath `
@@ -11119,15 +11119,15 @@ Describe 'CommMonitor authenticated ownership state' {
             else {
                 $anchor.binding.revision = $case.Value
                 $bindingBytes = [Text.UTF8Encoding]::new($false).GetBytes(
-                    (ConvertTo-CommMonitorCanonicalJson `
+                    (ConvertTo-CherrugSerialMonitorCanonicalJson `
                             -InputObject $anchor.binding))
-                $anchor.integrity.tag = Get-CommMonitorHmacSha256Hex `
+                $anchor.integrity.tag = Get-CherrugSerialMonitorHmacSha256Hex `
                     -Key $testKey `
                     -Bytes $bindingBytes
             }
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorOwnershipState `
+                    Assert-CherrugSerialMonitorOwnershipState `
                         -Envelope $envelope `
                         -Anchor $anchor `
                         -Key $testKey `
@@ -11153,20 +11153,20 @@ Describe 'CommMonitor authenticated ownership state' {
         -TestCases $anchorStringCases {
         param($Name, $Container, $Field)
 
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $testKey `
             -KeyId $keyId
-        $baselineAnchor = New-CommMonitorOwnershipAnchor `
+        $baselineAnchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $payload `
             -PayloadSha256 $envelope.integrity.payloadSha256 `
             -ManifestPath $manifestPath `
             -Key $testKey `
             -KeyId $keyId
         $validValue = [string]$baselineAnchor[$Container][$Field]
-        foreach ($case in @(New-CommMonitorTestRawStringCoercions `
+        foreach ($case in @(New-CherrugSerialMonitorTestRawStringCoercions `
                 -ValidValue $validValue)) {
-            $anchor = New-CommMonitorOwnershipAnchor `
+            $anchor = New-CherrugSerialMonitorOwnershipAnchor `
                 -Payload $payload `
                 -PayloadSha256 $envelope.integrity.payloadSha256 `
                 -ManifestPath $manifestPath `
@@ -11175,15 +11175,15 @@ Describe 'CommMonitor authenticated ownership state' {
             $anchor[$Container][$Field] = $case.Value
             if ($Container -eq 'binding') {
                 $bindingBytes = [Text.UTF8Encoding]::new($false).GetBytes(
-                    (ConvertTo-CommMonitorCanonicalJson `
+                    (ConvertTo-CherrugSerialMonitorCanonicalJson `
                             -InputObject $anchor.binding))
-                $anchor.integrity.tag = Get-CommMonitorHmacSha256Hex `
+                $anchor.integrity.tag = Get-CherrugSerialMonitorHmacSha256Hex `
                     -Key $testKey `
                     -Bytes $bindingBytes
             }
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorOwnershipState `
+                    Assert-CherrugSerialMonitorOwnershipState `
                         -Envelope $envelope `
                         -Anchor $anchor `
                         -Key $testKey `
@@ -11201,21 +11201,21 @@ Describe 'CommMonitor authenticated ownership state' {
                 [pscustomobject]@{ Name = 'Boolean'; Value = $true },
                 [pscustomobject]@{ Name = 'Double'; Value = [double]1 },
                 [pscustomobject]@{ Name = 'Int64'; Value = [long]1 })) {
-            $envelope = New-CommMonitorOwnershipEnvelope `
+            $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
                 -Payload $payload `
                 -Key $testKey `
                 -KeyId $keyId
-            $anchor = New-CommMonitorOwnershipAnchor `
+            $anchor = New-CherrugSerialMonitorOwnershipAnchor `
                 -Payload $payload `
                 -PayloadSha256 $envelope.integrity.payloadSha256 `
                 -ManifestPath $manifestPath `
                 -Key $testKey `
                 -KeyId $keyId
-            $nextArguments = New-CommMonitorTestOwnershipPayloadArguments
-            $next = New-CommMonitorOwnershipPayload @nextArguments
-            Assert-CommMonitorTestThrowsLike `
+            $nextArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+            $next = New-CherrugSerialMonitorOwnershipPayload @nextArguments
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Update-CommMonitorOwnershipStateCas `
+                    Update-CherrugSerialMonitorOwnershipStateCas `
                         -CurrentEnvelope $envelope `
                         -CurrentAnchor $anchor `
                         -ExpectedRevision $case.Value `
@@ -11230,23 +11230,23 @@ Describe 'CommMonitor authenticated ownership state' {
     }
 
     It 'rejects CAS ExpectedPayloadSha256 binder coercions' {
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $testKey `
             -KeyId $keyId
-        $anchor = New-CommMonitorOwnershipAnchor `
+        $anchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $payload `
             -PayloadSha256 $envelope.integrity.payloadSha256 `
             -ManifestPath $manifestPath `
             -Key $testKey `
             -KeyId $keyId
-        foreach ($case in @(New-CommMonitorTestRawStringCoercions `
+        foreach ($case in @(New-CherrugSerialMonitorTestRawStringCoercions `
                 -ValidValue $envelope.integrity.payloadSha256)) {
-            $nextArguments = New-CommMonitorTestOwnershipPayloadArguments
-            $next = New-CommMonitorOwnershipPayload @nextArguments
-            Assert-CommMonitorTestThrowsLike `
+            $nextArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+            $next = New-CherrugSerialMonitorOwnershipPayload @nextArguments
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Update-CommMonitorOwnershipStateCas `
+                    Update-CherrugSerialMonitorOwnershipStateCas `
                         -CurrentEnvelope $envelope `
                         -CurrentAnchor $anchor `
                         -ExpectedRevision 1 `
@@ -11284,13 +11284,13 @@ Describe 'CommMonitor authenticated ownership state' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $registeredPayload = & $module {
             param($Candidate)
-            Register-CommMonitorAuthenticatedOwnershipPayload `
+            Register-CherrugSerialMonitorAuthenticatedOwnershipPayload `
                 -Payload $Candidate `
                 -PayloadSha256 ('a' * 64)
         } $payload
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorDataRootAdoptionEvidence `
+                New-CherrugSerialMonitorDataRootAdoptionEvidence `
                     -SourceKind AuthenticatedManifestV3 `
                     -AuthenticatedPayload $registeredPayload
             } `
@@ -11315,8 +11315,8 @@ Describe 'CommMonitor authenticated ownership state' {
         -TestCases $dataRootAclPrimitiveCases {
         param($Name, $Field, $Value, $Pattern)
 
-        $candidateArguments = New-CommMonitorTestOwnershipPayloadArguments
-        $candidate = New-CommMonitorOwnershipPayload @candidateArguments
+        $candidateArguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
+        $candidate = New-CherrugSerialMonitorOwnershipPayload @candidateArguments
         $candidate.roots.dataRoot.volumeSerialNumber = '0011223344556677'
         $candidate.roots.dataRoot.fileId = ('b' * 32)
         $candidate.roots.dataRoot.ownershipProof = 'CreatedThisInstall'
@@ -11324,13 +11324,13 @@ Describe 'CommMonitor authenticated ownership state' {
         $module = Get-Module CherrugMonitor.InstallHelpers
         $registeredPayload = & $module {
             param($Candidate)
-            Register-CommMonitorAuthenticatedOwnershipPayload `
+            Register-CherrugSerialMonitorAuthenticatedOwnershipPayload `
                 -Payload $Candidate `
                 -PayloadSha256 ('a' * 64)
         } $candidate
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                New-CommMonitorDataRootAdoptionEvidence `
+                New-CherrugSerialMonitorDataRootAdoptionEvidence `
                     -SourceKind AuthenticatedManifestV3 `
                     -AuthenticatedPayload $registeredPayload
             } `
@@ -11338,16 +11338,16 @@ Describe 'CommMonitor authenticated ownership state' {
     }
 
     It 'rejects a correctly signed payload with unknown missing or wrong-case fields' {
-        foreach ($case in @(New-CommMonitorTestExactSchemaMutations `
+        foreach ($case in @(New-CherrugSerialMonitorTestExactSchemaMutations `
                 -InputObject $payload `
                 -RequiredField appId `
                 -WrongCaseField AppId)) {
-            $invalidEnvelope = New-CommMonitorTestSignedEnvelopeUnchecked `
+            $invalidEnvelope = New-CherrugSerialMonitorTestSignedEnvelopeUnchecked `
                 -Payload $case.Value `
                 -Key $testKey
-            Assert-CommMonitorTestThrowsLike `
+            Assert-CherrugSerialMonitorTestThrowsLike `
                 -Action {
-                    Assert-CommMonitorOwnershipEnvelope `
+                    Assert-CherrugSerialMonitorOwnershipEnvelope `
                         -Envelope $invalidEnvelope `
                         -Key $testKey
                 } `
@@ -11356,22 +11356,22 @@ Describe 'CommMonitor authenticated ownership state' {
     }
 
     It 'does not re-sign a CAS payload outside the exact ownership schema' {
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $testKey `
             -KeyId $keyId
-        $anchor = New-CommMonitorOwnershipAnchor `
+        $anchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $payload `
             -PayloadSha256 $envelope.integrity.payloadSha256 `
             -ManifestPath $manifestPath `
             -Key $testKey `
             -KeyId $keyId
-        $next = Copy-CommMonitorTestOrdinalDictionary -InputObject $payload
+        $next = Copy-CherrugSerialMonitorTestOrdinalDictionary -InputObject $payload
         $next.Add('unexpected', $true)
 
-        Assert-CommMonitorTestThrowsLike `
+        Assert-CherrugSerialMonitorTestThrowsLike `
             -Action {
-                Update-CommMonitorOwnershipStateCas `
+                Update-CherrugSerialMonitorOwnershipStateCas `
                     -CurrentEnvelope $envelope `
                     -CurrentAnchor $anchor `
                     -ExpectedRevision 1 `
@@ -11388,20 +11388,20 @@ Describe 'CommMonitor authenticated ownership state' {
         $vectorText = 'Cherrug' +
             [char]0x4e32 + [char]0x53e3 + [char]0x76d1 + [char]0x63a7
         $bytes = [Text.Encoding]::UTF8.GetBytes($vectorText)
-        (Get-CommMonitorSha256Hex -Bytes $bytes) |
+        (Get-CherrugSerialMonitorSha256Hex -Bytes $bytes) |
             Should Be '05e64e1181eb2e71a290ce0ef740fc75663290352a3abdbf78192d79ff45fbd8'
-        (Get-CommMonitorHmacSha256Hex -Key $testKey -Bytes $bytes) |
+        (Get-CherrugSerialMonitorHmacSha256Hex -Key $testKey -Bytes $bytes) |
             Should Be '35af082efb8739025b2a16c8339bd0eebfa9462d68aedc85cdf20dcc8a5511ee'
-        (Test-CommMonitorFixedTimeEquals `
+        (Test-CherrugSerialMonitorFixedTimeEquals `
             -LeftHex ('a' * 64) `
             -RightHex ('a' * 64)) | Should Be $true
-        (Test-CommMonitorFixedTimeEquals `
+        (Test-CherrugSerialMonitorFixedTimeEquals `
             -LeftHex ('a' * 64) `
             -RightHex (('a' * 63) + 'b')) | Should Be $false
     }
 
     It 'creates a DPAPI key record without serializing the plaintext key' {
-        $protected = New-CommMonitorManifestKey `
+        $protected = New-CherrugSerialMonitorManifestKey `
             -KeyBytes $testKey `
             -ProtectScript {
                 param([byte[]] $Bytes)
@@ -11411,10 +11411,10 @@ Describe 'CommMonitor authenticated ownership state' {
         $protected.Record.state | Should Be 'Active'
         $protected.Record.keyId | Should Be $keyId
         $protected.Record.scope | Should Be 'LocalMachine'
-        (ConvertTo-CommMonitorCanonicalJson $protected.Record).Contains(
+        (ConvertTo-CherrugSerialMonitorCanonicalJson $protected.Record).Contains(
             ([BitConverter]::ToString($testKey)).Replace('-', '')) | Should Be $false
 
-        $unprotected = Get-CommMonitorManifestKey `
+        $unprotected = Get-CherrugSerialMonitorManifestKey `
             -Record $protected.Record `
             -UnprotectScript {
                 param([byte[]] $Bytes)
@@ -11422,13 +11422,13 @@ Describe 'CommMonitor authenticated ownership state' {
             }
         ([BitConverter]::ToString($unprotected)) | Should Be ([BitConverter]::ToString($testKey))
 
-        $tampered = ConvertFrom-CommMonitorStrictJson `
-            -Json (ConvertTo-CommMonitorCanonicalJson $protected.Record) `
+        $tampered = ConvertFrom-CherrugSerialMonitorStrictJson `
+            -Json (ConvertTo-CherrugSerialMonitorCanonicalJson $protected.Record) `
             -AllowedRootFields @(
                 'algorithm', 'keyId', 'protectedBlob', 'protectedBlobSha256',
                 'schemaVersion', 'scope', 'state')
         $tampered.protectedBlobSha256 = ('0' * 64)
-        { Get-CommMonitorManifestKey `
+        { Get-CherrugSerialMonitorManifestKey `
                 -Record $tampered `
                 -UnprotectScript { param($Bytes) $Bytes } } | Should Throw
     }
@@ -11443,7 +11443,7 @@ Describe 'CommMonitor authenticated ownership state' {
                 IdentitySid = 'S-1-5-32-544'; AccessControlType = 'Allow'
                 FileSystemRights = [Security.AccessControl.FileSystemRights]::FullControl
             })
-        (Test-CommMonitorKeyFileAcl `
+        (Test-CherrugSerialMonitorKeyFileAcl `
             -OwnerSid 'S-1-5-32-544' `
             -AccessRules $strictRules `
             -AreAccessRulesProtected $true) | Should Be $true
@@ -11452,29 +11452,29 @@ Describe 'CommMonitor authenticated ownership state' {
                 IdentitySid = 'S-1-5-32-545'; AccessControlType = 'Allow'
                 FileSystemRights = [Security.AccessControl.FileSystemRights]::Read
             })
-        (Test-CommMonitorKeyFileAcl `
+        (Test-CherrugSerialMonitorKeyFileAcl `
             -OwnerSid 'S-1-5-32-544' `
             -AccessRules $usersRead `
             -AreAccessRulesProtected $true) | Should Be $false
-        (Test-CommMonitorKeyFileAcl `
+        (Test-CherrugSerialMonitorKeyFileAcl `
             -OwnerSid 'S-1-5-32-544' `
             -AccessRules $strictRules `
             -AreAccessRulesProtected $false) | Should Be $false
     }
 
     It 'cross-binds manifest key payload and authoritative Core anchor' {
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $testKey `
             -KeyId $keyId
-        $anchor = New-CommMonitorOwnershipAnchor `
+        $anchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $payload `
             -PayloadSha256 $envelope.integrity.payloadSha256 `
             -ManifestPath $manifestPath `
             -Key $testKey `
             -KeyId $keyId
 
-        $validated = Assert-CommMonitorOwnershipState `
+        $validated = Assert-CherrugSerialMonitorOwnershipState `
             -Envelope $envelope `
             -Anchor $anchor `
             -Key $testKey `
@@ -11484,11 +11484,11 @@ Describe 'CommMonitor authenticated ownership state' {
 
         $validated.revision | Should Be 1
 
-        $tamperedPayload = ConvertFrom-CommMonitorStrictJson `
-            -Json (ConvertTo-CommMonitorCanonicalJson $envelope) `
+        $tamperedPayload = ConvertFrom-CherrugSerialMonitorStrictJson `
+            -Json (ConvertTo-CherrugSerialMonitorCanonicalJson $envelope) `
             -AllowedRootFields @('integrity', 'payload', 'schemaVersion')
         $tamperedPayload.payload.productVersion = '9.9.9'
-        { Assert-CommMonitorOwnershipState `
+        { Assert-CherrugSerialMonitorOwnershipState `
                 -Envelope $tamperedPayload `
                 -Anchor $anchor `
                 -Key $testKey `
@@ -11496,21 +11496,21 @@ Describe 'CommMonitor authenticated ownership state' {
                 -ExpectedAppId $payload.appId `
                 -ExpectedInstallId $payload.installId } | Should Throw
 
-        { Assert-CommMonitorOwnershipState `
+        { Assert-CherrugSerialMonitorOwnershipState `
                 -Envelope $envelope `
                 -Anchor $anchor `
                 -Key ([byte[]](32..63)) `
                 -ExpectedManifestPath $manifestPath `
                 -ExpectedAppId $payload.appId `
                 -ExpectedInstallId $payload.installId } | Should Throw
-        { Assert-CommMonitorOwnershipState `
+        { Assert-CherrugSerialMonitorOwnershipState `
                 -Envelope $envelope `
                 -Anchor $anchor `
                 -Key $testKey `
                 -ExpectedManifestPath 'C:\Program Files\Cherrug串口监控\ownership-manifest.v3.json' `
                 -ExpectedAppId $payload.appId `
                 -ExpectedInstallId $payload.installId } | Should Throw
-        { Assert-CommMonitorOwnershipState `
+        { Assert-CherrugSerialMonitorOwnershipState `
                 -Envelope $envelope `
                 -Anchor $anchor `
                 -Key $testKey `
@@ -11520,22 +11520,22 @@ Describe 'CommMonitor authenticated ownership state' {
     }
 
     It 'increments CAS revision chains and prevents two stale writers from succeeding' {
-        $envelope = New-CommMonitorOwnershipEnvelope `
+        $envelope = New-CherrugSerialMonitorOwnershipEnvelope `
             -Payload $payload `
             -Key $testKey `
             -KeyId $keyId
-        $anchor = New-CommMonitorOwnershipAnchor `
+        $anchor = New-CherrugSerialMonitorOwnershipAnchor `
             -Payload $payload `
             -PayloadSha256 $envelope.integrity.payloadSha256 `
             -ManifestPath $manifestPath `
             -Key $testKey `
             -KeyId $keyId
 
-        $nextPayload = Copy-CommMonitorTestOrdinalDictionary -InputObject $payload
+        $nextPayload = Copy-CherrugSerialMonitorTestOrdinalDictionary -InputObject $payload
         $nextPayload.state = 'UninstallRequested'
         $nextPayload.operationState =
-            New-CommMonitorTestRequestedOperationState
-        $updated = Update-CommMonitorOwnershipStateCas `
+            New-CherrugSerialMonitorTestRequestedOperationState
+        $updated = Update-CherrugSerialMonitorOwnershipStateCas `
             -CurrentEnvelope $envelope `
             -CurrentAnchor $anchor `
             -ExpectedRevision 1 `
@@ -11550,7 +11550,7 @@ Describe 'CommMonitor authenticated ownership state' {
             Should Be $envelope.integrity.payloadSha256
         $updated.Anchor.binding.revision | Should Be 2
 
-        { Update-CommMonitorOwnershipStateCas `
+        { Update-CherrugSerialMonitorOwnershipStateCas `
                 -CurrentEnvelope $updated.Envelope `
                 -CurrentAnchor $updated.Anchor `
                 -ExpectedRevision 1 `
@@ -11563,7 +11563,7 @@ Describe 'CommMonitor authenticated ownership state' {
 
     It 'preserves the prior state and removes temporary files on atomic faults' {
         InModuleScope CherrugMonitor.InstallHelpers {
-            Mock Assert-CommMonitorTrustedDirectory {}
+            Mock Assert-CherrugSerialMonitorTrustedDirectory {}
             $stateRoot = Join-Path $TestDrive 'state-write'
             [void][IO.Directory]::CreateDirectory($stateRoot)
             $statePath = Join-Path $stateRoot 'ownership-manifest.v3.json'
@@ -11573,12 +11573,12 @@ Describe 'CommMonitor authenticated ownership state' {
                 $aclPaths.Add($Path)
             }.GetNewClosure()
 
-            Write-CommMonitorAtomicStateFile `
+            Write-CherrugSerialMonitorAtomicStateFile `
                 -LiteralPath $statePath `
                 -Value 'old-valid-envelope' `
                 -SetStrictAclScript $setAcl
 
-            { Write-CommMonitorAtomicStateFile `
+            { Write-CherrugSerialMonitorAtomicStateFile `
                     -LiteralPath $statePath `
                     -Value 'new-envelope' `
                     -SetStrictAclScript $setAcl `
@@ -11591,14 +11591,14 @@ Describe 'CommMonitor authenticated ownership state' {
     }
 }
 
-Describe 'CommMonitor ownership capability module epochs' {
+Describe 'CherrugSerialMonitor ownership capability module epochs' {
     It 'invalidates a capability created by the previous module instance' {
-        $oldCapability = New-CommMonitorWindowsOwnershipProbeCapability
+        $oldCapability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         Remove-Module CherrugMonitor.InstallHelpers -Force
         Import-Module $modulePath -Force
 
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorAuthorizedUser `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
                     -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
                     -OwnershipProbeCapability $oldCapability `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
@@ -11606,12 +11606,12 @@ Describe 'CommMonitor ownership capability module epochs' {
     }
 
     It 'invalidates a binding created by the previous module instance' {
-        $oldBinding = New-CommMonitorTestAuthorizedUserBinding
+        $oldBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         Remove-Module CherrugMonitor.InstallHelpers -Force
         Import-Module $modulePath -Force
 
-        Assert-CommMonitorTestThrowsLike `
-            -Action { Resolve-CommMonitorOwnershipRoots `
+        Assert-CherrugSerialMonitorTestThrowsLike `
+            -Action { Resolve-CherrugSerialMonitorOwnershipRoots `
                     -PlatformKind Desktop -PlatformBuild 22631 `
                     -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
                     -ProgramFilesPath 'C:\Program Files' `
@@ -11621,11 +11621,11 @@ Describe 'CommMonitor ownership capability module epochs' {
     }
 
     It 'accepts fresh capabilities in the clean reloaded module instance' {
-        $capability = New-CommMonitorWindowsOwnershipProbeCapability
+        $capability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         $module = Get-Module CherrugMonitor.InstallHelpers
         $registered = & $module {
             param($candidate)
-            $null -ne (Get-CommMonitorOwnershipProbeCapabilityRecord `
+            $null -ne (Get-CherrugSerialMonitorOwnershipProbeCapabilityRecord `
                     -Capability $candidate)
         } $capability
 

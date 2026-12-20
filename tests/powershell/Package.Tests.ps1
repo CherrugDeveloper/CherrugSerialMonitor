@@ -18,7 +18,6 @@ $script:platformText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Cher
 $script:statusText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'), $utf8NoBom)
 $script:installDocText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/INSTALL.md'), $utf8NoBom)
 $script:userGuideText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/USER_GUIDE.md'), $utf8NoBom)
-$script:mainWindowText = [IO.File]::ReadAllText((Join-Path $repoRoot 'src/CommMonitor.App/MainWindow.xaml'), $utf8NoBom)
 
 # Store local variables for use in tests
 $desktopExecutable = 'Cherrug.SerialMonitor.exe'
@@ -85,10 +84,10 @@ Describe 'CherrugMonitor package completeness' {
 
     It 'publishes every executable required by graphical setup and AI access' {
         foreach ($project in @(
-                'src\CommMonitor.App\CommMonitor.App.csproj',
-                'src\CommMonitor.Service\CommMonitor.Service.csproj',
-                'src\CommMonitor.SerialMonitor.AI\CommMonitor.SerialMonitor.AI.csproj',
-                'src\CommMonitor.UninstallHelper\CommMonitor.UninstallHelper.csproj')) {
+                'src\CherrugMonitor.App\CherrugMonitor.App.csproj',
+                'src\CherrugMonitor.Service\CherrugMonitor.Service.csproj',
+                'src\CherrugMonitor.SerialMonitor.AI\CherrugMonitor.SerialMonitor.AI.csproj',
+                'src\CherrugMonitor.UninstallHelper\CherrugMonitor.UninstallHelper.csproj')) {
             $buildText.Contains("'$project'") | Should Be $true
         }
         foreach ($output in @(
@@ -304,7 +303,7 @@ Describe 'Cherrug desktop publish identity' {
     }
 
     It 'removes local source-path debug records from the release desktop payload' {
-        $appProjectArgument = "'src\CommMonitor.App\CommMonitor.App.csproj'"
+        $appProjectArgument = "'src\CherrugMonitor.App\CherrugMonitor.App.csproj'"
         $runtimeRestoreIndex = $buildText.IndexOf(
             "'restore', $appProjectArgument",
             [StringComparison]::Ordinal)
@@ -515,7 +514,7 @@ Describe 'Cherrug desktop publish identity' {
             '[void] [IO.Directory]::CreateDirectory($phaseRoot)',
             [StringComparison]::Ordinal)
         $publishIndex = $buildText.IndexOf(
-            "'publish', 'src\CommMonitor.App\CommMonitor.App.csproj'",
+            "'publish', 'src\CherrugMonitor.App\CherrugMonitor.App.csproj'",
             [StringComparison]::Ordinal)
         $assertCallIndex = $buildText.LastIndexOf(
             'Assert-CherrugPublishedMetadata',
@@ -560,10 +559,10 @@ Describe 'Cherrug desktop publish identity' {
     }
 
     It 'retains the internal WPF namespace and project path' {
-        $mainWindowText.Contains('x:Class="CommMonitor.App.MainWindow"') |
+        $mainWindowText.Contains('x:Class="CherrugMonitor.App.MainWindow"') |
             Should Be $true
         Test-Path -LiteralPath (
-            Join-Path $repoRoot 'src/CommMonitor.App/CommMonitor.App.csproj') |
+            Join-Path $repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj') |
             Should Be $true
     }
 }
@@ -584,7 +583,7 @@ Describe 'Repository hygiene exclusions' {
     }
 
     It 'ignores the local transient path <Path>' -TestCases @(
-        @{ Path = 'src/CommMonitor.Driver/CommMonitor.Driver.vcxproj.user' }
+        @{ Path = 'src/CherrugMonitor.Driver/CherrugMonitor.Driver.vcxproj.user' }
         @{ Path = 'tmp/manual-render-final/page-01.png' }
         @{
             Path = 'scripts/docs/__pycache__/' +
@@ -599,7 +598,7 @@ Describe 'Repository hygiene exclusions' {
 
     It 'does not ignore repository content <Path>' -TestCases @(
         @{ Path = 'README.md' }
-        @{ Path = 'src/CommMonitor.Core/Ai/AiContracts.cs' }
+        @{ Path = 'src/CherrugMonitor.Core/Ai/AiContracts.cs' }
     ) {
         param([string] $Path)
 

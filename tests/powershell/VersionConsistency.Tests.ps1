@@ -102,11 +102,11 @@ function Get-CherrugCommandParameterArguments {
 Describe 'Cherrug 0.1.10 version consistency' {
     It 'pins every product project to the exact current product and file versions' {
         $projects = @(
-            'src/CommMonitor.App/CommMonitor.App.csproj',
-            'src/CommMonitor.Core/CommMonitor.Core.csproj',
-            'src/CommMonitor.Service/CommMonitor.Service.csproj',
-            'src/CommMonitor.SerialMonitor.AI/CommMonitor.SerialMonitor.AI.csproj',
-            'src/CommMonitor.UninstallHelper/CommMonitor.UninstallHelper.csproj')
+            'src/CherrugMonitor.App/CherrugMonitor.App.csproj',
+            'src/CherrugMonitor.Core/CherrugMonitor.Core.csproj',
+            'src/CherrugMonitor.Service/CherrugMonitor.Service.csproj',
+            'src/CherrugMonitor.SerialMonitor.AI/CherrugMonitor.SerialMonitor.AI.csproj',
+            'src/CherrugMonitor.UninstallHelper/CherrugMonitor.UninstallHelper.csproj')
         $expectedProperties = [ordered]@{
             Version = '0.1.10'
             FileVersion = '0.1.10.0'
@@ -168,14 +168,14 @@ Describe 'Cherrug 0.1.10 version consistency' {
 
     It 'uses the current immutable-file marker in uninstall work' {
         $path = Join-Path $repoRoot `
-            'src/CommMonitor.UninstallHelper/Manifest/UninstallWorkBuilder.cs'
+            'src/CherrugMonitor.UninstallHelper/Manifest/UninstallWorkBuilder.cs'
         $text = Get-Content -Raw -LiteralPath $path -Encoding UTF8
         $matches = [regex]::Matches(
             $text,
             '(?m)^\s*private\s+const\s+string\s+ProductMarker\s*=\s*' +
                 '"(?<value>[^"]+)"\s*;\s*$')
         $matches.Count | Should Be 1
-        $matches[0].Groups['value'].Value | Should Be 'CommMonitor:0.1.10.0'
+        $matches[0].Groups['value'].Value | Should Be 'CherrugSerialMonitor:0.1.10.0'
         [regex]::Matches($text, '\bProductMarker\b').Count | Should Be 2
     }
 

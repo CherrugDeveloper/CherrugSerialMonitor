@@ -167,7 +167,7 @@ Describe 'Cherrug Windows platform contract' {
             Should Be 'service|ai|helper|driver|scripts|docs'
         @($layout.RequiredRelativePaths) -contains 'app\Cherrug.SerialMonitor.exe' |
             Should Be $false
-        @($layout.RequiredRelativePaths) -contains 'service\CommMonitor.Service.exe' |
+        @($layout.RequiredRelativePaths) -contains 'service\Cherrug.SerialMonitor.Service.exe' |
             Should Be $true
         @($layout.RequiredRelativePaths) -contains 'docs\INSTALL.md' |
             Should Be $true

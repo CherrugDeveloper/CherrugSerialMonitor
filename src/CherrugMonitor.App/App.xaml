@@ -1,8 +1,8 @@
-<Application x:Class="CommMonitor.App.App"
+<Application x:Class="CherrugMonitor.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace=CommMonitor.App"
-             xmlns:loc="clr-namespace:CommMonitor.App.Localization"
+             xmlns:local="clr-namespace:CherrugMonitor.App"
+             xmlns:loc="clr-namespace:CherrugMonitor.App.Localization"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <loc:StringLocalizer x:Key="StringLocalizer" />

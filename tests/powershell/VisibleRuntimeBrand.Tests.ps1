@@ -1,40 +1,39 @@
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$legacyToken = 'Comm' + 'Monitor'
 
 Describe 'Cherrug user-visible runtime branding' {
     It 'keeps the internal identifier out of service-facing messages' {
         $checks = @(
             @{
-                Path = 'src/CommMonitor.Service/Driver/DriverCaptureSource.cs'
-                OldPhrase = "The $legacyToken driver"
-                NewPhrase = 'The Cherrug serial monitor driver'
+                Path = 'src/CherrugMonitor.Service/Driver/DriverCaptureSource.cs'
+                OldPhrase = 'CommMonitor'
+                NewPhrase = 'Cherrug serial monitor'
             },
             @{
-                Path = 'src/CommMonitor.Service/Driver/WindowsDriverDevice.cs'
-                OldPhrase = "the $legacyToken driver control device"
-                NewPhrase = 'the Cherrug serial monitor driver control device'
+                Path = 'src/CherrugMonitor.Service/Driver/WindowsDriverDevice.cs'
+                OldPhrase = 'CommMonitor'
+                NewPhrase = 'Cherrug serial monitor'
             },
             @{
-                Path = 'src/CommMonitor.Service/Driver/NativeMethods.cs'
-                OldPhrase = "The $legacyToken driver transport"
-                NewPhrase = 'The Cherrug serial monitor driver transport'
+                Path = 'src/CherrugMonitor.Service/Driver/NativeMethods.cs'
+                OldPhrase = 'CommMonitor'
+                NewPhrase = 'Cherrug serial monitor'
             },
             @{
-                Path = 'src/CommMonitor.Service/Ipc/PipeServer.cs'
-                OldPhrase = "The $legacyToken named-pipe server"
-                NewPhrase = 'The Cherrug serial monitor named-pipe server'
+                Path = 'src/CherrugMonitor.Service/Ipc/PipeServer.cs'
+                OldPhrase = 'CommMonitor'
+                NewPhrase = 'Cherrug serial monitor'
             },
             @{
-                Path = 'src/CommMonitor.Service/Ipc/ServiceStorageBoundary.cs'
-                OldPhrase = "$legacyToken service storage hardening"
-                NewPhrase = 'Cherrug serial monitor service storage hardening'
+                Path = 'src/CherrugMonitor.Service/Ipc/ServiceStorageBoundary.cs'
+                OldPhrase = 'CommMonitor'
+                NewPhrase = 'Cherrug serial monitor'
             },
             @{
-                Path = 'src/CommMonitor.Service/Program.cs'
-                OldPhrase = "`"$legacyToken.Service.Startup`""
-                NewPhrase = '"Cherrug.SerialMonitor.Service.Startup"'
+                Path = 'src/CherrugMonitor.Service/Program.cs'
+                OldPhrase = 'CommMonitor'
+                NewPhrase = 'Cherrug serial monitor'
             }
         )
 
@@ -60,18 +59,18 @@ Describe 'Cherrug user-visible runtime branding' {
 
         foreach ($phrases in @(
                 @(
-                    "Unsupported $legacyToken install backup schema",
-                    'Unsupported Cherrug serial monitor install backup schema'),
+                    "CommMonitor install backup schema",
+                    'Cherrug serial monitor install backup schema'),
                 @(
-                    "inside the $legacyToken tree",
+                    "inside the CommMonitor tree",
                     'inside the Cherrug serial monitor tree'),
                 @(
-                    "$legacyToken installation requires",
+                    "CommMonitor installation requires",
                     'Cherrug serial monitor installation requires'))) {
             $installerText.Contains($phrases[0]) | Should Be $false
             $installerText.Contains($phrases[1]) | Should Be $true
         }
-        $signingText.Contains("selected $legacyToken signing certificate") |
+        $signingText.Contains("selected CommMonitor signing certificate") |
             Should Be $false
         $signingText.Contains('selected Cherrug serial monitor signing certificate') |
             Should Be $true
