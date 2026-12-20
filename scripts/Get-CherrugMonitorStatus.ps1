@@ -4,7 +4,7 @@ param([switch] $PassThru)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-Import-Module (Join-Path $PSScriptRoot 'CherrugMonitor.InstallHelpers.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'CherrugSerialMonitor.InstallHelpers.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'Cherrug.Platform.psm1') -Force
 
 $filterName = 'CherrugMonitorFilter'

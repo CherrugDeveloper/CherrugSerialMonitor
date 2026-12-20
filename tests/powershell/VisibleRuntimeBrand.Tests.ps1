@@ -42,15 +42,15 @@ Describe 'Cherrug user-visible runtime branding' {
                 -Raw `
                 -LiteralPath (Join-Path $repoRoot $check.Path) `
                 -Encoding UTF8
-            $text.Contains($check.OldPhrase) | Should Be $false
-            $text.Contains($check.NewPhrase) | Should Be $true
+            $text.Contains($check.OldPhrase) | Should -Be $false
+            $text.Contains($check.NewPhrase) | Should -Be $true
         }
     }
 
     It 'keeps the internal identifier out of installer-facing errors' {
         $installerText = Get-Content `
             -Raw `
-            -LiteralPath (Join-Path $repoRoot 'scripts/CherrugMonitor.InstallHelpers.psm1') `
+            -LiteralPath (Join-Path $repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1') `
             -Encoding UTF8
         $signingText = Get-Content `
             -Raw `
@@ -67,12 +67,12 @@ Describe 'Cherrug user-visible runtime branding' {
                 @(
                     "CommMonitor installation requires",
                     'Cherrug serial monitor installation requires'))) {
-            $installerText.Contains($phrases[0]) | Should Be $false
-            $installerText.Contains($phrases[1]) | Should Be $true
+            $installerText.Contains($phrases[0]) | Should -Be $false
+            $installerText.Contains($phrases[1]) | Should -Be $true
         }
         $signingText.Contains("selected CommMonitor signing certificate") |
-            Should Be $false
+            Should -Be $false
         $signingText.Contains('selected Cherrug serial monitor signing certificate') |
-            Should Be $true
+            Should -Be $true
     }
 }

@@ -10155,6 +10155,18 @@ function Assert-CherrugMonitorLegacyDataRootMarker {
         -Evidence $validated
 }
 
+function Assert-CherrugSerialMonitorLegacyDataRootMarker {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string] $ExpectedDataRootPath,
+        [Parameter(Mandatory)][object] $AuthorizedUserBinding
+    )
+
+    Assert-CherrugMonitorLegacyDataRootMarker `
+        -ExpectedDataRootPath $ExpectedDataRootPath `
+        -AuthorizedUserBinding $AuthorizedUserBinding
+}
+
 function New-CherrugMonitorDataRootAdoptionEvidence {
     [CmdletBinding()]
     param(
@@ -11615,8 +11627,8 @@ Export-ModuleMember -Function @(
     'Get-CherrugMonitorValidatedRootProbe',
     'Assert-CherrugMonitorDistinctPhysicalRoots',
     'Resolve-CherrugMonitorAuthorizedUser',
+    'Assert-CherrugSerialMonitorLegacyDataRootMarker',
     'ConvertTo-CherrugMonitorCanonicalProfileUserSid',
-    'Assert-CherrugMonitorLegacyDataRootMarker',
     'New-CherrugMonitorDataRootAdoptionEvidence',
     'ConvertTo-CherrugMonitorCanonicalJson',
     'Get-CherrugMonitorCanonicalJsonBytes',

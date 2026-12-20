@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/CherrugMonitor.InstallHelpers.psm1'
+$modulePath = Join-Path $repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
 Import-Module $modulePath -Force
 
 Describe 'CherrugMonitor multi-string filter helpers' {
@@ -10,7 +10,7 @@ Describe 'CherrugMonitor multi-string filter helpers' {
             -Values @('serenum', 'VendorAudit') `
             -Entry 'CherrugMonitorFilter')
 
-        ($actual -join '|') | Should Be 'serenum|VendorAudit|CherrugMonitorFilter'
+        ($actual -join '|') | Should -Be 'serenum|VendorAudit|CherrugMonitorFilter'
     }
 
     It 'does not add a case-insensitive duplicate' {
@@ -18,7 +18,7 @@ Describe 'CherrugMonitor multi-string filter helpers' {
             -Values @('serenum', 'cherrugmonitorfilter', 'VendorAudit') `
             -Entry 'CherrugMonitorFilter')
 
-        ($actual -join '|') | Should Be 'serenum|cherrugmonitorfilter|VendorAudit'
+        ($actual -join '|') | Should -Be 'serenum|cherrugmonitorfilter|VendorAudit'
     }
 
     It 'removes only CherrugMonitorFilter and preserves unrelated entries' {
@@ -26,7 +26,7 @@ Describe 'CherrugMonitor multi-string filter helpers' {
             -Values @('serenum', 'CherrugMonitorFilter', 'VendorAudit') `
             -Entry 'CherrugMonitorFilter')
 
-        ($actual -join '|') | Should Be 'serenum|VendorAudit'
+        ($actual -join '|') | Should -Be 'serenum|VendorAudit'
     }
 }
 
@@ -44,11 +44,11 @@ Describe 'CherrugMonitor backup serialization' {
         $restored = ConvertFrom-CherrugMonitorInstallBackupJson `
             (ConvertTo-CherrugMonitorInstallBackupJson $backup)
 
-        $restored.UpperFiltersPresent | Should Be $true
-        $restored.UpperFiltersWasNull | Should Be $false
-        (@($restored.UpperFilters) -join '|') | Should Be ($original -join '|')
-        $restored.KernelServiceState | Should Be 'Running'
-        $restored.DriverTarget | Should Be 'C:\Windows\System32\drivers\old.sys'
+        $restored.UpperFiltersPresent | Should -Be $true
+        $restored.UpperFiltersWasNull | Should -Be $false
+        (@($restored.UpperFilters) -join '|') | Should -Be ($original -join '|')
+        $restored.KernelServiceState | Should -Be 'Running'
+        $restored.DriverTarget | Should -Be 'C:\Windows\System32\drivers\old.sys'
     }
 
     It 'distinguishes a missing registry value from a present empty value' {
@@ -64,11 +64,11 @@ Describe 'CherrugMonitor backup serialization' {
         $emptyRoundTrip = ConvertFrom-CherrugMonitorInstallBackupJson `
             (ConvertTo-CherrugMonitorInstallBackupJson $presentEmpty)
 
-        $missingRoundTrip.UpperFiltersPresent | Should Be $false
-        $missingRoundTrip.UpperFiltersWasNull | Should Be $true
-        $emptyRoundTrip.UpperFiltersPresent | Should Be $true
-        $emptyRoundTrip.UpperFiltersWasNull | Should Be $false
-        @($emptyRoundTrip.UpperFilters).Count | Should Be 0
+        $missingRoundTrip.UpperFiltersPresent | Should -Be $false
+        $missingRoundTrip.UpperFiltersWasNull | Should -Be $true
+        $emptyRoundTrip.UpperFiltersPresent | Should -Be $true
+        $emptyRoundTrip.UpperFiltersWasNull | Should -Be $false
+        @($emptyRoundTrip.UpperFilters).Count | Should -Be 0
     }
 }
 
@@ -80,9 +80,9 @@ Describe 'CherrugMonitor administrator guard' {
             Invoke-CherrugMonitorAdminGuardedAction `
                 -AdministratorProbe { $false } `
                 -WriteAction { $script:writeCount++ }
-        } | Should Throw
+        } | Should -Throw
 
-        $script:writeCount | Should Be 0
+        $script:writeCount | Should -Be 0
     }
 
     It 'invokes the write exactly once after the administrator check succeeds' {
@@ -92,7 +92,7 @@ Describe 'CherrugMonitor administrator guard' {
             -AdministratorProbe { $true } `
             -WriteAction { $script:writeCount++ }
 
-        $script:writeCount | Should Be 1
+        $script:writeCount | Should -Be 1
     }
 }
 
@@ -104,25 +104,25 @@ Describe 'CherrugMonitor install path safety' {
             -InstallRoot 'C:\Program Files\CherrugMonitor\' `
             -ProgramFilesPath $programFiles
 
-        $actual | Should Be 'C:\Program Files\CherrugMonitor'
+        $actual | Should -Be 'C:\Program Files\CherrugMonitor'
         {
             Resolve-CherrugMonitorInstallRoot `
                 -InstallRoot 'D:\CherrugMonitor' `
                 -ProgramFilesPath $programFiles
-        } | Should Throw
+        } | Should -Throw
         {
             Resolve-CherrugMonitorInstallRoot `
                 -InstallRoot 'C:\Program Files\Vendor\CherrugMonitor' `
                 -ProgramFilesPath $programFiles
-        } | Should Throw
+        } | Should -Throw
     }
 
     It 'recognizes reparse-point attributes as unsafe' {
         (Test-CherrugMonitorReparseAttributes `
-            -Attributes ([IO.FileAttributes]::Directory)) | Should Be $false
+            -Attributes ([IO.FileAttributes]::Directory)) | Should -Be $false
         (Test-CherrugMonitorReparseAttributes `
             -Attributes ([IO.FileAttributes]::Directory -bor `
-                [IO.FileAttributes]::ReparsePoint)) | Should Be $true
+                [IO.FileAttributes]::ReparsePoint)) | Should -Be $true
     }
 
     It 'rejects untrusted owners and writable access rules' {
@@ -144,17 +144,17 @@ Describe 'CherrugMonitor install path safety' {
 
         (Test-CherrugMonitorAclTrusted `
             -OwnerSid 'S-1-5-32-544' `
-            -AccessRules $readOnlyUsers) | Should Be $true
+            -AccessRules $readOnlyUsers) | Should -Be $true
         (Test-CherrugMonitorAclTrusted `
             -OwnerSid 'S-1-5-32-545' `
-            -AccessRules $readOnlyUsers) | Should Be $false
+            -AccessRules $readOnlyUsers) | Should -Be $false
         (Test-CherrugMonitorAclTrusted `
             -OwnerSid 'S-1-5-18' `
-            -AccessRules $writableUsers) | Should Be $false
+            -AccessRules $writableUsers) | Should -Be $false
         (Test-CherrugMonitorAclTrusted `
             -OwnerSid 'S-1-5-21-1-2-3-1001' `
             -AccessRules $writableCurrentUser `
-            -AdditionalTrustedSids @('S-1-5-21-1-2-3-1001')) | Should Be $true
+            -AdditionalTrustedSids @('S-1-5-21-1-2-3-1001')) | Should -Be $true
     }
 
     It 'trusts the exact authorized profile user for its writable namespace parent' {
@@ -177,12 +177,12 @@ Describe 'CherrugMonitor install path safety' {
             Set-Acl -LiteralPath $path -AclObject $acl
 
             { Assert-CherrugMonitorTrustedDirectory -Path $path } |
-                Should Throw
+                Should -Throw
             {
                 Assert-CherrugMonitorTrustedDirectory `
                     -Path $path `
                     -AdditionalTrustedSids @($sid.Value)
-            } | Should Not Throw
+            } | Should -Not Throw
         }
         finally {
             $identity.Dispose()
@@ -192,13 +192,13 @@ Describe 'CherrugMonitor install path safety' {
     It 'uses CreateNew and atomic replacement for protected JSON files' {
         $moduleText = Get-Content -Raw -LiteralPath $modulePath
 
-        $moduleText.Contains('[IO.FileMode]::CreateNew') | Should Be $true
-        $moduleText.Contains('[IO.File]::Replace') | Should Be $true
-        $moduleText.Contains('Assert-CherrugMonitorTrustedDirectory') | Should Be $true
+        $moduleText.Contains('[IO.FileMode]::CreateNew') | Should -Be $true
+        $moduleText.Contains('[IO.File]::Replace') | Should -Be $true
+        $moduleText.Contains('Assert-CherrugMonitorTrustedDirectory') | Should -Be $true
     }
 
     It 'atomically replaces an existing protected text file on Windows PowerShell 5.1' {
-        InModuleScope CherrugMonitor.InstallHelpers {
+        InModuleScope CherrugSerialMonitor.InstallHelpers {
             Mock Assert-CherrugMonitorTrustedDirectory {}
             $testRoot = Join-Path $TestDrive 'atomic-replace'
             [void][IO.Directory]::CreateDirectory($testRoot)
@@ -207,18 +207,18 @@ Describe 'CherrugMonitor install path safety' {
             Write-CherrugMonitorAtomicTextFile -LiteralPath $targetPath -Value 'first'
             Write-CherrugMonitorAtomicTextFile -LiteralPath $targetPath -Value 'second'
 
-            [IO.File]::ReadAllText($targetPath) | Should Be 'second'
+            [IO.File]::ReadAllText($targetPath) | Should -Be 'second'
             $remainingItems = @(Get-ChildItem -LiteralPath $testRoot -Force)
-            $remainingItems.Count | Should Be 1
-            $remainingItems[0].FullName | Should Be $targetPath
+            $remainingItems.Count | Should -Be 1
+            $remainingItems[0].FullName | Should -Be $targetPath
         }
     }
 
     It 'checks existing ancestors before inspecting the target tree' {
         $moduleText = Get-Content -Raw -LiteralPath $modulePath
 
-        $moduleText.Contains('$ancestorPath') | Should Be $true
-        $moduleText.Contains('[IO.Path]::GetPathRoot') | Should Be $true
+        $moduleText.Contains('$ancestorPath') | Should -Be $true
+        $moduleText.Contains('[IO.Path]::GetPathRoot') | Should -Be $true
     }
 
     It 'detects any file changed after a package manifest is captured' {
@@ -234,10 +234,10 @@ Describe 'CherrugMonitor install path safety' {
 
         (Test-CherrugMonitorFileManifestMatch `
             -Expected $before `
-            -Actual $before) | Should Be $true
+            -Actual $before) | Should -Be $true
         (Test-CherrugMonitorFileManifestMatch `
             -Expected $before `
-            -Actual $after) | Should Be $false
+            -Actual $after) | Should -Be $false
     }
 }
 
@@ -255,13 +255,13 @@ Describe 'CherrugMonitor exact uninstall identity' {
         $restored = ConvertFrom-CherrugMonitorInstallBackupJson `
             (ConvertTo-CherrugMonitorInstallBackupJson $backup)
 
-        $restored.DriverPackagePublishedName | Should Be 'oem42.inf'
-        $restored.DriverPackageOriginalFileName | Should Be `
+        $restored.DriverPackagePublishedName | Should -Be 'oem42.inf'
+        $restored.DriverPackageOriginalFileName | Should -Be `
             'C:\Windows\System32\DriverStore\FileRepository\cmon\CherrugMonitor.Driver.inf'
-        $restored.DriverPackageInfSha256 | Should Be ('A' * 64)
-        $restored.KernelServiceImagePath | Should Be `
+        $restored.DriverPackageInfSha256 | Should -Be ('A' * 64)
+        $restored.KernelServiceImagePath | Should -Be `
             '\SystemRoot\System32\DriverStore\FileRepository\cmon\CherrugMonitor.Driver.sys'
-        $restored.UserServiceImagePath | Should Be `
+        $restored.UserServiceImagePath | Should -Be `
             '"C:\Program Files\CherrugMonitor\service\CherrugMonitor.Service.exe"'
     }
 
@@ -272,7 +272,7 @@ Describe 'CherrugMonitor exact uninstall identity' {
             -InfSha256 ('A' * 64) `
             -ExpectedPublishedName 'OEM42.INF' `
             -ExpectedOriginalFileName 'c:\store\cherrugmonitor.driver.inf' `
-            -ExpectedInfSha256 ('a' * 64)) | Should Be $true
+            -ExpectedInfSha256 ('a' * 64)) | Should -Be $true
 
         (Test-CherrugMonitorDriverPackageRecord `
             -PublishedName 'oem43.inf' `
@@ -280,29 +280,29 @@ Describe 'CherrugMonitor exact uninstall identity' {
             -InfSha256 ('A' * 64) `
             -ExpectedPublishedName 'oem42.inf' `
             -ExpectedOriginalFileName 'C:\Store\CherrugMonitor.Driver.inf' `
-            -ExpectedInfSha256 ('A' * 64)) | Should Be $false
+            -ExpectedInfSha256 ('A' * 64)) | Should -Be $false
     }
 
     It 'compares service executable paths without substring matches' {
         (Test-CherrugMonitorServiceImagePath `
             -ImagePath '"C:\Program Files\CherrugMonitor\service\CherrugMonitor.Service.exe" --service' `
             -ExpectedExecutable 'C:\Program Files\CherrugMonitor\service\CherrugMonitor.Service.exe') |
-            Should Be $true
+            Should -Be $true
         (Test-CherrugMonitorServiceImagePath `
             -ImagePath '"C:\Program Files\CherrugMonitor\service\CherrugMonitor.Service.exe.evil"' `
             -ExpectedExecutable 'C:\Program Files\CherrugMonitor\service\CherrugMonitor.Service.exe') |
-            Should Be $false
+            Should -Be $false
 
         $driverTail =
             'System32\DriverStore\FileRepository\cmon\CherrugMonitor.Driver.sys'
         (Test-CherrugMonitorServiceImagePath `
             -ImagePath (Join-Path $env:SystemRoot $driverTail) `
             -ExpectedExecutable ('\SystemRoot\' + $driverTail)) |
-            Should Be $true
+            Should -Be $true
         (Test-CherrugMonitorServiceImagePath `
             -ImagePath (Join-Path $env:SystemRoot $driverTail) `
             -ExpectedExecutable ('\SystemRootEvil\' + $driverTail)) |
-            Should Be $false
+            Should -Be $false
     }
 
     It 'selects only exact packages whose published names were absent before install' {
@@ -316,14 +316,14 @@ Describe 'CherrugMonitor exact uninstall identity' {
             -DriverPackages $packages `
             -PublishedNamesBefore @('OEM10.INF', 'oem12.inf'))
 
-        $actual.Count | Should Be 1
-        $actual[0].Driver | Should Be 'oem11.inf'
+        $actual.Count | Should -Be 1
+        $actual[0].Driver | Should -Be 'oem11.inf'
         @(Get-CherrugMonitorNewDriverPackageCandidates `
             -DriverPackages @($packages[0]) `
-            -PublishedNamesBefore @('oem10.inf')).Count | Should Be 0
+            -PublishedNamesBefore @('oem10.inf')).Count | Should -Be 0
         @(Get-CherrugMonitorNewDriverPackageCandidates `
             -DriverPackages $packages `
-            -PublishedNamesBefore @()).Count | Should Be 3
+            -PublishedNamesBefore @()).Count | Should -Be 3
     }
 }
 
@@ -339,34 +339,34 @@ Describe 'CherrugMonitor install marker' {
             -Marker $marker `
             -ExpectedInstallPath 'c:\program files\cherrugmonitor' `
             -ExpectedBackupPath 'c:\programdata\cherrugmonitor\install-backup.latest.json' `
-            -ExpectedBackupSha256 ('b' * 64)) | Should Be $true
+            -ExpectedBackupSha256 ('b' * 64)) | Should -Be $true
 
         $marker.Product = 'NotCherrugMonitor'
         (Test-CherrugMonitorInstallMarker `
             -Marker $marker `
             -ExpectedInstallPath 'C:\Program Files\CherrugMonitor' `
             -ExpectedBackupPath 'C:\ProgramData\CherrugMonitor\install-backup.latest.json' `
-            -ExpectedBackupSha256 ('B' * 64)) | Should Be $false
+            -ExpectedBackupSha256 ('B' * 64)) | Should -Be $false
     }
 }
 
 Describe 'CherrugMonitor native exit handling' {
     It 'treats PnPUtil success and reboot-required as success' {
         (Test-CherrugMonitorNativeExitCode -ExitCode 0 -SuccessExitCodes @(0, 3010)) |
-            Should Be $true
+            Should -Be $true
         (Test-CherrugMonitorNativeExitCode -ExitCode 3010 -SuccessExitCodes @(0, 3010)) |
-            Should Be $true
+            Should -Be $true
         (Test-CherrugMonitorNativeExitCode -ExitCode 1 -SuccessExitCodes @(0, 3010)) |
-            Should Be $false
+            Should -Be $false
     }
 
     It 'recognizes English and localized Chinese test-signing enabled values' {
         (Test-CherrugMonitorTestSigningOutput -Output "testsigning Yes") |
-            Should Be $true
+            Should -Be $true
         $localizedYes = [char]0x662F
         (Test-CherrugMonitorTestSigningOutput `
-            -Output ("testsigning {0}" -f $localizedYes)) | Should Be $true
+            -Output ("testsigning {0}" -f $localizedYes)) | Should -Be $true
         (Test-CherrugMonitorTestSigningOutput -Output "testsigning No") |
-            Should Be $false
+            Should -Be $false
     }
 }

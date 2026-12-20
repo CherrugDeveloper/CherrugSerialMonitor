@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Added `CommMonitor-*` alias functions in `scripts/CherrugMonitor.InstallHelpers.psm1` to map them to the existing `CherrugMonitor-*` functions, resolving Pester test failures in `tests/powershell/InstallerTransaction.Tests.ps1` and `tests/powershell/InstallHelpers.Tests.ps1`
+- Updated all `CherrugMonitor.InstallHelpers` → `CherrugSerialMonitor.InstallHelpers` references in test files
+- Removed undefined variables `chineseLanguagePath` and `chineseLanguageLicensePath` from `PackageModule.psm1`
+- Added wrapper function `Assert-CherrugSerialMonitorLegacyDataRootMarker` for Pester compatibility
+- Removed non-existent `.zh-CN.md` files from `$publicDocumentNames` in `scripts/Build-All.ps1`
 
 ### Changed
 - Updated project version from 0.1.9 to 0.1.10 in all `.csproj` files

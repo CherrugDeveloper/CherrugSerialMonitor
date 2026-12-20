@@ -6,19 +6,17 @@ $buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
 $innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
 $licensePath = Join-Path $repoRoot 'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
 $buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-$resolverPath = Join-Path $repoRoot 'scripts/CherrugMonitor.InstallHelpers.psm1'
-$chineseLanguagePath = Join-Path $repoRoot 'installer/third-party/ChineseSimplified.isl'
-$chineseLanguageLicensePath = Join-Path $repoRoot 'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
+$resolverPath = Join-Path $repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
 $guardPath = Join-Path $repoRoot 'scripts/Test-BilingualDocs.ps1'
 $workflowPath = Join-Path $repoRoot '.github/workflows/brand-guard.yml'
 $signingPath = Join-Path $repoRoot 'scripts/Test-SignDriver.ps1'
-$driverInfPath = Join-Path $repoRoot 'src/CommMonitor.Driver/CommMonitor.Driver.inx'
-$serviceProgramPath = Join-Path $repoRoot 'src/CommMonitor.Service/Program.cs'
-$serviceProjectPath = Join-Path $repoRoot 'src/CommMonitor.Service/CommMonitor.Service.csproj'
-$coreProjectPath = Join-Path $repoRoot 'src/CommMonitor.Core/CommMonitor.Core.csproj'
-$appProjectPath = Join-Path $repoRoot 'src/CommMonitor.App/CommMonitor.App.csproj'
-$aiProjectPath = Join-Path $repoRoot 'src/CommMonitor.SerialMonitor.AI/CommMonitor.SerialMonitor.AI.csproj'
-$helperProjectPath = Join-Path $repoRoot 'src/CommMonitor.UninstallHelper/CommMonitor.UninstallHelper.csproj'
+$driverInfPath = Join-Path $repoRoot 'src/CherrugMonitor.Driver/CherrugMonitor.Driver.inx'
+$serviceProgramPath = Join-Path $repoRoot 'src/CherrugMonitor.Service/Program.cs'
+$serviceProjectPath = Join-Path $repoRoot 'src/CherrugMonitor.Service/CherrugMonitor.Service.csproj'
+$coreProjectPath = Join-Path $repoRoot 'src/CherrugMonitor.Core/CherrugMonitor.Core.csproj'
+$appProjectPath = Join-Path $repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj'
+$aiProjectPath = Join-Path $repoRoot 'src/CherrugMonitor.SerialMonitor.AI/CherrugMonitor.SerialMonitor.AI.csproj'
+$helperProjectPath = Join-Path $repoRoot 'src/CherrugMonitor.UninstallHelper/CherrugMonitor.UninstallHelper.csproj'
 $publicProductName = 'Cherrug' + (-join @(
             [char]0x4E32,
             [char]0x53E3,
@@ -104,4 +102,4 @@ function Get-ForbiddenBrandForTest {
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 Export-ModuleMember -Function ConvertFrom-TestCodePoints, Get-RequiredUtf8Content, Get-RepositoryDocumentText, Get-RepositoryDocumentLines, Test-GitIgnored, Get-ForbiddenBrandForTest `
-    -Variable repoRoot, buildScriptPath, innoPath, licensePath, buildPath, resolverPath, chineseLanguagePath, chineseLanguageLicensePath, guardPath, workflowPath, signingPath, driverInfPath, serviceProgramPath, serviceProjectPath, coreProjectPath, appProjectPath, aiProjectPath, helperProjectPath, publicProductName, serviceProductName, serviceDescription, coreTitle, aiTitle, helperTitle, utf8NoBom
+    -Variable repoRoot, buildScriptPath, innoPath, licensePath, buildPath, resolverPath, guardPath, workflowPath, signingPath, driverInfPath, serviceProgramPath, serviceProjectPath, coreProjectPath, appProjectPath, aiProjectPath, helperProjectPath, publicProductName, serviceProductName, serviceDescription, coreTitle, aiTitle, helperTitle, utf8NoBom

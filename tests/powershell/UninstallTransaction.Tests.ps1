@@ -14,7 +14,7 @@ function Assert-CherrugThrowsLike {
         & $Action
     }
     catch {
-        $_.Exception.Message | Should Match $MessagePattern
+        $_.Exception.Message | Should -Match $MessagePattern
         return
     }
     throw 'Expected the action to throw.'
@@ -25,7 +25,7 @@ Describe 'Cherrug checked native execution' {
         $raw = '"C:\Program Files\Cherrug\service.exe" "--root=C:\Data Root"'
 
         ConvertTo-CherrugScNativeBinaryPathArgument -Value $raw |
-            Should Be '\"C:\Program Files\Cherrug\service.exe\" \"--root=C:\Data Root\"'
+            Should -Be '\"C:\Program Files\Cherrug\service.exe\" \"--root=C:\Data Root\"'
     }
 
     It 'rejects line breaks in an sc.exe binary path value' {
@@ -52,10 +52,10 @@ Describe 'Cherrug checked native execution' {
                 [pscustomobject]@{ ExitCode = 3010; Output = 'restart' }
             }
 
-        $completed.Status | Should Be 'Completed'
-        $completed.ExitCode | Should Be 0
-        $pending.Status | Should Be 'PendingReboot'
-        $pending.ExitCode | Should Be 3010
+        $completed.Status | Should -Be 'Completed'
+        $completed.ExitCode | Should -Be 0
+        $pending.Status | Should -Be 'PendingReboot'
+        $pending.ExitCode | Should -Be 3010
     }
 
     It 'throws instead of masking an unexpected native failure' {
@@ -107,7 +107,7 @@ Describe 'Cherrug mutation transaction' {
             -Action { Invoke-CherrugMutationTransaction -Steps $steps } `
             -MessagePattern 'service failed'
         ($events -join '|') |
-            Should Be 'apply-files|apply-service|rollback-service|rollback-files:files-result'
+            Should -Be 'apply-files|apply-service|rollback-service|rollback-files:files-result'
     }
 
     It 'returns ordered apply results when every step succeeds' {
@@ -126,8 +126,8 @@ Describe 'Cherrug mutation transaction' {
 
         $result = Invoke-CherrugMutationTransaction -Steps $steps
 
-        (@($result.StepResults.Name) -join '|') | Should Be 'one|two'
-        (@($result.StepResults.Result) -join '|') | Should Be '11|22'
+        (@($result.StepResults.Name) -join '|') | Should -Be 'one|two'
+        (@($result.StepResults.Result) -join '|') | Should -Be '11|22'
     }
 
     It 'reports rollback failures without replacing the original failure' {
@@ -158,11 +158,11 @@ Describe 'Cherrug exact UpperFilters uninstall difference' {
             -Values $before `
             -Entry 'CommMonitorFilter'
 
-        ($after -join '|') | Should Be 'VendorA|VendorB'
+        ($after -join '|') | Should -Be 'VendorA|VendorB'
         Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After $after `
-            -Entry 'CommMonitorFilter' | Should Be $true
+            -Entry 'CommMonitorFilter' | Should -Be $true
     }
 
     It 'rejects reordered removed or injected non-product entries' {
@@ -171,11 +171,11 @@ Describe 'Cherrug exact UpperFilters uninstall difference' {
         Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After @('VendorB', 'VendorA') `
-            -Entry 'CommMonitorFilter' | Should Be $false
+            -Entry 'CommMonitorFilter' | Should -Be $false
         Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After @('VendorA', 'VendorB', 'Injected') `
-            -Entry 'CommMonitorFilter' | Should Be $false
+            -Entry 'CommMonitorFilter' | Should -Be $false
     }
 
     It 'verifies removal when the missing registry value is represented as null' {
@@ -184,18 +184,18 @@ Describe 'Cherrug exact UpperFilters uninstall difference' {
             -Values $before `
             -Entry 'CommMonitorFilter'
 
-        @($after).Count | Should Be 0
+        @($after).Count | Should -Be 0
         Test-CherrugUpperFiltersRemoval `
             -Before $before `
             -After $null `
-            -Entry 'CommMonitorFilter' | Should Be $true
+            -Entry 'CommMonitorFilter' | Should -Be $true
     }
 
     It 'treats an already-missing registry value as an idempotent retry' {
         Test-CherrugUpperFiltersRemoval `
             -Before $null `
             -After $null `
-            -Entry 'CommMonitorFilter' | Should Be $true
+            -Entry 'CommMonitorFilter' | Should -Be $true
     }
 }
 
@@ -212,9 +212,9 @@ Describe 'Cherrug empty owned directory cleanup' {
                 $validated.Add([string]$candidate)
             }
 
-        $result | Should Be 'Removed'
-        $validated.Count | Should Be 1
-        Test-Path -LiteralPath $path | Should Be $false
+        $result | Should -Be 'Removed'
+        $validated.Count | Should -Be 1
+        Test-Path -LiteralPath $path | Should -Be $false
     }
 
     It 'preserves a non-empty directory and reports it as not empty' {
@@ -226,9 +226,9 @@ Describe 'Cherrug empty owned directory cleanup' {
             -Path $path `
             -TrustValidator { param($candidate) }
 
-        $result | Should Be 'NotEmpty'
+        $result | Should -Be 'NotEmpty'
         Test-Path -LiteralPath (Join-Path $path 'unknown.txt') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'treats an already-absent directory as an idempotent success' {
@@ -236,7 +236,7 @@ Describe 'Cherrug empty owned directory cleanup' {
 
         Invoke-CherrugEmptyDirectoryCleanup `
             -Path $path `
-            -TrustValidator { param($candidate) } | Should Be 'Absent'
+            -TrustValidator { param($candidate) } | Should -Be 'Absent'
     }
 
     It 'reports a locked empty directory as pending reboot' {
@@ -251,8 +251,8 @@ Describe 'Cherrug empty owned directory cleanup' {
                 throw [IO.IOException]::new('directory is locked')
             }
 
-        $result | Should Be 'PendingReboot'
-        Test-Path -LiteralPath $path | Should Be $true
+        $result | Should -Be 'PendingReboot'
+        Test-Path -LiteralPath $path | Should -Be $true
     }
 
     It 'reclassifies a raced non-empty directory instead of granting reboot authority' {
@@ -270,9 +270,9 @@ Describe 'Cherrug empty owned directory cleanup' {
                 throw [IO.IOException]::new('directory changed')
             }
 
-        $result | Should Be 'NotEmpty'
+        $result | Should -Be 'NotEmpty'
         Test-Path -LiteralPath (Join-Path $path 'unknown.txt') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'does not claim that an access denial will be fixed by reboot' {
@@ -289,7 +289,7 @@ Describe 'Cherrug empty owned directory cleanup' {
                 } | Out-Null
         }
         catch {
-            $_.Exception.Message | Should Match 'access denied'
+            $_.Exception.Message | Should -Match 'access denied'
             return
         }
         throw 'Expected access denial to fail the cleanup.'

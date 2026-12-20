@@ -19,7 +19,7 @@ Describe 'Cherrug visible-brand guard' {
             -Encoding UTF8
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($cleanPath) } |
-            Should Not Throw
+            Should -Not Throw
     }
 
     It 'rejects the forbidden visible name in UTF-8 content' {
@@ -30,7 +30,7 @@ Describe 'Cherrug visible-brand guard' {
             -Encoding UTF8
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($badPath) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects the forbidden visible name in UTF-16 content' {
@@ -41,7 +41,7 @@ Describe 'Cherrug visible-brand guard' {
             -Encoding Unicode
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($badPath) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'rejects the forbidden visible name in a relative file path' {
@@ -51,7 +51,7 @@ Describe 'Cherrug visible-brand guard' {
         Set-Content -LiteralPath $cleanPath -Value 'clean' -Encoding ASCII
 
         { & $guardPath -RepositoryRoot $TestDrive -Paths @($cleanPath) } |
-            Should Throw
+            Should -Throw
     }
 
     It 'keeps the forbidden literal out of the guard and its tests' {
@@ -60,8 +60,8 @@ Describe 'Cherrug visible-brand guard' {
         $testPath = Join-Path $PSScriptRoot 'BrandGuard.Tests.ps1'
         $testText = [IO.File]::ReadAllText($testPath, $utf8NoBom)
 
-        $guardText.Contains($forbidden) | Should Be $false
-        $testText.Contains($forbidden) | Should Be $false
+        $guardText.Contains($forbidden) | Should -Be $false
+        $testText.Contains($forbidden) | Should -Be $false
     }
 
     It 'uses the repository root when invoked without parameters' -Skip:(!$IsWindows) {
@@ -71,16 +71,16 @@ Describe 'Cherrug visible-brand guard' {
             -ExecutionPolicy Bypass `
             -File $guardPath 2>&1
 
-        $LASTEXITCODE | Should Be 0
+        $LASTEXITCODE | Should -Be 0
         ($output -join [Environment]::NewLine).Contains('BRAND_GUARD_OK=') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'runs the guard for pushes and pull requests on GitHub' {
         $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
 
-        $workflowText.Contains('push:') | Should Be $true
-        $workflowText.Contains('pull_request:') | Should Be $true
-        $workflowText.Contains('scripts/Test-BilingualDocs.ps1') | Should Be $true
+        $workflowText.Contains('push:') | Should -Be $true
+        $workflowText.Contains('pull_request:') | Should -Be $true
+        $workflowText.Contains('scripts/Test-BilingualDocs.ps1') | Should -Be $true
     }
 }

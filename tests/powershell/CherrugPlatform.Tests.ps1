@@ -9,11 +9,11 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerDesktop'
-        $actual.DisplayName | Should Be 'Windows Server 2019 Desktop Experience'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerDesktop'
+        $actual.DisplayName | Should -Be 'Windows Server 2019 Desktop Experience'
         (@($actual.Components) -join '|') |
-            Should Be 'Driver|Service|AiInterface|Documentation|DesktopApp|StartMenuShortcut'
+            Should -Be 'Driver|Service|AiInterface|Documentation|DesktopApp|StartMenuShortcut'
     }
 
     It 'supports Windows Server 2022 Core without desktop components' {
@@ -23,13 +23,13 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Server Core' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerCore'
-        $actual.DisplayName | Should Be 'Windows Server 2022 Server Core'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerCore'
+        $actual.DisplayName | Should -Be 'Windows Server 2022 Server Core'
         (@($actual.Components) -join '|') |
-            Should Be 'Driver|Service|AiInterface|Documentation'
-        @($actual.Components) -contains 'DesktopApp' | Should Be $false
-        @($actual.Components) -contains 'StartMenuShortcut' | Should Be $false
+            Should -Be 'Driver|Service|AiInterface|Documentation'
+        @($actual.Components) -contains 'DesktopApp' | Should -Be $false
+        @($actual.Components) -contains 'StartMenuShortcut' | Should -Be $false
     }
 
     It 'supports a Windows Server 2025 domain controller installation' {
@@ -39,9 +39,9 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerDesktop'
-        $actual.DisplayName | Should Be 'Windows Server 2025 Desktop Experience'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerDesktop'
+        $actual.DisplayName | Should -Be 'Windows Server 2025 Desktop Experience'
     }
 
     It 'matches installation type without depending on English casing' {
@@ -51,8 +51,8 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'server core' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerCore'
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerCore'
     }
 
     It 'covers every supported Server release mode and product type' {
@@ -70,17 +70,17 @@ Describe 'Cherrug Windows platform contract' {
                         -InstallationType $installationType `
                         -Is64BitOperatingSystem $true
 
-                    $actual.Supported | Should Be $true
-                    $actual.DisplayName.Contains($release.Name) | Should Be $true
+                    $actual.Supported | Should -Be $true
+                    $actual.DisplayName.Contains($release.Name) | Should -Be $true
                     if ($installationType -eq 'Server Core') {
-                        $actual.PlatformKind | Should Be 'ServerCore'
+                        $actual.PlatformKind | Should -Be 'ServerCore'
                         @($actual.Components) -contains 'DesktopApp' |
-                            Should Be $false
+                            Should -Be $false
                     }
                     else {
-                        $actual.PlatformKind | Should Be 'ServerDesktop'
+                        $actual.PlatformKind | Should -Be 'ServerDesktop'
                         @($actual.Components) -contains 'DesktopApp' |
-                            Should Be $true
+                            Should -Be $true
                     }
                 }
             }
@@ -99,11 +99,11 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $server2016.Supported | Should Be $false
-        $server2016.ReasonCode | Should Be 'UnsupportedServerBuild'
-        $futureServer.Supported | Should Be $false
-        $futureServer.ReasonCode | Should Be 'UnsupportedServerBuild'
-        @($futureServer.Components).Count | Should Be 0
+        $server2016.Supported | Should -Be $false
+        $server2016.ReasonCode | Should -Be 'UnsupportedServerBuild'
+        $futureServer.Supported | Should -Be $false
+        $futureServer.ReasonCode | Should -Be 'UnsupportedServerBuild'
+        @($futureServer.Components).Count | Should -Be 0
     }
 
     It 'fails closed for an unknown Server installation type' {
@@ -113,8 +113,8 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Server Minimal Interface' `
             -Is64BitOperatingSystem $true
 
-        $actual.Supported | Should Be $false
-        $actual.ReasonCode | Should Be 'UnsupportedInstallationType'
+        $actual.Supported | Should -Be $false
+        $actual.ReasonCode | Should -Be 'UnsupportedInstallationType'
     }
 
     It 'rejects all 32-bit operating systems before selecting components' {
@@ -124,9 +124,9 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Server Core' `
             -Is64BitOperatingSystem $false
 
-        $actual.Supported | Should Be $false
-        $actual.ReasonCode | Should Be 'X64Required'
-        @($actual.Components).Count | Should Be 0
+        $actual.Supported | Should -Be $false
+        $actual.ReasonCode | Should -Be 'X64Required'
+        @($actual.Components).Count | Should -Be 0
     }
 
     It 'preserves supported Windows 10 and Windows 11 desktop installs' {
@@ -141,13 +141,13 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Client' `
             -Is64BitOperatingSystem $true
 
-        $windows10.Supported | Should Be $true
-        $windows10.PlatformKind | Should Be 'ClientDesktop'
-        $windows10.DisplayName | Should Be 'Windows 10'
-        $windows11.Supported | Should Be $true
-        $windows11.PlatformKind | Should Be 'ClientDesktop'
-        $windows11.DisplayName | Should Be 'Windows 11'
-        @($windows11.Components) -contains 'DesktopApp' | Should Be $true
+        $windows10.Supported | Should -Be $true
+        $windows10.PlatformKind | Should -Be 'ClientDesktop'
+        $windows10.DisplayName | Should -Be 'Windows 10'
+        $windows11.Supported | Should -Be $true
+        $windows11.PlatformKind | Should -Be 'ClientDesktop'
+        $windows11.DisplayName | Should -Be 'Windows 11'
+        @($windows11.Components) -contains 'DesktopApp' | Should -Be $true
     }
 
     It 'builds a headless install layout for Server Core' {
@@ -159,18 +159,18 @@ Describe 'Cherrug Windows platform contract' {
 
         $layout = Get-CherrugInstallLayout -Platform $platform
 
-        $layout.InstallDesktopApp | Should Be $false
-        $layout.CreateStartMenuShortcut | Should Be $false
+        $layout.InstallDesktopApp | Should -Be $false
+        $layout.CreateStartMenuShortcut | Should -Be $false
         (@($layout.PackageDirectories) -join '|') |
-            Should Be 'service|ai|helper|driver|scripts|docs'
+            Should -Be 'service|ai|helper|driver|scripts|docs'
         (@($layout.InstallDirectories) -join '|') |
-            Should Be 'service|ai|helper|driver|scripts|docs'
+            Should -Be 'service|ai|helper|driver|scripts|docs'
         @($layout.RequiredRelativePaths) -contains 'app\Cherrug.SerialMonitor.exe' |
-            Should Be $false
+            Should -Be $false
         @($layout.RequiredRelativePaths) -contains 'service\Cherrug.SerialMonitor.Service.exe' |
-            Should Be $true
+            Should -Be $true
         @($layout.RequiredRelativePaths) -contains 'docs\INSTALL.md' |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'builds a complete desktop install layout for Client and Server Desktop' {
@@ -188,12 +188,12 @@ Describe 'Cherrug Windows platform contract' {
         foreach ($platform in @($client, $server)) {
             $layout = Get-CherrugInstallLayout -Platform $platform
 
-            $layout.InstallDesktopApp | Should Be $true
-            $layout.CreateStartMenuShortcut | Should Be $true
+            $layout.InstallDesktopApp | Should -Be $true
+            $layout.CreateStartMenuShortcut | Should -Be $true
             (@($layout.PackageDirectories) -join '|') |
-                Should Be 'app|service|ai|helper|driver|scripts|docs'
+                Should -Be 'app|service|ai|helper|driver|scripts|docs'
             @($layout.RequiredRelativePaths) -contains 'app\Cherrug.SerialMonitor.exe' |
-                Should Be $true
+                Should -Be $true
         }
     }
 
@@ -217,10 +217,10 @@ Describe 'Cherrug Windows platform contract' {
                 'DesktopApp')
         }
 
-        { Get-CherrugInstallLayout -Platform $unsupported } | Should Throw
-        { Get-CherrugInstallLayout -Platform $inconsistent } | Should Throw
+        { Get-CherrugInstallLayout -Platform $unsupported } | Should -Throw
+        { Get-CherrugInstallLayout -Platform $inconsistent } | Should -Throw
         { Get-CherrugInstallLayout -Platform $desktopWithoutShortcut } |
-            Should Throw
+            Should -Throw
     }
 
     It 'creates and removes only the owned common Start Menu shortcut' {
@@ -236,7 +236,7 @@ Describe 'Cherrug Windows platform contract' {
         $plan = Get-CherrugStartMenuShortcutPlan `
             -InstallRoot $installRoot `
             -CommonProgramsRoot $commonPrograms
-        $plan.TargetPath | Should Be (
+        $plan.TargetPath | Should -Be (
             Join-Path $appRoot 'Cherrug.SerialMonitor.exe')
 
         $record = New-CherrugStartMenuShortcut `
@@ -249,19 +249,19 @@ Describe 'Cherrug Windows platform contract' {
                     [Text.Encoding]::ASCII)
             }
 
-        $record.ShortcutCreated | Should Be $true
-        $record.DirectoryCreated | Should Be $true
-        $record.ShortcutSha256 | Should Match '^[0-9A-F]{64}$'
+        $record.ShortcutCreated | Should -Be $true
+        $record.DirectoryCreated | Should -Be $true
+        $record.ShortcutSha256 | Should -Match '^[0-9A-F]{64}$'
         (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $true
+            -Plan $plan) | Should -Be $true
 
         $removed = Remove-CherrugStartMenuShortcut -Record $record -Plan $plan
 
-        $removed.ShortcutRemoved | Should Be $true
-        $removed.DirectoryRemoved | Should Be $true
-        Test-Path -LiteralPath $plan.ShortcutPath | Should Be $false
-        Test-Path -LiteralPath $plan.DirectoryPath | Should Be $false
+        $removed.ShortcutRemoved | Should -Be $true
+        $removed.DirectoryRemoved | Should -Be $true
+        Test-Path -LiteralPath $plan.ShortcutPath | Should -Be $false
+        Test-Path -LiteralPath $plan.DirectoryPath | Should -Be $false
     }
 
     It 'refuses to remove a changed shortcut and leaves it intact' {
@@ -293,10 +293,10 @@ Describe 'Cherrug Windows platform contract' {
 
         (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $false
+            -Plan $plan) | Should -Be $false
         { Remove-CherrugStartMenuShortcut -Record $record -Plan $plan } |
-            Should Throw
-        Test-Path -LiteralPath $plan.ShortcutPath | Should Be $true
+            Should -Throw
+        Test-Path -LiteralPath $plan.ShortcutPath | Should -Be $true
     }
 
     It 'refuses a junctioned Start Menu directory without deleting its target' {
@@ -336,11 +336,11 @@ Describe 'Cherrug Windows platform contract' {
 
         (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $false
+            -Plan $plan) | Should -Be $false
         { Remove-CherrugStartMenuShortcut -Record $record -Plan $plan } |
-            Should Throw
+            Should -Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'refuses a junction in a Start Menu ancestor without deleting its target' {
@@ -383,11 +383,11 @@ Describe 'Cherrug Windows platform contract' {
 
         (Test-CherrugStartMenuShortcutOwnership `
             -Record $record `
-            -Plan $plan) | Should Be $false
+            -Plan $plan) | Should -Be $false
         { Remove-CherrugStartMenuShortcut -Record $record -Plan $plan } |
-            Should Throw
+            Should -Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'rejects a Start Menu directory swapped by the shortcut writer' {
@@ -425,9 +425,9 @@ Describe 'Cherrug Windows platform contract' {
                         'writer-swapped-shortcut',
                         [Text.Encoding]::ASCII)
                 }
-        } | Should Throw
+        } | Should -Throw
         Test-Path -LiteralPath $outsideShortcut -PathType Leaf |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'does not delete a shortcut that appears after absence validation' {
@@ -467,11 +467,11 @@ Describe 'Cherrug Windows platform contract' {
                     -Record $global:CherrugLateShortcutRecord `
                     -Plan $global:CherrugLateShortcutPlan
 
-                $removed.ShortcutRemoved | Should Be $false
+                $removed.ShortcutRemoved | Should -Be $false
                 Test-Path `
                     -LiteralPath $global:CherrugLateShortcutPlan.ShortcutPath `
                     -PathType Leaf |
-                    Should Be $true
+                    Should -Be $true
             }
         }
         finally {
@@ -492,26 +492,26 @@ Describe 'Cherrug Windows platform contract' {
             -InstallationType 'Server' `
             -Is64BitOperatingSystem $true
 
-        $oldClient.Supported | Should Be $false
-        $oldClient.ReasonCode | Should Be 'UnsupportedClientBuild'
-        $mismatchedClient.Supported | Should Be $false
-        $mismatchedClient.ReasonCode | Should Be 'ProductTypeMismatch'
+        $oldClient.Supported | Should -Be $false
+        $oldClient.ReasonCode | Should -Be 'UnsupportedClientBuild'
+        $mismatchedClient.Supported | Should -Be $false
+        $mismatchedClient.ReasonCode | Should -Be 'ProductTypeMismatch'
     }
 
     It 'maps registry product types without using WMI' {
         (ConvertFrom-CherrugRegistryProductType -ProductType 'WinNT') |
-            Should Be 1
+            Should -Be 1
         (ConvertFrom-CherrugRegistryProductType -ProductType 'LanmanNT') |
-            Should Be 2
+            Should -Be 2
         (ConvertFrom-CherrugRegistryProductType -ProductType 'ServerNT') |
-            Should Be 3
+            Should -Be 3
         {
             ConvertFrom-CherrugRegistryProductType -ProductType 'UnknownNT'
-        } | Should Throw
+        } | Should -Throw
 
         $moduleText = Get-Content -Raw -LiteralPath $modulePath
-        $moduleText.Contains('Get-CimInstance') | Should Be $false
-        $moduleText.Contains('Win32_OperatingSystem') | Should Be $false
+        $moduleText.Contains('Get-CimInstance') | Should -Be $false
+        $moduleText.Contains('Win32_OperatingSystem') | Should -Be $false
     }
 
     It 'collects the current platform through injectable read-only probes' {
@@ -527,9 +527,9 @@ Describe 'Cherrug Windows platform contract' {
             } `
             -Is64BitProbe { $true }
 
-        $actual.Supported | Should Be $true
-        $actual.PlatformKind | Should Be 'ServerCore'
-        $actual.BuildNumber | Should Be 20348
+        $actual.Supported | Should -Be $true
+        $actual.PlatformKind | Should -Be 'ServerCore'
+        $actual.BuildNumber | Should -Be 20348
     }
 
     It 'returns a stable probe failure instead of guessing platform support' {
@@ -538,9 +538,9 @@ Describe 'Cherrug Windows platform contract' {
             -ProductOptionsProbe { throw 'must not run after first failure' } `
             -Is64BitProbe { $true }
 
-        $actual.Supported | Should Be $false
-        $actual.ReasonCode | Should Be 'PlatformProbeFailed'
-        @($actual.Components).Count | Should Be 0
+        $actual.Supported | Should -Be $false
+        $actual.ReasonCode | Should -Be 'PlatformProbeFailed'
+        @($actual.Components).Count | Should -Be 0
     }
 
     It 'fails closed when registry probe values are malformed or incomplete' {
@@ -564,10 +564,10 @@ Describe 'Cherrug Windows platform contract' {
             } `
             -Is64BitProbe { $true }
 
-        $invalidBuild.Supported | Should Be $false
-        $invalidBuild.ReasonCode | Should Be 'PlatformProbeFailed'
-        $missingInstallationType.Supported | Should Be $false
-        $missingInstallationType.ReasonCode | Should Be 'PlatformProbeFailed'
+        $invalidBuild.Supported | Should -Be $false
+        $invalidBuild.ReasonCode | Should -Be 'PlatformProbeFailed'
+        $missingInstallationType.Supported | Should -Be $false
+        $missingInstallationType.ReasonCode | Should -Be 'PlatformProbeFailed'
     }
 
     It 'wires the same platform contract into install and status scripts' {
@@ -579,39 +579,39 @@ Describe 'Cherrug Windows platform contract' {
         $uninstallText = Get-Content -Raw -LiteralPath $uninstallPath
 
         $installText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Cherrug.Platform.psm1') -Force") |
-            Should Be $true
+            Should -Be $true
         ($installText -match '(?s)function Assert-CherrugPayloadManifest.+?Get-CherrugWindowsPlatform') |
-            Should Be $true
+            Should -Be $true
         $installText.Contains('$platform = Assert-CherrugSupportedHost') |
-            Should Be $true
+            Should -Be $true
         $installText.Contains('$installLayout = Get-CherrugInstallLayout -Platform $platform') |
-            Should Be $true
+            Should -Be $true
         $installText.Contains('$installLayout.RequiredRelativePaths') |
-            Should Be $true
-        $installText.Contains('Assert-CherrugPayloadManifest') | Should Be $true
+            Should -Be $true
+        $installText.Contains('Assert-CherrugPayloadManifest') | Should -Be $true
         $platformText = Get-Content -Raw -LiteralPath (
             Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1')
         foreach ($directoryName in @(
                 'app', 'service', 'ai', 'helper', 'driver', 'scripts', 'docs')) {
-            $platformText.Contains("'$directoryName'") | Should Be $true
+            $platformText.Contains("'$directoryName'") | Should -Be $true
         }
-        $installText.Contains('New-CherrugStartMenuShortcut') | Should Be $true
-        $installText.Contains('Remove-CherrugStartMenuShortcut') | Should Be $true
-        $installText.Contains('$context.Shortcut') | Should Be $true
+        $installText.Contains('New-CherrugStartMenuShortcut') | Should -Be $true
+        $installText.Contains('Remove-CherrugStartMenuShortcut') | Should -Be $true
+        $installText.Contains('$context.Shortcut') | Should -Be $true
 
         $uninstallText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Cherrug.Platform.psm1') -Force") |
-            Should Be $true
+            Should -Be $true
         $uninstallText.Contains('Test-CherrugStartMenuShortcutOwnership') |
-            Should Be $true
+            Should -Be $true
         $uninstallText.Contains('Remove-CherrugStartMenuShortcut') |
-            Should Be $true
+            Should -Be $true
 
         $statusText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Cherrug.Platform.psm1') -Force") |
-            Should Be $true
+            Should -Be $true
         $statusText.Contains('$platform = Get-CherrugWindowsPlatform') |
-            Should Be $true
+            Should -Be $true
         $statusText.Contains('Platform = $platform') |
-            Should Be $true
+            Should -Be $true
     }
 
     It 'runs hosted compatibility checks on Server 2022 and Server 2025' {
@@ -619,14 +619,14 @@ Describe 'Cherrug Windows platform contract' {
             '.github\workflows\windows-server-compat.yml'
         $workflowText = Get-Content -Raw -LiteralPath $workflowPath
 
-        $workflowText.Contains('windows-2022') | Should Be $true
-        $workflowText.Contains('windows-2025') | Should Be $true
-        $workflowText.Contains('Get-CherrugWindowsPlatform') | Should Be $true
-        $workflowText.Contains('CherrugPlatform.Tests.ps1') | Should Be $true
-        $workflowText.Contains('dotnet test') | Should Be $true
+        $workflowText.Contains('windows-2022') | Should -Be $true
+        $workflowText.Contains('windows-2025') | Should -Be $true
+        $workflowText.Contains('Get-CherrugWindowsPlatform') | Should -Be $true
+        $workflowText.Contains('CherrugPlatform.Tests.ps1') | Should -Be $true
+        $workflowText.Contains('dotnet test') | Should -Be $true
         $workflowText.Contains('Server 2019 requires a self-hosted VM') |
-            Should Be $true
+            Should -Be $true
         $workflowText.Contains('does not install the kernel driver') |
-            Should Be $true
+            Should -Be $true
     }
 }

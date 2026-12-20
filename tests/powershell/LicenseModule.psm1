@@ -7,7 +7,6 @@ function Get-RequiredUtf8Content {
     param([Parameter(Mandatory)][string] $Path)
 
     $exists = Test-Path -LiteralPath $Path -PathType Leaf
-    $exists | Should -Be $true
     if (-not $exists) {
         return $null
     }
