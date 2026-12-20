@@ -7,8 +7,8 @@ Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force
 # Create variables in script scope
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.11.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.11.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.12.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.12.en.md'
 $docsOutput = 'docs'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
@@ -217,10 +217,10 @@ Describe 'CherrugMonitor package completeness' {
                 'RELEASE_NOTES_0.1.0.zh-CN.md',
                 'RELEASE_NOTES_0.1.1.zh-CN.md',
                 'RELEASE_NOTES_0.1.6.zh-CN.md',
-                'RELEASE_NOTES_0.1.11.md',
-                'RELEASE_NOTES_0.1.11.en.md',
-                'RELEASE_NOTES_0.1.11.it.md',
-                'RELEASE_NOTES_0.1.11.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.12.md',
+                'RELEASE_NOTES_0.1.12.en.md',
+                'RELEASE_NOTES_0.1.12.it.md',
+                'RELEASE_NOTES_0.1.12.zh-CN.md')) {
             $localBuildText.Contains("'$releaseDocumentName'") |
                 Should -Be $true
         }
@@ -259,10 +259,10 @@ Describe 'CherrugMonitor package completeness' {
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
                 'RELEASE_NOTES_0.1.6.zh-CN.md',
-                'RELEASE_NOTES_0.1.11.md',
-                'RELEASE_NOTES_0.1.11.en.md',
-                'RELEASE_NOTES_0.1.11.it.md',
-                'RELEASE_NOTES_0.1.11.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.12.md',
+                'RELEASE_NOTES_0.1.12.en.md',
+                'RELEASE_NOTES_0.1.12.it.md',
+                'RELEASE_NOTES_0.1.12.zh-CN.md')) {
             $sourcePath = Join-Path $repoRoot "docs/$documentName"
             if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
                 Copy-Item `
@@ -278,10 +278,10 @@ Describe 'CherrugMonitor package completeness' {
             -Destination $installedExamples `
             -Recurse
         foreach ($releaseDocumentName in @(
-                'RELEASE_NOTES_0.1.11.md',
-                'RELEASE_NOTES_0.1.11.en.md',
-                'RELEASE_NOTES_0.1.11.it.md',
-                'RELEASE_NOTES_0.1.11.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.12.md',
+                'RELEASE_NOTES_0.1.12.en.md',
+                'RELEASE_NOTES_0.1.12.it.md',
+                'RELEASE_NOTES_0.1.12.zh-CN.md')) {
             Copy-Item -Path (Join-Path $installedDocs $releaseDocumentName) `
                 -Destination (Join-Path $installedDocs 'docs') -Force
         }
@@ -467,10 +467,10 @@ Describe 'Cherrug desktop publish identity' {
                             'RELEASE_NOTES_0.1.0.zh-CN.md',
                             'RELEASE_NOTES_0.1.1.zh-CN.md',
                             'RELEASE_NOTES_0.1.6.zh-CN.md',
-                            'RELEASE_NOTES_0.1.11.md',
-                            'RELEASE_NOTES_0.1.11.en.md',
-                            'RELEASE_NOTES_0.1.11.it.md',
-                            'RELEASE_NOTES_0.1.11.zh-CN.md')) {
+                            'RELEASE_NOTES_0.1.12.md',
+                            'RELEASE_NOTES_0.1.12.en.md',
+                            'RELEASE_NOTES_0.1.12.it.md',
+                            'RELEASE_NOTES_0.1.12.zh-CN.md')) {
                         $localBuildText.Contains("'$releaseDocumentName'") |
                             Should -Be $true
                     }
@@ -509,10 +509,10 @@ Describe 'Cherrug desktop publish identity' {
                             'SECURITY.it.md',
                             'SECURITY.zh-CN.md',
                             'RELEASE_NOTES_0.1.6.zh-CN.md',
-                            'RELEASE_NOTES_0.1.11.md',
-                            'RELEASE_NOTES_0.1.11.en.md',
-                            'RELEASE_NOTES_0.1.11.it.md',
-                            'RELEASE_NOTES_0.1.11.zh-CN.md')) {
+                            'RELEASE_NOTES_0.1.12.md',
+                            'RELEASE_NOTES_0.1.12.en.md',
+                            'RELEASE_NOTES_0.1.12.it.md',
+                            'RELEASE_NOTES_0.1.12.zh-CN.md')) {
                         $sourcePath = Join-Path $repoRoot "docs/$documentName"
                         if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
                             Copy-Item `
@@ -528,10 +528,10 @@ Describe 'Cherrug desktop publish identity' {
                         -Destination $installedExamples `
                         -Recurse
                     foreach ($releaseDocumentName in @(
-                            'RELEASE_NOTES_0.1.11.md',
-                            'RELEASE_NOTES_0.1.11.en.md',
-                            'RELEASE_NOTES_0.1.11.it.md',
-                            'RELEASE_NOTES_0.1.11.zh-CN.md')) {
+                            'RELEASE_NOTES_0.1.12.md',
+                            'RELEASE_NOTES_0.1.12.en.md',
+                            'RELEASE_NOTES_0.1.12.it.md',
+                            'RELEASE_NOTES_0.1.12.zh-CN.md')) {
                         Copy-Item -Path (Join-Path $installedDocs $releaseDocumentName) `
                             -Destination (Join-Path $installedDocs 'docs') -Force
                     }

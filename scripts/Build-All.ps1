@@ -17,9 +17,13 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Detect Windows platform (compatible with both Windows PowerShell 5.1 and PowerShell 7+)
-$isWindows = [System.Environment]::OSVersion.Platform -eq 'Win32NT'
-# Skip PowerShell tests on non-Windows platforms
-$skipPowerShellTests = $SkipTests -or (-not $isWindows)
+# Use $IsWindows built-in variable (PowerShell 7+) or fallback for Windows PowerShell 5.1
+if ($PSVersionTable.PSVersion.Major -ge 7) {
+    $skipPowerShellTests = $SkipTests -or (-not $IsWindows)
+} else {
+    $isWindows = [System.Environment]::OSVersion.Platform -eq 'Win32NT'
+    $skipPowerShellTests = $SkipTests -or (-not $isWindows)
+}
 
 $repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $artifactsRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'artifacts'))
@@ -46,8 +50,8 @@ $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
 $thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party\SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
     'third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.11.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.11.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.12.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.12.en.md'
 $publicDocumentNames = @(
     'INSTALL.md',
     'INSTALL.en.md',
@@ -94,10 +98,10 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.8.en.md',
     'RELEASE_NOTES_0.1.8.it.md',
     'RELEASE_NOTES_0.1.8.zh-CN.md',
-    'RELEASE_NOTES_0.1.11.md',
-    'RELEASE_NOTES_0.1.11.en.md',
-    'RELEASE_NOTES_0.1.11.it.md',
-    'RELEASE_NOTES_0.1.11.zh-CN.md')
+    'RELEASE_NOTES_0.1.12.md',
+    'RELEASE_NOTES_0.1.12.en.md',
+    'RELEASE_NOTES_0.1.12.it.md',
+    'RELEASE_NOTES_0.1.12.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
@@ -361,8 +365,8 @@ function Assert-CherrugPublishedMetadata {
         [Parameter(Mandatory)][string] $ProductName,
         [Parameter(Mandatory)][string] $FileDescription,
         [Parameter(Mandatory)][string] $CompanyName,
-        [string] $FileVersion = '0.1.11.0',
-        [string] $ProductVersion = '0.1.11'
+        [string] $FileVersion = '0.1.12.0',
+        [string] $ProductVersion = '0.1.12'
     )
 
     $normalizedPath = [IO.Path]::GetFullPath($FilePath)
@@ -414,9 +418,10 @@ foreach ($thirdPartySource in @(
     }
 }
 
+$pathSeparator = [IO.Path]::DirectorySeparatorChar
 if (-not $phaseRoot.StartsWith(
-        $artifactsRoot.TrimEnd('\') + '\',
-        [StringComparison]::OrdinalIgnoreCase)) {
+    $artifactsRoot.TrimEnd($pathSeparator) + $pathSeparator,
+    [StringComparison]::OrdinalIgnoreCase)) {
     throw "Refusing unsafe artifact path '$phaseRoot'."
 }
 [void] [IO.Directory]::CreateDirectory($artifactsRoot)
@@ -449,10 +454,10 @@ try {
 
     if (-not $skipPowerShellTests) {
         $pester = Get-Module -ListAvailable Pester |
-            Sort-Object Version -Descending |
+            Where-Object Version -eq '6.3.0' |
             Select-Object -First 1
         if ($null -eq $pester) {
-            throw 'Pester is required to run the install-safety tests.'
+            throw 'Pester 6.3.0 is required to run the install-safety tests.'
         }
         Import-Module $pester.Path -Force
         Import-Module "$(Join-Path $repoRoot 'scripts\CherrugSerialMonitor.InstallHelpers.psm1')" -Force
@@ -641,10 +646,10 @@ foreach ($releaseDocumentName in @(
         'RELEASE_NOTES_0.1.8.en.md',
         'RELEASE_NOTES_0.1.8.it.md',
         'RELEASE_NOTES_0.1.8.zh-CN.md',
-        'RELEASE_NOTES_0.1.11.md',
-        'RELEASE_NOTES_0.1.11.en.md',
-        'RELEASE_NOTES_0.1.11.it.md',
-        'RELEASE_NOTES_0.1.11.zh-CN.md')) {
+        'RELEASE_NOTES_0.1.12.md',
+        'RELEASE_NOTES_0.1.12.en.md',
+        'RELEASE_NOTES_0.1.12.it.md',
+        'RELEASE_NOTES_0.1.12.zh-CN.md')) {
     Convert-CherrugPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }

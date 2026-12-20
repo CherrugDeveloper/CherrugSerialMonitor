@@ -11744,6 +11744,218 @@ function Test-CherrugSerialMonitorTerminalCleanupComplete {
     Test-CherrugMonitorTerminalCleanupComplete -CleanupEnvelope $CleanupEnvelope -Key $Key
 }
 
+
+function New-CherrugSerialMonitorOwnershipPayload {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $AppId,
+        [Parameter(Mandatory)][object] $InstallId,
+        [Parameter(Mandatory)][object] $Revision,
+        [AllowNull()][object] $PreviousPayloadSha256,
+        [Parameter(Mandatory)][object] $ProductVersion,
+        [Parameter(Mandatory)][object] $CreatedUtc,
+        [Parameter(Mandatory)][object] $Platform,
+        [Parameter(Mandatory)][object] $Roots,
+        [Parameter(Mandatory)][object] $AuthorizedUser,
+        [Parameter(Mandatory)][object] $OwnedObjects,
+        [Parameter(Mandatory)][object] $UpperFiltersRollback,
+        [Parameter(Mandatory)][object] $KeyMetadata,
+        [object] $ContinuationState = ([ordered]@{ status = 'None' }),
+        [object] $State = 'Committed',
+        [object] $OperationState = ([ordered]@{})
+    )
+    New-CherrugMonitorOwnershipPayload -AppId $AppId -InstallId $InstallId -Revision $Revision -PreviousPayloadSha256 $PreviousPayloadSha256 -ProductVersion $ProductVersion -CreatedUtc $CreatedUtc -Platform $Platform -Roots $Roots -AuthorizedUser $AuthorizedUser -OwnedObjects $OwnedObjects -UpperFiltersRollback $UpperFiltersRollback -KeyMetadata $KeyMetadata -ContinuationState $ContinuationState -State $State -OperationState $OperationState
+}
+
+function New-CherrugSerialMonitorOwnershipEnvelope {
+    [CmdletBinding()]
+    [OutputType([Collections.Specialized.OrderedDictionary])]
+    param(
+        [Parameter(Mandatory)][object] $Payload,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $KeyId
+    )
+    New-CherrugMonitorOwnershipEnvelope -Payload $Payload -Key $Key -KeyId $KeyId
+}
+
+function Assert-CherrugSerialMonitorOwnershipEnvelope {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Envelope,
+        [Parameter(Mandatory)][byte[]] $Key
+    )
+    Assert-CherrugMonitorOwnershipEnvelope -Envelope $Envelope -Key $Key
+}
+
+function Assert-CherrugSerialMonitorOwnershipState {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Envelope,
+        [Parameter(Mandatory)][object] $Anchor,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $ExpectedManifestPath,
+        [Parameter(Mandatory)][string] $ExpectedAppId,
+        [Parameter(Mandatory)][string] $ExpectedInstallId
+    )
+    Assert-CherrugMonitorOwnershipState -Envelope $Envelope -Anchor $Anchor -Key $Key -ExpectedManifestPath $ExpectedManifestPath -ExpectedAppId $ExpectedAppId -ExpectedInstallId $ExpectedInstallId
+}
+
+function Assert-CherrugSerialMonitorOwnershipManifestState {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Manifest,
+        [Parameter(Mandatory)][object] $Anchor,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $ExpectedManifestPath,
+        [Parameter(Mandatory)][string] $ExpectedAppId,
+        [Parameter(Mandatory)][string] $ExpectedInstallId
+    )
+    Assert-CherrugMonitorOwnershipManifestState -Manifest $Manifest -Anchor $Anchor -Key $Key -ExpectedManifestPath $ExpectedManifestPath -ExpectedAppId $ExpectedAppId -ExpectedInstallId $ExpectedInstallId
+}
+
+function New-CherrugSerialMonitorTerminalPreparationCapability {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $CompletedResultEnvelope,
+        [Parameter(Mandatory)][object] $ManifestPayload,
+        [Parameter(Mandatory)][string] $ManifestPayloadSha256,
+        [Parameter(Mandatory)][byte[]] $ManifestKey,
+        [Parameter(Mandatory)][object] $ResidualObservation
+    )
+    New-CherrugMonitorTerminalPreparationCapability -CompletedResultEnvelope $CompletedResultEnvelope -ManifestPayload $ManifestPayload -ManifestPayloadSha256 $ManifestPayloadSha256 -ManifestKey $ManifestKey -ResidualObservation $ResidualObservation
+}
+
+function Register-CherrugSerialMonitorAuthenticatedOwnershipPayload {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Payload,
+        [Parameter(Mandatory)][string] $PayloadSha256
+    )
+    Register-CherrugMonitorAuthenticatedOwnershipPayload -Payload $Payload -PayloadSha256 $PayloadSha256
+}
+
+function Resolve-CherrugSerialMonitorAuthorizedUser {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $AuthorizedUserSid,
+        [Parameter(Mandatory)][object] $OwnershipProbeCapability,
+        [Parameter(Mandatory)][object] $AiRelativePath
+    )
+    Resolve-CherrugMonitorAuthorizedUser -AuthorizedUserSid $AuthorizedUserSid -OwnershipProbeCapability $OwnershipProbeCapability -AiRelativePath $AiRelativePath
+}
+
+function Resolve-CherrugSerialMonitorOwnershipRoots {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string] $PlatformKind,
+        [Parameter(Mandatory)][int] $PlatformBuild,
+        [Parameter(Mandatory)][AllowEmptyCollection()][string[]] $PlatformComponents,
+        [string] $AppRoot,
+        [Parameter(Mandatory)][string] $ProgramFilesPath,
+        [Parameter(Mandatory)][string] $ProgramDataPath,
+        [Parameter(Mandatory)][object] $AuthorizedUserBinding,
+        [ValidateSet('Fresh', 'Migrate')]
+        [string] $InstallMode = 'Fresh',
+        [AllowNull()][object] $DataRootAdoptionEvidence
+    )
+    Resolve-CherrugMonitorOwnershipRoots -PlatformKind $PlatformKind -PlatformBuild $PlatformBuild -PlatformComponents $PlatformComponents -AppRoot $AppRoot -ProgramFilesPath $ProgramFilesPath -ProgramDataPath $ProgramDataPath -AuthorizedUserBinding $AuthorizedUserBinding -InstallMode $InstallMode -DataRootAdoptionEvidence $DataRootAdoptionEvidence
+}
+
+function Update-CherrugSerialMonitorOwnershipStateCas {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $CurrentEnvelope,
+        [Parameter(Mandatory)][object] $CurrentAnchor,
+        [AllowNull()][object] $ExpectedRevision,
+        [AllowNull()][object] $ExpectedPayloadSha256,
+        [Parameter(Mandatory)][object] $NextPayload,
+        [Parameter(Mandatory)][string] $ManifestPath,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $KeyId
+    )
+    Update-CherrugMonitorOwnershipStateCas -CurrentEnvelope $CurrentEnvelope -CurrentAnchor $CurrentAnchor -ExpectedRevision $ExpectedRevision -ExpectedPayloadSha256 $ExpectedPayloadSha256 -NextPayload $NextPayload -ManifestPath $ManifestPath -Key $Key -KeyId $KeyId
+}
+
+function Assert-CherrugSerialMonitorOwnershipLayout {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $PlatformKind,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object] $PlatformComponents,
+        [Parameter(Mandatory)][object[]] $OwnedObjects
+    )
+    Assert-CherrugMonitorOwnershipLayout -PlatformKind $PlatformKind -PlatformComponents $PlatformComponents -OwnedObjects $OwnedObjects
+}
+
+function Assert-CherrugSerialMonitorTerminalCleanupEnvelope {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Envelope,
+        [scriptblock] $UnprotectScript
+    )
+    Assert-CherrugMonitorTerminalCleanupEnvelope -Envelope $Envelope -UnprotectScript $UnprotectScript
+}
+
+function Assert-CherrugSerialMonitorContinuationEnvelope {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Envelope,
+        [Parameter(Mandatory)][byte[]] $Key
+    )
+    Assert-CherrugMonitorContinuationEnvelope -Envelope $Envelope -Key $Key
+}
+
+function Resolve-CherrugSerialMonitorTerminalCleanupAuthority {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Envelope,
+        [scriptblock] $UnprotectScript,
+        [AllowNull()][object] $Manifest,
+        [AllowNull()][object] $Anchor,
+        [AllowNull()][byte[]] $ManifestKey,
+        [AllowNull()][string] $ExpectedManifestPath,
+        [AllowNull()][string] $ExpectedAppId,
+        [AllowNull()][string] $ExpectedInstallId
+    )
+    Resolve-CherrugMonitorTerminalCleanupAuthority -Envelope $Envelope -UnprotectScript $UnprotectScript -Manifest $Manifest -Anchor $Anchor -ManifestKey $ManifestKey -ExpectedManifestPath $ExpectedManifestPath -ExpectedAppId $ExpectedAppId -ExpectedInstallId $ExpectedInstallId
+}
+
+function Test-CherrugSerialMonitorTerminalPreparationCapability {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Capability
+    )
+    Test-CherrugMonitorTerminalPreparationCapability -Capability $Capability
+}
+
+function ConvertTo-CherrugSerialMonitorActiveContinuationEnvelope {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $PreparedEnvelope,
+        [Parameter(Mandatory)][object] $Manifest,
+        [Parameter(Mandatory)][object] $Anchor,
+        [Parameter(Mandatory)][byte[]] $ManifestKey,
+        [Parameter(Mandatory)][string] $ExpectedManifestPath,
+        [Parameter(Mandatory)][string] $ExpectedAppId,
+        [Parameter(Mandatory)][string] $ExpectedInstallId
+    )
+    ConvertTo-CherrugMonitorActiveContinuationEnvelope -PreparedEnvelope $PreparedEnvelope -Manifest $Manifest -Anchor $Anchor -ManifestKey $ManifestKey -ExpectedManifestPath $ExpectedManifestPath -ExpectedAppId $ExpectedAppId -ExpectedInstallId $ExpectedInstallId
+}
+
+function ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $PreparedEnvelope,
+        [Parameter(Mandatory)][object] $Manifest,
+        [Parameter(Mandatory)][object] $Anchor,
+        [Parameter(Mandatory)][byte[]] $ManifestKey,
+        [Parameter(Mandatory)][string] $ExpectedManifestPath,
+        [Parameter(Mandatory)][string] $ExpectedAppId,
+        [Parameter(Mandatory)][string] $ExpectedInstallId,
+        [scriptblock] $UnprotectScript
+    )
+    ConvertTo-CherrugMonitorActiveTerminalCleanupEnvelope -PreparedEnvelope $PreparedEnvelope -Manifest $Manifest -Anchor $Anchor -ManifestKey $ManifestKey -ExpectedManifestPath $ExpectedManifestPath -ExpectedAppId $ExpectedAppId -ExpectedInstallId $ExpectedInstallId -UnprotectScript $UnprotectScript
+}
+
 Export-ModuleMember -Function @(
     'Add-MultiStringValue',
     'Remove-MultiStringValue',
@@ -11828,5 +12040,22 @@ Export-ModuleMember -Function @(
     'New-CherrugSerialMonitorTerminalCleanupEnvelope',
     'Get-CherrugSerialMonitorManifestKey',
     'Test-CherrugSerialMonitorTerminalCleanupComplete',
-    'Invoke-CherrugMonitorAdminGuardedAction'
+    'Invoke-CherrugMonitorAdminGuardedAction',
+    'New-CherrugSerialMonitorOwnershipPayload',
+    'New-CherrugSerialMonitorOwnershipEnvelope',
+    'Assert-CherrugSerialMonitorOwnershipEnvelope',
+    'Assert-CherrugSerialMonitorOwnershipState',
+    'Assert-CherrugSerialMonitorOwnershipManifestState',
+    'New-CherrugSerialMonitorTerminalPreparationCapability',
+    'Register-CherrugSerialMonitorAuthenticatedOwnershipPayload',
+    'Resolve-CherrugSerialMonitorAuthorizedUser',
+    'Resolve-CherrugSerialMonitorOwnershipRoots',
+    'Update-CherrugSerialMonitorOwnershipStateCas',
+    'Assert-CherrugSerialMonitorOwnershipLayout',
+    'Assert-CherrugSerialMonitorTerminalCleanupEnvelope',
+    'Assert-CherrugSerialMonitorContinuationEnvelope',
+    'Resolve-CherrugSerialMonitorTerminalCleanupAuthority',
+    'Test-CherrugSerialMonitorTerminalPreparationCapability',
+    'ConvertTo-CherrugSerialMonitorActiveContinuationEnvelope',
+    'ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope'
 )
