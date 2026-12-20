@@ -10155,6 +10155,7 @@ function Assert-CherrugMonitorLegacyDataRootMarker {
         -Evidence $validated
 }
 
+# Alias for test compatibility (tests call with CherrugSerialMonitor prefix)
 function Assert-CherrugSerialMonitorLegacyDataRootMarker {
     [CmdletBinding()]
     param(
@@ -11611,7 +11612,136 @@ function Invoke-CherrugMonitorAdminGuardedAction {
         throw 'Cherrug serial monitor installation requires an elevated administrator PowerShell.'
     }
 
-    & $WriteAction
+    $WriteAction.Invoke()
+
+}
+
+# Wrapper functions for CherrugSerialMonitor namespace (backward compatibility)
+# These delegate to the original CherrugMonitor functions
+
+function Get-CherrugSerialMonitorSha256Hex {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline)][AllowEmptyCollection()][byte[]] $Bytes
+    )
+    process { Get-CherrugMonitorSha256Hex -Bytes $Bytes }
+}
+
+function ConvertTo-CherrugSerialMonitorCanonicalJson {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline)][AllowNull()][object] $InputObject
+    )
+    process { ConvertTo-CherrugMonitorCanonicalJson -InputObject $InputObject }
+}
+
+function Get-CherrugSerialMonitorHmacSha256Hex {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory, ValueFromPipeline)][AllowEmptyCollection()][byte[]] $Bytes
+    )
+    Get-CherrugMonitorHmacSha256Hex -Key $Key -Bytes $Bytes
+}
+
+function Resolve-CherrugSerialMonitorContinuationPair {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string] $EncodedPair
+    )
+    Resolve-CherrugMonitorContinuationPair -EncodedPair $EncodedPair
+}
+
+function Update-CherrugSerialMonitorOwnershipManifestCas {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][object] $Manifest,
+        [Parameter(Mandatory)][string] $ManifestPath,
+        [Parameter(Mandatory)][byte[]] $Key
+    )
+    Update-CherrugMonitorOwnershipManifestCas -Manifest $Manifest -ManifestPath $ManifestPath -Key $Key
+}
+
+function New-CherrugSerialMonitorContinuationEnvelope {
+    [CmdletBinding()]
+    [OutputType([Collections.Specialized.OrderedDictionary])]
+    param(
+        [Parameter(Mandatory)][object] $Payload,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $KeyId
+    )
+    New-CherrugMonitorContinuationEnvelope -Payload $Payload -Key $Key -KeyId $KeyId
+}
+
+function New-CherrugSerialMonitorOwnershipManifest {
+    [CmdletBinding()]
+    [OutputType([Collections.Specialized.OrderedDictionary])]
+    param(
+        [Parameter(Mandatory)][object] $Payload,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $KeyId,
+        [Parameter(Mandatory)][object] $ActiveSlot
+    )
+    New-CherrugMonitorOwnershipManifest -Payload $Payload -Key $Key -KeyId $KeyId -ActiveSlot $ActiveSlot
+}
+
+function New-CherrugSerialMonitorOwnershipAnchor {
+    [CmdletBinding()]
+    [OutputType([Collections.Specialized.OrderedDictionary])]
+    param(
+        [Parameter(Mandatory)][object] $Payload,
+        [Parameter(Mandatory)][string] $PayloadSha256,
+        [Parameter(Mandatory)][string] $ManifestPath,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $KeyId,
+        [object] $ActiveSlot = 'A'
+    )
+    New-CherrugMonitorOwnershipAnchor -Payload $Payload -PayloadSha256 $PayloadSha256 -ManifestPath $ManifestPath -Key $Key -KeyId $KeyId -ActiveSlot $ActiveSlot
+}
+
+function New-CherrugSerialMonitorUninstallResultEnvelope {
+    [CmdletBinding()]
+    [OutputType([Collections.Specialized.OrderedDictionary])]
+    param(
+        [Parameter(Mandatory)][object] $Payload,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $KeyId
+    )
+    New-CherrugMonitorUninstallResultEnvelope -Payload $Payload -Key $Key -KeyId $KeyId
+}
+
+function New-CherrugSerialMonitorTerminalCleanupEnvelope {
+    [CmdletBinding()]
+    [OutputType([Collections.Specialized.OrderedDictionary])]
+    param(
+        [Parameter(Mandatory)][object] $Payload,
+        [Parameter(Mandatory)][byte[]] $Key,
+        [Parameter(Mandatory)][string] $KeyId
+    )
+    New-CherrugMonitorTerminalCleanupEnvelope -Payload $Payload -Key $Key -KeyId $KeyId
+}
+
+function Get-CherrugSerialMonitorManifestKey {
+    [CmdletBinding()]
+    [OutputType([byte[]])]
+    param(
+        [Parameter(Mandatory)][object] $Record,
+        [scriptblock] $UnprotectScript
+    )
+    Get-CherrugMonitorManifestKey -Record $Record -UnprotectScript $UnprotectScript
+}
+
+function Test-CherrugSerialMonitorTerminalCleanupComplete {
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param(
+        [Parameter(Mandatory)][object] $CleanupEnvelope,
+        [Parameter(Mandatory)][byte[]] $Key
+    )
+    Test-CherrugMonitorTerminalCleanupComplete -CleanupEnvelope $CleanupEnvelope -Key $Key
 }
 
 Export-ModuleMember -Function @(
@@ -11686,5 +11816,17 @@ Export-ModuleMember -Function @(
     'New-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorAdministrator',
+    'Get-CherrugSerialMonitorSha256Hex',
+    'ConvertTo-CherrugSerialMonitorCanonicalJson',
+    'Get-CherrugSerialMonitorHmacSha256Hex',
+    'Resolve-CherrugSerialMonitorContinuationPair',
+    'Update-CherrugSerialMonitorOwnershipManifestCas',
+    'New-CherrugSerialMonitorContinuationEnvelope',
+    'New-CherrugSerialMonitorOwnershipManifest',
+    'New-CherrugSerialMonitorOwnershipAnchor',
+    'New-CherrugSerialMonitorUninstallResultEnvelope',
+    'New-CherrugSerialMonitorTerminalCleanupEnvelope',
+    'Get-CherrugSerialMonitorManifestKey',
+    'Test-CherrugSerialMonitorTerminalCleanupComplete',
     'Invoke-CherrugMonitorAdminGuardedAction'
 )
