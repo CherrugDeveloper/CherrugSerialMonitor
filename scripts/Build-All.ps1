@@ -6,7 +6,7 @@ param(
     [switch] $TestSignDriver,
 
     [string] $WdkPackagesDirectory = (
-        Join-Path ([IO.Path]::GetTempPath()) 'CommMonitor-WdkPackages-BuildAll'),
+        Join-Path ([IO.Path]::GetTempPath()) 'CherrugSerialMonitor-WdkPackages-BuildAll'),
 
     [switch] $SkipClean,
 
@@ -442,9 +442,9 @@ New-Item -ItemType Directory -Force -Path `
 Push-Location $repoRoot
 try {
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'restore', 'CommMonitor.sln', '--nologo')
+        'restore', 'CherrugSerialMonitor.sln', '--nologo')
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'test', 'CommMonitor.sln',
+        'test', 'CherrugSerialMonitor.sln',
         '--configuration', $Configuration,
         '--no-restore',
         '--nologo')
@@ -469,16 +469,16 @@ try {
     }
 
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'restore', 'src\CommMonitor.App\CommMonitor.App.csproj',
+        'restore', 'src\CherrugMonitor.App\CherrugMonitor.App.csproj',
         '--runtime', 'win-x64',
         '--nologo')
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'clean', 'src\CommMonitor.App\CommMonitor.App.csproj',
+        'clean', 'src\CherrugMonitor.App\CherrugMonitor.App.csproj',
         '--configuration', $Configuration,
         '--runtime', 'win-x64',
         '--nologo')
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'publish', 'src\CommMonitor.App\CommMonitor.App.csproj',
+        'publish', 'src\CherrugMonitor.App\CherrugMonitor.App.csproj',
         '--configuration', $Configuration,
         '--runtime', 'win-x64',
         '--self-contained', 'true',
@@ -488,7 +488,7 @@ try {
         '--output', $appOutput)
     Assert-CherrugAppPublishOutput -AppOutput $appOutput
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'publish', 'src\CommMonitor.Service\CommMonitor.Service.csproj',
+        'publish', 'src\CherrugMonitor.Service\CherrugMonitor.Service.csproj',
         '--configuration', $Configuration,
         '--runtime', 'win-x64',
         '--self-contained', 'true',
@@ -497,7 +497,7 @@ try {
         '--nologo',
         '--output', $serviceOutput)
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'publish', 'src\CommMonitor.SerialMonitor.AI\CommMonitor.SerialMonitor.AI.csproj',
+        'publish', 'src\CherrugMonitor.SerialMonitor.AI\CherrugMonitor.SerialMonitor.AI.csproj',
         '--configuration', $Configuration,
         '--runtime', 'win-x64',
         '--self-contained', 'true',
@@ -506,7 +506,7 @@ try {
         '--nologo',
         '--output', $aiOutput)
     Invoke-CheckedCommand -FilePath 'dotnet' -ArgumentList @(
-        'publish', 'src\CommMonitor.UninstallHelper\CommMonitor.UninstallHelper.csproj',
+        'publish', 'src\CherrugMonitor.UninstallHelper\CherrugMonitor.UninstallHelper.csproj',
         '--configuration', $Configuration,
         '--runtime', 'win-x64',
         '--self-contained', 'true',
@@ -523,17 +523,17 @@ try {
         -FileDescription $publicProductName `
         -CompanyName $companyName
     Assert-CherrugPublishedMetadata `
-        -FilePath (Join-Path $appOutput 'CommMonitor.Core.dll') `
+        -FilePath (Join-Path $appOutput 'CherrugMonitor.Core.dll') `
         -ProductName $publicProductName `
         -FileDescription ($publicProductName + '核心组件') `
         -CompanyName $companyName
     Assert-CherrugPublishedMetadata `
-        -FilePath (Join-Path $serviceOutput 'CommMonitor.Service.exe') `
+        -FilePath (Join-Path $serviceOutput 'CherrugMonitor.Service.exe') `
         -ProductName ($publicProductName + '服务') `
         -FileDescription ($publicProductName + '服务') `
         -CompanyName $companyName
     Assert-CherrugPublishedMetadata `
-        -FilePath (Join-Path $serviceOutput 'CommMonitor.Core.dll') `
+        -FilePath (Join-Path $serviceOutput 'CherrugMonitor.Core.dll') `
         -ProductName $publicProductName `
         -FileDescription ($publicProductName + '核心组件') `
         -CompanyName $companyName
@@ -563,8 +563,8 @@ finally {
 $builtDriverDirectory = Join-Path $repoRoot `
     "artifacts\driver\$Configuration\x64"
 foreach ($driverFileName in @(
-        'CommMonitor.Driver.sys',
-        'CommMonitor.Driver.inf')) {
+        'CherrugMonitor.Driver.sys',
+        'CherrugMonitor.Driver.inf')) {
     $driverFile = Join-Path $builtDriverDirectory $driverFileName
     if (-not (Test-Path -LiteralPath $driverFile -PathType Leaf)) {
         throw "Expected driver build output not found: $driverFile"
@@ -581,14 +581,14 @@ if ($TestSignDriver) {
     }
 
     $certificatePath = Join-Path $driverOutput `
-        'CommMonitor.LocalTestDriver.cer'
+        'CherrugMonitor.LocalTestDriver.cer'
     $certificate = [Security.Cryptography.X509Certificates.X509Certificate2]::new(
         $certificatePath)
     try { $certificateThumbprint = $certificate.Thumbprint }
     finally { $certificate.Dispose() }
     foreach ($executable in @(
             (Join-Path $appOutput 'Cherrug.SerialMonitor.exe'),
-            (Join-Path $serviceOutput 'CommMonitor.Service.exe'),
+            (Join-Path $serviceOutput 'CherrugMonitor.Service.exe'),
             (Join-Path $aiOutput 'Cherrug.SerialMonitor.AI.exe'),
             (Join-Path $helperOutput 'Cherrug.UninstallHelper.exe'))) {
         & (Join-Path $PSScriptRoot 'Sign-Release.ps1') `
@@ -687,11 +687,11 @@ Set-Content -LiteralPath $manifestPath -Value $manifestLines -Encoding UTF8
 
 $requiredPackageOutputs = @(
     (Join-Path $appOutput 'Cherrug.SerialMonitor.exe'),
-    (Join-Path $serviceOutput 'CommMonitor.Service.exe'),
+    (Join-Path $serviceOutput 'CherrugMonitor.Service.exe'),
     (Join-Path $aiOutput 'Cherrug.SerialMonitor.AI.exe'),
     (Join-Path $helperOutput 'Cherrug.UninstallHelper.exe'),
-    (Join-Path $driverOutput 'CommMonitor.Driver.sys'),
-    (Join-Path $driverOutput 'CommMonitor.Driver.inf'),
+    (Join-Path $driverOutput 'CherrugMonitor.Driver.sys'),
+    (Join-Path $driverOutput 'CherrugMonitor.Driver.inf'),
     $rootLicenseOutput,
     $licenseOutput,
     $thirdPartySourceRecordOutput,
@@ -710,8 +710,8 @@ $requiredPackageOutputs += @($publicDocumentNames | ForEach-Object {
     })
 if ($TestSignDriver) {
     $requiredPackageOutputs += @(
-        (Join-Path $driverOutput 'CommMonitor.Driver.cat'),
-        (Join-Path $driverOutput 'CommMonitor.LocalTestDriver.cer'))
+        (Join-Path $driverOutput 'CherrugMonitor.Driver.cat'),
+        (Join-Path $driverOutput 'CherrugMonitor.LocalTestDriver.cer'))
 }
 foreach ($requiredOutput in $requiredPackageOutputs) {
     if (-not (Test-Path -LiteralPath $requiredOutput -PathType Leaf)) {

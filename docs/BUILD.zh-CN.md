@@ -33,8 +33,8 @@ winget install --id JRSoftware.InnoSetup --version 6.7.3 --exact
 ## 只运行托管测试
 
 ```powershell
-dotnet restore .\CommMonitor.sln
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet restore .\CherrugSerialMonitor.sln
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 ```
 
 ## 运行安装安全测试
@@ -157,7 +157,7 @@ py -3.12 -m venv .\.venv-docs
 & .\.venv-docs\Scripts\python.exe -m pip install `
   -r .\scripts\docs\requirements.txt
 & .\.venv-docs\Scripts\python.exe `
-  .\scripts\docs\build_commmonitor_manual.py
+  .\scripts\docs\build_cherrugmonitor_manual.py
 ```
 
 把 DOCX 复制到纯英文临时目录，用独立 LibreOffice 配置转换成 PDF，再渲染全部页面。这样不会与正在运行的 LibreOffice 共用配置，也能避开部分环境对非英文路径的兼容问题：
@@ -193,7 +193,7 @@ Copy-Item (Join-Path $manualOutput "manual.pdf") `
 
 ```powershell
 git diff --check
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 Invoke-Pester -Path .\tests\powershell -Output Detailed
 ```
 
@@ -210,7 +210,7 @@ Invoke-Pester -Path .\tests\powershell -Output Detailed
 
 ## 处理临时文件
 
-如果构建脚本报告源码树不干净（例如出现类似 `?? src/CommMonitor.App/CommMonitor.App_2pvalsym_wpftmp.csproj` 的警告），请先清理临时文件：
+如果构建脚本报告源码树不干净（例如出现类似 `?? src/CherrugMonitor.App/CherrugMonitor.App_2pvalsym_wpftmp.csproj` 的警告），请先清理临时文件：
 
 ```powershell
 # 清理 WPF 临时项目文件

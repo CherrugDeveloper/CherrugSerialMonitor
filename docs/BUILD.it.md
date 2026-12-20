@@ -35,8 +35,8 @@ winget install --id JRSoftware.InnoSetup --version 6.7.3 --exact
 ## Eseguire Solo i Test Gestiti
 
 ```powershell
-dotnet restore .\CommMonitor.sln
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet restore .\CherrugSerialMonitor.sln
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 ```
 
 ## Eseguire i Test di Sicurezza dell'Installazione
@@ -105,17 +105,17 @@ La build di firma di test predefinita non richiede un timestamp pubblico. Passa 
 
 ### Importante: il parametro "Actor"
 
-La funzione `Update-CommMonitorOwnershipManifestCas` nel modulo di installazione (`CommMonitor.InstallHelpers.psm1`) richiede un parametro `Actor` con valori consentiti `Task5` o `Helper`. **Tuttavia, questo parametro NON è usato da `Build-Installer.ps1`** né da nessuno degli script di build standard.
+La funzione `Update-CherrugMonitorOwnershipManifestCas` nel modulo di installazione (`CherrugMonitor.InstallHelpers.psm1`) richiede un parametro `Actor` con valori consentiti `Task5` o `Helper`. **Tuttavia, questo parametro NON è usato da `Build-Installer.ps1`** né da nessuno degli script di build standard.
 
 Se durante l'esecuzione di `Build-Installer.ps1` ricevi un prompt per il parametro `Actor`, indica che:
 
-1. **Non stai eseguendo lo script corretto** - `Build-Installer.ps1` non chiama mai `Update-CommMonitorOwnershipManifestCas`
+1. **Non stai eseguendo lo script corretto** - `Build-Installer.ps1` non chiama mai `Update-CherrugMonitorOwnershipManifestCas`
 2. Potresti avere un modulo PowerShell precedente caricato globalmente
 3. Potresti essere in un ambiente di test accidentale
 
 **Risoluzione**: Prima di generare l'installer, assicurati che il modulo non sia caricato:
 ```powershell
-Remove-Module CommMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
+Remove-Module CherrugMonitor.InstallHelpers -Force -ErrorAction SilentlyContinue
 ```
 
 ## Costruire il Manuale d'Uso
@@ -129,19 +129,19 @@ py -3.12 -m venv .\.venv-docs
 & .\.venv-docs\Scripts\python.exe -m pip install `
   -r .\scripts\docs\requirements.txt
 & .\.venv-docs\Scripts\python.exe `
-  .\scripts\docs\build_commmonitor_manual.py
+  .\scripts\docs\build_cherrugmonitor_manual.py
 ```
 ## Controlli Finali
 
 ```powershell
 git diff --check
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 Invoke-Pester -Path .\tests\powershell -Output Detailed
 ```
 
 ## Gestire i File Temporanei
 
-Se lo script di build segnala che l'albero sorgenti non è pulito (ad esempio, mostrando un avviso come `?? src/CommMonitor.App/CommMonitor.App_2pvalsym_wpftmp.csproj`), pulisci prima i file temporanei:
+Se lo script di build segnala che l'albero sorgenti non è pulito (ad esempio, mostrando un avviso come `?? src/CherrugMonitor.App/CherrugMonitor.App_2pvalsym_wpftmp.csproj`), pulisci prima i file temporanei:
 
 ```powershell
 # Pulisci i file di progetto WPF temporanei

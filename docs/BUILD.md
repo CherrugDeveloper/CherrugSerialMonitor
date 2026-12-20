@@ -33,8 +33,8 @@ winget install --id JRSoftware.InnoSetup --version 6.7.3 --exact
 ## 只运行托管测试
 
 ```powershell
-dotnet restore .\CommMonitor.sln
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet restore .\CherrugSerialMonitor.sln
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 ```
 
 ## 运行安装安全测试
@@ -193,7 +193,7 @@ Copy-Item (Join-Path $manualOutput "manual.pdf") `
 
 ```powershell
 git diff --check
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 Invoke-Pester -Path .\tests\powershell -Output Detailed
 ```
 

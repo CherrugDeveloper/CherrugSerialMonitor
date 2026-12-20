@@ -33,8 +33,8 @@ winget install --id JRSoftware.InnoSetup --version 6.7.3 --exact
 ## Run Only the Managed Tests
 
 ```powershell
-dotnet restore .\CommMonitor.sln
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet restore .\CherrugSerialMonitor.sln
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 ```
 
 ## Run the Installation Safety Tests
@@ -157,7 +157,7 @@ py -3.12 -m venv .\.venv-docs
 & .\.venv-docs\Scripts\python.exe -m pip install `
   -r .\scripts\docs\requirements.txt
 & .\.venv-docs\Scripts\python.exe `
-  .\scripts\docs\build_commmonitor_manual.py
+  .\scripts\docs\build_cherrugmonitor_manual.py
 ```
 
 Copy the DOCX to a temporary directory whose path contains only English characters, convert it to PDF with an isolated LibreOffice profile, and then render every page. This avoids sharing a profile with a running LibreOffice instance and works around compatibility issues that some environments have with non-English paths:
@@ -193,7 +193,7 @@ You must inspect every page for missing characters, overlapping content, broken 
 
 ```powershell
 git diff --check
-dotnet test .\CommMonitor.sln --configuration Release --no-restore --nologo
+dotnet test .\CherrugSerialMonitor.sln --configuration Release --no-restore --nologo
 Invoke-Pester -Path .\tests\powershell -Output Detailed
 ```
 
