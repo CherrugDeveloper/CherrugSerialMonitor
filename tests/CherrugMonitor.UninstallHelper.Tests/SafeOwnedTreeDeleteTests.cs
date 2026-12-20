@@ -455,7 +455,7 @@ public sealed class SafeOwnedTreeDeleteTests
     private static string FindRepositoryRoot()
     {
         DirectoryInfo? current = new(AppContext.BaseDirectory);
-        while (current is not null && !File.Exists(Path.Combine(current.FullName, "CherrugMonitor.sln")))
+        while (current is not null && !File.Exists(Path.Combine(current.FullName, "CherrugSerialMonitor.sln")))
         {
             current = current.Parent;
         }

@@ -35,11 +35,14 @@ public sealed class UninstallWorkBuilderTests : IDisposable
         ApprovedRootManifest root = Assert.Single(validated.Payload.Roots);
         Assert.Equal(ApprovedRootRole.AppRoot, root.Role);
         Assert.Contains(root.Objects, item =>
+            item.Kind == OwnedObjectKind.ImmutableFile &&
+            item.RelativePath == "CherrugSerialMonitor.SerialMonitor.exe" &&
+            item.ProductMarker == "CherrugSerialMonitor:0.1.10.0");
+        Assert.Contains(root.Objects, item =>
             item.Kind == OwnedObjectKind.Directory && item.RelativePath == "nested");
         Assert.Contains(root.Objects, item =>
-                      item.Kind == OwnedObjectKind.ImmutableFile &&
-                      item.RelativePath == "nested\\配置.json" &&
-                      item.ProductMarker == "CherrugSerialMonitor:0.1.10.0");
+            item.Kind == OwnedObjectKind.ImmutableFile &&
+            item.RelativePath == "nested\\配置.json");
     }
 
     [Fact]
