@@ -10,14 +10,17 @@ function ConvertFrom-TestCodePoints {
 
 function Get-ReleaseScriptAst {
     param(
-        [Parameter(Mandatory)]
+        [Parameter()]
         [string] $ScriptPath
     )
+
+    # Usa $script:releaseScriptPath come fallback se ScriptPath non è specificato
+    $pathToUse = if ($ScriptPath) { $ScriptPath } else { $script:releaseScriptPath }
 
     $tokens = $null
     $errors = $null
     $ast = [Management.Automation.Language.Parser]::ParseFile(
-        $ScriptPath,
+        $pathToUse,
         [ref]$tokens,
         [ref]$errors)
     return $ast
