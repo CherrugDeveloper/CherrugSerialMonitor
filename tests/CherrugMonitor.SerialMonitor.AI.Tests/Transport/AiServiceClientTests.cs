@@ -83,7 +83,7 @@ public sealed class AiServiceClientTests
     {
         string pipeName = $"CherrugMonitor.AiClientTests.{Guid.NewGuid():N}";
         Task stalled = RunStalledServerAsync(pipeName, TimeSpan.FromSeconds(1));
-        await using var client = new AiServiceClient(pipeName, TimeSpan.FromMilliseconds(100));
+        await using var client = new AiServiceClient(pipeName, TimeSpan.FromMilliseconds(500));
 
         await Assert.ThrowsAsync<TimeoutException>(() => client.GetStatusAsync());
         await stalled;
