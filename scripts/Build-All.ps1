@@ -462,7 +462,7 @@ try {
             if ($installChoice -eq '' -or $installChoice -match '^[Yy]$') {
                 Write-Host "Installing Pester 6.3.0..."
                 try {
-                    Install-Module -Name Pester -RequiredVersion 6.3.0 -Force -Scope CurrentUser -AllowClobber -ErrorAction Stop
+                    Install-Module -Name Pester -RequiredVersion 6.3.0 -Force -Scope CurrentUser -AllowClobber -ErrorAction Stop -SkipPublisherCheck
                     $pester = Get-Module -ListAvailable Pester |
                         Where-Object Version -eq '6.3.0' |
                         Select-Object -First 1
