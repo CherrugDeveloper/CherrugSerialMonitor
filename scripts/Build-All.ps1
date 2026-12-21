@@ -457,7 +457,28 @@ try {
             Where-Object Version -eq '6.3.0' |
             Select-Object -First 1
         if ($null -eq $pester) {
-            throw 'Pester 6.3.0 is required to run the install-safety tests.'
+            Write-Host "Pester 6.3.0 is not installed or not found in the module path."
+            $installChoice = Read-Host "Do you want to install Pester 6.3.0? [Y/n]"
+            if ($installChoice -eq '' -or $installChoice -match '^[Yy]$') {
+                Write-Host "Installing Pester 6.3.0..."
+                try {
+                    Install-Module -Name Pester -RequiredVersion 6.3.0 -Force -Scope CurrentUser -AllowClobber -ErrorAction Stop
+                    $pester = Get-Module -ListAvailable Pester |
+                        Where-Object Version -eq '6.3.0' |
+                        Select-Object -First 1
+                    if ($null -eq $pester) {
+                        throw "Pester 6.3.0 installation succeeded but module not found."
+                    }
+                }
+                catch {
+                    throw "Failed to install Pester 6.3.0: $_"
+                }
+            }
+            else {
+                Write-Warning "Skipping PowerShell install-safety tests. Pester 6.3.0 not available."
+                Write-Host "To run install-safety tests, install Pester 6.3.0 manually: Install-Module -Name Pester -RequiredVersion 6.3.0"
+                return
+            }
         }
         Import-Module $pester.Path -Force
         Import-Module "$(Join-Path $repoRoot 'scripts\CherrugSerialMonitor.InstallHelpers.psm1')" -Force
