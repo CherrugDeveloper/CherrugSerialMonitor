@@ -483,7 +483,7 @@ try {
         Import-Module $pester.Path -Force
         Import-Module "$(Join-Path $repoRoot 'scripts\CherrugSerialMonitor.InstallHelpers.psm1')" -Force
         $pesterResult = Invoke-Pester `
-            -Script 'tests\powershell' `
+            -Path 'tests\powershell' `
             -PassThru
         if ($pesterResult.FailedCount -ne 0) {
             throw "$($pesterResult.FailedCount) install-safety test(s) failed."
