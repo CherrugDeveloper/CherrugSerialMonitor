@@ -20,7 +20,7 @@ $docPairs = [ordered]@{
     'docs/RELEASE_NOTES_0.1.6.md' = 'docs/RELEASE_NOTES_0.1.6.en.md'
     'docs/RELEASE_NOTES_0.1.7.md' = 'docs/RELEASE_NOTES_0.1.7.en.md'
     'docs/RELEASE_NOTES_0.1.8.md' = 'docs/RELEASE_NOTES_0.1.8.en.md'
-    'docs/RELEASE_NOTES_0.1.9.md' = 'docs/RELEASE_NOTES_0.1.9.en.md'
+    'docs/RELEASE_NOTES_0.1.12.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
 }
 
 $safetyTerms = @(

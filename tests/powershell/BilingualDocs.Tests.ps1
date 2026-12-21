@@ -25,7 +25,9 @@ Describe 'Bilingual documentation guard' {
             $docPairs['docs/RELEASE_NOTES_0.1.0.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.0.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.1.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.1.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.5.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.5.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.9.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.9.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.12.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.12.it.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.12.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
         }
     }
 
