@@ -6,96 +6,100 @@ Import-Module "$PSScriptRoot\PackageModule.psm1" -Force
 Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
 
 Describe 'Cherrug driver signing verification' {
-    $signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
+    BeforeAll {
+        $script:signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
+    }
 
     It 'uses the PnP Authenticode policy for test-signed SYS and CAT verification' {
-        ($signingText -match '(?s)''verify'',\s*''/pa''.*?\$sysPath') |
+        ($script:signingText -match '(?s)''verify'',\s*''/pa''.*?\$sysPath') |
             Should -Be $true
-        ($signingText -match '(?s)''verify'',\s*''/pa''.*?\$catPath') |
+        ($script:signingText -match '(?s)''verify'',\s*''/pa''.*?\$catPath') |
             Should -Be $true
     }
 
     It 'does not apply release-signing kernel policy to a local test certificate' {
-        ($signingText -match "(?s)'verify',\s*'/kp'") |
+        ($script:signingText -match "(?s)'verify',\s*'/kp'") |
             Should -Be $false
     }
 
     It 'verifies both INF and SYS membership in the generated catalog' {
-        $signingText.Contains(
+        $script:signingText.Contains(
             'foreach ($catalogMember in @($infPath, $sysPath))') |
             Should -Be $true
-        ($signingText -match '(?s)''verify'',\s*''/pa''.*?''/c'',\s*\$catPath,\s*\$catalogMember') |
+        ($script:signingText -match '(?s)''verify'',\s*''/pa''.*?''/c'',\s*\$catPath,\s*\$catalogMember') |
             Should -Be $true
     }
 }
 
 Describe 'Cherrug visible Windows metadata' {
-    $signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
-    $driverInfText = [IO.File]::ReadAllText($driverInfPath, $utf8NoBom)
-    $serviceProgramText = [IO.File]::ReadAllText($serviceProgramPath, $utf8NoBom)
-    $serviceProjectText = [IO.File]::ReadAllText($serviceProjectPath, $utf8NoBom)
-    $coreProjectText = [IO.File]::ReadAllText($coreProjectPath, $utf8NoBom)
-    $appProjectText = [IO.File]::ReadAllText($appProjectPath, $utf8NoBom)
-    $aiProjectText = [IO.File]::ReadAllText($aiProjectPath, $utf8NoBom)
-    $helperProjectText = [IO.File]::ReadAllText($helperProjectPath, $utf8NoBom)
+    BeforeAll {
+        $script:signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
+        $script:driverInfText = [IO.File]::ReadAllText($driverInfPath, $utf8NoBom)
+        $script:serviceProgramText = [IO.File]::ReadAllText($serviceProgramPath, $utf8NoBom)
+        $script:serviceProjectText = [IO.File]::ReadAllText($serviceProjectPath, $utf8NoBom)
+        $script:coreProjectText = [IO.File]::ReadAllText($coreProjectPath, $utf8NoBom)
+        $script:appProjectText = [IO.File]::ReadAllText($appProjectPath, $utf8NoBom)
+        $script:aiProjectText = [IO.File]::ReadAllText($aiProjectPath, $utf8NoBom)
+        $script:helperProjectText = [IO.File]::ReadAllText($helperProjectPath, $utf8NoBom)
+    }
 
     It 'uses the Cherrug name in the certificate confirmation dialog' {
-        $signingText.Contains(
+        $script:signingText.Contains(
             "`$subject = 'CN=Cherrug Serial Monitor Local Test Driver'") |
             Should -Be $true
     }
 
     It 'uses the Cherrug name in driver package descriptions' {
-        $driverInfText.Contains(
+        $script:driverInfText.Contains(
             'ProviderName = "Cherrug Serial Monitor"') |
             Should -Be $true
-        $driverInfText.Contains(
+        $script:driverInfText.Contains(
             'ServiceName = "Cherrug Serial Monitor Port Filter"') |
             Should -Be $true
-        $driverInfText.Contains(
+        $script:driverInfText.Contains(
             'DiskName = "Cherrug Serial Monitor Driver Installation Media"') |
             Should -Be $true
     }
 
     It 'uses the Cherrug name for the Windows service host' {
-        $serviceProgramText.Contains(
+        $script:serviceProgramText.Contains(
             'options.ServiceName = "Cherrug Serial Monitor Capture Service";') |
             Should -Be $true
     }
 
     It 'uses Cherrug product metadata for the service executable' {
-        $serviceProjectText.Contains("<Product>$serviceProductName</Product>") |
+        $script:serviceProjectText.Contains("<Product>$serviceProductName</Product>") |
             Should -Be $true
-        $serviceProjectText.Contains("<Title>$serviceProductName</Title>") |
+        $script:serviceProjectText.Contains("<Title>$serviceProductName</Title>") |
             Should -Be $true
-        $serviceProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
+        $script:serviceProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $serviceProjectText.Contains("<Description>$serviceDescription</Description>") |
+        $script:serviceProjectText.Contains("<Description>$serviceDescription</Description>") |
             Should -Be $true
     }
 
     It 'uses Cherrug product metadata for every managed Windows component' {
-        $coreProjectText.Contains("<Product>$publicProductName</Product>") |
+        $script:coreProjectText.Contains("<Product>$publicProductName</Product>") |
             Should -Be $true
-        $coreProjectText.Contains("<AssemblyTitle>$coreTitle</AssemblyTitle>") |
+        $script:coreProjectText.Contains("<AssemblyTitle>$coreTitle</AssemblyTitle>") |
             Should -Be $true
-        $coreProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
+        $script:coreProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $appProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
+        $script:appProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $aiProjectText.Contains("<AssemblyTitle>$aiTitle</AssemblyTitle>") |
+        $script:aiProjectText.Contains("<AssemblyTitle>$aiTitle</AssemblyTitle>") |
             Should -Be $true
-        $aiProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
+        $script:aiProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $aiProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
+        $script:aiProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
             Should -Be $true
-        $helperProjectText.Contains("<Product>$helperTitle</Product>") |
+        $script:helperProjectText.Contains("<Product>$helperTitle</Product>") |
             Should -Be $true
-        $helperProjectText.Contains("<AssemblyTitle>$helperTitle</AssemblyTitle>") |
+        $script:helperProjectText.Contains("<AssemblyTitle>$helperTitle</AssemblyTitle>") |
             Should -Be $true
-        $helperProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
+        $script:helperProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $helperProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
+        $script:helperProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
             Should -Be $true
     }
 }

@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.12] - 2026-12-20
 
 ### Fixed
+- Fixed Pester 6.3.0 scope isolation in `tests/powershell/*.Tests.ps1` using `BeforeAll` blocks and `$script:` scope prefix
+- Fixed .NET Framework 4.8 compatibility in PowerShell 5.1 tests by replacing `string.Contains(string, StringComparison)` with `string.IndexOf(..., [StringComparison]::Ordinal) -ge 0`
 - Added platform-aware PowerShell test detection in `scripts/Build-All.ps1` using `$IsWindows` built-in variable for PowerShell 7+, ensuring compatibility across PowerShell versions
 - Fixed Pester version filtering in `scripts/Build-All.ps1` to require version 6.3.0 specifically for install-safety tests
 - Added path separator handling in `scripts/Build-All.ps1` using `[IO.Path]::DirectorySeparatorChar` for cross-platform compatibility

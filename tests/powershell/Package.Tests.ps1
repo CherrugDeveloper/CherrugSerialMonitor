@@ -24,12 +24,14 @@ $docsOutput = 'docs'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 # Initialize variables in script scope to ensure visibility in It blocks
-$script:buildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
-$script:platformText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'), $utf8NoBom)
-$script:statusText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'), $utf8NoBom)
-$script:installDocText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/INSTALL.md'), $utf8NoBom)
-$script:userGuideText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/USER_GUIDE.md'), $utf8NoBom)
-$script:mainWindowText = [IO.File]::ReadAllText((Join-Path $repoRoot 'src/CherrugMonitor.App/MainWindow.xaml'), $utf8NoBom)
+BeforeAll {
+    $script:buildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
+    $script:platformText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'), $utf8NoBom)
+    $script:statusText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'), $utf8NoBom)
+    $script:installDocText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/INSTALL.md'), $utf8NoBom)
+    $script:userGuideText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/USER_GUIDE.md'), $utf8NoBom)
+    $script:mainWindowText = [IO.File]::ReadAllText((Join-Path $repoRoot 'src/CherrugMonitor.App/MainWindow.xaml'), $utf8NoBom)
+}
 
 # Store local variables for use in tests
 $desktopExecutable = 'Cherrug.SerialMonitor.exe'
@@ -217,12 +219,11 @@ Describe 'CherrugMonitor package completeness' {
 
     It 'applies the package-only license rewrite to all current release notes' {
         $localBuildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
-        $localBuildText.Contains(
-            'Convert-CherrugPackagedRepositoryLicenseLink') |
+        ($localBuildText -match 'Convert-CherrugPackagedRepositoryLicenseLink') |
             Should -Be $true
-        $localBuildText.Contains(
+        ($localBuildText.IndexOf(
             'Convert-CherrugPackagedRepositoryLicenseLink',
-            [StringComparison]::Ordinal) | Should -Be $true
+            [StringComparison]::Ordinal) -ge 0) | Should -Be $true
         foreach ($releaseDocumentName in @(
                 'RELEASE_NOTES_0.1.0.zh-CN.md',
                 'RELEASE_NOTES_0.1.1.zh-CN.md',
@@ -503,8 +504,9 @@ Describe 'Cherrug desktop publish identity' {
             'Assert-CherrugPublishedMetadata')
         $metadataCalls.Count | Should -Be 7
 
-        $buildTextContent.Contains(
-            '[Diagnostics.FileVersionInfo]::GetVersionInfo') |
+        ($buildTextContent.IndexOf(
+            '[Diagnostics.FileVersionInfo]::GetVersionInfo',
+            [StringComparison]::Ordinal) -ge 0) |
             Should -Be $true
         $publishIndex = $buildTextContent.IndexOf(
             "'publish', 'src\CherrugMonitor.App\CherrugMonitor.App.csproj'",
