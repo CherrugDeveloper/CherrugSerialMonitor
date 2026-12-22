@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.9 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.9.md) | [English](RELEASE_NOTES_0.1.9.en.md)
+[简体中文](RELEASE_NOTES_0.1.9.zh-CN.md) | [English](RELEASE_NOTES_0.1.9.en.md)
 
 Version 0.1.9 is a small version update focused on improving test diagnostics and code maintainability.
 

@@ -33,20 +33,22 @@ function Assert-CherrugPayloadManifest {
             '/',
             [IO.Path]::DirectorySeparatorChar)
         if ([IO.Path]::IsPathRooted($relativePath) -or
-            $relativePath.StartsWith('\', [StringComparison]::Ordinal) -or
-            $relativePath.StartsWith('/', [StringComparison]::Ordinal) -or
+            [string]::Equals('\', $relativePath.Substring(0, [Math]::Min($relativePath.Length, 1)), [StringComparison]::Ordinal) -or
+            [string]::Equals('/', $relativePath.Substring(0, [Math]::Min($relativePath.Length, 1)), [StringComparison]::Ordinal) -or
             $relativePath.Split([char[]]@('\', '/')) -contains '..' -or
             $relativePath.Split([char[]]@('\', '/')) -contains '.') {
             throw "Unsafe payload manifest path: '$relativePath'."
         }
         $fullPath = [IO.Path]::GetFullPath((Join-Path $root $relativePath))
-        if (-not $fullPath.StartsWith(
-                $rootPrefix,
-                [StringComparison]::OrdinalIgnoreCase) -or
-            [string]::Equals(
-                $fullPath,
-                $manifestPath,
-                [StringComparison]::OrdinalIgnoreCase)) {
+        if (-not (
+                [string]::Equals(
+                    $fullPath.Substring(0, [Math]::Min($fullPath.Length, $rootPrefix.Length)),
+                    $rootPrefix,
+                    [StringComparison]::OrdinalIgnoreCase) -or
+                [string]::Equals(
+                    $fullPath,
+                    $manifestPath,
+                    [StringComparison]::OrdinalIgnoreCase))) {
             throw "Payload manifest path escaped its root: '$relativePath'."
         }
         if ($expected.ContainsKey($relativePath)) {
@@ -73,7 +75,8 @@ function Assert-CherrugPayloadManifest {
     }
     foreach ($file in $actualFiles) {
         $fullPath = [IO.Path]::GetFullPath($file.FullName)
-        if (-not $fullPath.StartsWith(
+        if (-not [string]::Equals(
+                $fullPath.Substring(0, [Math]::Min($fullPath.Length, $rootPrefix.Length)),
                 $rootPrefix,
                 [StringComparison]::OrdinalIgnoreCase)) {
             throw "Payload file escaped its root: '$fullPath'."

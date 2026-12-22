@@ -86,9 +86,18 @@ function ConvertTo-CherrugCanonicalLocalPath {
             $Path,
             '^[A-Za-z]:\\',
             [Text.RegularExpressions.RegexOptions]::CultureInvariant) -or
-        $Path.StartsWith('\\', [StringComparison]::Ordinal) -or
-        $Path.StartsWith('\\?\', [StringComparison]::OrdinalIgnoreCase) -or
-        $Path.StartsWith('\\.\', [StringComparison]::OrdinalIgnoreCase) -or
+        [string]::Equals(
+            $Path.Substring(0, [Math]::Min($Path.Length, 1)),
+            '\\',
+            [StringComparison]::Ordinal) -or
+        [string]::Equals(
+            $Path.Substring(0, [Math]::Min($Path.Length, 3)),
+            '\\?\',
+            [StringComparison]::OrdinalIgnoreCase) -or
+        [string]::Equals(
+            $Path.Substring(0, [Math]::Min($Path.Length, 3)),
+            '\\.\',
+            [StringComparison]::OrdinalIgnoreCase) -or
         $Path.Substring(2).Contains(':')) {
         throw "$Role is not an ordinary local path."
     }

@@ -5,7 +5,9 @@ $guardPath = Join-Path $repoRoot 'scripts/Test-BilingualDocs.ps1'
 $workflowPath = Join-Path $repoRoot '.github/workflows/brand-guard.yml'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
+# These pairs MUST match the $pairs in scripts/Test-BilingualDocs.ps1 exactly
 $docPairs = [ordered]@{
+    'README.zh-CN.md' = 'README.en.md'
     'README.it.md' = 'README.en.md'
     'docs/INSTALL.md' = 'docs/INSTALL.en.md'
     'docs/USER_GUIDE.md' = 'docs/USER_GUIDE.en.md'
@@ -14,17 +16,32 @@ $docPairs = [ordered]@{
     'docs/TROUBLESHOOTING.md' = 'docs/TROUBLESHOOTING.en.md'
     'docs/SECURITY.md' = 'docs/SECURITY.en.md'
     'docs/BUILD.md' = 'docs/BUILD.en.md'
-    'docs/RELEASE_NOTES_0.1.0.md' = 'docs/RELEASE_NOTES_0.1.0.en.md'
-    'docs/RELEASE_NOTES_0.1.1.md' = 'docs/RELEASE_NOTES_0.1.1.en.md'
-    'docs/RELEASE_NOTES_0.1.5.md' = 'docs/RELEASE_NOTES_0.1.5.en.md'
-    'docs/RELEASE_NOTES_0.1.6.md' = 'docs/RELEASE_NOTES_0.1.6.en.md'
-    'docs/RELEASE_NOTES_0.1.7.md' = 'docs/RELEASE_NOTES_0.1.7.en.md'
-    'docs/RELEASE_NOTES_0.1.8.md' = 'docs/RELEASE_NOTES_0.1.8.en.md'
-    'docs/RELEASE_NOTES_0.1.10.md' = 'docs/RELEASE_NOTES_0.1.10.en.md'
+    # Release notes with base .md file that links to both .zh-CN.md and .en.md
+    # Only the .zh-CN.md variants are in $docPairs; base .md handled by $releaseNotesWithChinese
+    'docs/RELEASE_NOTES_0.1.0.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.0.en.md'
+    'docs/RELEASE_NOTES_0.1.1.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.1.en.md'
+    'docs/RELEASE_NOTES_0.1.5.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.5.en.md'
+    'docs/RELEASE_NOTES_0.1.6.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.6.en.md'
+    'docs/RELEASE_NOTES_0.1.8.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.8.en.md'
+    'docs/RELEASE_NOTES_0.1.9.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.9.en.md'
+    'docs/RELEASE_NOTES_0.1.10.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.10.en.md'
+    # RELEASE_NOTES_0.1.12 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
     'docs/RELEASE_NOTES_0.1.12.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
     'docs/RELEASE_NOTES_0.1.12.it.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
     'docs/RELEASE_NOTES_0.1.12.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
 }
+
+# Release notes that have a base .md file which should link to both .zh-CN.md and .en.md
+# Use just the filename without path for comparison with $baseNameWithoutLang
+$releaseNotesWithChinese = @(
+    'RELEASE_NOTES_0.1.0',
+    'RELEASE_NOTES_0.1.1',
+    'RELEASE_NOTES_0.1.5',
+    'RELEASE_NOTES_0.1.6',
+    'RELEASE_NOTES_0.1.8',
+    'RELEASE_NOTES_0.1.9',
+    'RELEASE_NOTES_0.1.10'
+)
 
 $safetyTerms = @(
     'test certificate',
@@ -40,7 +57,7 @@ $installerAssetName = 'CherrugSerialMonitor-Setup-x64.exe'
 $installerDownloadPaths = @(
     'README.it.md',
     'README.en.md',
-    'README.md',
+    'README.zh-CN.md',
     'docs/INSTALL.md',
     'docs/INSTALL.en.md'
 )
@@ -59,6 +76,18 @@ function Write-TestUtf8File {
 function New-BilingualDocsFixture {
     param([Parameter(Mandatory)][string] $Root)
 
+    # Build a reverse mapping: English file -> list of Chinese/Italian files that link to it
+    # Also track which English files have .zh-CN.md variants
+    $englishToChinese = @{}
+    foreach ($pair in $docPairs.GetEnumerator()) {
+        $englishPath = $pair.Value
+        if (-not $englishToChinese.ContainsKey($englishPath)) {
+            $englishToChinese[$englishPath] = @()
+        }
+        $englishToChinese[$englishPath] += $pair.Key
+    }
+
+    # First pass: generate all Chinese/Italian files (each links to its English counterpart)
     foreach ($pair in $docPairs.GetEnumerator()) {
         $chinesePath = Join-Path $Root $pair.Key
         $englishPath = Join-Path $Root $pair.Value
@@ -73,23 +102,56 @@ function New-BilingualDocsFixture {
             $chineseLines += "Download $installerAssetName."
         }
 
-        $englishLines = @(
-            '# English fixture',
-            "[Chinese]($chineseBaseName)"
-        )
-        if ($installerDownloadPaths -contains $pair.Value) {
+        Write-TestUtf8File `
+            -Path $chinesePath `
+            -Content (($chineseLines -join "`n") + "`n")
+    }
+
+    # Second pass: generate English files and base files for release notes
+    foreach ($englishPathKey in $englishToChinese.Keys) {
+        $englishFullPath = Join-Path $Root $englishPathKey
+        $englishBaseName = [IO.Path]::GetFileName($englishPathKey)
+
+        # Collect all Chinese/Italian files that link to this English file
+        $chineseFiles = $englishToChinese[$englishPathKey]
+
+        # Build English lines starting with the header
+        $englishLines = @('# English fixture')
+
+        # Add all Chinese/Italian links
+        foreach ($chineseFile in $chineseFiles) {
+            $chineseBaseName = [IO.Path]::GetFileName($chineseFile)
+            $englishLines += "[Chinese]($chineseBaseName)"
+        }
+
+        if ($installerDownloadPaths -contains $englishPathKey) {
             $englishLines += "Download $installerAssetName."
         }
-        if ($pair.Value -eq 'README.en.md') {
+        if ($englishPathKey -eq 'README.en.md') {
             $englishLines += $safetyTerms
         }
 
         Write-TestUtf8File `
-            -Path $chinesePath `
-            -Content (($chineseLines -join "`n") + "`n")
-        Write-TestUtf8File `
-            -Path $englishPath `
+            -Path $englishFullPath `
             -Content (($englishLines -join "`n") + "`n")
+
+        # If this is a release note with a base file, generate the base file
+        $baseNameWithoutLang = $englishBaseName -replace '\.en\.md$', ''
+        if ($releaseNotesWithChinese -contains $baseNameWithoutLang) {
+            $basePath = Join-Path $Root "${baseNameWithoutLang}.md"
+            $zhBaseName = "${baseNameWithoutLang}.zh-CN.md"
+            $enBaseName = "${baseNameWithoutLang}.en.md"
+
+            # The base file links to both .zh-CN.md and .en.md
+            $baseLines = @(
+                '# Base fixture',
+                "[Chinese]($zhBaseName) | [English]($enBaseName)"
+            )
+
+            Write-TestUtf8File `
+                -Path $basePath `
+                -Content (($baseLines -join "`n") + "`n")
+        }
     }
 }
 

@@ -213,11 +213,9 @@ Describe 'Cherrug graphical installer contract' {
             $text.Contains($required) | Should -Be $true
         }
         $deleteTask = $text.IndexOf(
-            '  DeleteUninstallContinuation;',
-            [StringComparison]::Ordinal)
+            '  DeleteUninstallContinuation;')
         $deleteFolder = $text.IndexOf(
-            '  if not DeleteEmptyUninstallTaskFolder then',
-            [StringComparison]::Ordinal)
+            '  if not DeleteEmptyUninstallTaskFolder then')
         $deleteTask | Should -BeGreaterThan -1
         $deleteFolder | Should -BeGreaterThan $deleteTask
     }
@@ -234,17 +232,13 @@ Describe 'Cherrug graphical installer contract' {
 
         $body = $functionMatch.Value
         $deletePosition = $body.IndexOf(
-            'DeleteFile(ResultPath)',
-            [StringComparison]::Ordinal)
+            'DeleteFile(ResultPath)')
         $executePosition = $body.IndexOf(
-            'ExecutePowerShellFile(ScriptPath, Arguments, ResultCode)',
-            [StringComparison]::Ordinal)
+            'ExecutePowerShellFile(ScriptPath, Arguments, ResultCode)')
         $loadPosition = $body.IndexOf(
-            'LoadTextFile(ResultPath, ResultJson)',
-            [StringComparison]::Ordinal)
+            'LoadTextFile(ResultPath, ResultJson)')
         $exitCodePosition = $body.IndexOf(
-            'if (ResultCode <> 0) and (ResultCode <> 3010) then',
-            [StringComparison]::Ordinal)
+            'if (ResultCode <> 0) and (ResultCode <> 3010) then')
         $deletePosition | Should -BeGreaterThan -1
         $executePosition | Should -BeGreaterThan $deletePosition
         $loadPosition | Should -BeGreaterThan $executePosition

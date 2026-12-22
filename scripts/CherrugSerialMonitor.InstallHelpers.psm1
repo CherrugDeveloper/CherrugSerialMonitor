@@ -38,9 +38,9 @@ function Initialize-CherrugMonitorWindowsOwnershipProvider {
             $NativeHelperPath,
             '^[A-Za-z]:\\',
             [Text.RegularExpressions.RegexOptions]::CultureInvariant) -or
-        $NativeHelperPath.StartsWith('\\', [StringComparison]::Ordinal) -or
-        $NativeHelperPath.StartsWith('\\?\', [StringComparison]::OrdinalIgnoreCase) -or
-        $NativeHelperPath.StartsWith('\\.\', [StringComparison]::OrdinalIgnoreCase)) {
+        [string]::Equals('\\', $NativeHelperPath.Substring(0, 2), [StringComparison]::Ordinal) -or
+        [string]::Equals('\\?', $NativeHelperPath.Substring(0, 2), [StringComparison]::OrdinalIgnoreCase) -or
+        [string]::Equals('\\.', $NativeHelperPath.Substring(0, 2), [StringComparison]::OrdinalIgnoreCase)) {
         throw 'The native ownership helper path must be fully qualified and local.'
     }
     $helperPath = [IO.Path]::GetFullPath($NativeHelperPath)
@@ -308,6 +308,45 @@ function New-CherrugMonitorWindowsOwnershipProbeCapability {
     }
     $script:CherrugMonitorOwnershipProbeCapabilities.Add($capability, $record)
     return $capability
+}
+
+function Invoke-CherrugMonitorWindowsInteractiveSessionProbe {
+    [CmdletBinding()]
+    param()
+
+    $provider = Get-CherrugMonitorWindowsOwnershipProvider
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    try {
+        $sid = $identity.User.Value
+    }
+    finally {
+        $identity.Dispose()
+    }
+    if (-not [string]::Equals(
+            $sid,
+            [string]$provider.AuthorizedUserSid,
+            [StringComparison]::Ordinal)) {
+        throw 'The current Windows token does not match the authorized interactive user.'
+    }
+    return [pscustomobject][ordered]@{
+        Source = 'WindowsTokenSessionProbe'
+        OriginalInteractiveSid = $sid
+        IdentityVerified = $true
+    }
+}
+
+function Invoke-CherrugSerialMonitorWindowsInteractiveSessionProbe {
+    [CmdletBinding()]
+    param()
+
+    Invoke-CherrugMonitorWindowsInteractiveSessionProbe @PSBoundParameters
+}
+
+function New-CherrugSerialMonitorWindowsOwnershipProbeCapability {
+    [CmdletBinding()]
+    param()
+
+    New-CherrugMonitorWindowsOwnershipProbeCapability @PSBoundParameters
 }
 
 function Invoke-CherrugMonitorWindowsProfileListProbe {
@@ -7518,7 +7557,8 @@ function ConvertTo-CherrugMonitorCanonicalOperationState {
         return $copy
     }
     catch {
-        if ($_.Exception.Message.StartsWith(
+        if ([string]::Equals(
+                $_.Exception.Message.Substring(0, [Math]::Min($_.Exception.Message.Length, 31)),
                 'Ownership operation semantics:',
                 [StringComparison]::Ordinal)) {
             throw
@@ -7817,8 +7857,8 @@ function Assert-CherrugMonitorOwnedRegistryKeySemantic {
     if ([string]::IsNullOrWhiteSpace($Key) -or
         $Key.Contains('/') -or
         $Key.Contains(':') -or
-        $Key.StartsWith('\', [StringComparison]::Ordinal) -or
-        $Key.EndsWith('\', [StringComparison]::Ordinal) -or
+        [string]::Equals($Key.Substring(0, [Math]::Min($Key.Length, 1)), '\', [StringComparison]::Ordinal) -or
+        [string]::Equals($Key.Substring($Key.Length - 1), '\', [StringComparison]::Ordinal) -or
         $Key.Contains('\\')) {
         Throw-CherrugMonitorOwnedObjectSemanticError `
             -Message "$Subject is not an exact relative registry key."
@@ -8158,15 +8198,17 @@ function Assert-CherrugMonitorOwnedObjectSemantics {
         'ScheduledTask' {
             $taskPrefix = 'CherrugSerialMonitor-'
             $taskId = [Guid]::Empty
-            if (-not ([string]$identity.name).StartsWith(
+            $identityName = [string]$identity.name
+            if (-not [string]::Equals(
+                    $identityName.Substring(0, [Math]::Min($identityName.Length, $taskPrefix.Length)),
                     $taskPrefix,
                     [StringComparison]::Ordinal) -or
                 -not [Guid]::TryParseExact(
-                    ([string]$identity.name).Substring($taskPrefix.Length),
+                    $identityName.Substring($taskPrefix.Length),
                     'D',
                     [ref]$taskId) -or
                 -not [string]::Equals(
-                    [string]$identity.name,
+                    $identityName,
                     $taskPrefix + $taskId.ToString('D').ToLowerInvariant(),
                     [StringComparison]::Ordinal) -or
                 -not [string]::Equals(
@@ -8695,15 +8737,15 @@ function Assert-CherrugMonitorRelativeOrdinaryPath {
         $Path.Contains(':') -or
         $Path.Contains('*') -or
         $Path.Contains('?') -or
-        $Path.StartsWith('\', [StringComparison]::Ordinal) -or
+        [string]::Equals($Path.Substring(0, [Math]::Min($Path.Length, 1)), '\', [StringComparison]::Ordinal) -or
         [regex]::IsMatch($Path, '^[A-Za-z]:')) {
         throw "Owned path is not an ordinary relative path: '$Path'."
     }
     foreach ($segment in @($Path -split '\\')) {
         if ([string]::IsNullOrWhiteSpace($segment) -or
             $segment -in @('.', '..') -or
-            $segment.EndsWith('.', [StringComparison]::Ordinal) -or
-            $segment.EndsWith(' ', [StringComparison]::Ordinal) -or
+            [string]::Equals($segment.Substring($segment.Length - 1), '.', [StringComparison]::Ordinal) -or
+            [string]::Equals($segment.Substring($segment.Length - 1), ' ', [StringComparison]::Ordinal) -or
             [regex]::IsMatch($segment, '[<>"|]') -or
             [regex]::IsMatch(
                 $segment,
@@ -8751,12 +8793,12 @@ function ConvertTo-CherrugMonitorCanonicalProfileUserSid {
         $canonical -in @(
             'S-1-0-0', 'S-1-1-0', 'S-1-2-0', 'S-1-3-0', 'S-1-3-1',
             'S-1-5-18', 'S-1-5-19', 'S-1-5-20') -or
-        $canonical.StartsWith('S-1-5-5-', [StringComparison]::Ordinal) -or
-        $canonical.StartsWith('S-1-5-32-', [StringComparison]::Ordinal) -or
-        $canonical.StartsWith('S-1-5-80-', [StringComparison]::Ordinal) -or
-        $canonical.StartsWith('S-1-5-90-', [StringComparison]::Ordinal) -or
-        $canonical.StartsWith('S-1-15-', [StringComparison]::Ordinal) -or
-        $canonical.StartsWith('S-1-16-', [StringComparison]::Ordinal)) {
+        [string]::Equals($canonical.Substring(0, [Math]::Min($canonical.Length, 7)), 'S-1-5-5-', [StringComparison]::Ordinal) -or
+        [string]::Equals($canonical.Substring(0, [Math]::Min($canonical.Length, 8)), 'S-1-5-32-', [StringComparison]::Ordinal) -or
+        [string]::Equals($canonical.Substring(0, [Math]::Min($canonical.Length, 8)), 'S-1-5-80-', [StringComparison]::Ordinal) -or
+        [string]::Equals($canonical.Substring(0, [Math]::Min($canonical.Length, 8)), 'S-1-5-90-', [StringComparison]::Ordinal) -or
+        [string]::Equals($canonical.Substring(0, [Math]::Min($canonical.Length, 6)), 'S-1-15-', [StringComparison]::Ordinal) -or
+        [string]::Equals($canonical.Substring(0, [Math]::Min($canonical.Length, 6)), 'S-1-16-', [StringComparison]::Ordinal)) {
         throw 'Authorized user SID must be a raw canonical Windows SecurityIdentifier for a profile user.'
     }
     return $canonical
@@ -9191,7 +9233,8 @@ function New-CherrugSerialMonitorOwnedObject {
         'Certificate' {
             $allowedIdentity = $requiredIdentity = @(
                 'store', 'thumbprint', 'derSha256', 'added')
-            if (-not ([string]$identity.store).StartsWith(
+            if (-not [string]::Equals(
+                    ([string]$identity.store).Substring(0, [Math]::Min(([string]$identity.store).Length, 12)),
                     'LocalMachine\',
                     [StringComparison]::Ordinal)) {
                 throw 'Certificate store must be under LocalMachine.'
@@ -9475,9 +9518,9 @@ function ConvertTo-CherrugMonitorCanonicalWindowsPath {
             $Path,
             '^[A-Za-z]:\\',
             [Text.RegularExpressions.RegexOptions]::CultureInvariant) -or
-        $Path.StartsWith('\\', [StringComparison]::Ordinal) -or
-        $Path.StartsWith('\\?\', [StringComparison]::Ordinal) -or
-        $Path.StartsWith('\\.\', [StringComparison]::Ordinal) -or
+        [string]::Equals('\\', $Path.Substring(0, 2), [StringComparison]::Ordinal) -or
+        [string]::Equals('\\?', $Path.Substring(0, 3), [StringComparison]::Ordinal) -or
+        [string]::Equals('\\.', $Path.Substring(0, 3), [StringComparison]::Ordinal) -or
         $Path.Substring(2).Contains(':')) {
         throw "$Role must be an absolute ordinary local drive path: '$Path'."
     }
@@ -9485,8 +9528,8 @@ function ConvertTo-CherrugMonitorCanonicalWindowsPath {
     foreach ($rawSegment in @($Path.Substring(3) -split '\\')) {
         if ([string]::IsNullOrWhiteSpace($rawSegment) -or
             $rawSegment -in @('.', '..') -or
-            $rawSegment.EndsWith('.', [StringComparison]::Ordinal) -or
-            $rawSegment.EndsWith(' ', [StringComparison]::Ordinal) -or
+            [string]::Equals('.', $rawSegment.Substring([Math]::Max(0, $rawSegment.Length - 1)), [StringComparison]::Ordinal) -or
+            [string]::Equals(' ', $rawSegment.Substring([Math]::Max(0, $rawSegment.Length - 1)), [StringComparison]::Ordinal) -or
             [regex]::IsMatch(
                 $rawSegment,
                 '[<>"|?*]',
@@ -9512,8 +9555,8 @@ function ConvertTo-CherrugMonitorCanonicalWindowsPath {
     foreach ($segment in $segments) {
         if ([string]::IsNullOrWhiteSpace($segment) -or
             $segment -in @('.', '..') -or
-            $segment.EndsWith('.', [StringComparison]::Ordinal) -or
-            $segment.EndsWith(' ', [StringComparison]::Ordinal) -or
+            [string]::Equals('.', $segment.Substring([Math]::Max(0, $segment.Length - 1)), [StringComparison]::Ordinal) -or
+            [string]::Equals(' ', $segment.Substring([Math]::Max(0, $segment.Length - 1)), [StringComparison]::Ordinal) -or
             [regex]::IsMatch(
                 $segment,
                 '^(?i:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$',
@@ -9538,10 +9581,12 @@ function Test-CherrugMonitorPathOverlap {
     }
     $firstPrefix = $First.TrimEnd('\') + '\'
     $secondPrefix = $Second.TrimEnd('\') + '\'
-    return $First.StartsWith(
+    return [string]::Equals(
+            $First.Substring(0, [Math]::Min($First.Length, $secondPrefix.Length)),
             $secondPrefix,
             [StringComparison]::OrdinalIgnoreCase) -or
-        $Second.StartsWith(
+        [string]::Equals(
+            $Second.Substring(0, [Math]::Min($Second.Length, $firstPrefix.Length)),
             $firstPrefix,
             [StringComparison]::OrdinalIgnoreCase)
 }
@@ -9559,9 +9604,9 @@ function ConvertTo-CherrugMonitorHandleCanonicalPath {
             $Path,
             '^[A-Za-z]:\\',
             [Text.RegularExpressions.RegexOptions]::CultureInvariant) -or
-        $Path.StartsWith('\\', [StringComparison]::Ordinal) -or
-        $Path.StartsWith('\\?\', [StringComparison]::Ordinal) -or
-        $Path.StartsWith('\\.\', [StringComparison]::Ordinal) -or
+        [string]::Equals('\\', $Path.Substring(0, 2), [StringComparison]::Ordinal) -or
+        [string]::Equals('\\?', $Path.Substring(0, 3), [StringComparison]::Ordinal) -or
+        [string]::Equals('\\.', $Path.Substring(0, 3), [StringComparison]::Ordinal) -or
         $Path.Substring(2).Contains(':')) {
         throw "$Role is not an ordinary handle-canonical local path: '$Path'."
     }
@@ -9870,7 +9915,8 @@ function ConvertTo-CherrugMonitorValidatedRootProbe {
             throw "$Role ancestor-chain evidence is incomplete or contains a reparse point."
         }
         if ($index -gt 0 -and
-            -not $ancestorFinal.StartsWith(
+            -not [string]::Equals(
+                $ancestorFinal.Substring(0, [Math]::Min($ancestorFinal.Length, ([string]$ancestors[$index - 1].FinalPath).TrimEnd('\').Length + 1)),
                 ([string]$ancestors[$index - 1].FinalPath).TrimEnd('\') + '\',
                 [StringComparison]::OrdinalIgnoreCase)) {
             throw "$Role ancestor-chain final paths are not physically nested."
@@ -11137,7 +11183,8 @@ function Get-CherrugMonitorFileManifest {
                     -Recurse `
                     -ErrorAction Stop)) {
             $fullName = [IO.Path]::GetFullPath($file.FullName)
-            if (-not $fullName.StartsWith(
+            if (-not [string]::Equals(
+                    $fullName.Substring(0, [Math]::Min($fullName.Length, $prefix.Length)),
                     $prefix,
                     [StringComparison]::OrdinalIgnoreCase)) {
                 throw "Manifest entry escaped '$rootPath': $fullName"
@@ -11424,7 +11471,8 @@ function ConvertTo-CherrugMonitorCanonicalServicePath {
 
     $expanded = [Environment]::ExpandEnvironmentVariables($Path.Trim())
     $systemRootPrefix = '\SystemRoot\'
-    if ($expanded.StartsWith(
+    if ([string]::Equals(
+            $expanded.Substring(0, [Math]::Min($expanded.Length, $systemRootPrefix.Length)),
             $systemRootPrefix,
             [StringComparison]::OrdinalIgnoreCase)) {
         $expanded = Join-Path `
@@ -11465,7 +11513,10 @@ function Test-CherrugMonitorServiceImagePath {
     if ($null -eq $expectedPath) {
         return $false
     }
-    if ($trimmed.StartsWith('"', [StringComparison]::Ordinal)) {
+    if ($trimmed.Length -gt 0 -and [string]::Equals(
+            $trimmed.Substring(0, 1),
+            '"',
+            [StringComparison]::Ordinal)) {
         $closingQuote = $trimmed.IndexOf('"', 1)
         if ($closingQuote -le 1) {
             return $false

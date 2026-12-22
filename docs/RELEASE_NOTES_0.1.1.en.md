@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.1 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.1.md) | [English](RELEASE_NOTES_0.1.1.en.md)
+[简体中文](RELEASE_NOTES_0.1.1.zh-CN.md) | [English](RELEASE_NOTES_0.1.1.en.md)
 
 Version 0.1.1 is a maintenance and release-integrity update relative to 0.1.0. It focuses on license distribution, equivalent bilingual public documentation, and version consistency; it is not a release of new capture, UI, or AI features.
 

@@ -16,7 +16,7 @@ Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura
 
 La versione corrente è `0.1.12`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Cherrug Serial Monitor` di `qingningmneg`, mantenuto come `CherrugDeveloper`.
 
-Vedi le [note di rilascio 0.1.12](docs/RELEASE_NOTES_0.1.12.md).
+Vedi le [note di rilascio 0.1.12](docs/RELEASE_NOTES_0.1.12.it.md).
 
 ## 3 Minuti per Iniziare il Monitoraggio
 

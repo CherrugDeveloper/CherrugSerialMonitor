@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.6 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.md)
+[简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.en.md)
 
 Version 0.1.6 is a maintenance and release-integrity update. It focuses on version consistency verification and fixing README test failures; it is not a release of new capture, UI, or AI features.
 

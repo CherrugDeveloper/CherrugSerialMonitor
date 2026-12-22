@@ -6,7 +6,7 @@ Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force
 Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' {
-    It 'defines exactly eighteen pairs including both release-note versions' {
+    It 'defines exactly nineteen pairs including both release-note versions and README.zh-CN.md' {
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot/BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         $pairCount = 0
         foreach ($line in $moduleContent -split "`n") {
@@ -14,30 +14,32 @@ Describe 'Bilingual documentation guard' {
                 $pairCount++
             }
         }
-        $pairCount | Should -Be 18
+        $pairCount | Should -Be 19
 
         $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
         if ($null -eq $docPairs) {
             $docPairs = Get-Variable -Name DocPairs -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         }
         if ($null -ne $docPairs) {
+            $docPairs['README.zh-CN.md'] | Should -Be 'README.en.md'
             $docPairs['README.it.md'] | Should -Be 'README.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.0.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.0.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.1.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.1.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.5.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.5.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.8.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.8.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.10.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.10.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.0.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.0.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.1.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.1.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.5.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.5.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.8.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.8.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.9.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.9.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.10.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.10.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.12.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.12.it.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.12.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
         }
     }
 
-    It 'accepts all eighteen complete bilingual document pairs' {
+    It 'accepts all nineteen complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
         $output = Invoke-TestBilingualGuard -Root $root
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=18'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=19'
     }
 
     It 'rejects a missing English mirror' {
@@ -97,7 +99,7 @@ Describe 'Bilingual documentation guard' {
         $root = Join-Path $TestDrive ('wrong-installer-' + $fixtureName)
         New-BilingualDocsFixture -Root $root
         $documentPath = Join-Path $root $RelativePath
-        $document = [IO.File]::ReadAllText($documentPath, $utf8NoBom)
+        $document = [IO.File]::ReadAllText($documentPath, $Utf8NoBom)
         Write-TestUtf8File -Path $documentPath -Content $document.Replace('CherrugSerialMonitor-Setup-x64.exe', 'CherrugSerialMonitor-Setup.exe')
         $message = Get-BilingualGuardError -Root $root
         $message | Should -Match ([regex]::Escape($RelativePath))
@@ -117,7 +119,7 @@ Describe 'Bilingual documentation guard' {
         $root = Join-Path $TestDrive ('missing-term-' + ($Term -replace '\W', '-'))
         New-BilingualDocsFixture -Root $root
         $englishReadmePath = Join-Path $root 'README.en.md'
-        $englishReadme = [IO.File]::ReadAllText($englishReadmePath, $utf8NoBom)
+        $englishReadme = [IO.File]::ReadAllText($englishReadmePath, $Utf8NoBom)
         Write-TestUtf8File -Path $englishReadmePath -Content $englishReadme.Replace($Term, '[removed safety term]')
         $message = Get-BilingualGuardError -Root $root
         $message | Should -Match ([regex]::Escape($Term))
@@ -132,7 +134,7 @@ Describe 'Bilingual documentation guard' {
         $root = Join-Path $TestDrive ('placeholder-' + $Marker)
         New-BilingualDocsFixture -Root $root
         $installPath = Join-Path $root 'docs/INSTALL.en.md'
-        $install = [IO.File]::ReadAllText($installPath, $utf8NoBom)
+        $install = [IO.File]::ReadAllText($installPath, $Utf8NoBom)
         Write-TestUtf8File -Path $installPath -Content ($install + "`n$Marker`n")
         $message = Get-BilingualGuardError -Root $root
         $message | Should -Match $Marker
@@ -144,22 +146,22 @@ Describe 'Bilingual documentation guard' {
         New-BilingualDocsFixture -Root $root
         Copy-Item -LiteralPath (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1') -Destination (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
         $output = & (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=18'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=19'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
         $workflowPath = Join-Path $RepoRoot '.github/workflows/brand-guard.yml'
-        $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
-        $visibleBrandIndex = $workflowText.IndexOf('run: ./scripts/Test-CherrugBrand.ps1')
-        $bilingualIndex = $workflowText.IndexOf('- name: Check bilingual documentation')
+        $workflowText = [IO.File]::ReadAllText($workflowPath, $Utf8NoBom)
+        $visibleBrandIndex = $workflowText.IndexOf('run: ./scripts/Test-CherrugBrand.ps1', [StringComparison]::Ordinal)
+        $bilingualIndex = $workflowText.IndexOf('- name: Check bilingual documentation', [StringComparison]::Ordinal)
         ($visibleBrandIndex -ge 0) | Should -Be $true
         ($bilingualIndex -gt $visibleBrandIndex) | Should -Be $true
         $workflowText | Should -Match '(?ms)- name: Check bilingual documentation\s+shell: pwsh\s+run: \.\/scripts\/Test-BilingualDocs\.ps1'
     }
 
-    It 'validates the real repository root once all mirrors exist' -Skip:($missingRealMirrors.Count -ne 0) {
+    It 'validates the real repository root once all mirrors exist' -Skip:($MissingRealMirrors.Count -ne 0) {
         $output = @(& (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1'))
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=18'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=19'
     }
 }
 
@@ -171,9 +173,9 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
     ) {
         param([string] $RelativePath, [string] $Heading)
         $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
-        [string]::Equals($lines[0], $Heading) | Should -Be $true
-        [string]::Equals($lines[1], '') | Should -Be $true
-        [string]::Equals($lines[2], '[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)') | Should -Be $true
+        $lines[0].Equals($Heading) | Should -Be $true
+        $lines[1].Equals('') | Should -Be $true
+        $lines[2].Equals('[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)') | Should -Be $true
     }
 
     It 'declares 0.1.5 current and links matching release notes in <RelativePath>' -TestCases @(
@@ -239,8 +241,8 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
     ) {
         param([string] $RelativePath, [string] $Heading)
         $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
-        [string]::Equals($lines[0], $Heading) | Should -Be $true
-        [string]::Equals($lines[1], '') | Should -Be $true
+        $lines[0].Equals($Heading) | Should -Be $true
+        $lines[1].Equals('') | Should -Be $true
         $lines[2] -match '\[English\]\(RELEASE_NOTES_0\.1\.0\.en\.md\)' | Should -Be $true
         $lines[2] -match '\[简体中文\]\(RELEASE_NOTES_0\.1\.0\.zh-CN\.md\)' | Should -Be $true
     }
@@ -251,7 +253,7 @@ Describe 'Version 0.1.5 bilingual release documentation contract' {
     ) {
         param([string] $RelativePath, [string] $Intro, [string] $AssetStatement)
         $content = Get-RepositoryDocumentText -RelativePath $RelativePath
-        $content.Contains($Intro) | Should -Be $true
-        $content.Contains($AssetStatement) | Should -Be $true
+        $content.IndexOf($Intro, [StringComparison]::Ordinal) -ge 0 | Should -Be $true
+        $content.IndexOf($AssetStatement, [StringComparison]::Ordinal) -ge 0 | Should -Be $true
     }
 }

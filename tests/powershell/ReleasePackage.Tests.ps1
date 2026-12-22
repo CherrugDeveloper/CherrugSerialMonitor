@@ -321,8 +321,8 @@ Describe 'Cherrug release bundle contract' {
 
     It 'creates the bundle only after the installer is signed' {
         $text = Get-Content -Raw -LiteralPath $script:buildInstallerPath -Encoding UTF8
-        $signIndex = $text.IndexOf("'Sign-Release.ps1'", [StringComparison]::Ordinal)
-        $bundleIndex = $text.IndexOf("'Test-ReleaseBundle.ps1'", [StringComparison]::Ordinal)
+        $signIndex = $text.IndexOf("'Sign-Release.ps1'")
+        $bundleIndex = $text.IndexOf("'Test-ReleaseBundle.ps1'")
         ($signIndex -ge 0) | Should -Be $true
         ($bundleIndex -gt $signIndex) | Should -Be $true
         $text.Contains('-Create') | Should -Be $true
@@ -336,10 +336,10 @@ Describe 'Cherrug release bundle contract' {
             $text.Contains($required) | Should -Be $true
         }
 
-        $addIndex = $text.IndexOf('Add-CherrugBuildCertificateToStore', [StringComparison]::Ordinal)
-        $signIndex = $text.LastIndexOf("'Sign-Release.ps1'", [StringComparison]::Ordinal)
-        $bundleIndex = $text.LastIndexOf("'Test-ReleaseBundle.ps1'", [StringComparison]::Ordinal)
-        $removeIndex = $text.LastIndexOf('Remove-CherrugBuildCertificateFromStore', [StringComparison]::Ordinal)
+        $addIndex = $text.IndexOf('Add-CherrugBuildCertificateToStore')
+        $signIndex = $text.LastIndexOf("'Sign-Release.ps1'")
+        $bundleIndex = $text.LastIndexOf("'Test-ReleaseBundle.ps1'")
+        $removeIndex = $text.LastIndexOf('Remove-CherrugBuildCertificateFromStore')
         $signIndex | Should -BeGreaterThan $addIndex
         $bundleIndex | Should -BeGreaterThan $signIndex
         $removeIndex | Should -BeGreaterThan $bundleIndex

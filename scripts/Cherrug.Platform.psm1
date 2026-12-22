@@ -374,7 +374,7 @@ function Test-CherrugDirectoryChainWithoutReparsePoint {
         $fullPath = [IO.Path]::GetFullPath($Path).TrimEnd('\', '/')
         $root = [IO.Path]::GetPathRoot($fullPath)
         if ([string]::IsNullOrWhiteSpace($root) -or
-            $root.StartsWith('\\', [StringComparison]::Ordinal) -or
+            [string]::Equals('\\', $root.Substring(0, [Math]::Min($root.Length, 2)), [StringComparison]::Ordinal) -or
             -not (Test-Path -LiteralPath $root -PathType Container)) {
             return $false
         }

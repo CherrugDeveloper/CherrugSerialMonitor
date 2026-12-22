@@ -324,11 +324,9 @@ function Assert-CherrugBundleReleaseNotesBilingualContent {
             $englishSection,
             $bundleTargetPattern).Count -ne 1 -or
         -not $chineseBody.StartsWith(
-            $ExpectedVersion + ' ',
-            [StringComparison]::Ordinal) -or
+            $ExpectedVersion + ' ') -or
         -not $englishBody.StartsWith(
-            'Version ' + $ExpectedVersion + ' ',
-            [StringComparison]::Ordinal)) {
+            'Version ' + $ExpectedVersion + ' ')) {
         throw 'Both release-note language sections must be complete and independently licensed.'
     }
 }
@@ -386,8 +384,7 @@ function Assert-CherrugReleaseChildPath {
     $parent = [IO.Path]::GetFullPath($ParentPath).TrimEnd('\', '/')
     $child = [IO.Path]::GetFullPath($ChildPath).TrimEnd('\', '/')
     if (-not $child.StartsWith(
-            $parent + [IO.Path]::DirectorySeparatorChar,
-            [StringComparison]::OrdinalIgnoreCase)) {
+            $parent + [IO.Path]::DirectorySeparatorChar)) {
         throw "Release path '$child' is outside '$parent'."
     }
 }

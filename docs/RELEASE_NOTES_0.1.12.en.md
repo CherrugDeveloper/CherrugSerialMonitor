@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.12 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.12.zh-CN.md) | [English](RELEASE_NOTES_0.1.12.en.md) | [Italiano](RELEASE_NOTES_0.1.12.it.md)
+[简体中文](RELEASE_NOTES_0.1.12.zh-CN.md) | [English](RELEASE_NOTES_0.1.12.en.md) | [Italiano](RELEASE_NOTES_0.1.12.it.md) | [中文简体](RELEASE_NOTES_0.1.12.md)
 
 0.1.12 is a maintenance release that improves PowerShell compatibility and test infrastructure.
 

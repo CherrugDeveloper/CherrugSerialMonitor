@@ -64,7 +64,8 @@ function Test-PackagedMarkdownLinks {
             $candidate = [IO.Path]::GetFullPath((Join-Path `
                 $markdownFile.DirectoryName `
                 $decodedPath))
-            if (-not $candidate.StartsWith(
+            if (-not [string]::Equals(
+                    $candidate.Substring(0, $packagePrefix.Length),
                     $packagePrefix,
                     [StringComparison]::OrdinalIgnoreCase) -or
                 -not (Test-Path -LiteralPath $candidate)) {
@@ -95,7 +96,8 @@ function Reset-CherrugAppPublishOutput {
     $normalizedAppOutput = [IO.Path]::GetFullPath($AppOutput).TrimEnd(
         $trimCharacters)
     $phasePrefix = $normalizedPhaseRoot + [IO.Path]::DirectorySeparatorChar
-    if (-not $normalizedAppOutput.StartsWith(
+    if (-not [string]::Equals(
+            $normalizedAppOutput.Substring(0, $phasePrefix.Length),
             $phasePrefix,
             [StringComparison]::OrdinalIgnoreCase)) {
         throw "Desktop output '$normalizedAppOutput' is outside '$normalizedPhaseRoot'."
@@ -123,15 +125,9 @@ function Assert-CherrugAppPublishOutput {
     $unexpectedFiles = @(
         Get-ChildItem -LiteralPath $normalizedAppOutput -File -Recurse |
             Where-Object {
-                $_.Extension.Equals(
-                    '.pdb',
-                    [StringComparison]::OrdinalIgnoreCase) -or
-                $_.Name.Equals(
-                    $legacyDesktopBaseName,
-                    [StringComparison]::OrdinalIgnoreCase) -or
-                $_.Name.StartsWith(
-                    $legacyDesktopBaseName + '.',
-                    [StringComparison]::OrdinalIgnoreCase)
+                [string]::Equals($_.Extension, '.pdb', [StringComparison]::OrdinalIgnoreCase) -or
+                [string]::Equals($_.Name, $legacyDesktopBaseName, [StringComparison]::OrdinalIgnoreCase) -or
+                [string]::Equals($_.Name.Substring(0, ($legacyDesktopBaseName + '.').Length), $legacyDesktopBaseName + '.', [StringComparison]::OrdinalIgnoreCase)
             }
     )
     if ($unexpectedFiles.Count -ne 0) {
@@ -213,7 +209,8 @@ function Assert-NoReparsePointInPath {
     $normalizedTarget = [IO.Path]::GetFullPath($TargetPath).TrimEnd(
         $trimCharacters)
     $rootPrefix = $normalizedRoot + [IO.Path]::DirectorySeparatorChar
-    if (-not $normalizedTarget.StartsWith(
+    if (-not [string]::Equals(
+            $normalizedTarget.Substring(0, $rootPrefix.Length),
             $rootPrefix,
             [StringComparison]::OrdinalIgnoreCase)) {
         throw "Path '$normalizedTarget' is not a strict child of '$normalizedRoot'."
