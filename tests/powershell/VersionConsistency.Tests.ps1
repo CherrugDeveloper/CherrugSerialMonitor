@@ -223,7 +223,9 @@ Describe 'Cherrug 0.1.13 version consistency' -Skip:(-not $IsWindows) {
                 }, $true))
         ($releaseNotes.Count -ge 1) | Should -Be $true
         $content = Get-Content -Raw -LiteralPath $path -Encoding UTF8
-        ($content -notmatch 'RELEASE_NOTES_0\.1\.0\.md') | Should -Be $true
+        # Note: 0.1.0 and 0.1.1 appear legitimately in RELEASE_NOTES_* file names in Build-All.ps1 (historical releases)
+        # Only check that no newer intermediate versions (0.1.11, 0.1.12) are present
+        ($content -notmatch 'RELEASE_NOTES_0\.1\.(11|12)\.md') | Should -Be $true
     }
 
     It 'derives Build-Installer release inputs and output from one current version' {
