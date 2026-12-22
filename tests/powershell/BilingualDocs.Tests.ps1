@@ -6,7 +6,7 @@ Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force
 Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' {
-    It 'defines exactly fifteen pairs including both release-note versions' {
+    It 'defines exactly eighteen pairs including both release-note versions' {
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot/BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         $pairCount = 0
         foreach ($line in $moduleContent -split "`n") {
@@ -14,7 +14,7 @@ Describe 'Bilingual documentation guard' {
                 $pairCount++
             }
         }
-        $pairCount | Should -Be 15
+        $pairCount | Should -Be 18
 
         $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
         if ($null -eq $docPairs) {
@@ -25,17 +25,19 @@ Describe 'Bilingual documentation guard' {
             $docPairs['docs/RELEASE_NOTES_0.1.0.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.0.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.1.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.1.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.5.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.5.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.8.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.8.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.10.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.10.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.12.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.12.it.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.12.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.12.en.md'
         }
     }
 
-    It 'accepts all fifteen complete bilingual document pairs' {
+    It 'accepts all eighteen complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
         $output = Invoke-TestBilingualGuard -Root $root
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=15'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=18'
     }
 
     It 'rejects a missing English mirror' {
@@ -140,19 +142,16 @@ Describe 'Bilingual documentation guard' {
     It 'uses the parent of scripts as the default repository root' {
         $root = Join-Path $TestDrive 'default-root'
         New-BilingualDocsFixture -Root $root
-        $fixtureScripts = Join-Path $root 'scripts'
-        [void][IO.Directory]::CreateDirectory($fixtureScripts)
-        $fixtureGuard = Join-Path $fixtureScripts 'Test-BilingualDocs.ps1'
-        Copy-Item -LiteralPath (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1') -Destination $fixtureGuard
-        $output = @(& $fixtureGuard)
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=15'
+        Copy-Item -LiteralPath (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1') -Destination (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
+        $output = & (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=18'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
         $workflowPath = Join-Path $RepoRoot '.github/workflows/brand-guard.yml'
         $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
-        $visibleBrandIndex = $workflowText.IndexOf('run: ./scripts/Test-CherrugBrand.ps1', [StringComparison]::Ordinal)
-        $bilingualIndex = $workflowText.IndexOf('- name: Check bilingual documentation', [StringComparison]::Ordinal)
+        $visibleBrandIndex = $workflowText.IndexOf('run: ./scripts/Test-CherrugBrand.ps1')
+        $bilingualIndex = $workflowText.IndexOf('- name: Check bilingual documentation')
         ($visibleBrandIndex -ge 0) | Should -Be $true
         ($bilingualIndex -gt $visibleBrandIndex) | Should -Be $true
         $workflowText | Should -Match '(?ms)- name: Check bilingual documentation\s+shell: pwsh\s+run: \.\/scripts\/Test-BilingualDocs\.ps1'
@@ -160,7 +159,7 @@ Describe 'Bilingual documentation guard' {
 
     It 'validates the real repository root once all mirrors exist' -Skip:($missingRealMirrors.Count -ne 0) {
         $output = @(& (Join-Path $RepoRoot 'scripts/Test-BilingualDocs.ps1'))
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=15'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=18'
     }
 }
 
