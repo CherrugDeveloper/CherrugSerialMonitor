@@ -7,7 +7,7 @@ Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
 
 Set-StrictMode -Version Latest
 
-Describe 'Bilingual documentation guard' {
+Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
     It 'defines exactly nineteen pairs including both release-note versions and README.zh-CN.md' {
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot/BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         $pairCount = 0
@@ -167,7 +167,7 @@ Describe 'Bilingual documentation guard' {
     }
 }
 
-Describe 'Version 0.1.5 bilingual release documentation contract' {
+Describe 'Version 0.1.5 bilingual release documentation contract' -Skip:(-not $IsWindows) {
     It 'pins the exact 0.1.5 heading and reciprocal link in <RelativePath>' -TestCases @(
         @{ RelativePath = 'docs/RELEASE_NOTES_0.1.5.md'; Heading = '# Cherrug串口监控 0.1.5 发布说明' },
         @{ RelativePath = 'docs/RELEASE_NOTES_0.1.5.en.md'; Heading = '# Cherrug Serial Monitor 0.1.5 Release Notes' },

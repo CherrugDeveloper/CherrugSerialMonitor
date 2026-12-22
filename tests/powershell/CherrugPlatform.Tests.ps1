@@ -3,7 +3,7 @@ $global:RepoRoot = $repoRoot
 $modulePath = Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'
 Import-Module $modulePath -Force -Global
 
-Describe 'Cherrug Windows platform contract' {
+Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
     It 'supports Windows Server 2019 Desktop Experience' {
         $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `

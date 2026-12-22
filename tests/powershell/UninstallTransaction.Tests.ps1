@@ -22,7 +22,7 @@ function global:Assert-CherrugThrowsLike {
     throw 'Expected the action to throw.'
 }
 
-Describe 'Cherrug checked native execution' {
+Describe 'Cherrug checked native execution' -Skip:(-not $IsWindows) {
     It 'escapes embedded quotes in an sc.exe binary path value for Windows PowerShell' {
         $raw = '"C:\Program Files\Cherrug\service.exe" "--root=C:\Data Root"'
 
@@ -83,7 +83,7 @@ Describe 'Cherrug checked native execution' {
     }
 }
 
-Describe 'Cherrug mutation transaction' {
+Describe 'Cherrug mutation transaction' -Skip:(-not $IsWindows) {
     It 'rolls back the failed step and every completed step in exact reverse order' {
         $events = [Collections.Generic.List[string]]::new()
         $steps = @(
@@ -152,7 +152,7 @@ Describe 'Cherrug mutation transaction' {
     }
 }
 
-Describe 'Cherrug exact UpperFilters uninstall difference' {
+Describe 'Cherrug exact UpperFilters uninstall difference' -Skip:(-not $IsWindows) {
     It 'removes every exact case-insensitive product entry and preserves all other order' {
         $before = @('VendorA', 'commmonitorfilter', 'VendorB', 'CommMonitorFilter')
 
@@ -201,7 +201,7 @@ Describe 'Cherrug exact UpperFilters uninstall difference' {
     }
 }
 
-Describe 'Cherrug empty owned directory cleanup' {
+Describe 'Cherrug empty owned directory cleanup' -Skip:(-not $IsWindows) {
     It 'removes an empty ordinary directory after validating its identity' {
         $path = Join-Path $TestDrive 'empty-ai-parent'
         New-Item -ItemType Directory -Path $path -Force | Out-Null

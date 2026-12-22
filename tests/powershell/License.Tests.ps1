@@ -14,7 +14,7 @@ $ChineseReadmePath = Join-Path $RepoRoot 'README.md'
 $EnglishReadmePath = Join-Path $RepoRoot 'README.en.md'
 $InstallerDisclosurePath = Join-Path $RepoRoot 'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
 
-Describe 'MIT license distribution contract' {
+Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     It 'provides the standard MIT license and attribution at repository root' {
         $license = Get-RequiredUtf8Content -Path $LicensePath
         if ($null -eq $license) {

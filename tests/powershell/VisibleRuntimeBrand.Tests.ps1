@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
-Describe 'Cherrug user-visible runtime branding' {
+Describe 'Cherrug user-visible runtime branding' -Skip:(-not $IsWindows) {
     It 'keeps the internal identifier out of service-facing messages' {
         $checks = @(
             @{

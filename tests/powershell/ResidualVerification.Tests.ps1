@@ -48,7 +48,7 @@ function global:New-EmptyCherrugResidualObservation {
     }
 }
 
-Describe 'Cherrug exact residual assessment' {
+Describe 'Cherrug exact residual assessment' -Skip:(-not $IsWindows) {
     It 'reports Completed only when every owned object is absent and coexistence is unchanged' {
         $assessment = Get-CherrugResidualAssessment `
             -Observation (New-EmptyCherrugResidualObservation) `

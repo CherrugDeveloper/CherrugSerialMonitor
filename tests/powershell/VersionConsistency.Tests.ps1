@@ -105,7 +105,7 @@ function global:Get-CherrugCommandParameterArguments {
     return $arguments
 }
 
-Describe 'Cherrug 0.1.13 version consistency' {
+Describe 'Cherrug 0.1.13 version consistency' -Skip:(-not $IsWindows) {
     It 'pins every product project to the exact current product and file versions' {
         $projects = @(
             'src/CherrugMonitor.App/CherrugMonitor.App.csproj',

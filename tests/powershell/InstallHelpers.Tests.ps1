@@ -4,7 +4,7 @@ $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $modulePath = Join-Path $repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
 Import-Module $modulePath -Force
 
-Describe 'CherrugMonitor multi-string filter helpers' {
+Describe 'CherrugMonitor multi-string filter helpers' -Skip:(-not $IsWindows) {
     It 'appends CherrugMonitorFilter without changing existing order' {
         $actual = @(Add-MultiStringValue `
             -Values @('serenum', 'VendorAudit') `
@@ -30,7 +30,7 @@ Describe 'CherrugMonitor multi-string filter helpers' {
     }
 }
 
-Describe 'CherrugMonitor backup serialization' {
+Describe 'CherrugMonitor backup serialization' -Skip:(-not $IsWindows) {
     It 'round-trips the exact original UpperFilters order and duplicates' {
         $original = @('serenum', 'VendorAudit', 'serenum')
         $backup = New-CherrugMonitorInstallBackup `
@@ -72,7 +72,7 @@ Describe 'CherrugMonitor backup serialization' {
     }
 }
 
-Describe 'CherrugMonitor administrator guard' {
+Describe 'CherrugMonitor administrator guard' -Skip:(-not $IsWindows) {
     It 'stops before invoking any write when elevation is missing' {
         $script:writeCount = 0
 
@@ -96,7 +96,7 @@ Describe 'CherrugMonitor administrator guard' {
     }
 }
 
-Describe 'CherrugMonitor install path safety' {
+Describe 'CherrugMonitor install path safety' -Skip:(-not $IsWindows) {
     It 'accepts only the exact Program Files CherrugMonitor directory' {
         $programFiles = 'C:\Program Files'
 
@@ -241,7 +241,7 @@ Describe 'CherrugMonitor install path safety' {
     }
 }
 
-Describe 'CherrugMonitor exact uninstall identity' {
+Describe 'CherrugMonitor exact uninstall identity' -Skip:(-not $IsWindows) {
     It 'round-trips the exact published name path hashes and service image paths' {
         $backup = New-CherrugMonitorInstallBackup `
             -UpperFiltersPresent $false `
@@ -327,7 +327,7 @@ Describe 'CherrugMonitor exact uninstall identity' {
     }
 }
 
-Describe 'CherrugMonitor install marker' {
+Describe 'CherrugMonitor install marker' -Skip:(-not $IsWindows) {
     It 'validates the product path and protected backup identity' {
         $marker = New-CherrugMonitorInstallMarker `
             -InstallPath 'C:\Program Files\CherrugMonitor' `
@@ -350,7 +350,7 @@ Describe 'CherrugMonitor install marker' {
     }
 }
 
-Describe 'CherrugMonitor native exit handling' {
+Describe 'CherrugMonitor native exit handling' -Skip:(-not $IsWindows) {
     It 'treats PnPUtil success and reboot-required as success' {
         (Test-CherrugMonitorNativeExitCode -ExitCode 0 -SuccessExitCodes @(0, 3010)) |
             Should -Be $true

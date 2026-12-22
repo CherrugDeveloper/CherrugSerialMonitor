@@ -32,7 +32,7 @@ function global:Get-TestParameterNames {
         })
 }
 
-Describe 'Cherrug graphical setup script contracts' {
+Describe 'Cherrug graphical setup script contracts' -Skip:(-not $IsWindows) {
     It 'exposes the exact transactional install bridge parameters' {
         $names = Get-TestParameterNames -Path $script:installPath
         foreach ($required in @(

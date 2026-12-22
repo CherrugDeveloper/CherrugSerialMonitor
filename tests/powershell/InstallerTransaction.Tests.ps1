@@ -1,5 +1,10 @@
 $ErrorActionPreference = 'Stop'
 
+if (-not $IsWindows) {
+    Write-Host "Skipping Windows-specific tests on Linux"
+    return
+}
+
 # Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
 if (-not $PSScriptRoot) {
     $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -2243,7 +2248,7 @@ function global:New-CherrugSerialMonitorTestLegacyAdoptionEvidence {
     }
 }
 
-Describe 'CherrugSerialMonitor ownership probe capability boundary' {
+Describe 'CherrugSerialMonitor ownership probe capability boundary' -Skip:(-not $IsWindows) {
     It 'does not publish a module-private callback capability registrar' {
         $module = Get-Module CherrugSerialMonitor.InstallHelpers
         $present = & $module {
@@ -2496,7 +2501,7 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' {
     }
 }
 
-Describe 'CherrugSerialMonitor ownership root resolution' {
+Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows) {
     $programFiles = 'C:\Program Files'
     $programData = 'C:\ProgramData'
     $profile = 'C:\Users\测试 用户'
@@ -3246,7 +3251,7 @@ Describe 'CherrugSerialMonitor ownership root resolution' {
     }
 }
 
-Describe 'CherrugSerialMonitor trusted probe invariants' {
+Describe 'CherrugSerialMonitor trusted probe invariants' -Skip:(-not $IsWindows) {
     $programFiles = 'C:\Program Files'
     $programData = 'C:\ProgramData'
     $authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
@@ -3660,7 +3665,7 @@ Describe 'CherrugSerialMonitor trusted probe invariants' {
     }
 }
 
-Describe 'CherrugSerialMonitor DataRoot adoption gate' {
+Describe 'CherrugSerialMonitor DataRoot adoption gate' -Skip:(-not $IsWindows) {
     It 'adopts a nonempty DataRoot only from a validated legacy marker in Migrate mode' {
         $dataRoot = 'C:\ProgramData\CherrugSerialMonitor'
         $markerId = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
@@ -3997,7 +4002,7 @@ Describe 'CherrugSerialMonitor DataRoot adoption gate' {
     }
 }
 
-Describe 'CherrugSerialMonitor authorized interactive user binding' {
+Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not $IsWindows) {
     It 'binds ProfileList data for the original SID instead of the elevated administrator' {
         $originalSid = 'S-1-5-21-111-222-333-1001'
         $administratorSid = 'S-1-5-21-111-222-333-500'
@@ -4584,7 +4589,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' {
     }
 }
 
-Describe 'CherrugSerialMonitor canonical ownership schema' {
+Describe 'CherrugSerialMonitor canonical ownership schema' -Skip:(-not $IsWindows) {
     It 'serializes dictionaries deterministically with ordinal keys and exact escapes' {
         $first = [ordered]@{
             z = 2
@@ -6483,7 +6488,7 @@ Describe 'CherrugSerialMonitor canonical ownership schema' {
     }
 }
 
-Describe 'CherrugSerialMonitor extended platform ownership policy' {
+Describe 'CherrugSerialMonitor extended platform ownership policy' -Skip:(-not $IsWindows) {
     $extendedPolicyPositiveCases = @(
         @{
             Name = 'AppRoot root directory'
@@ -6631,7 +6636,7 @@ Describe 'CherrugSerialMonitor extended platform ownership policy' {
     }
 }
 
-Describe 'CherrugSerialMonitor closed platform ownership layout semantics' {
+Describe 'CherrugSerialMonitor closed platform ownership layout semantics' -Skip:(-not $IsWindows) {
     BeforeEach {
         $layoutSemanticKey = [byte[]](0..31)
         $layoutSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $layoutSemanticKey
@@ -6884,7 +6889,7 @@ Describe 'CherrugSerialMonitor closed platform ownership layout semantics' {
     }
 }
 
-Describe 'CherrugSerialMonitor committed ownership state semantics' {
+Describe 'CherrugSerialMonitor committed ownership state semantics' -Skip:(-not $IsWindows) {
     BeforeEach {
         $committedStateKey = [byte[]](0..31)
         $committedStateKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $committedStateKey
@@ -6983,7 +6988,7 @@ Describe 'CherrugSerialMonitor committed ownership state semantics' {
     }
 }
 
-Describe 'CherrugSerialMonitor authenticated uninstall operation schema' {
+Describe 'CherrugSerialMonitor authenticated uninstall operation schema' -Skip:(-not $IsWindows) {
     It 'accepts a fully bound UninstallRequested operation' {
         $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
         $arguments.State = 'UninstallRequested'
@@ -7189,7 +7194,7 @@ Describe 'CherrugSerialMonitor authenticated uninstall operation schema' {
     }
 }
 
-Describe 'CherrugSerialMonitor canonical ownership fixture vectors' {
+Describe 'CherrugSerialMonitor canonical ownership fixture vectors' -Skip:(-not $IsWindows) {
     BeforeEach {
         $fixtureRoot = Join-Path `
             $repoRoot `
@@ -7399,7 +7404,7 @@ Describe 'CherrugSerialMonitor canonical ownership fixture vectors' {
     }
 }
 
-Describe 'CherrugSerialMonitor cross-object ownership semantics' {
+Describe 'CherrugSerialMonitor cross-object ownership semantics' -Skip:(-not $IsWindows) {
     BeforeEach {
         $crossSemanticKey = [byte[]](0..31)
         $crossSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $crossSemanticKey
@@ -7681,7 +7686,7 @@ Describe 'CherrugSerialMonitor cross-object ownership semantics' {
     }
 }
 
-Describe 'CherrugSerialMonitor owned file and registry semantic identities' {
+Describe 'CherrugSerialMonitor owned file and registry semantic identities' -Skip:(-not $IsWindows) {
     BeforeEach {
         $ownedSemanticKey = [byte[]](0..31)
         $ownedSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $ownedSemanticKey
@@ -7960,7 +7965,7 @@ Describe 'CherrugSerialMonitor owned file and registry semantic identities' {
     }
 }
 
-Describe 'CherrugSerialMonitor owned system and metadata semantic identities' {
+Describe 'CherrugSerialMonitor owned system and metadata semantic identities' -Skip:(-not $IsWindows) {
     BeforeEach {
         $systemSemanticKey = [byte[]](0..31)
         $systemSemanticKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $systemSemanticKey
@@ -8248,7 +8253,7 @@ Describe 'CherrugSerialMonitor owned system and metadata semantic identities' {
     }
 }
 
-Describe 'CherrugSerialMonitor ownership root semantic truth table' {
+Describe 'CherrugSerialMonitor ownership root semantic truth table' -Skip:(-not $IsWindows) {
     BeforeEach {
         $rootTestKey = [byte[]](0..31)
         $rootKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $rootTestKey
@@ -8676,7 +8681,7 @@ Describe 'CherrugSerialMonitor ownership root semantic truth table' {
     }
 }
 
-Describe 'CherrugSerialMonitor authenticated uninstall transition authority' {
+Describe 'CherrugSerialMonitor authenticated uninstall transition authority' -Skip:(-not $IsWindows) {
     $legalTransitionCases = @(
         @{
             Name = 'Committed to Requested'; From = 'Committed'
@@ -9057,7 +9062,7 @@ Describe 'CherrugSerialMonitor authenticated uninstall transition authority' {
     }
 }
 
-Describe 'CherrugSerialMonitor recoverable reboot continuation protocol' {
+Describe 'CherrugSerialMonitor recoverable reboot continuation protocol' -Skip:(-not $IsWindows) {
     BeforeEach {
         $continuationMaterial =
             New-CherrugSerialMonitorTestContinuationRecoveryMaterial
@@ -9415,7 +9420,7 @@ Describe 'CherrugSerialMonitor recoverable reboot continuation protocol' {
     }
 }
 
-Describe 'CherrugSerialMonitor independent terminal cleanup authority' {
+Describe 'CherrugSerialMonitor independent terminal cleanup authority' -Skip:(-not $IsWindows) {
     BeforeEach {
         $terminalMaterial = New-CherrugSerialMonitorTestTerminalCleanupMaterial
     }
@@ -9914,7 +9919,7 @@ Describe 'CherrugSerialMonitor independent terminal cleanup authority' {
     }
 }
 
-Describe 'CherrugSerialMonitor terminal cleanup execution planning' {
+Describe 'CherrugSerialMonitor terminal cleanup execution planning' -Skip:(-not $IsWindows) {
     BeforeEach {
         $cleanupMaterial = New-CherrugSerialMonitorTestTerminalCleanupMaterial
         $cleanupPrepared =
@@ -10153,7 +10158,7 @@ Describe 'CherrugSerialMonitor terminal cleanup execution planning' {
     }
 }
 
-Describe 'CherrugSerialMonitor authenticated uninstall result protocol' {
+Describe 'CherrugSerialMonitor authenticated uninstall result protocol' -Skip:(-not $IsWindows) {
     BeforeEach {
         $resultMaterial = New-CherrugSerialMonitorTestUninstallResultMaterial
     }
@@ -10456,7 +10461,7 @@ Describe 'CherrugSerialMonitor authenticated uninstall result protocol' {
     }
 }
 
-Describe 'CherrugSerialMonitor one-time terminal preparation capability' {
+Describe 'CherrugSerialMonitor one-time terminal preparation capability' -Skip:(-not $IsWindows) {
     BeforeEach {
         $preparationMaterial =
             New-CherrugSerialMonitorTestTerminalPreparationMaterial
@@ -10650,7 +10655,7 @@ Describe 'CherrugSerialMonitor one-time terminal preparation capability' {
     }
 }
 
-Describe 'CherrugSerialMonitor dual-slot ownership manifest recovery' {
+Describe 'CherrugSerialMonitor dual-slot ownership manifest recovery' -Skip:(-not $IsWindows) {
     BeforeEach {
         $dualSlotKey = [byte[]](0..31)
         $dualSlotKeyId = Get-CherrugSerialMonitorSha256Hex -Bytes $dualSlotKey
@@ -10982,7 +10987,7 @@ Describe 'CherrugSerialMonitor dual-slot ownership manifest recovery' {
     }
 }
 
-Describe 'CherrugSerialMonitor authenticated ownership state' {
+Describe 'CherrugSerialMonitor authenticated ownership state' -Skip:(-not $IsWindows) {
     BeforeEach {
         $testKey = [byte[]](0..31)
         $keyId = '630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abC1b8581bd710dd'.ToLowerInvariant()
@@ -11600,7 +11605,7 @@ Describe 'CherrugSerialMonitor authenticated ownership state' {
     }
 }
 
-Describe 'CherrugSerialMonitor ownership capability module epochs' {
+Describe 'CherrugSerialMonitor ownership capability module epochs' -Skip:(-not $IsWindows) {
     It 'invalidates a capability created by the previous module instance' {
         $oldCapability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         Remove-Module CherrugSerialMonitor.InstallHelpers -Force

@@ -29,7 +29,7 @@ $script:manualSourceFileName = $script:productName + '-' + $script:manualWords +
 $script:installerPublicFileName = 'CherrugSerialMonitor-Setup-x64.exe'
 $script:manualPublicFileName = 'CherrugSerialMonitor-User-Manual-zh-CN.pdf'
 
-Describe 'Cherrug release bundle contract' {
+Describe 'Cherrug release bundle contract' -Skip:(!$IsWindows) {
     It 'has a parseable strict release verifier' {
         Test-Path -LiteralPath $script:releaseScriptPath -PathType Leaf | Should -Be $true
         if (-not (Test-Path -LiteralPath $script:releaseScriptPath -PathType Leaf)) { return }

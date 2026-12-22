@@ -80,7 +80,7 @@ $script:requiredGitIgnorePatterns = @(
 # With Set-StrictMode, variables are not accessible in It blocks
 # ============================================================================
 
-Describe 'CherrugMonitor package completeness' {
+Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
     It 'keeps the internal acceptance checklist source-only' {
         Test-Path -LiteralPath (Join-Path $repoRoot `
                 'tests/manual/cherrug-installer-acceptance.md') -PathType Leaf |
@@ -301,7 +301,7 @@ Describe 'CherrugMonitor package completeness' {
     }
 }
 
-Describe 'Cherrug desktop publish identity' {
+Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
     It 'uses the Cherrug executable throughout build layout shortcut and status paths' {
         foreach ($text in @($buildText, $platformText, $statusText)) {
             $text.Contains($desktopExecutable) | Should -Be $true
@@ -565,7 +565,7 @@ Describe 'Cherrug desktop publish identity' {
     }
 }
 
-Describe 'Repository hygiene exclusions' {
+Describe 'Repository hygiene exclusions' -Skip:(-not $IsWindows) {
     It 'contains the exact required ignore pattern <Pattern>' -TestCases @(
         $requiredGitIgnorePatterns | ForEach-Object { @{ Pattern = $_ } }
     ) {

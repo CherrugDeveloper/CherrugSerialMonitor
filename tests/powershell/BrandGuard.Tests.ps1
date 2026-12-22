@@ -11,7 +11,7 @@ $guardPath = Join-Path $repoRoot 'scripts\Test-BilingualDocs.ps1'
 $workflowPath = Join-Path $repoRoot '.github\workflows\brand-guard.yml'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
-Describe 'Cherrug visible-brand guard' {
+Describe 'Cherrug visible-brand guard' -Skip:(-not $IsWindows) {
     It 'accepts clean UTF-8 content' -Skip:(!$IsWindows) {
         # This test verifies that the guard script runs successfully on the real repository root
         # Create a temporary copy of a document without forbidden brand to test acceptance

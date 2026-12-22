@@ -23,7 +23,7 @@ $productName = 'Cherrug' + (ConvertFrom-TestCodePoints `
 $installerWord = ConvertFrom-TestCodePoints `
     @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
 
-Describe 'Cherrug graphical installer contract' {
+Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     It 'has parseable source build and user-resolution files' {
         foreach ($path in @(
                 $innoPath,

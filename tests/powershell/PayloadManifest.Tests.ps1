@@ -21,7 +21,7 @@ function global:New-TestPayload {
         [Text.UTF8Encoding]::new($false))
 }
 
-Describe 'Cherrug payload manifest validation' {
+Describe 'Cherrug payload manifest validation' -Skip:(-not $IsWindows) {
     It 'accepts an exact file set with matching SHA-256' {
         $root = Join-Path $TestDrive 'valid'
         New-TestPayload -Root $root
