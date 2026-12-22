@@ -534,6 +534,38 @@ function Invoke-CherrugMonitorWindowsLegacyMarkerProbe {
         'Task 5 must provide authenticated migration evidence.')
 }
 
+function Invoke-CherrugSerialMonitorWindowsProfileListProbe {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string] $AuthorizedUserSid)
+
+    Invoke-CherrugMonitorWindowsProfileListProbe @PSBoundParameters
+}
+
+function Invoke-CherrugSerialMonitorWindowsKnownFolderProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string] $AuthorizedUserSid,
+        [Parameter(Mandatory)][string] $KnownFolder
+    )
+    Invoke-CherrugMonitorWindowsKnownFolderProbe @PSBoundParameters
+}
+
+function Invoke-CherrugSerialMonitorWindowsPathProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string] $Path,
+        [Parameter(Mandatory)][ValidateSet(1, 2)][int] $Pass
+    )
+    Invoke-CherrugMonitorWindowsPathProbe @PSBoundParameters
+}
+
+function Invoke-CherrugSerialMonitorWindowsLegacyMarkerProbe {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string] $ExpectedDataRootPath)
+
+    Invoke-CherrugMonitorWindowsLegacyMarkerProbe @PSBoundParameters
+}
+
 function Register-CherrugMonitorAuthorizedUserBinding {
     [CmdletBinding()]
     param(
@@ -12079,6 +12111,10 @@ Export-ModuleMember -Function @(
     'New-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorAdministrator',
+    'Invoke-CherrugSerialMonitorWindowsProfileListProbe',
+    'Invoke-CherrugSerialMonitorWindowsKnownFolderProbe',
+    'Invoke-CherrugSerialMonitorWindowsPathProbe',
+    'Invoke-CherrugSerialMonitorWindowsLegacyMarkerProbe',
     'Get-CherrugSerialMonitorSha256Hex',
     'ConvertTo-CherrugSerialMonitorCanonicalJson',
     'Get-CherrugSerialMonitorHmacSha256Hex',
