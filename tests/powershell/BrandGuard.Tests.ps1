@@ -2,8 +2,8 @@ $ErrorActionPreference = 'Stop'
 
 Set-StrictMode -Version Latest
 
-Import-Module "$PSScriptRoot\PackageModule.psm1" -Force
-Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
+Import-Module "$PSScriptRoot\PackageModule.psm1" -Force -Global
+Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force -Global
 
 Describe 'Cherrug visible-brand guard' {
     BeforeAll {

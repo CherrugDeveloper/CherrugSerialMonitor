@@ -1,5 +1,7 @@
+$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$global:RepoRoot = $repoRoot
 $modulePath = Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'
-Import-Module $modulePath -Force
+Import-Module $modulePath -Force -Global
 
 Describe 'Cherrug Windows platform contract' {
     It 'supports Windows Server 2019 Desktop Experience' {

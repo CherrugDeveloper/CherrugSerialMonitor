@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Import-Module (Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1') -Force
 
-function New-TestPayload {
+function global:New-TestPayload {
     param([Parameter(Mandatory)][string] $Root)
 
     New-Item -ItemType Directory -Path (Join-Path $Root 'app') -Force |

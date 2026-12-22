@@ -7,7 +7,7 @@ BeforeAll {
     $script:statusPath = Join-Path $script:root 'scripts/Get-CherrugMonitorStatus.ps1'
 }
 
-function Get-TestScriptAst {
+function global:Get-TestScriptAst {
     param([Parameter(Mandatory)][string] $Path)
 
     $tokens = $null
@@ -20,7 +20,7 @@ function Get-TestScriptAst {
     return $ast
 }
 
-function Get-TestParameterNames {
+function global:Get-TestParameterNames {
     param([Parameter(Mandatory)][string] $Path)
 
     $ast = Get-TestScriptAst -Path $Path

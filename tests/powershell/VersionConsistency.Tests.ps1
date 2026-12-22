@@ -2,7 +2,7 @@ Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
-function Get-CherrugScriptAst {
+function global:Get-CherrugScriptAst {
     param([Parameter(Mandatory)][string] $LiteralPath)
 
     $tokens = $null
@@ -18,7 +18,7 @@ function Get-CherrugScriptAst {
     return $ast
 }
 
-function Get-CherrugVariableAssignments {
+function global:Get-CherrugVariableAssignments {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.Ast] $Ast,
@@ -41,7 +41,7 @@ function Get-CherrugVariableAssignments {
             }, $true))
 }
 
-function Get-CherrugFunctions {
+function global:Get-CherrugFunctions {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.Ast] $Ast,
@@ -57,7 +57,7 @@ function Get-CherrugFunctions {
             }, $true))
 }
 
-function Get-CherrugAssignmentStringValue {
+function global:Get-CherrugAssignmentStringValue {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.AssignmentStatementAst] $Assignment
@@ -79,7 +79,7 @@ function Get-CherrugAssignmentStringValue {
     return $null
 }
 
-function Get-CherrugCommandParameterArguments {
+function global:Get-CherrugCommandParameterArguments {
     param(
         [Parameter(Mandatory)]
         [Management.Automation.Language.CommandAst] $Command,

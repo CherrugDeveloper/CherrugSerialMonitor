@@ -4,7 +4,7 @@ $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $modulePath = Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
 Import-Module $modulePath -Force
 
-function Assert-CherrugResidualThrowsLike {
+function global:Assert-CherrugResidualThrowsLike {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $MessagePattern
@@ -20,7 +20,7 @@ function Assert-CherrugResidualThrowsLike {
     throw 'Expected the action to throw.'
 }
 
-function New-EmptyCherrugResidualObservation {
+function global:New-EmptyCherrugResidualObservation {
     return [pscustomobject][ordered]@{
         UserServicePresent = $false
         KernelServicePresent = $false

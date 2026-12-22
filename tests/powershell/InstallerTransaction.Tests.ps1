@@ -27,7 +27,7 @@ public static class CherrugSerialMonitorInstallerTestCodeProperty
 '@
 }
 
-function Get-CherrugSerialMonitorTestFileId {
+function global:Get-CherrugSerialMonitorTestFileId {
     param([Parameter(Mandatory)][string] $Identity)
 
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -41,7 +41,7 @@ function Get-CherrugSerialMonitorTestFileId {
     }
 }
 
-function Get-CherrugSerialMonitorTestSha256Hex {
+function global:Get-CherrugSerialMonitorTestSha256Hex {
     param([Parameter(Mandatory)][string] $Text)
 
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -55,7 +55,7 @@ function Get-CherrugSerialMonitorTestSha256Hex {
     }
 }
 
-function Assert-CherrugSerialMonitorTestThrowsLike {
+function global:Assert-CherrugSerialMonitorTestThrowsLike {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $MessagePattern
@@ -74,7 +74,7 @@ function Assert-CherrugSerialMonitorTestThrowsLike {
     $message | Should -Match $MessagePattern
 }
 
-function Assert-CherrugSerialMonitorTestThrowsExactly {
+function global:Assert-CherrugSerialMonitorTestThrowsExactly {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $Message
@@ -94,7 +94,7 @@ function Assert-CherrugSerialMonitorTestThrowsExactly {
         [StringComparison]::Ordinal) | Should -Be $true
 }
 
-function Assert-CherrugSerialMonitorTestNamedParameterNotFound {
+function global:Assert-CherrugSerialMonitorTestNamedParameterNotFound {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $ParameterName,
@@ -123,7 +123,7 @@ function Assert-CherrugSerialMonitorTestNamedParameterNotFound {
         Should -Be ([Management.Automation.ErrorCategory]::InvalidArgument)
 }
 
-function Add-CherrugSerialMonitorTestCodeProperty {
+function global:Add-CherrugSerialMonitorTestCodeProperty {
     param(
         [Parameter(Mandatory)][object] $InputObject,
         [string] $Name = 'injectedCode'
@@ -135,7 +135,7 @@ function Add-CherrugSerialMonitorTestCodeProperty {
         -Value ([CherrugSerialMonitorInstallerTestCodeProperty].GetMethod('GetInjected'))
 }
 
-function Copy-CherrugSerialMonitorTestOrdinalDictionary {
+function global:Copy-CherrugSerialMonitorTestOrdinalDictionary {
     param([Parameter(Mandatory)][object] $InputObject)
 
     $copy = [Collections.Specialized.OrderedDictionary]::new(
@@ -153,7 +153,7 @@ function Copy-CherrugSerialMonitorTestOrdinalDictionary {
     return $copy
 }
 
-function New-CherrugSerialMonitorTestExactSchemaMutations {
+function global:New-CherrugSerialMonitorTestExactSchemaMutations {
     param(
         [Parameter(Mandatory)][object] $InputObject,
         [Parameter(Mandatory)][string] $RequiredField,
@@ -177,7 +177,7 @@ function New-CherrugSerialMonitorTestExactSchemaMutations {
         [pscustomobject]@{ Kind = 'case-confused'; Value = $caseConfused })
 }
 
-function New-CherrugSerialMonitorTestSignedEnvelopeUnchecked {
+function global:New-CherrugSerialMonitorTestSignedEnvelopeUnchecked {
     param(
         [Parameter(Mandatory)][object] $Payload,
         [Parameter(Mandatory)][byte[]] $Key
@@ -198,7 +198,7 @@ function New-CherrugSerialMonitorTestSignedEnvelopeUnchecked {
     }
 }
 
-function New-CherrugSerialMonitorTestRawStringCoercions {
+function global:New-CherrugSerialMonitorTestRawStringCoercions {
     param([Parameter(Mandatory)][string] $ValidValue)
 
     return @(
@@ -215,7 +215,7 @@ function New-CherrugSerialMonitorTestRawStringCoercions {
         [pscustomobject]@{ Name = 'Int64'; Value = [long]1 })
 }
 
-function New-CherrugSerialMonitorTestRawInt32Coercions {
+function global:New-CherrugSerialMonitorTestRawInt32Coercions {
     param([Parameter(Mandatory)][int] $ValidValue)
 
     return @(
@@ -229,7 +229,7 @@ function New-CherrugSerialMonitorTestRawInt32Coercions {
         [pscustomobject]@{ Name = 'Int64'; Value = [long]$ValidValue })
 }
 
-function New-CherrugSerialMonitorTestProtectedAclProfile {
+function global:New-CherrugSerialMonitorTestProtectedAclProfile {
     return [pscustomobject][ordered]@{
         OwnerSid = 'S-1-5-18'
         AreAccessRulesProtected = $true
@@ -239,7 +239,7 @@ function New-CherrugSerialMonitorTestProtectedAclProfile {
     }
 }
 
-function New-CherrugSerialMonitorTestProbeRecord {
+function global:New-CherrugSerialMonitorTestProbeRecord {
     param(
         [Parameter(Mandatory)][string] $Path,
         [Collections.IDictionary] $Overrides = @{},
@@ -376,7 +376,7 @@ function New-CherrugSerialMonitorTestProbeRecord {
     }
 }
 
-function New-CherrugSerialMonitorTestPathProbe {
+function global:New-CherrugSerialMonitorTestPathProbe {
     param([Collections.IDictionary] $Overrides = @{})
 
     $capturedOverrides = $Overrides
@@ -407,7 +407,7 @@ function New-CherrugSerialMonitorTestPathProbe {
     }.GetNewClosure()
 }
 
-function New-CherrugSerialMonitorRegisteredTestProbeCapability {
+function global:New-CherrugSerialMonitorRegisteredTestProbeCapability {
     param(
         [Parameter(Mandatory)][scriptblock] $InteractiveSessionProbe,
         [Parameter(Mandatory)][object[]] $ProfileListRecords,
@@ -486,7 +486,7 @@ function New-CherrugSerialMonitorRegisteredTestProbeCapability {
     return New-CherrugSerialMonitorWindowsOwnershipProbeCapability
 }
 
-function Resolve-CherrugSerialMonitorAuthorizedUserForTest {
+function global:Resolve-CherrugSerialMonitorAuthorizedUserForTest {
     param(
         [Parameter(Mandatory)][object] $AuthorizedUserSid,
         [Parameter(Mandatory)][object[]] $ProfileListRecords,
@@ -522,7 +522,7 @@ function Resolve-CherrugSerialMonitorAuthorizedUserForTest {
         -AiRelativePath $AiRelativePath
 }
 
-function Resolve-CherrugSerialMonitorTestOwnershipRoots {
+function global:Resolve-CherrugSerialMonitorTestOwnershipRoots {
     param(
         [Parameter(Mandatory)][string] $PlatformKind,
         [Parameter(Mandatory)][int] $PlatformBuild,
@@ -557,7 +557,7 @@ function Resolve-CherrugSerialMonitorTestOwnershipRoots {
         -DataRootAdoptionEvidence $DataRootAdoptionEvidence
 }
 
-function New-CherrugSerialMonitorTestDesktopOwnedObjects {
+function global:New-CherrugSerialMonitorTestDesktopOwnedObjects {
     return @(
         (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'desktop-exe'
@@ -633,7 +633,7 @@ function New-CherrugSerialMonitorTestDesktopOwnedObjects {
     )
 }
 
-function New-CherrugSerialMonitorTestOwnershipRootRecord {
+function global:New-CherrugSerialMonitorTestOwnershipRootRecord {
     param(
         [Parameter(Mandatory)][string] $Role,
         [Parameter(Mandatory)][string] $CanonicalPath,
@@ -656,7 +656,7 @@ function New-CherrugSerialMonitorTestOwnershipRootRecord {
     }
 }
 
-function New-CherrugSerialMonitorTestOwnershipRoots {
+function global:New-CherrugSerialMonitorTestOwnershipRoots {
     $roots = [ordered]@{
         AppRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role AppRoot `
@@ -682,7 +682,7 @@ function New-CherrugSerialMonitorTestOwnershipRoots {
     return $roots
 }
 
-function New-CherrugSerialMonitorTestManifestAuthorizedUser {
+function global:New-CherrugSerialMonitorTestManifestAuthorizedUser {
     return [ordered]@{
         Sid = 'S-1-5-21-111-222-333-1001'
         ProfileListKeyPath =
@@ -699,7 +699,7 @@ function New-CherrugSerialMonitorTestManifestAuthorizedUser {
     }
 }
 
-function New-CherrugSerialMonitorTestManifestAclProfile {
+function global:New-CherrugSerialMonitorTestManifestAclProfile {
     return [ordered]@{
         ownerSid = 'S-1-5-18'
         areAccessRulesProtected = $true
@@ -709,7 +709,7 @@ function New-CherrugSerialMonitorTestManifestAclProfile {
     }
 }
 
-function New-CherrugSerialMonitorTestLegacyAdoptionSource {
+function global:New-CherrugSerialMonitorTestLegacyAdoptionSource {
     return [ordered]@{
         schemaVersion = 1
         sourceKind = 'ValidatedLegacyMarker'
@@ -725,7 +725,7 @@ function New-CherrugSerialMonitorTestLegacyAdoptionSource {
     }
 }
 
-function New-CherrugSerialMonitorTestManifestAdoptionSource {
+function global:New-CherrugSerialMonitorTestManifestAdoptionSource {
     return [ordered]@{
         schemaVersion = 1
         sourceKind = 'AuthenticatedManifestV3'
@@ -739,7 +739,7 @@ function New-CherrugSerialMonitorTestManifestAdoptionSource {
     }
 }
 
-function New-CherrugSerialMonitorTestOwnershipPayloadArguments {
+function global:New-CherrugSerialMonitorTestOwnershipPayloadArguments {
     return @{
         AppId = 'AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA'
         InstallId = 'BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB'
@@ -761,7 +761,7 @@ function New-CherrugSerialMonitorTestOwnershipPayloadArguments {
     }
 }
 
-function New-CherrugSerialMonitorTestInactiveAppRootRecord {
+function global:New-CherrugSerialMonitorTestInactiveAppRootRecord {
     return [ordered]@{
         Role = 'AppRoot'
         CanonicalPath = 'C:\Program Files\Cherrug串口监控'
@@ -778,7 +778,7 @@ function New-CherrugSerialMonitorTestInactiveAppRootRecord {
     }
 }
 
-function New-CherrugSerialMonitorTestServerCoreOwnedObjects {
+function global:New-CherrugSerialMonitorTestServerCoreOwnedObjects {
     return ,([object[]]@(
         (New-CherrugSerialMonitorOwnedObject -Definition ([ordered]@{
             objectId = 'headless-exe'
@@ -824,7 +824,7 @@ function New-CherrugSerialMonitorTestServerCoreOwnedObjects {
         }))))
 }
 
-function New-CherrugSerialMonitorTestOwnershipPayloadForPlatform {
+function global:New-CherrugSerialMonitorTestOwnershipPayloadForPlatform {
     param(
         [ValidateSet('Desktop', 'ServerDesktop', 'ServerCore')]
         [string] $PlatformKind = 'Desktop',
@@ -872,7 +872,7 @@ function New-CherrugSerialMonitorTestOwnershipPayloadForPlatform {
     return New-CherrugSerialMonitorOwnershipPayload @arguments
 }
 
-function Add-CherrugSerialMonitorTestContinuationMetadataObject {
+function global:Add-CherrugSerialMonitorTestContinuationMetadataObject {
     param([Parameter(Mandatory)][object] $Payload)
 
     $ownedObject = [ordered]@{
@@ -894,7 +894,7 @@ function Add-CherrugSerialMonitorTestContinuationMetadataObject {
     return $ownedObject
 }
 
-function Add-CherrugSerialMonitorTestRegistryValueObject {
+function global:Add-CherrugSerialMonitorTestRegistryValueObject {
     param(
         [Parameter(Mandatory)][object] $Payload,
         [AllowNull()][object] $Value
@@ -922,7 +922,7 @@ function Add-CherrugSerialMonitorTestRegistryValueObject {
     return $ownedObject
 }
 
-function New-CherrugSerialMonitorTestOwnedSemanticDefinition {
+function global:New-CherrugSerialMonitorTestOwnedSemanticDefinition {
     param(
         [Parameter(Mandatory)]
         [ValidateSet(
@@ -1181,7 +1181,7 @@ function New-CherrugSerialMonitorTestOwnedSemanticDefinition {
     }
 }
 
-function Add-CherrugSerialMonitorTestOwnedSemanticDefinition {
+function global:Add-CherrugSerialMonitorTestOwnedSemanticDefinition {
     param(
         [Parameter(Mandatory)][object] $Payload,
         [Parameter(Mandatory)][object] $Definition
@@ -1190,7 +1190,7 @@ function Add-CherrugSerialMonitorTestOwnedSemanticDefinition {
     $Payload.ownedObjects = [object[]]@($Payload.ownedObjects + $Definition)
 }
 
-function Add-CherrugSerialMonitorTestRegistrySemanticBundle {
+function global:Add-CherrugSerialMonitorTestRegistrySemanticBundle {
     param([Parameter(Mandatory)][object] $Payload)
 
     $valueObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type RegistryValue
@@ -1203,7 +1203,7 @@ function Add-CherrugSerialMonitorTestRegistrySemanticBundle {
     }
 }
 
-function Add-CherrugSerialMonitorTestServiceSemanticBundle {
+function global:Add-CherrugSerialMonitorTestServiceSemanticBundle {
     param([Parameter(Mandatory)][object] $Payload)
 
     $binaryObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ImmutableFile
@@ -1221,7 +1221,7 @@ function Add-CherrugSerialMonitorTestServiceSemanticBundle {
     }
 }
 
-function Add-CherrugSerialMonitorTestContinuationSemanticBundle {
+function global:Add-CherrugSerialMonitorTestContinuationSemanticBundle {
     param([Parameter(Mandatory)][object] $Payload)
 
     $helperObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type ImmutableFile
@@ -1255,7 +1255,7 @@ function Add-CherrugSerialMonitorTestContinuationSemanticBundle {
     }
 }
 
-function Add-CherrugSerialMonitorTestKeyMetadataSemanticObject {
+function global:Add-CherrugSerialMonitorTestKeyMetadataSemanticObject {
     param([Parameter(Mandatory)][object] $Payload)
 
     $keyObject = New-CherrugSerialMonitorTestOwnedSemanticDefinition -Type KeyMetadata
@@ -1264,7 +1264,7 @@ function Add-CherrugSerialMonitorTestKeyMetadataSemanticObject {
     return $keyObject
 }
 
-function New-CherrugSerialMonitorTestCanonicalFixtureMaterial {
+function global:New-CherrugSerialMonitorTestCanonicalFixtureMaterial {
     $key = [byte[]](0..31)
     $keyId = Get-CherrugSerialMonitorSha256Hex -Bytes $key
     $arguments = New-CherrugSerialMonitorTestOwnershipPayloadArguments
@@ -1300,7 +1300,7 @@ function New-CherrugSerialMonitorTestCanonicalFixtureMaterial {
     }
 }
 
-function New-CherrugSerialMonitorTestRequestedOperationState {
+function global:New-CherrugSerialMonitorTestRequestedOperationState {
     param(
         [string] $OperationId =
             '11111111-1111-1111-1111-111111111111',
@@ -1322,7 +1322,7 @@ function New-CherrugSerialMonitorTestRequestedOperationState {
     }
 }
 
-function New-CherrugSerialMonitorTestPreparedTarget {
+function global:New-CherrugSerialMonitorTestPreparedTarget {
     param([string] $ObjectId = 'semantic-dynamic')
 
     return [ordered]@{
@@ -1334,7 +1334,7 @@ function New-CherrugSerialMonitorTestPreparedTarget {
     }
 }
 
-function Add-CherrugSerialMonitorTestDynamicOperationObject {
+function global:Add-CherrugSerialMonitorTestDynamicOperationObject {
     param([Parameter(Mandatory)][object] $Payload)
 
     $dynamicObject =
@@ -1345,7 +1345,7 @@ function Add-CherrugSerialMonitorTestDynamicOperationObject {
     return $dynamicObject
 }
 
-function New-CherrugSerialMonitorTestOperationPayloadForState {
+function global:New-CherrugSerialMonitorTestOperationPayloadForState {
     param(
         [Parameter(Mandatory)]
         [ValidateSet(
@@ -1425,7 +1425,7 @@ function New-CherrugSerialMonitorTestOperationPayloadForState {
     return New-CherrugSerialMonitorOwnershipPayload @arguments
 }
 
-function New-CherrugSerialMonitorTestManifestTransitionContext {
+function global:New-CherrugSerialMonitorTestManifestTransitionContext {
     param([Parameter(Mandatory)][object] $CurrentPayload)
 
     $key = [byte[]](0..31)
@@ -1455,7 +1455,7 @@ function New-CherrugSerialMonitorTestManifestTransitionContext {
     }
 }
 
-function Invoke-CherrugSerialMonitorTestManifestTransition {
+function global:Invoke-CherrugSerialMonitorTestManifestTransition {
     param(
         [Parameter(Mandatory)][object] $CurrentPayload,
         [Parameter(Mandatory)][object] $NextPayload,
@@ -1476,7 +1476,7 @@ function Invoke-CherrugSerialMonitorTestManifestTransition {
         -Actor $Actor
 }
 
-function New-CherrugSerialMonitorTestContinuationRecoveryMaterial {
+function global:New-CherrugSerialMonitorTestContinuationRecoveryMaterial {
     $current = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State PendingReboot
     $currentContext = New-CherrugSerialMonitorTestManifestTransitionContext `
@@ -1517,7 +1517,7 @@ function New-CherrugSerialMonitorTestContinuationRecoveryMaterial {
     }
 }
 
-function New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial {
+function global:New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial {
     param(
         [Parameter(Mandatory)][object] $Material,
         [Parameter(Mandatory)][ValidateSet('Active', 'Prepared')]
@@ -1556,7 +1556,7 @@ function New-CherrugSerialMonitorTestContinuationEnvelopeForMaterial {
     return New-CherrugSerialMonitorContinuationEnvelope @arguments
 }
 
-function Resolve-CherrugSerialMonitorTestContinuationPair {
+function global:Resolve-CherrugSerialMonitorTestContinuationPair {
     param(
         [Parameter(Mandatory)][object] $Material,
         [Parameter(Mandatory)][object] $Continuation,
@@ -1585,7 +1585,7 @@ function Resolve-CherrugSerialMonitorTestContinuationPair {
         -ExpectedInstallId $Material.CurrentPayload.installId
 }
 
-function Update-CherrugSerialMonitorTestContinuationIntegrity {
+function global:Update-CherrugSerialMonitorTestContinuationIntegrity {
     param(
         [Parameter(Mandatory)][object] $Envelope,
         [Parameter(Mandatory)][byte[]] $Key
@@ -1599,7 +1599,7 @@ function Update-CherrugSerialMonitorTestContinuationIntegrity {
         Get-CherrugSerialMonitorHmacSha256Hex -Key $Key -Bytes $bytes
 }
 
-function New-CherrugSerialMonitorTestTerminalCleanupMaterial {
+function global:New-CherrugSerialMonitorTestTerminalCleanupMaterial {
     $current = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State UninstallPrepared
     $currentContext = New-CherrugSerialMonitorTestManifestTransitionContext `
@@ -1745,7 +1745,7 @@ function New-CherrugSerialMonitorTestTerminalCleanupMaterial {
     }
 }
 
-function New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial {
+function global:New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial {
     param(
         [Parameter(Mandatory)][object] $Material,
         [ValidateSet('Prepared', 'Active')][string] $Status = 'Prepared',
@@ -1775,7 +1775,7 @@ function New-CherrugSerialMonitorTestTerminalCleanupEnvelopeForMaterial {
         -TerminalPreparationCapability $TerminalPreparationCapability
 }
 
-function Update-CherrugSerialMonitorTestTerminalCleanupIntegrity {
+function global:Update-CherrugSerialMonitorTestTerminalCleanupIntegrity {
     param(
         [Parameter(Mandatory)][object] $Envelope,
         [Parameter(Mandatory)][byte[]] $Key
@@ -1788,7 +1788,7 @@ function Update-CherrugSerialMonitorTestTerminalCleanupIntegrity {
         Get-CherrugSerialMonitorHmacSha256Hex -Key $Key -Bytes $bytes
 }
 
-function Invoke-CherrugSerialMonitorTestTerminalManifestCas {
+function global:Invoke-CherrugSerialMonitorTestTerminalManifestCas {
     param(
         [Parameter(Mandatory)][object] $Material,
         [AllowNull()][object] $NextPayload,
@@ -1827,7 +1827,7 @@ function Invoke-CherrugSerialMonitorTestTerminalManifestCas {
     return Update-CherrugSerialMonitorOwnershipManifestCas @arguments
 }
 
-function New-CherrugSerialMonitorTestTerminalLiveObjects {
+function global:New-CherrugSerialMonitorTestTerminalLiveObjects {
     param([Parameter(Mandatory)][object] $Material)
 
     $items = [Collections.Generic.List[object]]::new()
@@ -1847,7 +1847,7 @@ function New-CherrugSerialMonitorTestTerminalLiveObjects {
     return ,([object[]]$items.ToArray())
 }
 
-function New-CherrugSerialMonitorTestPostTerminalDirectoryObservations {
+function global:New-CherrugSerialMonitorTestPostTerminalDirectoryObservations {
     return [object[]]@(
         [ordered]@{
             role = 'StateDirectory'
@@ -1871,7 +1871,7 @@ function New-CherrugSerialMonitorTestPostTerminalDirectoryObservations {
         })
 }
 
-function New-CherrugSerialMonitorTestTerminalCompletionObservation {
+function global:New-CherrugSerialMonitorTestTerminalCompletionObservation {
     return [ordered]@{
         terminalAuthorityPresent = $false
         stateDirectoryPresent = $false
@@ -1890,7 +1890,7 @@ function New-CherrugSerialMonitorTestTerminalCompletionObservation {
     }
 }
 
-function New-CherrugSerialMonitorTestUninstallResultMaterial {
+function global:New-CherrugSerialMonitorTestUninstallResultMaterial {
     $payload = New-CherrugSerialMonitorTestOperationPayloadForState `
         -State UninstallPrepared
     $context = New-CherrugSerialMonitorTestManifestTransitionContext `
@@ -1908,7 +1908,7 @@ function New-CherrugSerialMonitorTestUninstallResultMaterial {
     }
 }
 
-function New-CherrugSerialMonitorTestUninstallResultEnvelope {
+function global:New-CherrugSerialMonitorTestUninstallResultEnvelope {
     param(
         [Parameter(Mandatory)][object] $Material,
         [Parameter(Mandatory)]
@@ -1962,7 +1962,7 @@ function New-CherrugSerialMonitorTestUninstallResultEnvelope {
         -KeyId $Material.KeyId
 }
 
-function Update-CherrugSerialMonitorTestUninstallResultIntegrity {
+function global:Update-CherrugSerialMonitorTestUninstallResultIntegrity {
     param(
         [Parameter(Mandatory)][object] $Envelope,
         [Parameter(Mandatory)][byte[]] $Key
@@ -1975,7 +1975,7 @@ function Update-CherrugSerialMonitorTestUninstallResultIntegrity {
         Get-CherrugSerialMonitorHmacSha256Hex -Key $Key -Bytes $bytes
 }
 
-function New-CherrugSerialMonitorTestTerminalResidualObservation {
+function global:New-CherrugSerialMonitorTestTerminalResidualObservation {
     param([Parameter(Mandatory)][object] $ResultEnvelope)
 
     return [ordered]@{
@@ -1994,7 +1994,7 @@ function New-CherrugSerialMonitorTestTerminalResidualObservation {
     }
 }
 
-function New-CherrugSerialMonitorTestTerminalPreparationMaterial {
+function global:New-CherrugSerialMonitorTestTerminalPreparationMaterial {
     $resultMaterial = New-CherrugSerialMonitorTestUninstallResultMaterial
     $completedResult = New-CherrugSerialMonitorTestUninstallResultEnvelope `
         -Material $resultMaterial `
@@ -2009,7 +2009,7 @@ function New-CherrugSerialMonitorTestTerminalPreparationMaterial {
     }
 }
 
-function New-CherrugSerialMonitorTestRootDirectoryDefinition {
+function global:New-CherrugSerialMonitorTestRootDirectoryDefinition {
     param(
         [Parameter(Mandatory)]
         [ValidateSet('AppRoot', 'CoreRoot')]
@@ -2035,7 +2035,7 @@ function New-CherrugSerialMonitorTestRootDirectoryDefinition {
     }
 }
 
-function New-CherrugSerialMonitorTestDesktopShortcutDefinition {
+function global:New-CherrugSerialMonitorTestDesktopShortcutDefinition {
     param(
         [string] $ObjectId = 'desktop-shortcut-test',
         [string] $RelativePath = 'Cherrug串口监控.lnk'
@@ -2060,7 +2060,7 @@ function New-CherrugSerialMonitorTestDesktopShortcutDefinition {
     }
 }
 
-function New-CherrugSerialMonitorTestDocsDefinition {
+function global:New-CherrugSerialMonitorTestDocsDefinition {
     param(
         [Parameter(Mandatory)]
         [ValidateSet('AppRoot', 'CoreRoot')]
@@ -2085,7 +2085,7 @@ function New-CherrugSerialMonitorTestDocsDefinition {
     }
 }
 
-function New-CherrugSerialMonitorTestAuthorizedUserBinding {
+function global:New-CherrugSerialMonitorTestAuthorizedUserBinding {
     param(
         [string] $Sid = 'S-1-5-21-111-222-333-1001',
         [string] $ProfileImagePath = 'C:\Users\测试 用户',
@@ -2127,7 +2127,7 @@ function New-CherrugSerialMonitorTestAuthorizedUserBinding {
         -LegacyMarkerProbe $LegacyMarkerProbe
 }
 
-function New-CherrugSerialMonitorTestAuthorizedUserArguments {
+function global:New-CherrugSerialMonitorTestAuthorizedUserArguments {
     param(
         [Collections.IDictionary] $ProfileOverrides = @{},
         [string[]] $RemoveProfileFields = @(),
@@ -2191,7 +2191,7 @@ function New-CherrugSerialMonitorTestAuthorizedUserArguments {
     }
 }
 
-function New-CherrugSerialMonitorTestLegacyAdoptionEvidence {
+function global:New-CherrugSerialMonitorTestLegacyAdoptionEvidence {
     param(
         [string] $DataRoot = 'C:\ProgramData\CherrugSerialMonitor',
         [string] $MarkerId = 'cccccccc-cccc-cccc-cccc-cccccccccccc',

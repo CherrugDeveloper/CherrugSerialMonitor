@@ -12,7 +12,7 @@ $chineseLanguagePath = Join-Path $repoRoot `
 $chineseLanguageLicensePath = Join-Path $repoRoot `
     'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
 
-function ConvertFrom-TestCodePoints {
+function global:ConvertFrom-TestCodePoints {
     param([Parameter(Mandatory)][int[]] $CodePoints)
 
     return -join @($CodePoints | ForEach-Object { [char]$_ })

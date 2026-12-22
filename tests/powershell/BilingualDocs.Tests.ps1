@@ -1,7 +1,9 @@
 $ErrorActionPreference = 'Stop'
 
-Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force
-Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force
+$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$global:RepoRoot = $repoRoot
+Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force -Global
+Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
 
 Set-StrictMode -Version Latest
 
