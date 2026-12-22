@@ -261,8 +261,8 @@ Describe 'Cherrug release bundle contract' {
             $text = Get-Content -Raw -LiteralPath (Join-Path $repoRoot $relativePath) -Encoding UTF8
             $text.Contains("artifacts\installer\$script:installerSourceFileName") | Should -Be $true
             $text.Contains("artifacts\manual\$script:manualSourceFileName") | Should -Be $true
-            $text | Should -Not Match $installerSourcePublicListPattern
-            $text | Should -Not Match $manualSourcePublicListPattern
+            ($text -notmatch $installerSourcePublicListPattern) | Should -Be $true
+            ($text -notmatch $manualSourcePublicListPattern) | Should -Be $true
         }
     }
 

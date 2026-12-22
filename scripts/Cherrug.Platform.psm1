@@ -689,6 +689,24 @@ function Get-CherrugWindowsPlatform {
     }
 }
 
+function Get-CherrugAssignmentStringValue {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [Management.Automation.Language.AssignmentStatementAst] $Assignment
+    )
+
+    if ($Assignment.Right -is [Management.Automation.Language.StringConstantExpressionAst]) {
+        return $Assignment.Right.Value
+    }
+    if ($Assignment.Right -is [Management.Automation.Language.CommandExpressionAst] -and
+        $Assignment.Right.Expression -is [Management.Automation.Language.StringConstantExpressionAst]) {
+        return $Assignment.Right.Expression.Value
+    }
+
+    return $null
+}
+
 Export-ModuleMember -Function @(
     'Resolve-CherrugWindowsPlatform',
     'Get-CherrugInstallLayout',
@@ -698,5 +716,6 @@ Export-ModuleMember -Function @(
     'New-CherrugStartMenuShortcut',
     'Remove-CherrugStartMenuShortcut',
     'ConvertFrom-CherrugRegistryProductType',
-    'Get-CherrugWindowsPlatform'
+    'Get-CherrugWindowsPlatform',
+    'Get-CherrugAssignmentStringValue'
 )

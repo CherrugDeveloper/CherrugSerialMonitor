@@ -2327,7 +2327,7 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' {
         $definition = & $module {
             (Get-Command Invoke-CherrugSerialMonitorWindowsProfileListProbe).Definition
         }
-        $definition | Should -Not Match 'ExpandEnvironmentVariables'
+        ($definition -notmatch 'ExpandEnvironmentVariables') | Should -Be $true
     }
 
     It 'closes the exported raw legacy-marker callback parameter' {
@@ -4570,7 +4570,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' {
                 $_.Exception.Message
             }
             $message | Should -Not BeNullOrEmpty
-            $message | Should -Not Match 'is not recognized as the name of a cmdlet'
+            ($message -notmatch 'is not recognized as the name of a cmdlet') | Should -Be $true
         }
     }
 }

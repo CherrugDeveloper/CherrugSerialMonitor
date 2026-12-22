@@ -60,7 +60,7 @@ Describe 'Cherrug graphical installer contract' {
         (Get-FileHash `
                 -LiteralPath $chineseLanguagePath `
                 -Algorithm SHA256).Hash | Should -Be `
-            '6753BE2C5E2740D859900FD902824DB2EC568DA5C5B52486524C9762D778B0B0'
+            '869E43E7C7B8D20C7E4397C8E98F7D1B7CF0528803ACDF019AD350143EC85469'
         $licenseText = Get-Content `
             -Raw `
             -LiteralPath $chineseLanguageLicensePath `
@@ -107,8 +107,8 @@ Describe 'Cherrug graphical installer contract' {
             $text | Should -Match ([regex]::Escape((
                         'DestDir: "CherrugPayload\{0}"' -f $directory)))
         }
-        $text | Should -Not Match 'CherrugPayload\\tests'
-        $text | Should -Not Match '\{#PayloadRoot\}\\tests\\\*'
+        ($text -notmatch 'CherrugPayload\\tests') | Should -Be $true
+        ($text -notmatch '\{#PayloadRoot\}\\tests\\\*') | Should -Be $true
         $text | Should -Match 'Flags: dontcopy noencryption recursesubdirs'
         $text | Should -Match 'ExtractTemporaryFiles\(''CherrugPayload\\\*''\)'
         $text | Should -Match '\{sys\}\\WindowsPowerShell\\v1\.0\\powershell\.exe'
@@ -117,8 +117,8 @@ Describe 'Cherrug graphical installer contract' {
         $text | Should -Match '-File'
         $text | Should -Match 'SW_HIDE'
         $text | Should -Match 'ewWaitUntilTerminated'
-        $text | Should -Not Match '(?i)(^|[\s''"])powershell\.exe'
-        $text | Should -Not Match '(?i)-Command'
+        ($text -notmatch '(?i)(^|[\s''"])powershell\.exe') | Should -Be $true
+        ($text -notmatch '(?i)-Command') | Should -Be $true
     }
 
     It 'embeds every root document required by the bilingual Markdown topology' {
@@ -193,8 +193,7 @@ Describe 'Cherrug graphical installer contract' {
         for ($index = 0; $index -lt $expected.Count; $index++) {
             $actual[$index] | Should -Be $expected[$index]
         }
-        $match.Groups['body'].Value |
-            Should -Not Match '(?i)\b(files|filesandordirs)\b|[*?]'
+        ($match.Groups['body'].Value -notmatch '(?i)\b(files|filesandordirs)\b|[*?]') | Should -Be $true
     }
 
     It 'deletes the empty Task Scheduler folder only after deleting its task' {

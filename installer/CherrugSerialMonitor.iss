@@ -25,7 +25,7 @@ MinVersion=10.0.10240
 LicenseFile=TEST_CERTIFICATE_AGREEMENT.zh-CN.txt
 OutputDir=..\artifacts\installer
 OutputBaseFilename=Cherrug串口监控-安装程序-x64
-UninstallFilesDir={commonappdata}\Cherrug.SerialMonitor\Installer
+UninstallFilesDir={commonappdata}\CherrugSerialMonitor\Installer
 UninstallDisplayName=Cherrug串口监控
 UninstallDisplayIcon={app}\app\Cherrug.SerialMonitor.exe
 Compression=lzma2/ultra64
@@ -70,17 +70,17 @@ Source: "{#PayloadRoot}\SHA256SUMS.txt"; DestDir: "CherrugPayload"; Flags: dontc
 
 ; These protected copies are tracked by Inno so its own final uninstall removes
 ; the bootstrap files after the PowerShell transaction has completed.
-Source: "{#PayloadRoot}\helper\*"; DestDir: "{commonappdata}\Cherrug.SerialMonitor\Installer\bin"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#PayloadRoot}\scripts\*"; DestDir: "{commonappdata}\Cherrug.SerialMonitor\Installer\scripts"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PayloadRoot}\helper\*"; DestDir: "{commonappdata}\CherrugSerialMonitor\Installer\bin"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PayloadRoot}\scripts\*"; DestDir: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Dirs]
-Name: "{commonappdata}\Cherrug.SerialMonitor\Installer\state\results"; Flags: uninsalwaysuninstall
+Name: "{commonappdata}\CherrugSerialMonitor\Installer\state\results"; Flags: uninsalwaysuninstall
 
 [UninstallDelete]
-Type: dirifempty; Name: "{commonappdata}\Cherrug.SerialMonitor\Installer\bin"
-Type: dirifempty; Name: "{commonappdata}\Cherrug.SerialMonitor\Installer\scripts"
-Type: dirifempty; Name: "{commonappdata}\Cherrug.SerialMonitor\Installer"
-Type: dirifempty; Name: "{commonappdata}\Cherrug.SerialMonitor"
+Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\bin"
+Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"
+Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer"
+Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor"
 
 [Icons]
 Name: "{commondesktop}\Cherrug串口监控"; Filename: "{app}\app\Cherrug.SerialMonitor.exe"; WorkingDir: "{app}\app"; Tasks: desktopicon; Check: ShouldCreateDesktopIcon
@@ -88,7 +88,7 @@ Name: "{commonprograms}\Cherrug串口监控 完整操作手册"; Filename: "{app
 
 [Code]
 const
-  InstallerRoot = '{commonappdata}\Cherrug.SerialMonitor\Installer';
+  InstallerRoot = '{commonappdata}\CherrugSerialMonitor\Installer';
   TaskEnumHidden = 1;
 
 var

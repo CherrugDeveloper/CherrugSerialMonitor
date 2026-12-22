@@ -59,15 +59,15 @@ Describe 'Cherrug graphical setup script contracts' {
         $uninstall | Should -Match 'Cherrug\.SetupTransactions\.psm1'
         $install | Should -Match 'Invoke-CherrugCheckedNativeCommand'
         $uninstall | Should -Match 'Invoke-CherrugCheckedNativeCommand'
-        $uninstall | Should -Not Match 'BestEffort'
-        $uninstall | Should -Not Match 'MoveFileEx'
+        ($uninstall -notmatch 'BestEffort') | Should -Be $true
+        ($uninstall -notmatch 'MoveFileEx') | Should -Be $true
     }
 
     It 'counts residual IDs safely when PowerShell unwraps a single-item array' {
         $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
 
         $uninstall | Should -Match '@\(\$firstAssessment\.ResidualObjectIds\)\.Count'
-        $uninstall | Should -Not Match '(?m)^\s*if \(\$firstAssessment\.ResidualObjectIds\.Count'
+        ($uninstall -notmatch '(?m)^\s*if \(\$firstAssessment\.ResidualObjectIds\.Count') | Should -Be $true
     }
 
     It 'grants reboot authority only to operation-bound current residuals' {
@@ -76,7 +76,7 @@ Describe 'Cherrug graphical setup script contracts' {
         $uninstall | Should -Match '\$pendingAuthorityIds\s*=\s*\[Collections\.Generic\.HashSet\[string\]\]'
         $uninstall | Should -Match '\$pendingAuthorityIds\.Contains\(\[string\]\$_\)'
         $uninstall | Should -Match '-AllowedPendingObjectIds\s+\$currentPendingAuthorityIds'
-        $uninstall | Should -Not Match '-AllowedPendingObjectIds\s+\(\[string\[\]\]\$firstAssessment\.ResidualObjectIds\)'
+        ($uninstall -notmatch '-AllowedPendingObjectIds\s+\(\[string\[\]\]\$firstAssessment\.ResidualObjectIds\)') | Should -Be $true
         foreach ($requiredAuthority in @(
                 'driver-package',
                 'app-root',
@@ -96,8 +96,8 @@ Describe 'Cherrug graphical setup script contracts' {
         $uninstall | Should -Match 'UpperFilterValues\s*=\s*\[string\[\]\]@\(\$filters\)'
         $uninstall | Should -Match 'if \(@\(\$Values\)\.Count -eq 0\)'
         $uninstall | Should -Match '\$filtersAfter\s*=\s*\[string\[\]\]\(Get-CherrugUpperFiltersAfterUninstall'
-        $uninstall | Should -Not Match '\$filtersAfter\s*=\s*\[string\[\]\]@\('
-        $uninstall | Should -Not Match 'if \(\$Values\.Count -eq 0\)'
+        ($uninstall -notmatch '\$filtersAfter\s*=\s*\[string\[\]\]@\(') | Should -Be $true
+        ($uninstall -notmatch 'if \(\$Values\.Count -eq 0\)') | Should -Be $true
     }
 
     It 'protects every native-helper state boundary with explicit ACLs' {
@@ -125,7 +125,7 @@ Describe 'Cherrug graphical setup script contracts' {
         $inno = Get-Content -Raw -LiteralPath (
             Join-Path $root 'installer/CherrugSerialMonitor.iss') -Encoding UTF8
 
-        $install | Should -Not Match 'Migration requires an authenticated prior installation state; none was supplied'
+        ($install -notmatch 'Migration requires an authenticated prior installation state; none was supplied') | Should -Be $true
         $install | Should -Match 'Get-CherrugAuthenticatedMigrationState'
         $install | Should -Match 'Test-CommMonitorInstallMarker'
         $install | Should -Match 'ConvertFrom-CommMonitorInstallBackupJson'
