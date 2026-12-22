@@ -1,8 +1,17 @@
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-Import-Module $modulePath -Force
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+
+# Initialize variables in script scope for visibility in It blocks
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:modulePath = Join-Path $script:repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
+Import-Module $script:modulePath -Force
 
 if (-not ('CherrugSerialMonitorInstallerTestCodeProperty' -as [type])) {
     Add-Type -TypeDefinition @'
@@ -11595,7 +11604,7 @@ Describe 'CherrugSerialMonitor ownership capability module epochs' {
     It 'invalidates a capability created by the previous module instance' {
         $oldCapability = New-CherrugSerialMonitorWindowsOwnershipProbeCapability
         Remove-Module CherrugSerialMonitor.InstallHelpers -Force
-        Import-Module $modulePath -Force
+        Import-Module $script:modulePath -Force
 
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
@@ -11608,7 +11617,7 @@ Describe 'CherrugSerialMonitor ownership capability module epochs' {
     It 'invalidates a binding created by the previous module instance' {
         $oldBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         Remove-Module CherrugSerialMonitor.InstallHelpers -Force
-        Import-Module $modulePath -Force
+        Import-Module $script:modulePath -Force
 
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorOwnershipRoots `
