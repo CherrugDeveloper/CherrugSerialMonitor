@@ -6,7 +6,7 @@ BeforeAll {
     Import-Module $script:modulePath -Force
 }
 
-function Assert-CherrugThrowsLike {
+function global:Assert-CherrugThrowsLike {
     param(
         [Parameter(Mandatory)][scriptblock] $Action,
         [Parameter(Mandatory)][string] $MessagePattern
