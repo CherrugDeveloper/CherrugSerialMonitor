@@ -1,5 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
+Set-StrictMode -Version Latest
+
 Import-Module "$PSScriptRoot\PackageModule.psm1" -Force
 Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
 
@@ -7,8 +9,6 @@ Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
 $global:guardPath = $guardPath
 $global:workflowPath = $workflowPath
 $global:utf8NoBom = $utf8NoBom
-
-Set-StrictMode -Version Latest
 
 Describe 'Cherrug visible-brand guard' {
     It 'accepts clean UTF-8 content' {

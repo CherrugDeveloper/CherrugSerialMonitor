@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 
+Set-StrictMode -Version Latest
+
 Import-Module "$PSScriptRoot\PackageModule.psm1" -Force
 Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
-
-Set-StrictMode -Version Latest
 
 Describe 'Cherrug driver signing verification' {
     $signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
