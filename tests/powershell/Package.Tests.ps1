@@ -18,8 +18,8 @@ Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Write-Host "DEBUG: Package.Tests.ps1 - repoRoot='$repoRoot'"
 $buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.12.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.12.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.13.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.13.en.md'
 $docsOutput = 'docs'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
@@ -228,10 +228,10 @@ Describe 'CherrugMonitor package completeness' {
                 'RELEASE_NOTES_0.1.0.zh-CN.md',
                 'RELEASE_NOTES_0.1.1.zh-CN.md',
                 'RELEASE_NOTES_0.1.6.zh-CN.md',
-                'RELEASE_NOTES_0.1.12.md',
-                'RELEASE_NOTES_0.1.12.en.md',
-                'RELEASE_NOTES_0.1.12.it.md',
-                'RELEASE_NOTES_0.1.12.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.13.md',
+                'RELEASE_NOTES_0.1.13.en.md',
+                'RELEASE_NOTES_0.1.13.it.md',
+                'RELEASE_NOTES_0.1.13.zh-CN.md')) {
             $localBuildText.Contains("'$releaseDocumentName'") |
                 Should -Be $true
         }
@@ -270,10 +270,10 @@ Describe 'CherrugMonitor package completeness' {
                 'SECURITY.it.md',
                 'SECURITY.zh-CN.md',
                 'RELEASE_NOTES_0.1.6.zh-CN.md',
-                'RELEASE_NOTES_0.1.12.md',
-                'RELEASE_NOTES_0.1.12.en.md',
-                'RELEASE_NOTES_0.1.12.it.md',
-                'RELEASE_NOTES_0.1.12.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.13.md',
+                'RELEASE_NOTES_0.1.13.en.md',
+                'RELEASE_NOTES_0.1.13.it.md',
+                'RELEASE_NOTES_0.1.13.zh-CN.md')) {
             $sourcePath = Join-Path $repoRoot "docs/$documentName"
             if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
                 Copy-Item `
@@ -289,10 +289,10 @@ Describe 'CherrugMonitor package completeness' {
             -Destination $installedExamples `
             -Recurse
         foreach ($releaseDocumentName in @(
-                'RELEASE_NOTES_0.1.12.md',
-                'RELEASE_NOTES_0.1.12.en.md',
-                'RELEASE_NOTES_0.1.12.it.md',
-                'RELEASE_NOTES_0.1.12.zh-CN.md')) {
+                'RELEASE_NOTES_0.1.13.md',
+                'RELEASE_NOTES_0.1.13.en.md',
+                'RELEASE_NOTES_0.1.13.it.md',
+                'RELEASE_NOTES_0.1.13.zh-CN.md')) {
             Copy-Item -Path (Join-Path $installedDocs $releaseDocumentName) `
                 -Destination (Join-Path $installedDocs 'docs') -Force
         }

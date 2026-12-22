@@ -25,10 +25,10 @@ $docPairs = [ordered]@{
     'docs/RELEASE_NOTES_0.1.8.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.8.en.md'
     'docs/RELEASE_NOTES_0.1.9.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.9.en.md'
     'docs/RELEASE_NOTES_0.1.10.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.10.en.md'
-    # RELEASE_NOTES_0.1.12 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
-    'docs/RELEASE_NOTES_0.1.12.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
-    'docs/RELEASE_NOTES_0.1.12.it.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
-    'docs/RELEASE_NOTES_0.1.12.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
+    # RELEASE_NOTES_0.1.13 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
+    'docs/RELEASE_NOTES_0.1.13.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
+    'docs/RELEASE_NOTES_0.1.13.it.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
+    'docs/RELEASE_NOTES_0.1.13.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
 }
 
 # Release notes that have a base .md file which should link to both .zh-CN.md and .en.md

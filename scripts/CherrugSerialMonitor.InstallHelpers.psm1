@@ -566,6 +566,15 @@ function Invoke-CherrugSerialMonitorWindowsLegacyMarkerProbe {
     Invoke-CherrugMonitorWindowsLegacyMarkerProbe @PSBoundParameters
 }
 
+function Invoke-CherrugSerialMonitorWindowsProfilePathExpansionProbe {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string] $AuthorizedUserSid,
+        [Parameter(Mandatory)][string] $RawProfileImagePath
+    )
+    Invoke-CherrugMonitorWindowsProfilePathExpansionProbe @PSBoundParameters
+}
+
 function Register-CherrugMonitorAuthorizedUserBinding {
     [CmdletBinding()]
     param(
@@ -12111,10 +12120,12 @@ Export-ModuleMember -Function @(
     'New-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorInstallMarker',
     'Test-CherrugMonitorAdministrator',
+    'New-CherrugSerialMonitorWindowsOwnershipProbeCapability',
     'Invoke-CherrugSerialMonitorWindowsProfileListProbe',
     'Invoke-CherrugSerialMonitorWindowsKnownFolderProbe',
     'Invoke-CherrugSerialMonitorWindowsPathProbe',
     'Invoke-CherrugSerialMonitorWindowsLegacyMarkerProbe',
+    'Invoke-CherrugSerialMonitorWindowsProfilePathExpansionProbe',
     'Get-CherrugSerialMonitorSha256Hex',
     'ConvertTo-CherrugSerialMonitorCanonicalJson',
     'Get-CherrugSerialMonitorHmacSha256Hex',
