@@ -1,8 +1,10 @@
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
-Import-Module $modulePath -Force
+BeforeAll {
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
+    Import-Module $script:modulePath -Force
+}
 
 function Assert-CherrugThrowsLike {
     param(

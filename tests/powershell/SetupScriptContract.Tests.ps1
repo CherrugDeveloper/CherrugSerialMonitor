@@ -1,9 +1,11 @@
 Set-StrictMode -Version Latest
 
-$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$installPath = Join-Path $root 'scripts/Install-CherrugMonitor.ps1'
-$uninstallPath = Join-Path $root 'scripts/Uninstall-CherrugMonitor.ps1'
-$statusPath = Join-Path $root 'scripts/Get-CherrugMonitorStatus.ps1'
+BeforeAll {
+    $script:root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:installPath = Join-Path $script:root 'scripts/Install-CherrugMonitor.ps1'
+    $script:uninstallPath = Join-Path $script:root 'scripts/Uninstall-CherrugMonitor.ps1'
+    $script:statusPath = Join-Path $script:root 'scripts/Get-CherrugMonitorStatus.ps1'
+}
 
 function Get-TestScriptAst {
     param([Parameter(Mandatory)][string] $Path)
@@ -32,7 +34,7 @@ function Get-TestParameterNames {
 
 Describe 'Cherrug graphical setup script contracts' {
     It 'exposes the exact transactional install bridge parameters' {
-        $names = Get-TestParameterNames -Path $installPath
+        $names = Get-TestParameterNames -Path $script:installPath
         foreach ($required in @(
                 'PackageRoot', 'AppRoot', 'AuthorizedUserSid',
                 'ResultPath', 'Mode', 'AcceptTestCertificate')) {
@@ -44,7 +46,7 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'exposes the exact protected uninstall continuation parameters' {
-        $names = Get-TestParameterNames -Path $uninstallPath
+        $names = Get-TestParameterNames -Path $script:uninstallPath
         foreach ($required in @('InstallId', 'ResultPath', 'Resume')) {
             $names | Should Contain $required
         }
@@ -53,8 +55,8 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'uses checked transaction execution and never best-effort native deletion' {
-        $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
-        $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
+        $install = Get-Content -Raw -LiteralPath $script:installPath -Encoding UTF8
+        $uninstall = Get-Content -Raw -LiteralPath $script:uninstallPath -Encoding UTF8
         $install | Should -Match 'Cherrug\.SetupTransactions\.psm1'
         $uninstall | Should -Match 'Cherrug\.SetupTransactions\.psm1'
         $install | Should -Match 'Invoke-CherrugCheckedNativeCommand'
@@ -64,14 +66,14 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'counts residual IDs safely when PowerShell unwraps a single-item array' {
-        $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
+        $uninstall = Get-Content -Raw -LiteralPath $script:uninstallPath -Encoding UTF8
 
         $uninstall | Should -Match '@\(\$firstAssessment\.ResidualObjectIds\)\.Count'
         ($uninstall -notmatch '(?m)^\s*if \(\$firstAssessment\.ResidualObjectIds\.Count') | Should -Be $true
     }
 
     It 'grants reboot authority only to operation-bound current residuals' {
-        $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
+        $uninstall = Get-Content -Raw -LiteralPath $script:uninstallPath -Encoding UTF8
 
         $uninstall | Should -Match '\$pendingAuthorityIds\s*=\s*\[Collections\.Generic\.HashSet\[string\]\]'
         $uninstall | Should -Match '\$pendingAuthorityIds\.Contains\(\[string\]\$_\)'
@@ -91,7 +93,7 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'preserves an empty UpperFilters snapshot as a raw string array' {
-        $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
+        $uninstall = Get-Content -Raw -LiteralPath $script:uninstallPath -Encoding UTF8
 
         $uninstall | Should -Match 'UpperFilterValues\s*=\s*\[string\[\]\]@\(\$filters\)'
         $uninstall | Should -Match 'if \(@\(\$Values\)\.Count -eq 0\)'
@@ -101,8 +103,8 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'protects every native-helper state boundary with explicit ACLs' {
-        $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
-        $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
+        $install = Get-Content -Raw -LiteralPath $script:installPath -Encoding UTF8
+        $uninstall = Get-Content -Raw -LiteralPath $script:uninstallPath -Encoding UTF8
 
         $install | Should -Match 'Set-CherrugProtectedStateAcl\s+-Path \(Join-Path \$InstallerRoot ''state''\)'
         $install | Should -Match 'Set-CherrugProtectedStateAcl\s+-Path \(Join-Path \$InstallerRoot ''state\\results''\)'
@@ -113,7 +115,7 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'automatically imports the disclosed test certificate after explicit acceptance' {
-        $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
+        $install = Get-Content -Raw -LiteralPath $script:installPath -Encoding UTF8
         $install | Should -Match 'AcceptTestCertificate'
         $install | Should -Match 'Cert:\\LocalMachine\\Root'
         $install | Should -Match 'Cert:\\LocalMachine\\TrustedPublisher'
@@ -121,9 +123,9 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'migrates only an authenticated protected manual installation' {
-        $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
+        $install = Get-Content -Raw -LiteralPath $script:installPath -Encoding UTF8
         $inno = Get-Content -Raw -LiteralPath (
-            Join-Path $root 'installer/CherrugSerialMonitor.iss') -Encoding UTF8
+            Join-Path $script:root 'installer/CherrugSerialMonitor.iss') -Encoding UTF8
 
         ($install -notmatch 'Migration requires an authenticated prior installation state; none was supplied') | Should -Be $true
         $install | Should -Match 'Get-CherrugAuthenticatedMigrationState'
@@ -138,9 +140,9 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'installs and cryptographically binds the exact AI client for each platform layout' {
-        $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
-        $uninstall = Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8
-        $status = Get-Content -Raw -LiteralPath $statusPath -Encoding UTF8
+        $install = Get-Content -Raw -LiteralPath $script:installPath -Encoding UTF8
+        $uninstall = Get-Content -Raw -LiteralPath $script:uninstallPath -Encoding UTF8
+        $status = Get-Content -Raw -LiteralPath $script:statusPath -Encoding UTF8
 
         $install | Should -Match "'ai\\Cherrug\.SerialMonitor\.AI\.exe'"
         $install | Should -Match 'Join-Path \$resolvedAppRoot ''ai\\Cherrug\.SerialMonitor\.AI\.exe'''
@@ -161,7 +163,7 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'installs guides examples and the complete manual on desktop and Server Core' {
-        $install = Get-Content -Raw -LiteralPath $installPath -Encoding UTF8
+        $install = Get-Content -Raw -LiteralPath $script:installPath -Encoding UTF8
         foreach ($required in @(
                 "Join-Path `$resolvedPackageRoot 'docs'",
                 "Join-Path `$resolvedPackageRoot 'examples'",
@@ -177,9 +179,9 @@ Describe 'Cherrug graphical setup script contracts' {
     }
 
     It 'emits structured terminal states and uses all product roots' {
-        $combined = (Get-Content -Raw -LiteralPath $installPath -Encoding UTF8) +
-            (Get-Content -Raw -LiteralPath $uninstallPath -Encoding UTF8) +
-            (Get-Content -Raw -LiteralPath $statusPath -Encoding UTF8)
+        $combined = (Get-Content -Raw -LiteralPath $script:installPath -Encoding UTF8) +
+            (Get-Content -Raw -LiteralPath $script:uninstallPath -Encoding UTF8) +
+            (Get-Content -Raw -LiteralPath $script:statusPath -Encoding UTF8)
         foreach ($state in @('Completed', 'PendingReboot', 'Failed')) {
             $combined | Should -Match $state
         }

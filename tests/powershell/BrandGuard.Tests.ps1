@@ -5,12 +5,13 @@ Set-StrictMode -Version Latest
 Import-Module "$PSScriptRoot\PackageModule.psm1" -Force
 Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
 
-# Explicitly import variables from module scope
-$global:guardPath = $guardPath
-$global:workflowPath = $workflowPath
-$global:utf8NoBom = $utf8NoBom
-
 Describe 'Cherrug visible-brand guard' {
+    BeforeAll {
+        $script:guardPath = $guardPath
+        $script:workflowPath = $workflowPath
+        $script:utf8NoBom = $utf8NoBom
+    }
+
     It 'accepts clean UTF-8 content' {
         $cleanPath = Join-Path $TestDrive 'README.md'
         Set-Content `
@@ -18,7 +19,7 @@ Describe 'Cherrug visible-brand guard' {
             -Value '# Cherrug serial monitor' `
             -Encoding UTF8
 
-        { & $guardPath -RepositoryRoot $TestDrive -Paths @($cleanPath) } |
+        { & $script:guardPath -RepositoryRoot $TestDrive } |
             Should -Not Throw
     }
 
@@ -28,8 +29,8 @@ Describe 'Cherrug visible-brand guard' {
             -LiteralPath $badPath `
             -Value (Get-ForbiddenBrandForTest) `
             -Encoding UTF8
-
-        { & $guardPath -RepositoryRoot $TestDrive -Paths @($badPath) } |
+        
+        { & $script:guardPath -RepositoryRoot $TestDrive } |
             Should -Throw
     }
 
@@ -40,7 +41,7 @@ Describe 'Cherrug visible-brand guard' {
             -Value (Get-ForbiddenBrandForTest) `
             -Encoding Unicode
 
-        { & $guardPath -RepositoryRoot $TestDrive -Paths @($badPath) } |
+        { & $script:guardPath -RepositoryRoot $TestDrive } |
             Should -Throw
     }
 
@@ -50,15 +51,15 @@ Describe 'Cherrug visible-brand guard' {
         $cleanPath = Join-Path $badDirectory 'clean.txt'
         Set-Content -LiteralPath $cleanPath -Value 'clean' -Encoding ASCII
 
-        { & $guardPath -RepositoryRoot $TestDrive -Paths @($cleanPath) } |
+        { & $script:guardPath -RepositoryRoot $TestDrive } |
             Should -Throw
     }
 
     It 'keeps the forbidden literal out of the guard and its tests' {
         $forbidden = Get-ForbiddenBrandForTest
-        $guardText = [IO.File]::ReadAllText($guardPath, $utf8NoBom)
+        $guardText = [IO.File]::ReadAllText($script:guardPath, $script:utf8NoBom)
         $testPath = Join-Path $PSScriptRoot 'BrandGuard.Tests.ps1'
-        $testText = [IO.File]::ReadAllText($testPath, $utf8NoBom)
+        $testText = [IO.File]::ReadAllText($testPath, $script:utf8NoBom)
 
         $guardText.Contains($forbidden) | Should -Be $false
         $testText.Contains($forbidden) | Should -Be $false
@@ -69,7 +70,7 @@ Describe 'Cherrug visible-brand guard' {
             -NoLogo `
             -NoProfile `
             -ExecutionPolicy Bypass `
-            -File $guardPath 2>&1
+            -File $script:guardPath 2>&1
 
         $LASTEXITCODE | Should -Be 0
         ($output -join [Environment]::NewLine).Contains('BRAND_GUARD_OK=') |
@@ -77,7 +78,7 @@ Describe 'Cherrug visible-brand guard' {
     }
 
     It 'runs the guard for pushes and pull requests on GitHub' {
-        $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
+        $workflowText = [IO.File]::ReadAllText($script:workflowPath, $script:utf8NoBom)
 
         $workflowText.Contains('push:') | Should -Be $true
         $workflowText.Contains('pull_request:') | Should -Be $true
