@@ -38,20 +38,20 @@ Describe 'Cherrug graphical setup script contracts' {
         foreach ($required in @(
                 'PackageRoot', 'AppRoot', 'AuthorizedUserSid',
                 'ResultPath', 'Mode', 'AcceptTestCertificate')) {
-            $names | Should Contain $required
+            $names | Should -Contain $required
         }
-        $names | Should -Not Contain 'InstallRoot'
-        $names | Should -Not Contain 'ImportTestCertificate'
-        $names | Should -Not Contain 'ReplaceBackup'
+        $names | Should -NotContain 'InstallRoot'
+        $names | Should -NotContain 'ImportTestCertificate'
+        $names | Should -NotContain 'ReplaceBackup'
     }
 
     It 'exposes the exact protected uninstall continuation parameters' {
         $names = Get-TestParameterNames -Path $script:uninstallPath
         foreach ($required in @('InstallId', 'ResultPath', 'Resume')) {
-            $names | Should Contain $required
+            $names | Should -Contain $required
         }
-        $names | Should -Not Contain 'KeepFiles'
-        $names | Should -Not Contain 'RestoreBackup'
+        $names | Should -NotContain 'KeepFiles'
+        $names | Should -NotContain 'RestoreBackup'
     }
 
     It 'uses checked transaction execution and never best-effort native deletion' {
@@ -129,10 +129,10 @@ Describe 'Cherrug graphical setup script contracts' {
 
         ($install -notmatch 'Migration requires an authenticated prior installation state; none was supplied') | Should -Be $true
         $install | Should -Match 'Get-CherrugAuthenticatedMigrationState'
-        $install | Should -Match 'Test-CommMonitorInstallMarker'
-        $install | Should -Match 'ConvertFrom-CommMonitorInstallBackupJson'
-        $install | Should -Match 'Test-CommMonitorServiceImagePath'
-        $install | Should -Match 'Test-CommMonitorDriverPackageRecord'
+        $install | Should -Match 'Test-CherrugMonitorInstallMarker'
+        $install | Should -Match 'ConvertFrom-CherrugMonitorInstallBackupJson'
+        $install | Should -Match 'Test-CherrugMonitorServiceImagePath'
+        $install | Should -Match 'Test-CherrugMonitorDriverPackageRecord'
         $install | Should -Match 'migration-backup'
         $install.Contains('-InstallMode $Mode') | Should -Be $true
         $inno | Should -Match 'DetectInstallMode'
@@ -157,7 +157,7 @@ Describe 'Cherrug graphical setup script contracts' {
         $install | Should -Match 'Get-FileHash.*?SHA256'
 
         $uninstall | Should -Match 'AuthorizedClientImagePath'
-        $uninstall | Should -Match 'ConvertTo-CommMonitorCanonicalProfileUserSid'
+        $uninstall | Should -Match 'ConvertTo-CherrugMonitorCanonicalProfileUserSid'
         $uninstall | Should -Match '-AdditionalTrustedSids\s+@\(\$authorizedUserSid\)'
         $status | Should -Match 'AuthorizedClientImagePath'
     }

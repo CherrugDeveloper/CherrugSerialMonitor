@@ -11,12 +11,12 @@ Write-Host "DEBUG: ReleasePackage.Tests.ps1 - PSScriptRoot='$PSScriptRoot'"
 Import-Module "$(Join-Path $PSScriptRoot 'ReleasePackageFunctions.psm1')" -Force
 
 # Create variables in script scope for visibility in It blocks
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-Write-Host "DEBUG: ReleasePackage.Tests.ps1 - repoRoot='$repoRoot'"
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+Write-Host "DEBUG: ReleasePackage.Tests.ps1 - repoRoot='$script:repoRoot'"
 
-$script:releaseScriptPath = Join-Path $repoRoot 'scripts/Test-ReleaseBundle.ps1'
-$script:buildInstallerPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-$script:innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
+$script:releaseScriptPath = Join-Path $script:repoRoot 'scripts/Test-ReleaseBundle.ps1'
+$script:buildInstallerPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'
+$script:innoPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
 
 $script:productName = 'Cherrug' + (ConvertFrom-TestCodePoints @(0x4e32, 0x53e3, 0x76d1, 0x63a7))
 $script:installerWord = ConvertFrom-TestCodePoints @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
@@ -228,7 +228,7 @@ Describe 'Cherrug release bundle contract' {
 
     It 'keeps stable README download URLs aligned with the public installer name' {
         foreach ($relativePath in @('README.md', 'README.en.md')) {
-            $readmePath = Join-Path $repoRoot $relativePath
+            $readmePath = Join-Path $script:repoRoot $relativePath
             $text = Get-Content -Raw -LiteralPath $readmePath -Encoding UTF8
             $match = [regex]::Match($text, 'https://github\.com/qingningmneg/CherrugSerialMonitor/releases/latest/download/(?<name>[^\)\s]+)')
 
@@ -240,7 +240,7 @@ Describe 'Cherrug release bundle contract' {
     It 'documents exact public asset names while retaining Chinese build sources' {
         $expectedAssets = [string[]]@($script:installerPublicFileName, $script:manualPublicFileName, 'RELEASE-NOTES.md', 'BUILD-INFO.json', 'LICENSE.txt', 'SHA256SUMS.txt')
         foreach ($relativePath in @('docs/BUILD.md', 'docs/BUILD.en.md', 'docs/RELEASE_NOTES_0.1.1.md', 'docs/RELEASE_NOTES_0.1.1.en.md', 'docs/RELEASE_NOTES_0.1.5.md', 'docs/RELEASE_NOTES_0.1.5.en.md')) {
-            $text = Get-Content -Raw -LiteralPath (Join-Path $repoRoot $relativePath) -Encoding UTF8
+            $text = Get-Content -Raw -LiteralPath (Join-Path $script:repoRoot $relativePath) -Encoding UTF8
             $assetMatches = [regex]::Matches($text, '(?m)^\s*(?<index>\d+)\.\s+`(?<name>[^`]+)`\s*$')
             $actualIndexes = @($assetMatches | ForEach-Object { [int]$_.Groups['index'].Value })
             $actualAssets = @($assetMatches | ForEach-Object { $_.Groups['name'].Value })
@@ -249,7 +249,7 @@ Describe 'Cherrug release bundle contract' {
         }
 
         foreach ($relativePath in @('docs/RELEASE_NOTES_0.1.1.md', 'docs/RELEASE_NOTES_0.1.1.en.md')) {
-            $text = Get-Content -Raw -LiteralPath (Join-Path $repoRoot $relativePath) -Encoding UTF8
+            $text = Get-Content -Raw -LiteralPath (Join-Path $script:repoRoot $relativePath) -Encoding UTF8
             $text.Contains($script:installerSourceFileName) | Should -Be $false
             $text.Contains($script:manualSourceFileName) | Should -Be $false
         }
@@ -258,7 +258,7 @@ Describe 'Cherrug release bundle contract' {
         $manualSourcePublicListPattern = '(?m)^\s*\d+\.\s+`' + [regex]::Escape($script:manualSourceFileName) + '`\s*$'
 
         foreach ($relativePath in @('docs/BUILD.md', 'docs/BUILD.en.md')) {
-            $text = Get-Content -Raw -LiteralPath (Join-Path $repoRoot $relativePath) -Encoding UTF8
+            $text = Get-Content -Raw -LiteralPath (Join-Path $script:repoRoot $relativePath) -Encoding UTF8
             $text.Contains("artifacts\installer\$script:installerSourceFileName") | Should -Be $true
             $text.Contains("artifacts\manual\$script:manualSourceFileName") | Should -Be $true
             ($text -notmatch $installerSourcePublicListPattern) | Should -Be $true
@@ -270,7 +270,7 @@ Describe 'Cherrug release bundle contract' {
         $text = Get-Content -Raw -LiteralPath $script:releaseScriptPath -Encoding UTF8
         foreach ($required in @(
                 '[string] $LicensePath',
-                "`$LicensePath = Join-Path `$repoRoot 'LICENSE'",
+                "`$LicensePath = Join-Path `$script:repoRoot 'LICENSE'",
                 '$licenseSource = Assert-CherrugOrdinaryFile',
                 '-LiteralPath ([IO.Path]::GetFullPath($LicensePath))',
                 "-Role 'Project MIT license source'",

@@ -222,8 +222,8 @@ Describe 'Cherrug 0.1.12 version consistency' {
                     $node.Value -ceq 'RELEASE_NOTES_0.1.12.md'
                 }, $true))
         ($releaseNotes.Count -ge 1) | Should -Be $true
-        (Get-Content -Raw -LiteralPath $path -Encoding UTF8 -NotMatch 'RELEASE_NOTES_0\.1\.0\.md') |
-            Should -Be 0
+        $content = Get-Content -Raw -LiteralPath $path -Encoding UTF8
+        ($content -notmatch 'RELEASE_NOTES_0\.1\.0\.md') | Should -Be $true
     }
 
     It 'derives Build-Installer release inputs and output from one current version' {
@@ -306,8 +306,8 @@ Describe 'Cherrug 0.1.12 version consistency' {
         $notesAssignments.Count | Should -Be 1
         $notesAssignments[0].Right.Extent.Text |
             Should -Match 'docs\\RELEASE_NOTES_\$Version\.md'
-        (Get-Content -Raw -LiteralPath $path -Encoding UTF8 -NotMatch 'RELEASE_NOTES_0\.1\.1\.md') |
-            Should -Be 0
+        $content = Get-Content -Raw -LiteralPath $path -Encoding UTF8
+        ($content -notmatch 'RELEASE_NOTES_0\.1\.1\.md') | Should -Be $true
     }
 
     It 'preserves both 0.1.0 ownership fixtures as historical records' {
