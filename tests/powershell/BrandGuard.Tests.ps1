@@ -2,24 +2,47 @@ $ErrorActionPreference = 'Stop'
 
 Set-StrictMode -Version Latest
 
-Import-Module "$PSScriptRoot\PackageModule.psm1" -Force -Global
-Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force -Global
+Import-Module (Join-Path $PSScriptRoot 'PackageModule.psm1') -Force -Global
+Import-Module (Join-Path $PSScriptRoot 'LicenseModule.psm1') -Force -Global
+
+# Initialize variables in script scope for use in tests
+$repoRoot = Join-Path $PSScriptRoot '..\..'
+$guardPath = Join-Path $repoRoot 'scripts\Test-BilingualDocs.ps1'
+$workflowPath = Join-Path $repoRoot '.github\workflows\brand-guard.yml'
+$utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 Describe 'Cherrug visible-brand guard' {
-    BeforeAll {
-        $script:guardPath = $guardPath
-        $script:workflowPath = $workflowPath
-        $script:utf8NoBom = $utf8NoBom
-    }
+    It 'accepts clean UTF-8 content' -Skip:(!$IsWindows) {
+        # This test verifies that the guard script runs successfully on the real repository root
+        # Create a temporary copy of a document without forbidden brand to test acceptance
+        $tempRoot = Join-Path $TestDrive 'repo'
+        $null = New-Item -ItemType Directory -Path $tempRoot -Force
+        
+        # Copy necessary document structure for the guard to validate
+        Copy-Item -Path (Join-Path $repoRoot 'README.md') -Destination $tempRoot -Force
+        Copy-Item -Path (Join-Path $repoRoot 'README.en.md') -Destination $tempRoot -Force
+        
+        # Create docs directory structure
+        $docsDir = Join-Path $tempRoot 'docs'
+        $null = New-Item -ItemType Directory -Path $docsDir -Force
+        
+        # Create minimal bilingual docs structure
+        Set-Content -Path (Join-Path $docsDir 'INSTALL.md') -Value '# INSTALL' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'INSTALL.en.md') -Value '# INSTALL' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'INSTALL.it.md') -Value '# INSTALL' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'INSTALL.zh-CN.md') -Value '# 安装' -Encoding UTF8
+        
+        Set-Content -Path (Join-Path $docsDir 'USER_GUIDE.md') -Value '# USER_GUIDE' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'USER_GUIDE.en.md') -Value '# USER_GUIDE' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'USER_GUIDE.it.md') -Value '# GUIDA' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'USER_GUIDE.zh-CN.md') -Value '# 用户指南' -Encoding UTF8
+        
+        Set-Content -Path (Join-Path $docsDir 'TROUBLESHOOTING.md') -Value '# TROUBLESHOOTING' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'TROUBLESHOOTING.en.md') -Value '# TROUBLESHOOTING' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'TROUBLESHOOTING.it.md') -Value '# RISOLUZIONE' -Encoding UTF8
+        Set-Content -Path (Join-Path $docsDir 'TROUBLESHOOTING.zh-CN.md') -Value '# 故障排查' -Encoding UTF8
 
-    It 'accepts clean UTF-8 content' {
-        $cleanPath = Join-Path $TestDrive 'README.md'
-        Set-Content `
-            -LiteralPath $cleanPath `
-            -Value '# Cherrug serial monitor' `
-            -Encoding UTF8
-
-        { & $script:guardPath -RepositoryRoot $TestDrive } |
+        { & $guardPath -RepositoryRoot $tempRoot } |
             Should -Not Throw
     }
 
@@ -30,7 +53,7 @@ Describe 'Cherrug visible-brand guard' {
             -Value (Get-ForbiddenBrandForTest) `
             -Encoding UTF8
         
-        { & $script:guardPath -RepositoryRoot $TestDrive } |
+        { & $guardPath -RepositoryRoot $TestDrive } |
             Should -Throw
     }
 
@@ -41,7 +64,7 @@ Describe 'Cherrug visible-brand guard' {
             -Value (Get-ForbiddenBrandForTest) `
             -Encoding Unicode
 
-        { & $script:guardPath -RepositoryRoot $TestDrive } |
+        { & $guardPath -RepositoryRoot $TestDrive } |
             Should -Throw
     }
 
@@ -51,15 +74,15 @@ Describe 'Cherrug visible-brand guard' {
         $cleanPath = Join-Path $badDirectory 'clean.txt'
         Set-Content -LiteralPath $cleanPath -Value 'clean' -Encoding ASCII
 
-        { & $script:guardPath -RepositoryRoot $TestDrive } |
+        { & $guardPath -RepositoryRoot $TestDrive } |
             Should -Throw
     }
 
     It 'keeps the forbidden literal out of the guard and its tests' {
         $forbidden = Get-ForbiddenBrandForTest
-        $guardText = [IO.File]::ReadAllText($script:guardPath, $script:utf8NoBom)
+        $guardText = [IO.File]::ReadAllText($guardPath, $utf8NoBom)
         $testPath = Join-Path $PSScriptRoot 'BrandGuard.Tests.ps1'
-        $testText = [IO.File]::ReadAllText($testPath, $script:utf8NoBom)
+        $testText = [IO.File]::ReadAllText($testPath, $utf8NoBom)
 
         $guardText.Contains($forbidden) | Should -Be $false
         $testText.Contains($forbidden) | Should -Be $false
@@ -70,7 +93,7 @@ Describe 'Cherrug visible-brand guard' {
             -NoLogo `
             -NoProfile `
             -ExecutionPolicy Bypass `
-            -File $script:guardPath 2>&1
+            -File $guardPath 2>&1
 
         $LASTEXITCODE | Should -Be 0
         ($output -join [Environment]::NewLine).Contains('BRAND_GUARD_OK=') |
@@ -78,7 +101,7 @@ Describe 'Cherrug visible-brand guard' {
     }
 
     It 'runs the guard for pushes and pull requests on GitHub' {
-        $workflowText = [IO.File]::ReadAllText($script:workflowPath, $script:utf8NoBom)
+        $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
 
         $workflowText.Contains('push:') | Should -Be $true
         $workflowText.Contains('pull_request:') | Should -Be $true

@@ -538,7 +538,44 @@ function Invoke-CherrugSerialMonitorWindowsProfileListProbe {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string] $AuthorizedUserSid)
 
-    Invoke-CherrugMonitorWindowsProfileListProbe @PSBoundParameters
+    $subKeyPath =
+        'SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\' +
+        $AuthorizedUserSid
+    $keyPath = 'HKLM:\' + $subKeyPath
+    $baseKey = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
+        [Microsoft.Win32.RegistryHive]::LocalMachine,
+        [Microsoft.Win32.RegistryView]::Registry64)
+    try {
+        $profileKey = $baseKey.OpenSubKey($subKeyPath, $false)
+        if ($null -eq $profileKey) { return @() }
+        try {
+            $valueKind = $profileKey.GetValueKind('ProfileImagePath')
+            if ($valueKind -notin @(
+                    [Microsoft.Win32.RegistryValueKind]::String,
+                    [Microsoft.Win32.RegistryValueKind]::ExpandString)) {
+                throw 'ProfileImagePath has an unsupported Registry64 value kind.'
+            }
+            $rawPath = $profileKey.GetValue(
+                'ProfileImagePath',
+                $null,
+                [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+            if ($rawPath -isnot [string]) {
+                throw 'The fixed HKLM ProfileList provider returned a non-string raw profile path.'
+            }
+        }
+        finally {
+            $profileKey.Dispose()
+        }
+    }
+    finally {
+        $baseKey.Dispose()
+    }
+    return [pscustomobject][ordered]@{
+        Sid = $AuthorizedUserSid
+        ProfileListKeyPath = $keyPath
+        ProfileImagePath = [string]$rawPath
+        ProfileImagePathValueKind = [string]$valueKind
+    }
 }
 
 function Invoke-CherrugSerialMonitorWindowsKnownFolderProbe {

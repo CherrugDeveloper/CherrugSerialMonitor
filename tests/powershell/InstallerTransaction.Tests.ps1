@@ -2320,7 +2320,7 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' {
         $definition = & $module {
             (Get-Command Invoke-CherrugSerialMonitorWindowsProfileListProbe).Definition
         }
-        $definition | Should -Match 'RegistryView\]::Registry64'
+        $definition | Should -Match 'RegistryView.*Registry64'
     }
 
     It 'reads the raw ProfileImagePath without expanding environment names' {

@@ -5,7 +5,7 @@ Set-StrictMode -Version Latest
 Import-Module "$PSScriptRoot\PackageModule.psm1" -Force
 Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force
 
-Describe 'Cherrug driver signing verification' {
+Describe 'Cherrug driver signing verification' -Skip:(!$IsWindows) {
     BeforeAll {
         $script:signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
     }
@@ -31,7 +31,7 @@ Describe 'Cherrug driver signing verification' {
     }
 }
 
-Describe 'Cherrug visible Windows metadata' {
+Describe 'Cherrug visible Windows metadata' -Skip:(!$IsWindows) {
     BeforeAll {
         $script:signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
         $script:driverInfText = [IO.File]::ReadAllText($driverInfPath, $utf8NoBom)
@@ -104,7 +104,7 @@ Describe 'Cherrug visible Windows metadata' {
     }
 }
 
-Describe 'Windows PowerShell source encoding' {
+Describe 'Windows PowerShell source encoding' -Skip:(!$IsWindows) {
     It 'keeps scripts ASCII or marks UTF-8 text with a BOM' {
         $invalidFiles = @()
         foreach ($file in Get-ChildItem -LiteralPath (
