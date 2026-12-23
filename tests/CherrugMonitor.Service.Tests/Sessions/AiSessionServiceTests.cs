@@ -75,10 +75,10 @@ public sealed class AiSessionServiceTests
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         var waitRequest = WaitRequest(context.SessionId, timeoutSeconds: 60) with { AfterSequence = "1" };
 
-        context.Notifications.OnRegister = _ =>
+        context.Notifications.OnRegister = sessionId =>
         {
             _ = context.Store.AppendAsync([CreateEvent(7, [0xA5])]);
-            context.Notifications.Publish(context.SessionId);
+            context.Notifications.Publish(sessionId);
         };
 
         AiEventPage page = await context.Service.WaitAsync(
