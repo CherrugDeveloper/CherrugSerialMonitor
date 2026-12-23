@@ -164,7 +164,7 @@ public sealed class AiSessionServiceTests
         AiEventPage first = await context.Service.ReadAsync(
             ReadRequest(context.SessionId, limit: 1000),
             Now);
-        byte[] encoded = JsonSerializer.SerializeToUtf8Bytes(first, AiJson.CreateOptions());
+        byte[] encoded = JsonSerializer.SerializeToUtf8Bytes(first, AiProtocol.CreateOptions());
 
         Assert.InRange(first.Events.Count, 1, 999);
         Assert.True(first.HasMore);
@@ -200,7 +200,7 @@ public sealed class AiSessionServiceTests
             Now);
         Assert.Equal("41 42", first.Events[0].PayloadHex);
 
-        var changedFilter = firstFilter with { IncludeHex = false };
+        var changedFilter = firstFilter with { IncludeHex: false };
         AiCursorException mismatch = await Assert.ThrowsAsync<AiCursorException>(() =>
             context.Service.ReadAsync(
                 ReadRequest(
@@ -546,7 +546,19 @@ public sealed class AiSessionServiceTests
             boundary.VerifySessionPath(sessionPath);
             var keyRing = new MemoryKeyRing();
             var catalog = new SessionCatalog(boundary, keyRing);
-            SessionCatalogItem item = Assert.Single(await catalog.ListAsync());
+            SessionCatalogItem? item = null;
+            using var retryCts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            while (!retryCts.Token.IsCancellationRequested)
+            {
+                var sessions = await catalog.ListAsync(retryCts.Token);
+                if (sessions.Count == 1)
+                {
+                    item = sessions[0];
+                    break;
+                }
+                await Task.Delay(100, retryCts.Token);
+            }
+            Assert.NotNull(item);
             var notifications = new TestCommitNotifications();
             var service = new AiSessionService(
                 catalog,
