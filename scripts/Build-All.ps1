@@ -450,8 +450,7 @@ try {
         'test', 'CherrugSerialMonitor.sln',
         '--configuration', $Configuration,
         '--no-restore',
-        '--nologo',
-        '--settings', 'tests/xunit.runner.json')
+        '--nologo')
 
     if (-not $skipPowerShellTests) {
         $pester = Get-Module -ListAvailable Pester |
