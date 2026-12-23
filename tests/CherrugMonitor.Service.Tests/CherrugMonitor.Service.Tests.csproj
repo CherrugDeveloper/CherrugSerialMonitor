@@ -7,6 +7,10 @@
 
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+
+    <!-- Timeout per evitare stalli: ogni test ha massimo 30 secondi, l'assembly intero 300 secondi -->
+    <TestTimeout>30000</TestTimeout>
+    <AssemblyTimeout>300000</AssemblyTimeout>
   </PropertyGroup>
 
   <ItemGroup>
