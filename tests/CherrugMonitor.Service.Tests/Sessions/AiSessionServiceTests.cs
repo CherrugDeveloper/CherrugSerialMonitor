@@ -70,11 +70,13 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Wait_reads_after_a_commit_notification_not_from_in_memory_events()
     {
-        await using var context = await SessionContext.CreateAsync([]);
+        // Start with an initial event so the session file is created and catalogued
+        await using var context = await SessionContext.CreateAsync([CreateEvent(1, [0x01])]);
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var waitRequest = WaitRequest(context.SessionId, timeoutSeconds: 30) with { AfterSequence = "1" };
         Task<AiEventPage> waiting = context.Service.WaitAsync(
             "client-commit",
-            WaitRequest(context.SessionId, timeoutSeconds: 30),
+            waitRequest,
             Now,
             cancellation.Token);
 
