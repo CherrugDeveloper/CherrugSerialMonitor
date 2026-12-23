@@ -29,10 +29,10 @@ $pairs = [ordered]@{
     'docs/RELEASE_NOTES_0.1.8.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.8.en.md'
     'docs/RELEASE_NOTES_0.1.9.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.9.en.md'
     'docs/RELEASE_NOTES_0.1.10.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.10.en.md'
-    # RELEASE_NOTES_0.1.13 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
-    'docs/RELEASE_NOTES_0.1.13.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
-    'docs/RELEASE_NOTES_0.1.13.it.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
-    'docs/RELEASE_NOTES_0.1.13.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
+    # RELEASE_NOTES_0.1.15 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
+    'docs/RELEASE_NOTES_0.1.15.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
+    'docs/RELEASE_NOTES_0.1.15.it.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
+    'docs/RELEASE_NOTES_0.1.15.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
 }
 
 # Additional pairs for release notes with Chinese characters in the base file

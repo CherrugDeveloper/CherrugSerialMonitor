@@ -31,9 +31,9 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
             $docPairs['docs/RELEASE_NOTES_0.1.8.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.8.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.9.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.9.en.md'
             $docPairs['docs/RELEASE_NOTES_0.1.10.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.10.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.13.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.13.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.13.it.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.13.en.md'
-            $docPairs['docs/RELEASE_NOTES_0.1.13.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.13.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.15.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.15.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.15.it.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.15.en.md'
+            $docPairs['docs/RELEASE_NOTES_0.1.15.zh-CN.md'] | Should -Be 'docs/RELEASE_NOTES_0.1.15.en.md'
         }
     }
 
