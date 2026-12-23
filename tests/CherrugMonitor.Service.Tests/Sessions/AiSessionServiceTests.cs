@@ -73,7 +73,7 @@ public sealed class AiSessionServiceTests
         // Start with an initial event so the session file is created and catalogued
         await using var context = await SessionContext.CreateAsync([CreateEvent(1, [0x01])]);
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(60));
-        var waitRequest = WaitRequest(context.SessionId, timeoutSeconds: 60) with { AfterSequence = "1" };
+        var waitRequest = WaitRequest(context.SessionId, timeoutSeconds: 60) with { AfterSequence = "1", AllowUnverifiedSeek = true };
 
         context.Notifications.OnRegister = sessionId =>
         {
