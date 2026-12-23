@@ -5,11 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.13] - 2026-12-22
+## [0.1.14] - 2026-12-23
 
 ### Fixed
-- Exported `New-CherrugSerialMonitorWindowsOwnershipProbeCapability` in `scripts/CherrugSerialMonitor.InstallHelpers.psm1` to resolve `CommandNotFoundException` during Pester tests.
-- Added missing wrapper function `Invoke-CherrugSerialMonitorWindowsProfilePathExpansionProbe` in `scripts/CherrugSerialMonitor.InstallHelpers.psm1` to ensure correct naming convention and test compatibility.
+- Fixed Pester test mock mismatch in `tests/powershell/InstallerTransaction.Tests.ps1` where `$profileListProbe` was returning all captured records without filtering by SID, causing `Resolve-CherrugMonitorAuthorizedUser` tests to fail. The mock now correctly filters records by `AuthorizedUserSid` parameter matching the `Sid` property.
+- Fixed `RuntimeException` and `ParameterBindingValidationException` in Pester tests by explicitly using `-Global` for module imports and ensuring proper variable scoping in `DriverSigning.Tests.ps1`, `Package.Tests.ps1`, `License.Tests.ps1`, and `BilingualDocs.Tests.ps1`.
+- Standardized variable naming (`$repoRoot`, `$utf8NoBom`) across PowerShell test files to ensure strict-mode compliance.
 
 ## [0.1.11] - 2026-12-20
 

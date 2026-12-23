@@ -10,9 +10,9 @@ if (-not $PSScriptRoot) {
 }
 Write-Host "DEBUG: Package.Tests.ps1 - PSScriptRoot='$PSScriptRoot'"
 
-Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force
-Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force
-Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force
+Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
+Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
+Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force -Global
 
 # Create variables in script scope
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
