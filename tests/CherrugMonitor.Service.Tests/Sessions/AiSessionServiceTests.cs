@@ -74,21 +74,19 @@ public sealed class AiSessionServiceTests
         await using var context = await SessionContext.CreateAsync([CreateEvent(1, [0x01])]);
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         var waitRequest = WaitRequest(context.SessionId, timeoutSeconds: 60) with { AfterSequence = "1" };
-        Task<AiEventPage> waiting = context.Service.WaitAsync(
+
+        context.Notifications.OnRegister = _ =>
+        {
+            _ = context.Store.AppendAsync([CreateEvent(7, [0xA5])]);
+            context.Notifications.Publish(context.SessionId);
+        };
+
+        AiEventPage page = await context.Service.WaitAsync(
             "client-commit",
             waitRequest,
             Now,
             cancellation.Token);
 
-        using (var registrationCts = new CancellationTokenSource(TimeSpan.FromSeconds(60)))
-        {
-            await context.Notifications.Registered.Task.WaitAsync(registrationCts.Token);
-        }
-
-        await context.Store.AppendAsync([CreateEvent(7, [0xA5])]);
-        context.Notifications.Publish(context.SessionId);
-
-        AiEventPage page = await waiting;
         Assert.Single(page.Events);
         Assert.Equal("pQ==", page.Events[0].PayloadBase64);
         Assert.Equal(1, context.Notifications.WaitCalls);
