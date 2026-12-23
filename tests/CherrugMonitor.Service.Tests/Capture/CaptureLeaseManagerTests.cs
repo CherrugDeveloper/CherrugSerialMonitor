@@ -957,7 +957,7 @@ public sealed class CaptureLeaseManagerTests
             [System.Runtime.CompilerServices.EnumeratorCancellation]
             CancellationToken cancellationToken)
         {
-            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
             yield break;
         }
 
@@ -989,7 +989,7 @@ public sealed class CaptureLeaseManagerTests
             [System.Runtime.CompilerServices.EnumeratorCancellation]
             CancellationToken cancellationToken)
         {
-            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
             yield break;
         }
 
@@ -1029,7 +1029,7 @@ public sealed class CaptureLeaseManagerTests
             [System.Runtime.CompilerServices.EnumeratorCancellation]
             CancellationToken cancellationToken)
         {
-            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
             yield break;
         }
 
@@ -1053,7 +1053,7 @@ public sealed class CaptureLeaseManagerTests
             [System.Runtime.CompilerServices.EnumeratorCancellation]
             CancellationToken cancellationToken)
         {
-            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
             yield break;
         }
 
@@ -1079,7 +1079,7 @@ public sealed class CaptureLeaseManagerTests
             [System.Runtime.CompilerServices.EnumeratorCancellation]
             CancellationToken cancellationToken)
         {
-            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
             yield break;
         }
 
