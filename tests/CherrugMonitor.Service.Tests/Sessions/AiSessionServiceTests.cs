@@ -80,8 +80,8 @@ public sealed class AiSessionServiceTests
             Now,
             cancellation.Token);
 
-        await context.Notifications.Registered.Task.WaitAsync(cancellation.Token);
-        await context.Store.AppendAsync([CreateEvent(7, [0xA5])], cancellation.Token);
+        await context.Notifications.Registered.Task;
+        await context.Store.AppendAsync([CreateEvent(7, [0xA5])]);
         context.Notifications.Publish(context.SessionId);
 
         AiEventPage page = await waiting;
