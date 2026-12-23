@@ -14,9 +14,9 @@ Cherrug Serial Monitor is a free and open-source (MIT-licensed) serial port moni
 
 The kernel-level filter driver copies only completed read, write, and control events; the desktop application does not directly open or hold the COM port being monitored; the WPF interface, CLI and MCP support manual inspection, automation and AI-assisted hardware/software debugging. Compatible with Windows 10/11 x64 and Windows Server 2019/2022/2025/2026 x64.
 
-The current version is `0.1.13`, released under the MIT license. Personal and commercial use (including profit and sale purposes), modifications, redistribution, licensing and sale are permitted. Distributing copies or substantial portions of the software requires maintaining attribution `Copyright (c) 2026 qingningmneg` and the MIT license notice. This project is a branch of `CherrugDeveloper` of the original project `qingningmneg`.
+The current version is `0.1.15`, released under the MIT license. Personal and commercial use (including profit and sale purposes), modifications, redistribution, licensing and sale are permitted. Distributing copies or substantial portions of the software requires maintaining attribution `Copyright (c) 2026 qingningmneg` and the MIT license notice. This project is a branch of `CherrugDeveloper` of the original project `qingningmneg`.
 
-See the [0.1.13 release notes](docs/RELEASE_NOTES_0.1.13.en.md).
+See the [0.1.15 release notes](docs/RELEASE_NOTES_0.1.15.en.md).
 
 ## 3 Minutes to Start Monitoring
 
@@ -54,7 +54,7 @@ If the list is empty, verify that you clicked "Start" and that the original soft
 
 Server Core does not install the WPF desktop application. Only the driver, background service, AI/CLI interface and documentation are installed. The installer rejects x86 builds, ARM64 builds, unknown Windows Server versions and environments with Secure Boot enabled.
 
-See the [0.1.13 release notes](docs/RELEASE_NOTES_0.1.13.en.md).
+See the [0.1.15 release notes](docs/RELEASE_NOTES_0.1.15.en.md).
 
 ## Differences from Traditional Serial Terminal/Assistant
 
@@ -104,6 +104,7 @@ The code, protocols, session formats, installation flows and interfaces of this 
 
 ## Version History
 
+- **0.1.15** (2026-12-23): Version update to 0.1.15
 - **0.1.8** (2026-12-17): Version update with minor fixes and SQLite Security Update
 - **0.1.7** (2026-12-17): Version update with minor fixes
 - **0.1.6** (2026-12-16): Integrity update and fixes

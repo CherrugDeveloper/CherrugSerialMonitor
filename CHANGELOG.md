@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.15] - 2026-12-23
 
+### Changed
+- Updated version from 0.1.13 to 0.1.15 in installer `CherrugSerialMonitor.iss`, `UninstallWorkBuilder.cs`, `UninstallWorkBuilderTests.cs`, and `package.json`.
+- Updated release notes with `RELEASE_NOTES_0.1.15.*` files.
+
 ### Fixed
 - Fixed test "stuck" condition in `CherrugMonitor.Service.Tests` where tests passed but assembly timeout was exceeded (378s vs 300s) due to background tasks not being properly cancelled. Added connection timeout (30s) to `PipeServer.ListenAsync()` and client operation timeout (60s) to `PipeServer.HandleClientAsync()`. Improved `ClientSession.Dispose()` idempotency. Added timeout to `Registered.Task` wait in `AiSessionServiceTests`. Updated `xunit.runner.json` with `assemblyTimeout: 600000` and `testTimeout: 60000`.
 - Fixed C# compilation errors in `AiSessionServiceTests.cs` caused by incorrect method name `AiProtocol.CreateOptions()` which should be `AiJson.CreateOptions()`. The `CreateOptions()` method exists on `AiJson` class, not `AiProtocol`.

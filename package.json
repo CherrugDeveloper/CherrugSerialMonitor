@@ -1,25 +1,5 @@
 {
-  "name": "cherrugserialmonitor",
-  "version": "0.1.13",
-  "description": "Cherrug Serial Monitor - Serial port communication monitoring tool",
-  "productName": "Cherrug串口监控",
-  "author": "Cherrug Serial Monitor",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/CherrugDeveloper/CherrugSerialMonitor.git"
-  },
-  "bugs": {
-    "url": "https://github.com/CherrugDeveloper/CherrugSerialMonitor/issues"
-  },
-  "homepage": "https://github.com/CherrugDeveloper/CherrugSerialMonitor#readme",
-  "keywords": [
-    "serial-port",
-    "serial-monitor",
-    "communication",
-    "windows"
-  ],
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
-  }
+  "name": "CherrugSerialMonitor",
+  "version": "0.1.15",
+  "description": "CherrugSerialMonitor"
 }
