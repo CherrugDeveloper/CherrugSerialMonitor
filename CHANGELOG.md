@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Fixed test "stuck" condition in `CaptureLeaseManagerTests.cs` where mock `ReadAllAsync` implementations used `Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken)` causing MSBuild warning MSB5021 (build cancellation). Changed to `Task.Delay(TimeSpan.FromSeconds(1), cancellationToken)` for all mock capture sources: `PersistentCaptureSource`, `UnknownStatisticsCaptureSource`, `FailingRecoveryStopSource`, `ScriptedStatisticsFailureSource`, and `FailingStartSource`.
+- Fixed file system synchronization race condition in `AiSessionServiceTests.SessionContext.CreateAsync()` where `catalog.ListAsync()` returned an empty collection when called immediately after creating the session file. Added retry logic to wait up to 30 seconds for the catalog to discover the session file, polling every 100ms. This resolves build cancellation warnings (MSB5021) caused by test failure.
 
 ## [0.1.14] - 2026-12-23
 
