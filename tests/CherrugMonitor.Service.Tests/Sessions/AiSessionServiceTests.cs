@@ -80,7 +80,11 @@ public sealed class AiSessionServiceTests
             Now,
             cancellation.Token);
 
-        await context.Notifications.Registered.Task;
+        using (var registrationCts = new CancellationTokenSource(TimeSpan.FromSeconds(30)))
+        {
+            await context.Notifications.Registered.Task.WaitAsync(registrationCts.Token);
+        }
+
         await context.Store.AppendAsync([CreateEvent(7, [0xA5])]);
         context.Notifications.Publish(context.SessionId);
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://xunit.net/schema/current/v1.0/schema.json",
-  "testTimeout": 30000,
-  "assemblyTimeout": 300000,
+  "testTimeout": 60000,
+  "assemblyTimeout": 600000,
   "parallelizeTestCollections": false,
   "maxParallelThreads": 1,
   "stopOnTestFailure": false

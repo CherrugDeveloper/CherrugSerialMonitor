@@ -17,6 +17,9 @@ public sealed class PipeServer : BackgroundService
     public const int MaximumServerInstances = 4;
     internal const int OutboundQueueCapacity = 64;
 
+    private static readonly TimeSpan ConnectionTimeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan ClientOperationTimeout = TimeSpan.FromSeconds(60);
+
     private readonly CaptureCoordinator _coordinator;
     private readonly IWpfCaptureController _wpfCaptureController;
     private readonly IPortCatalog _portCatalog;
@@ -317,12 +320,29 @@ public sealed class PipeServer : BackgroundService
         while (!stoppingToken.IsCancellationRequested)
         {
             await using NamedPipeServerStream pipe = CreateServerStream(_pipeName);
+            using CancellationTokenSource connectionCancellation =
+                CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
             try
             {
-                await pipe.WaitForConnectionAsync(stoppingToken).ConfigureAwait(false);
+                Task connectionTask = pipe.WaitForConnectionAsync(connectionCancellation.Token);
+                Task connectionTimeoutTask = Task.Delay(ConnectionTimeout, connectionCancellation.Token);
+                Task connection = await Task.WhenAny(connectionTask, connectionTimeoutTask)
+                    .ConfigureAwait(false);
+                if (connection != connectionTask)
+                {
+                    // No client ever connected within the connection timeout.
+                    break;
+                }
+
+                await connectionTask.ConfigureAwait(false);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
+                break;
+            }
+            catch (OperationCanceledException)
+            {
+                // Connection timeout elapsed: no client connected.
                 break;
             }
 
@@ -343,11 +363,26 @@ public sealed class PipeServer : BackgroundService
 
         Task reader = ReadClientAsync(session, stoppingToken);
         Task writer = WriteClientAsync(session);
+        Task clientTask = Task.WhenAny(reader, writer);
 
         try
         {
-            await Task.WhenAny(reader, writer).ConfigureAwait(false);
+            using CancellationTokenSource operationCancellation =
+                CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
+            Task operationTimeoutTask = Task.Delay(ClientOperationTimeout, operationCancellation.Token);
+            Task completedTask = await Task.WhenAny(clientTask, operationTimeoutTask)
+                .ConfigureAwait(false);
+
             session.Disconnect();
+
+            if (completedTask == operationTimeoutTask)
+            {
+                _logger.LogWarning(
+                    "Client session {SessionId} timed out after {Timeout}.",
+                    sessionId,
+                    ClientOperationTimeout);
+            }
+
             await ObserveClientCompletionAsync(reader, sessionId, stoppingToken).ConfigureAwait(false);
             await ObserveClientCompletionAsync(writer, sessionId, stoppingToken).ConfigureAwait(false);
         }
@@ -715,6 +750,7 @@ public sealed class PipeServer : BackgroundService
             new(OutboundQueueCapacity);
         private readonly CancellationTokenSource _transportCancellation;
         private int _disconnecting;
+        private int _disposed;
 
         public ClientSession(
             long id,
@@ -757,7 +793,13 @@ public sealed class PipeServer : BackgroundService
             return true;
         }
 
-        public void Dispose() => _transportCancellation.Dispose();
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(ref _disposed, 1) == 0)
+            {
+                _transportCancellation.Dispose();
+            }
+        }
     }
 }
 
