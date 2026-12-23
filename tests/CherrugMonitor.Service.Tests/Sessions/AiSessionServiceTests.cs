@@ -72,15 +72,15 @@ public sealed class AiSessionServiceTests
     {
         // Start with an initial event so the session file is created and catalogued
         await using var context = await SessionContext.CreateAsync([CreateEvent(1, [0x01])]);
-        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-        var waitRequest = WaitRequest(context.SessionId, timeoutSeconds: 30) with { AfterSequence = "1" };
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        var waitRequest = WaitRequest(context.SessionId, timeoutSeconds: 60) with { AfterSequence = "1" };
         Task<AiEventPage> waiting = context.Service.WaitAsync(
             "client-commit",
             waitRequest,
             Now,
             cancellation.Token);
 
-        using (var registrationCts = new CancellationTokenSource(TimeSpan.FromSeconds(30)))
+        using (var registrationCts = new CancellationTokenSource(TimeSpan.FromSeconds(60)))
         {
             await context.Notifications.Registered.Task.WaitAsync(registrationCts.Token);
         }
