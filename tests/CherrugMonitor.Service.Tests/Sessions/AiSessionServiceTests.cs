@@ -77,8 +77,12 @@ public sealed class AiSessionServiceTests
 
         context.Notifications.OnRegister = sessionId =>
         {
-            _ = context.Store.AppendAsync([CreateEvent(7, [0xA5])]);
-            context.Notifications.Publish(sessionId);
+            Task.Run(async () =>
+            {
+                await Task.Delay(500);
+                await context.Store.AppendAsync([CreateEvent(7, [0xA5])]);
+                context.Notifications.Publish(sessionId);
+            });
         };
 
         AiEventPage page = await context.Service.WaitAsync(
