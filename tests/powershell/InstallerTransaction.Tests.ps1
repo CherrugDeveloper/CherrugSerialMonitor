@@ -444,19 +444,8 @@ function global:New-CherrugSerialMonitorRegisteredTestProbeCapability {
     }.GetNewClosure()
     $profileListProbe = {
         param($AuthorizedUserSid)
-        # Filter records by SID to match production behavior
-        $matchingRecords = @()
-        foreach ($record in $capturedRecords) {
-            $recordSid = $record.Sid
-            if ($recordSid -is [string] -and
-                [string]::Equals($recordSid, $AuthorizedUserSid, [StringComparison]::Ordinal)) {
-                $matchingRecords += $record
-            }
-        }
-        if ($matchingRecords.Count -ne 1) {
-            throw "ProfileList must contain exactly one record for '$AuthorizedUserSid'."
-        }
-        return $matchingRecords[0]
+        # Return all captured records, allowing production code to filter
+        return $capturedRecords
     }.GetNewClosure()
     $profilePathExpansionProbeAdapter = {
         param($AuthorizedUserSid, $RawProfileImagePath)
