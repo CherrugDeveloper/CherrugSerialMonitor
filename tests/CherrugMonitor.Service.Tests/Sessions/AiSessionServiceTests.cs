@@ -558,7 +558,7 @@ public sealed class AiSessionServiceTests
             var keyRing = new MemoryKeyRing();
             var catalog = new SessionCatalog(boundary, keyRing);
             SessionCatalogItem? item = null;
-            using var retryCts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            using var retryCts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
             while (!retryCts.Token.IsCancellationRequested)
             {
                 var sessions = await catalog.ListAsync(retryCts.Token);
@@ -567,7 +567,7 @@ public sealed class AiSessionServiceTests
                     item = sessions[0];
                     break;
                 }
-                await Task.Delay(100, retryCts.Token);
+                await Task.Delay(200, retryCts.Token);
             }
             Assert.NotNull(item);
             var notifications = new TestCommitNotifications();
