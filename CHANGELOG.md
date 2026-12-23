@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.15] - 2026-12-23
 
 ### Fixed
+- Fixed C# compilation errors in `AiSessionServiceTests.cs` caused by incorrect method name `AiProtocol.CreateOptions()` which should be `AiJson.CreateOptions()`. The `CreateOptions()` method exists on `AiJson` class, not `AiProtocol`.
+- Fixed C# compilation errors in `AiSessionServiceTests.cs` by replacing the `with` expression `firstFilter with { IncludeHex: false }` with a traditional record constructor, to work around a compiler issue on the local development environment. The `with` expression is valid C# 12.0 syntax.
 - Fixed test "stuck" condition in `CaptureLeaseManagerTests.cs` where mock `ReadAllAsync` implementations used `Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken)` causing MSBuild warning MSB5021 (build cancellation). Changed to `Task.Delay(TimeSpan.FromSeconds(1), cancellationToken)` for all mock capture sources: `PersistentCaptureSource`, `UnknownStatisticsCaptureSource`, `FailingRecoveryStopSource`, `ScriptedStatisticsFailureSource`, and `FailingStartSource`.
 - Fixed file system synchronization race condition in `AiSessionServiceTests.SessionContext.CreateAsync()` where `catalog.ListAsync()` returned an empty collection when called immediately after creating the session file. Added retry logic to wait up to 30 seconds for the catalog to discover the session file, polling every 100ms. This resolves build cancellation warnings (MSB5021) caused by test failure.
 

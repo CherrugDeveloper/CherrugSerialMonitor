@@ -164,7 +164,7 @@ public sealed class AiSessionServiceTests
         AiEventPage first = await context.Service.ReadAsync(
             ReadRequest(context.SessionId, limit: 1000),
             Now);
-        byte[] encoded = JsonSerializer.SerializeToUtf8Bytes(first, AiProtocol.CreateOptions());
+        byte[] encoded = JsonSerializer.SerializeToUtf8Bytes(first, AiJson.CreateOptions());
 
         Assert.InRange(first.Events.Count, 1, 999);
         Assert.True(first.HasMore);
@@ -200,7 +200,12 @@ public sealed class AiSessionServiceTests
             Now);
         Assert.Equal("41 42", first.Events[0].PayloadHex);
 
-        var changedFilter = firstFilter with { IncludeHex: false };
+        var changedFilter = new AiEventFilter(
+            DeviceIds: null,
+            Kinds: null,
+            FromUtc: null,
+            ToUtc: null,
+            IncludeHex: false);
         AiCursorException mismatch = await Assert.ThrowsAsync<AiCursorException>(() =>
             context.Service.ReadAsync(
                 ReadRequest(
