@@ -501,7 +501,7 @@ public sealed class ServiceClientTests
     public async Task Throwing_event_observer_does_not_stop_later_event_batches()
     {
         string pipeName = $"CherrugMonitor.App.Tests.{Guid.NewGuid():N}";
-        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+        using var cancellation = new CancellationTokenSource(TestTimeout);
         await using var commandServer = CreateServer(pipeName);
         await using var client = new ServiceClient(pipeName);
         int receivedCount = 0;
