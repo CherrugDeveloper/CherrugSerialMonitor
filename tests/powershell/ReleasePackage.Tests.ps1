@@ -1,4 +1,4 @@
-# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+﻿# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
 if (-not $PSScriptRoot) {
     $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 }

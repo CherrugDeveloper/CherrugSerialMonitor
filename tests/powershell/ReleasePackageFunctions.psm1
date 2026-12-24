@@ -1,4 +1,4 @@
-# ReleasePackageFunctions.psm1 - PowerShell functions extracted from ReleasePackage.Tests.ps1
+﻿# ReleasePackageFunctions.psm1 - PowerShell functions extracted from ReleasePackage.Tests.ps1
 # This module provides the necessary helper functions for Pester 6 compatibility on Linux
 
 $ErrorActionPreference = 'Stop'

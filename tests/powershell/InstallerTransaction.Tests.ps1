@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 if (-not $IsWindows) {
     Write-Host "Skipping Windows-specific tests on Linux"

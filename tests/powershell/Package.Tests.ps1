@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 # Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
 if (-not $PSScriptRoot) {

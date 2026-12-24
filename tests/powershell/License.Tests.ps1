@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 Import-Module (Join-Path $PSScriptRoot 'LicenseModule.psm1') -Force -Global
 Set-StrictMode -Version Latest

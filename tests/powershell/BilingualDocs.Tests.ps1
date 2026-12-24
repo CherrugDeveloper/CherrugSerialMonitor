@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $global:RepoRoot = $repoRoot
@@ -78,7 +78,7 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         Write-TestUtf8File -Path (Join-Path $root 'README.en.md') -Content (($safetyTerms -join "`n") + "`n")
         $message = Get-BilingualGuardError -Root $root
         $message | Should -Match 'README\.en\.md'
-        $message | Should -Match 'README\.it\.md'
+        $message | Should -Match 'README\.zh-CN\.md'
     }
 
     It 'rejects invalid UTF-8' {
