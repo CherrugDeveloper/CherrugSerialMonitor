@@ -1,7 +1,9 @@
 using CherrugMonitor.UninstallHelper.Execution;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class ProgramTests
 {
     [Fact]

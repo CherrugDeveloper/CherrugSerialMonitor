@@ -6,9 +6,11 @@ using System.Text.Json;
 using CherrugMonitor.App.Services;
 using CherrugMonitor.Core.Ipc;
 using CherrugMonitor.Core.Models;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.App.Tests.Services;
 
+[SupportedOSPlatform("windows")]
 public sealed class ServiceClientTests
 {
     private static readonly TimeSpan TestTimeout = TimeSpan.FromSeconds(10);

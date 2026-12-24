@@ -1,9 +1,11 @@
 using System.Security.AccessControl;
 using System.Security.Principal;
 using CherrugMonitor.UninstallHelper.Execution;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class ProtectedStateAclValidatorTests
 {
     private static readonly SecurityIdentifier SystemSid =
@@ -14,6 +16,7 @@ public sealed class ProtectedStateAclValidatorTests
     [Fact]
     public void Accepts_only_a_protected_SYSTEM_and_Administrators_descriptor()
     {
+        if (!OperatingSystem.IsWindows()) return;
         FileSecurity security = TrustedDescriptor();
 
         ProtectedStateAclValidator.Validate(security);
@@ -22,6 +25,7 @@ public sealed class ProtectedStateAclValidatorTests
     [Fact]
     public void Rejects_an_untrusted_owner()
     {
+        if (!OperatingSystem.IsWindows()) return;
         FileSecurity security = TrustedDescriptor();
         security.SetOwner(new SecurityIdentifier(
             WellKnownSidType.BuiltinUsersSid,
@@ -34,6 +38,7 @@ public sealed class ProtectedStateAclValidatorTests
     [Fact]
     public void Rejects_an_inheriting_descriptor()
     {
+        if (!OperatingSystem.IsWindows()) return;
         FileSecurity security = TrustedDescriptor();
         security.SetAccessRuleProtection(isProtected: false, preserveInheritance: true);
 
@@ -44,6 +49,7 @@ public sealed class ProtectedStateAclValidatorTests
     [Fact]
     public void Rejects_any_allow_rule_for_an_untrusted_principal()
     {
+        if (!OperatingSystem.IsWindows()) return;
         FileSecurity security = TrustedDescriptor();
         security.AddAccessRule(new FileSystemAccessRule(
             new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, domainSid: null),
@@ -57,6 +63,7 @@ public sealed class ProtectedStateAclValidatorTests
     [Fact]
     public void Rejects_a_missing_trusted_full_control_rule()
     {
+        if (!OperatingSystem.IsWindows()) return;
         var security = new FileSecurity();
         security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
         security.SetOwner(AdministratorsSid);
@@ -72,6 +79,7 @@ public sealed class ProtectedStateAclValidatorTests
     [Fact]
     public void Rejects_deny_or_partial_rules_even_for_trusted_principals()
     {
+        if (!OperatingSystem.IsWindows()) return;
         FileSecurity denied = TrustedDescriptor();
         denied.AddAccessRule(new FileSystemAccessRule(
             AdministratorsSid,

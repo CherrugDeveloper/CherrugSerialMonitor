@@ -1,9 +1,11 @@
 using System.ComponentModel;
 using Microsoft.Win32.SafeHandles;
 using CherrugMonitor.Service.Driver;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Driver;
 
+[SupportedOSPlatform("windows")]
 public sealed class WindowsDriverDeviceTests
 {
     [Fact]

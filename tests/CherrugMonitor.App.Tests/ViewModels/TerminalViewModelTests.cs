@@ -1,9 +1,11 @@
 using System.Collections.Immutable;
 using CherrugMonitor.App.ViewModels;
 using CherrugMonitor.Core.Models;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.App.Tests.ViewModels;
 
+[SupportedOSPlatform("windows")]
 public sealed class TerminalViewModelTests
 {
     [Fact]

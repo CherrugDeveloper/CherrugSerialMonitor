@@ -3,9 +3,11 @@ using System.Threading;
 using System.Windows;
 using CherrugMonitor.App.Localization;
 using CherrugMonitor.App.Services;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.App.Tests.Services;
 
+[SupportedOSPlatform("windows")]
 public sealed class WpfConfirmationServiceTests
 {
     [Theory]

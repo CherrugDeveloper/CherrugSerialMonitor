@@ -1,8 +1,10 @@
 using CherrugMonitor.UninstallHelper.Security;
 using System.Security.AccessControl;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class OwnershipPathProbeTests : IDisposable
 {
     private readonly string _root = Path.Combine(
@@ -18,6 +20,7 @@ public sealed class OwnershipPathProbeTests : IDisposable
     [Fact]
     public void Captures_an_existing_empty_directory_and_complete_ancestor_chain()
     {
+        if (!OperatingSystem.IsWindows()) return;
         string target = Path.Combine(_root, "empty");
         Directory.CreateDirectory(target);
 
@@ -51,6 +54,7 @@ public sealed class OwnershipPathProbeTests : IDisposable
     [Fact]
     public void Captures_a_nonexistent_target_from_its_nearest_existing_ancestor()
     {
+        if (!OperatingSystem.IsWindows()) return;
         string target = Path.Combine(_root, "missing", "child");
 
         OwnershipPathProbeResult result = OwnershipPathProbe.Capture(target);
@@ -70,6 +74,7 @@ public sealed class OwnershipPathProbeTests : IDisposable
     [Fact]
     public void Reports_a_nonempty_existing_directory_without_enumerating_recursively()
     {
+        if (!OperatingSystem.IsWindows()) return;
         string target = Path.Combine(_root, "nonempty");
         Directory.CreateDirectory(target);
         File.WriteAllText(Path.Combine(target, "sentinel.txt"), "do not remove");
@@ -83,6 +88,7 @@ public sealed class OwnershipPathProbeTests : IDisposable
     [Fact]
     public void Rejects_a_file_used_as_an_intermediate_ancestor()
     {
+        if (!OperatingSystem.IsWindows()) return;
         string blocker = Path.Combine(_root, "blocker");
         File.WriteAllText(blocker, "file");
 
@@ -93,6 +99,7 @@ public sealed class OwnershipPathProbeTests : IDisposable
     [Fact]
     public void Emits_a_typed_acl_profile_for_the_existing_boundary()
     {
+        if (!OperatingSystem.IsWindows()) return;
         OwnershipPathProbeResult result = OwnershipPathProbe.Capture(_root);
 
         Assert.False(string.IsNullOrWhiteSpace(result.AclProfile.OwnerSid));

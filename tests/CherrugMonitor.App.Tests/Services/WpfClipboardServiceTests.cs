@@ -1,7 +1,9 @@
 using CherrugMonitor.App.Services;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.App.Tests.Services;
 
+[SupportedOSPlatform("windows")]
 public sealed class WpfClipboardServiceTests
 {
     [Fact]

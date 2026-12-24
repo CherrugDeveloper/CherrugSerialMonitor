@@ -1,7 +1,9 @@
 using CherrugMonitor.Service.Ports;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Ports;
 
+[SupportedOSPlatform("windows")]
 public sealed class DeviceIdHasherTests
 {
     [Theory]

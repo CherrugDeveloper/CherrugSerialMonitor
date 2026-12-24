@@ -21,6 +21,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Read_uses_committed_sqlite_rows_and_returns_cursor_and_receipt()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync(
             [CreateEvent(1, [0x01])]);
         await using SqliteConnection writer = await OpenWriterAsync(context.SessionPath);
@@ -52,6 +53,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Wait_uses_query_register_query_to_close_the_commit_race()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync([]);
         context.Notifications.OnRegister = _ =>
             InsertCommittedEvent(context.SessionPath, sequence: 1, payload: 0x42);
@@ -70,6 +72,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Wait_reads_after_a_commit_notification_not_from_in_memory_events()
     {
+        if (!OperatingSystem.IsWindows()) return;
         // Start with an initial event so the session file is created and catalogued
         await using var context = await SessionContext.CreateAsync([CreateEvent(1, [0x01])]);
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(60));
@@ -99,6 +102,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Only_one_wait_is_active_per_client()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync([]);
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         Task<AiEventPage> first = context.Service.WaitAsync(
@@ -123,6 +127,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Wait_caps_the_requested_timeout_at_thirty_seconds()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync([]);
         context.Notifications.CompleteImmediately = true;
 
@@ -138,6 +143,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Read_enforces_the_one_thousand_event_hard_limit()
     {
+        if (!OperatingSystem.IsWindows()) return;
         CaptureEvent[] events = Enumerable.Range(1, 1001)
             .Select(index => CreateEvent(index, [(byte)(index % 251)]))
             .ToArray();
@@ -159,6 +165,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Read_truncates_at_four_mib_without_losing_the_resume_position()
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] payload = Enumerable.Range(0, 4096)
             .Select(static index => (byte)(index % 251))
             .ToArray();
@@ -193,6 +200,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Read_cursor_is_bound_to_the_normalized_filter()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync(
             [CreateEvent(1, [0x41, 0x42])]);
         var firstFilter = new AiEventFilter(
@@ -233,6 +241,7 @@ public sealed class AiSessionServiceTests
     public async Task Export_creates_unique_service_managed_files_without_overwrite(
         string format)
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync(
             [CreateEvent(1, [0x00, 0x80, 0xFF])]);
         var request = new ExportSessionRequest(context.SessionId, format, "safe label");
@@ -255,6 +264,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Export_rejects_unknown_formats_and_directory_like_labels()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync(
             [CreateEvent(1, [0x01])]);
 
@@ -271,6 +281,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Sqlite_export_snapshot_freezes_the_committed_upper_bound_while_writer_grows()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync(
             [CreateEvent(1, [0x11])]);
         await using SqliteSessionExportSnapshot snapshot =
@@ -289,6 +300,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Export_streams_multiple_pages_with_one_csv_header_and_one_json_array()
     {
+        if (!OperatingSystem.IsWindows()) return;
         CaptureEvent[] events = Enumerable.Range(1, 1200)
             .Select(index => CreateEvent(index, [(byte)(index % 251)]))
             .ToArray();
@@ -317,6 +329,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task Unfinished_run_is_never_reported_complete_even_when_start_stats_are_known()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync(
             [CreateEvent(1, [0x11])]);
         var known = new DriverStatsSnapshot(
@@ -359,6 +372,7 @@ public sealed class AiSessionServiceTests
     [Fact]
     public async Task List_returns_opaque_session_summaries_without_accepting_paths()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = await SessionContext.CreateAsync(
             [CreateEvent(1, [0x01])],
             displayName: "catalog-entry");

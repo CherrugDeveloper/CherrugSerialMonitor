@@ -2,9 +2,11 @@ using CherrugMonitor.Core.Ai;
 using CherrugMonitor.Service.Capture;
 using CherrugMonitor.Service.Hosting;
 using Microsoft.Extensions.Logging.Abstractions;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Hosting;
 
+[SupportedOSPlatform("windows")]
 public sealed class CaptureServiceStartupTests
 {
     [Fact]

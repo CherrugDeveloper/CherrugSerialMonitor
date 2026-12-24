@@ -1,8 +1,10 @@
 using CherrugMonitor.Service.Ports;
 using Microsoft.Extensions.Logging;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Ports;
 
+[SupportedOSPlatform("windows")]
 public sealed class ResilientPortCatalogTests
 {
     [Fact]

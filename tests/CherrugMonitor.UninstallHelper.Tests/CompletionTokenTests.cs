@@ -2,9 +2,11 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using CherrugMonitor.UninstallHelper.Completion;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class CompletionTokenTests
 {
     private static readonly Guid InstallId =
@@ -223,6 +225,7 @@ public sealed class CompletionTokenTests
     [Fact]
     public void DPAPI_LocalMachine_record_round_trips_without_serializing_plaintext_key()
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
 
         ProtectedCompletionKey record = CompletionKeyProtection.Protect(key);
@@ -243,6 +246,7 @@ public sealed class CompletionTokenTests
     [InlineData("blob-hash")]
     public void Rejects_tampered_DPAPI_key_records(string field)
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         ProtectedCompletionKey original = CompletionKeyProtection.Protect(key);
         ProtectedCompletionKey record = field switch

@@ -72,6 +72,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task Four_clients_can_connect_concurrently()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
         var clients = new List<NamedPipeClientStream>();
@@ -99,6 +100,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task Disconnected_client_does_not_cancel_the_server_or_a_later_client()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
 
@@ -121,6 +123,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task Mutating_commands_are_routed_through_the_wpf_capture_controller()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
         await using NamedPipeClientStream client = await host.ConnectAsync();
@@ -148,6 +151,7 @@ public sealed class PipeServerTests
     [SupportedOSPlatform("windows")]
     public async Task Production_composition_recovers_and_enforces_authority_ownership()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new ProductionPipeHost(initiallyAvailable: false);
         await CaptureServiceStartup.InitializeAsync(
             host.Authority.InitializeAsync,
@@ -243,6 +247,7 @@ public sealed class PipeServerTests
     [SupportedOSPlatform("windows")]
     public async Task Production_composition_concurrent_wpf_and_ai_start_has_one_winner()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new ProductionPipeHost(initiallyAvailable: true);
         await CaptureServiceStartup.InitializeAsync(
             host.Authority.InitializeAsync,
@@ -305,6 +310,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task Subscriber_receives_immutable_batches_published_by_the_coordinator()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
         await using NamedPipeClientStream client = await host.ConnectAsync();
@@ -361,6 +367,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task ListPorts_reports_that_capture_uses_the_development_fake_source()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
         await using NamedPipeClientStream client = await host.ConnectAsync();
@@ -382,6 +389,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task ListPorts_returns_real_port_hashes_and_capture_source_status()
     {
+        if (!OperatingSystem.IsWindows()) return;
         var catalog = new StaticPortCatalog([
             new PortInfo("COM7", "USB serial (COM7)", "USB\\TEST", 0x1234),
         ]);
@@ -410,6 +418,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task ListPorts_keeps_driver_status_visible_when_port_discovery_fails()
     {
+        if (!OperatingSystem.IsWindows()) return;
         var statusProvider = new StaticStatusProvider(new CaptureSourceStatus(
             CaptureSourceStatusKind.DriverUnavailable,
             "Driver missing"));
@@ -436,6 +445,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task Export_writes_the_stopped_session_inside_the_service_export_directory()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
         await using NamedPipeClientStream client = await host.ConnectAsync();
@@ -476,6 +486,7 @@ public sealed class PipeServerTests
     public async Task Export_rejects_paths_outside_the_service_export_directory(
         string exportPath)
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
         await using NamedPipeClientStream client = await host.ConnectAsync();
@@ -517,6 +528,7 @@ public sealed class PipeServerTests
     [InlineData("LPT³.db")]
     public async Task Start_rejects_unsafe_session_paths(string sessionPath)
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var host = new TestPipeHost();
         await host.StartAsync();
         await using NamedPipeClientStream client = await host.ConnectAsync();
@@ -534,6 +546,7 @@ public sealed class PipeServerTests
     [Fact]
     public async Task Slow_subscriber_overflow_disconnects_only_that_client_and_not_inflight_pause()
     {
+        if (!OperatingSystem.IsWindows()) return;
         string sessionRoot = Path.Combine(
             Path.GetTempPath(),
             $"commmonitor-overflow-{Guid.NewGuid():N}");

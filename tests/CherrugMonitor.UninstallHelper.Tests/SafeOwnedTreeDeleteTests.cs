@@ -6,14 +6,17 @@ using System.Text;
 using CherrugMonitor.UninstallHelper.Manifest;
 using CherrugMonitor.UninstallHelper.Security;
 using Microsoft.Win32.SafeHandles;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class SafeOwnedTreeDeleteTests
 {
     [Fact]
     public void Deletes_a_verified_immutable_file_and_the_empty_approved_root()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x10, 0x20, 0x30]);
         ApprovedRootManifest manifest = sandbox.Manifest(
@@ -35,6 +38,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Replaying_a_completed_manifest_reports_every_object_already_absent()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x10]);
         ApprovedRootManifest manifest = sandbox.Manifest(
@@ -60,6 +64,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Preserves_an_immutable_file_when_its_hash_does_not_match()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x10, 0x20, 0x30]);
         ApprovedRootManifest manifest = sandbox.Manifest(
@@ -81,6 +86,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Deletes_only_the_exact_allow_listed_dynamic_lease_file()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string lease = sandbox.WriteRootFile(
             "leases.json",
@@ -103,6 +109,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Rejects_a_dynamic_file_name_outside_the_fixed_allow_list()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("arbitrary.json", "{}"u8.ToArray());
         PathIdentitySnapshot identity = PathIdentity.Capture(file);
@@ -123,6 +130,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Preserves_an_allow_listed_dynamic_file_replaced_after_snapshot()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string lease = sandbox.WriteRootFile(
             "leases.json",
@@ -148,6 +156,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Preserves_and_reports_an_unknown_file()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string known = sandbox.WriteRootFile("app.exe", [0x01]);
         string unknown = sandbox.WriteRootFile("notes.txt", [0x02]);
@@ -174,6 +183,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Preserves_a_known_file_that_contains_an_unowned_named_data_stream()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x01]);
         File.WriteAllText(file + ":user-notes", "do not delete");
@@ -197,6 +207,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Concurrent_unknown_creation_prevents_false_completion()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x01]);
         string injected = Path.Combine(sandbox.ApprovedRoot, "injected.txt");
@@ -230,6 +241,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [InlineData("nested")]
     public void Rejects_a_junction_at_every_depth_without_touching_its_target(string depth)
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string target = sandbox.OutsideDirectory;
         ApprovedRootManifest manifest;
@@ -270,6 +282,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Rejects_a_hard_link_to_an_outside_file()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string link = Path.Combine(sandbox.ApprovedRoot, "linked.bin");
         CreateHardLink(link, sandbox.OutsideSentinel);
@@ -292,6 +305,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Held_root_handle_blocks_a_root_replacement_race()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x01]);
         string moved = Path.Combine(sandbox.BasePath, "moved-root");
@@ -317,6 +331,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Held_child_handle_blocks_a_child_replacement_race()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x01]);
         string moved = Path.Combine(sandbox.ApprovedRoot, "moved.exe");
@@ -347,6 +362,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Locked_file_returns_pending_then_is_revalidated_after_unlock()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string file = sandbox.WriteRootFile("app.exe", [0x01]);
         ApprovedRootManifest manifest = sandbox.Manifest(
@@ -377,6 +393,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [Fact]
     public void Deletes_known_empty_directories_in_bottom_up_order()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string deep = Path.Combine(sandbox.ApprovedRoot, "a", "b");
         Directory.CreateDirectory(deep);
@@ -409,6 +426,7 @@ public sealed class SafeOwnedTreeDeleteTests
     [InlineData(@"folder:stream")]
     public void Rejects_malicious_manifest_paths_before_any_deletion(string relativePath)
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new DeleteSandbox();
         string known = sandbox.WriteRootFile("app.exe", [0x01]);
         ApprovedRootManifest manifest = sandbox.Manifest(

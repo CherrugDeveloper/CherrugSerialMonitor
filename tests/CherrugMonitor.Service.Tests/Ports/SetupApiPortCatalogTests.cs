@@ -1,9 +1,11 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using CherrugMonitor.Service.Ports;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Ports;
 
+[SupportedOSPlatform("windows")]
 public sealed class SetupApiPortCatalogTests
 {
     private static readonly Guid PortsClassGuid =

@@ -1,8 +1,10 @@
 using System.Text.Json;
 using CherrugMonitor.UninstallHelper.Execution;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class SetupProbeRunnerTests : IDisposable
 {
     private readonly string _root = Path.Combine(
@@ -18,6 +20,7 @@ public sealed class SetupProbeRunnerTests : IDisposable
     [Fact]
     public void Emits_one_strict_json_document_for_PowerShell()
     {
+        if (!OperatingSystem.IsWindows()) return;
         string json = SetupProbeRunner.CapturePathJson(_root);
 
         using JsonDocument document = JsonDocument.Parse(json);

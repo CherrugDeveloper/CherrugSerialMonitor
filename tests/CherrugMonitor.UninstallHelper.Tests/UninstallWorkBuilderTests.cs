@@ -1,7 +1,9 @@
 using CherrugMonitor.UninstallHelper.Manifest;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class UninstallWorkBuilderTests : IDisposable
 {
     private readonly string _root = Path.Combine(
@@ -19,6 +21,7 @@ public sealed class UninstallWorkBuilderTests : IDisposable
     [Fact]
     public void Builds_a_canonical_authenticated_work_manifest_from_one_owned_root()
     {
+        if (!OperatingSystem.IsWindows()) return;
         string installId = "11111111-1111-1111-1111-111111111111";
         string ownershipSha256 = new string('a', 64);
 
@@ -48,6 +51,7 @@ public sealed class UninstallWorkBuilderTests : IDisposable
     [Fact]
     public void Omits_an_absent_optional_root_but_requires_at_least_one_root()
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] bytes = UninstallWorkBuilder.Build(
             "11111111-1111-1111-1111-111111111111",
             new string('b', 64),

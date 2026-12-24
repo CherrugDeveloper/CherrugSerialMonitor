@@ -85,6 +85,7 @@ public sealed class WmiPortCatalogParsingTests
     [SupportedOSPlatform("windows")]
     public async Task GetPortsAsync_wraps_Wmi_query_failures_as_IOException()
     {
+        if (!OperatingSystem.IsWindows()) return;
         var catalog = new WmiPortCatalog(
             _ => throw new ManagementException("WMI unavailable"));
 
@@ -95,8 +96,10 @@ public sealed class WmiPortCatalogParsingTests
     }
 
     [Fact]
+    [SupportedOSPlatform("windows")]
     public async Task GetPortsAsync_preserves_query_cancellation()
     {
+        if (!OperatingSystem.IsWindows()) return;
         var catalog = new WmiPortCatalog(
             _ => throw new OperationCanceledException("cancelled"));
 

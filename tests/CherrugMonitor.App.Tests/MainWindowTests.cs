@@ -11,9 +11,11 @@ using CherrugMonitor.App.Localization;
 using CherrugMonitor.App.Services;
 using CherrugMonitor.App.ViewModels;
 using CherrugMonitor.Core.Models;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.App.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class MainWindowTests
 {
     private static readonly TimeSpan StaWorkerWatchdog = TimeSpan.FromSeconds(30);

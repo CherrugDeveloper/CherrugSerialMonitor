@@ -2,9 +2,11 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Reflection.PortableExecutable;
 using CherrugMonitor.App.ViewModels;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.App.Tests.Infrastructure;
 
+[SupportedOSPlatform("windows")]
 public sealed class AppArchitectureTests
 {
     [Fact]

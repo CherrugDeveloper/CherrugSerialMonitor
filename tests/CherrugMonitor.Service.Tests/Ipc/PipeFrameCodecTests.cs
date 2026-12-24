@@ -3,9 +3,11 @@ using System.Text;
 using System.Text.Json;
 using CherrugMonitor.Core.Ai;
 using CherrugMonitor.Core.Ipc;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Ipc;
 
+[SupportedOSPlatform("windows")]
 public sealed class PipeFrameCodecTests
 {
     private static readonly JsonFrameOptions AiFrameOptions =

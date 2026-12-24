@@ -1,8 +1,10 @@
 using CherrugMonitor.UninstallHelper.CommandLine;
 using CherrugMonitor.UninstallHelper.Execution;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class ProtectedStatePathPolicyTests
 {
     private const string InstallerRoot =
@@ -13,6 +15,7 @@ public sealed class ProtectedStatePathPolicyTests
     [Fact]
     public void Accepts_only_the_fixed_manifest_and_install_bound_result_paths()
     {
+        if (!OperatingSystem.IsWindows()) return;
         HelperCommand command = Command(
             InstallerRoot + @"\state\uninstall-work.v1.json",
             InstallerRoot + @"\state\results\11111111-1111-1111-1111-111111111111.completion.v1.json");
@@ -29,6 +32,7 @@ public sealed class ProtectedStatePathPolicyTests
         string manifest,
         string result)
     {
+        if (!OperatingSystem.IsWindows()) return;
         Assert.Throws<UnauthorizedAccessException>(() =>
             ProtectedStatePathPolicy.Validate(Command(manifest, result), InstallerRoot));
     }

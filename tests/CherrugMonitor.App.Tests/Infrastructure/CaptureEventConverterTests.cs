@@ -1,9 +1,11 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using CherrugMonitor.App.Infrastructure;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.App.Tests.Infrastructure;
 
+[SupportedOSPlatform("windows")]
 public sealed class CaptureEventConverterTests
 {
     [Fact]

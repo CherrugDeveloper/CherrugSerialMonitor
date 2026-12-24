@@ -3,9 +3,11 @@ using System.Threading.Channels;
 using CherrugMonitor.Core.Models;
 using CherrugMonitor.Core.Sessions;
 using CherrugMonitor.Service.Capture;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Capture;
 
+[SupportedOSPlatform("windows")]
 public sealed class CaptureCoordinatorSessionTests
 {
     private static readonly TimeSpan TestTimeout = TimeSpan.FromSeconds(2);

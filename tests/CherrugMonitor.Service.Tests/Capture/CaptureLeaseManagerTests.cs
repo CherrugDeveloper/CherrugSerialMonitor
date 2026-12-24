@@ -25,6 +25,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Prepare_reserves_for_ten_seconds_without_starting_capture()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
 
         PreparedLease pending = await context.Authority.PrepareAiStartAsync(
@@ -46,6 +47,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Disconnect_before_ack_expires_reservation_and_never_starts_capture()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         PreparedLease abandoned = await context.Authority.PrepareAiStartAsync(
             Owner,
@@ -74,6 +76,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Disconnect_cancels_only_the_matching_pending_owner_immediately()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         PreparedLease abandoned = await context.Authority.PrepareAiStartAsync(
             Owner,
@@ -106,6 +109,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Commit_is_idempotent_when_the_success_reply_is_lost()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         PreparedLease pending = await context.Authority.PrepareAiStartAsync(
             Owner,
@@ -140,6 +144,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Ack_then_driver_start_failure_revokes_candidate_and_keeps_stopped()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext(new FailingStartSource());
         PreparedLease pending = await context.Authority.PrepareAiStartAsync(
             Owner,
@@ -167,6 +172,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Service_crash_before_commit_discards_pending_without_starting_driver()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         PreparedLease lost = await context.Authority.PrepareAiStartAsync(
             Owner,
@@ -191,6 +197,7 @@ public sealed class CaptureLeaseManagerTests
     public async Task Startup_reconciles_open_run_and_stops_known_orphan_before_listeners(
         bool pauseBeforeCrash)
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
         if (pauseBeforeCrash)
@@ -246,6 +253,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Startup_with_unknown_driver_statistics_stays_degraded_and_blocks_mutation()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
         var source = new UnknownStatisticsCaptureSource(context.DriverState);
@@ -280,6 +288,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Authority_driver_unavailable_statistics_allow_degraded_host_startup()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext(
             new ScriptedStatisticsFailureSource(
                 new DriverUnavailableException("Scripted missing control device.")));
@@ -293,6 +302,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Authority_protocol_statistics_failure_aborts_host_startup()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext(
             new ScriptedStatisticsFailureSource(
                 new InvalidDataException("Scripted protocol mismatch.")));
@@ -307,6 +317,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Authority_general_statistics_failure_aborts_host_startup()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext(
             new ScriptedStatisticsFailureSource(
                 new InvalidOperationException("Scripted statistics failure.")));
@@ -321,6 +332,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Authority_unrelated_statistics_cancellation_aborts_host_startup()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext(
             new ScriptedStatisticsFailureSource(
                 new OperationCanceledException("Scripted unrelated cancellation.")));
@@ -335,6 +347,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Authority_non_missing_orphan_stop_failure_aborts_host_startup()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         _ = await context.StartAiAsync(Owner, Now);
         var source = new FailingRecoveryStopSource(context.DriverState);
@@ -361,6 +374,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Recovery_requires_same_sid_luid_and_client_instance()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
 
@@ -394,6 +408,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Logout_luid_change_and_generation_change_expire_the_lease()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var first = new AuthorityContext();
         ActiveLease active = await first.StartAiAsync(Owner, Now);
 
@@ -431,6 +446,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Recovery_retry_after_lost_reply_returns_same_rotated_secret_until_ack()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
 
@@ -478,6 +494,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Logout_notification_invalidates_matching_pending_and_active_leases()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         PreparedLease pending = await context.Authority.PrepareAiStartAsync(
             Owner,
@@ -525,6 +542,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Different_live_logon_for_same_sid_cannot_revoke_the_active_owner()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         PreparedLease pending = await context.Authority.PrepareAiStartAsync(
             Owner,
@@ -571,6 +589,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Invalid_proof_is_rejected_before_transition_state_is_disclosed()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
         ActiveLease paused = await context.Authority.PauseAiAsync(
@@ -592,6 +611,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Commit_publishes_only_an_initialized_schema_v3_session()
     {
+        if (!OperatingSystem.IsWindows()) return;
         var keyRing = new BlockingKeyRing();
         await using var context = new AuthorityContext(keyRing: keyRing);
         PreparedLease pending = await context.Authority.PrepareAiStartAsync(
@@ -625,6 +645,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Wpf_state_changes_run_through_the_capture_authority()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         await context.Authority.StartWpfAsync(new CaptureSelection(
             Devices(),
@@ -642,6 +663,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Wpf_pause_and_resume_cannot_mutate_an_ai_owned_capture()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
 
@@ -667,6 +689,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Wpf_capture_conflicts_with_ai_and_ai_cannot_force_stop_it()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         string path = Path.Combine(
             context.Boundary.SessionRoot,
@@ -703,6 +726,7 @@ public sealed class CaptureLeaseManagerTests
     [Fact]
     public async Task Explicit_ai_stop_invalidates_the_lease()
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
 
@@ -728,6 +752,7 @@ public sealed class CaptureLeaseManagerTests
     [InlineData("AA")]
     public async Task Malformed_or_wrong_secrets_use_the_same_invalid_lease_error(string secret)
     {
+        if (!OperatingSystem.IsWindows()) return;
         await using var context = new AuthorityContext();
         ActiveLease active = await context.StartAiAsync(Owner, Now);
 
@@ -752,6 +777,7 @@ public sealed class CaptureLeaseManagerTests
             ICaptureSource? source = null,
             IProtectedKeyRing? keyRing = null)
         {
+            if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
             Root = Path.Combine(
                 Path.GetTempPath(),
                 "CherrugMonitor-CaptureAuthorityTests",

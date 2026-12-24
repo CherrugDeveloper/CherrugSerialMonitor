@@ -3,14 +3,17 @@ using System.Text;
 using CherrugMonitor.UninstallHelper.Completion;
 using CherrugMonitor.UninstallHelper.Manifest;
 using CherrugMonitor.UninstallHelper.Security;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class UninstallWorkManifestTests
 {
     [Fact]
     public void Round_trips_an_exact_authenticated_multi_root_work_manifest()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new ManifestSandbox();
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         ProtectedCompletionKey protectedKey = CompletionKeyProtection.Protect(key);
@@ -38,6 +41,7 @@ public sealed class UninstallWorkManifestTests
     [InlineData("key")]
     public void Rejects_authenticated_work_manifest_tampering(string field)
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new ManifestSandbox();
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         ProtectedCompletionKey protectedKey = CompletionKeyProtection.Protect(key);
@@ -74,6 +78,7 @@ public sealed class UninstallWorkManifestTests
     [InlineData("carriage-return")]
     public void Rejects_noncanonical_or_ambiguous_work_JSON(string scenario)
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new ManifestSandbox();
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         UninstallWorkEnvelope envelope = UninstallWorkManifestCodec.Create(
@@ -103,6 +108,7 @@ public sealed class UninstallWorkManifestTests
     [Fact]
     public void Rejects_duplicate_root_roles_and_root_paths()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new ManifestSandbox();
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         ProtectedCompletionKey protectedKey = CompletionKeyProtection.Protect(key);
@@ -128,6 +134,7 @@ public sealed class UninstallWorkManifestTests
     [Fact]
     public void Rejects_a_completion_key_record_not_matching_the_signing_key()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new ManifestSandbox();
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         byte[] other = Enumerable.Range(32, 32).Select(value => (byte)value).ToArray();

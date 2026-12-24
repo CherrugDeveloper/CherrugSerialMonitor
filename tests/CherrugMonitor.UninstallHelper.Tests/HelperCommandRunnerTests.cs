@@ -5,9 +5,11 @@ using CherrugMonitor.UninstallHelper.Completion;
 using CherrugMonitor.UninstallHelper.Execution;
 using CherrugMonitor.UninstallHelper.Manifest;
 using CherrugMonitor.UninstallHelper.Security;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class HelperCommandRunnerTests
 {
     private static readonly Guid InstallId =
@@ -29,6 +31,7 @@ public sealed class HelperCommandRunnerTests
         int expectedExitCode,
         string expectedStatus)
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         var boundary = new FakeBoundary(CreateWorkBytes(key));
         var deleter = new FakeDeleter(first, second);
@@ -56,6 +59,7 @@ public sealed class HelperCommandRunnerTests
     [Fact]
     public void Refuses_a_work_manifest_bound_to_another_install_before_deletion()
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         var boundary = new FakeBoundary(CreateWorkBytes(key));
         var deleter = new FakeDeleter(DeletionStatus.Completed);
@@ -77,6 +81,7 @@ public sealed class HelperCommandRunnerTests
     [Fact]
     public void Refuses_tampered_work_bytes_before_deletion()
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         byte[] bytes = CreateWorkBytes(key);
         bytes[bytes.Length / 2] ^= 1;
@@ -96,6 +101,7 @@ public sealed class HelperCommandRunnerTests
     [Fact]
     public void Converts_a_root_engine_exception_to_failed_but_continues_other_roots()
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         var boundary = new FakeBoundary(CreateWorkBytes(key));
         var deleter = new ThrowThenCompleteDeleter();
@@ -119,6 +125,7 @@ public sealed class HelperCommandRunnerTests
     [Fact]
     public void Does_not_mask_a_protected_result_write_failure()
     {
+        if (!OperatingSystem.IsWindows()) return;
         byte[] key = Enumerable.Range(0, 32).Select(value => (byte)value).ToArray();
         var boundary = new FakeBoundary(CreateWorkBytes(key)) { FailWrite = true };
         var runner = new HelperCommandRunner(

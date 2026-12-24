@@ -5,9 +5,11 @@ using CherrugMonitor.Core.Sessions;
 using CherrugMonitor.Service.Capture;
 
 using CherrugMonitor.Service.Tests;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Capture;
 
+[SupportedOSPlatform("windows")]
 public sealed class CaptureIntegrityTests
 {
     private static readonly TimeSpan TestTimeout = TimeSpan.FromSeconds(2);

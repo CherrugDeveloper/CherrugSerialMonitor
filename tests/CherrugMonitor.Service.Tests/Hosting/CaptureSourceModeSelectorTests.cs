@@ -1,7 +1,9 @@
 using CherrugMonitor.Service.Hosting;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Hosting;
 
+[SupportedOSPlatform("windows")]
 public sealed class CaptureSourceModeSelectorTests
 {
     [Fact]

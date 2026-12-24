@@ -2,14 +2,17 @@ using System.Runtime.InteropServices;
 using System.Text;
 using CherrugMonitor.UninstallHelper.CommandLine;
 using CherrugMonitor.UninstallHelper.Execution;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.UninstallHelper.Tests;
 
+[SupportedOSPlatform("windows")]
 public sealed class WindowsProtectedStateBoundaryTests
 {
     [Fact]
     public void Reads_only_the_ordinary_single_link_manifest_through_the_protected_boundary()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new StateSandbox();
         byte[] expected = Encoding.UTF8.GetBytes("authenticated-work\n");
         File.WriteAllBytes(sandbox.ManifestPath, expected);
@@ -27,6 +30,7 @@ public sealed class WindowsProtectedStateBoundaryTests
     [Fact]
     public void Rejects_a_hard_linked_manifest_before_returning_any_bytes()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new StateSandbox();
         string source = Path.Combine(sandbox.StatePath, "source.bin");
         File.WriteAllText(source, "outside identity");
@@ -42,6 +46,7 @@ public sealed class WindowsProtectedStateBoundaryTests
     [Fact]
     public void Atomically_writes_and_replaces_only_the_exact_result_file()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new StateSandbox();
         File.WriteAllText(sandbox.ResultPath, "old");
         var acl = new RecordingAclPolicy();
@@ -63,6 +68,7 @@ public sealed class WindowsProtectedStateBoundaryTests
     [Fact]
     public void Rejects_a_hard_linked_existing_result_and_preserves_the_sentinel()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new StateSandbox();
         string sentinel = Path.Combine(sandbox.BasePath, "outside-sentinel.bin");
         File.WriteAllText(sentinel, "keep");
@@ -80,6 +86,7 @@ public sealed class WindowsProtectedStateBoundaryTests
     [Fact]
     public void Enforces_the_acl_policy_before_reading_the_manifest()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new StateSandbox();
         File.WriteAllText(sandbox.ManifestPath, "work\n");
         var boundary = new WindowsProtectedStateBoundary(
@@ -93,6 +100,7 @@ public sealed class WindowsProtectedStateBoundaryTests
     [Fact]
     public void Rejects_oversized_manifest_state()
     {
+        if (!OperatingSystem.IsWindows()) return;
         using var sandbox = new StateSandbox();
         File.WriteAllBytes(
             sandbox.ManifestPath,

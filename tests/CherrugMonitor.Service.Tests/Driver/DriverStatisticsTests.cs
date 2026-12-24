@@ -4,9 +4,11 @@ using CherrugMonitor.Core.Protocol;
 using CherrugMonitor.Service.Capture;
 using CherrugMonitor.Service.Driver;
 using CherrugMonitor.Service.Ports;
+using System.Runtime.Versioning;
 
 namespace CherrugMonitor.Service.Tests.Driver;
 
+[SupportedOSPlatform("windows")]
 public sealed class DriverStatisticsTests
 {
     [Fact]
