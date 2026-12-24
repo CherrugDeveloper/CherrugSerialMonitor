@@ -72,7 +72,7 @@ Describe 'Cherrug exact residual assessment' -Skip:(-not $IsWindows) {
 
         $assessment.Status | Should -Be 'Failed'
         (@($assessment.ResidualObjectIds) -join '|') |
-            Should -Be 'user-service|upper-filter|app-root|control-pipe|coexistence-baseline'
+            Should -Be 'user-service|app-root|control-pipe|coexistence-baseline|upper-filter'
         @($assessment.ResidualObjectIds) -contains 'VendorA' | Should -Be $false
         @($assessment.ResidualObjectIds) -contains 'VendorB' | Should -Be $false
     }
