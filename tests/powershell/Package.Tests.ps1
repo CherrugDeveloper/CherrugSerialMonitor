@@ -6,11 +6,6 @@ if (-not $PSScriptRoot) {
     # Ultimo fallback: usa Get-Location o percorso hardcodato
     $PSScriptRoot = Join-Path $PWD 'tests/powershell'
 }
-Write-Host "DEBUG: Package.Tests.ps1 - PSScriptRoot='$PSScriptRoot'"
-
-Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
-Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
-Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force -Global
 
 # ============================================================================
 # Strict Mode per rilevare variabili non inizializzate
@@ -19,12 +14,15 @@ Set-StrictMode -Version Latest
 
 # Create variables in script scope for visibility in It blocks
 $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-Write-Host "DEBUG: Package.Tests.ps1 - repoRoot='$script:repoRoot'"
 $script:buildScriptPath = Join-Path $script:repoRoot 'scripts/Build-All.ps1'
 $script:currentReleaseDocumentName = 'RELEASE_NOTES_0.1.15.md'
 $script:currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.15.en.md'
 $script:docsOutput = 'docs'
 $script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
+
+Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
+Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
+Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force -Global
 
 # Initialize variables in script scope to ensure visibility in It blocks
 BeforeAll {
