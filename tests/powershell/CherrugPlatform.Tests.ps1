@@ -1,7 +1,11 @@
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $global:RepoRoot = $repoRoot
-$modulePath = Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'
-Import-Module $modulePath -Force -Global
+BeforeAll {
+    $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $global:RepoRoot = $repoRoot
+    $script:modulePath = Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'
+    Import-Module $script:modulePath -Force -Global
+}
 
 Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
     It 'supports Windows Server 2019 Desktop Experience' {
@@ -511,7 +515,7 @@ Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
             ConvertFrom-CherrugRegistryProductType -ProductType 'UnknownNT'
         } | Should -Throw
 
-        $moduleText = Get-Content -Raw -LiteralPath $modulePath
+        $moduleText = Get-Content -Raw -LiteralPath $script:modulePath
         $moduleText.Contains('Get-CimInstance') | Should -Be $false
         $moduleText.Contains('Win32_OperatingSystem') | Should -Be $false
     }

@@ -1,16 +1,18 @@
 Set-StrictMode -Version Latest
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
-$licensePath = Join-Path $repoRoot `
-    'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
-$buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-$resolverPath = Join-Path $repoRoot `
-    'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-$chineseLanguagePath = Join-Path $repoRoot `
-    'installer/third-party/ChineseSimplified.isl'
-$chineseLanguageLicensePath = Join-Path $repoRoot `
-    'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
+BeforeAll {
+    $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
+    $script:licensePath = Join-Path $repoRoot `
+        'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
+    $script:buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
+    $script:resolverPath = Join-Path $repoRoot `
+        'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
+    $script:chineseLanguagePath = Join-Path $repoRoot `
+        'installer/third-party/ChineseSimplified.isl'
+    $script:chineseLanguageLicensePath = Join-Path $repoRoot `
+        'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
+}
 
 function global:ConvertFrom-TestCodePoints {
     param([Parameter(Mandatory)][int[]] $CodePoints)
@@ -26,16 +28,16 @@ $installerWord = ConvertFrom-TestCodePoints `
 Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     It 'has parseable source build and user-resolution files' {
         foreach ($path in @(
-                $innoPath,
-                $licensePath,
-                $buildPath,
-                $resolverPath,
-                $chineseLanguagePath,
-                $chineseLanguageLicensePath)) {
+                $script:innoPath,
+                $script:licensePath,
+                $script:buildPath,
+                $script:resolverPath,
+                $script:chineseLanguagePath,
+                $script:chineseLanguageLicensePath)) {
             Test-Path -LiteralPath $path -PathType Leaf | Should -Be $true
         }
 
-        foreach ($path in @($buildPath, $resolverPath)) {
+        foreach ($path in @($script:buildPath, $script:resolverPath)) {
             $tokens = $null
             $errors = $null
             [void][Management.Automation.Language.Parser]::ParseFile(
@@ -47,33 +49,33 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'vendors the pinned MIT-licensed Simplified Chinese translation' {
-        Test-Path -LiteralPath $chineseLanguagePath -PathType Leaf |
+        Test-Path -LiteralPath $script:chineseLanguagePath -PathType Leaf |
             Should -Be $true
-        Test-Path -LiteralPath $chineseLanguageLicensePath -PathType Leaf |
+        Test-Path -LiteralPath $script:chineseLanguageLicensePath -PathType Leaf |
             Should -Be $true
-        if (-not (Test-Path -LiteralPath $chineseLanguagePath -PathType Leaf) -or
+        if (-not (Test-Path -LiteralPath $script:chineseLanguagePath -PathType Leaf) -or
             -not (Test-Path `
-                -LiteralPath $chineseLanguageLicensePath `
+                -LiteralPath $script:chineseLanguageLicensePath `
                 -PathType Leaf)) {
             return
         }
         (Get-FileHash `
-                -LiteralPath $chineseLanguagePath `
+                -LiteralPath $script:chineseLanguagePath `
                 -Algorithm SHA256).Hash | Should -Be `
             '869E43E7C7B8D20C7E4397C8E98F7D1B7CF0528803ACDF019AD350143EC85469'
         $licenseText = Get-Content `
             -Raw `
-            -LiteralPath $chineseLanguageLicensePath `
+            -LiteralPath $script:chineseLanguageLicensePath `
             -Encoding UTF8
         $licenseText.Contains('MIT License') | Should -Be $true
-        $innoText = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $innoText = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         $innoText.Contains(
             'MessagesFile: "third-party\ChineseSimplified.isl"') |
             Should -Be $true
     }
 
     It 'uses the exact product identity x64 mode and selectable application directory' {
-        $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         foreach ($required in @(
                 'AppId={{F5B0783F-74F4-4058-90D1-5A4ACC4254A7}',
                 ('AppName=' + $productName),
@@ -93,7 +95,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'extracts the complete payload and runs only absolute hidden PowerShell file entrypoints' {
-        $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         foreach ($directory in @(
                 'app',
                 'service',
@@ -122,8 +124,8 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'embeds every root document required by the bilingual Markdown topology' {
-        $innoText = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
-        $buildText = Get-Content -Raw -LiteralPath $buildPath -Encoding UTF8
+        $innoText = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
+        $buildText = Get-Content -Raw -LiteralPath $script:buildPath -Encoding UTF8
 
         foreach ($documentName in @('README.md', 'README.en.md', 'LICENSE')) {
                     $escapedName = [regex]::Escape($documentName)
@@ -137,7 +139,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'keeps pending uninstall retryable through a SYSTEM startup continuation' {
-        $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         foreach ($required in @(
                 '/resume=',
                 'schtasks.exe',
@@ -151,7 +153,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'explains pending restart as Windows driver or device-stack cleanup' {
-        $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         $accurateNotice = 'Windows ' + (ConvertFrom-TestCodePoints @(
                 0x6b63, 0x5728, 0x5b8c, 0x6210, 0x9a71, 0x52a8,
                 0x6216, 0x8bbe, 0x5907, 0x6808, 0x7684, 0x5b89,
@@ -169,7 +171,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'removes only empty protected installer directories after final uninstall' {
-        $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         $expected = @(
                 'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\bin"',
                 'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"',
@@ -197,7 +199,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'deletes the empty Task Scheduler folder only after deleting its task' {
-        $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         foreach ($required in @(
                 'CreateOleObject(''Schedule.Service'')',
                 'TaskEnumHidden = 1;',
@@ -221,7 +223,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'surfaces the protected install transaction failure message' {
-        $text = Get-Content -Raw -LiteralPath $innoPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         $functionMatch = [regex]::Match(
             $text,
             '(?s)function RunInstallTransaction\b.*?\r?\nend;')
@@ -262,7 +264,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'discloses certificate trust test-signing reboot and complete data deletion' {
-        $text = Get-Content -Raw -LiteralPath $licensePath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:licensePath -Encoding UTF8
         foreach ($required in @(
                 (ConvertFrom-TestCodePoints `
                     @(0x672c, 0x5730, 0x6d4b, 0x8bd5, 0x8bc1, 0x4e66)),
@@ -287,7 +289,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     }
 
     It 'pins and verifies the official 6.7.3 compiler before accepting output' {
-        $text = Get-Content -Raw -LiteralPath $buildPath -Encoding UTF8
+        $text = Get-Content -Raw -LiteralPath $script:buildPath -Encoding UTF8
         foreach ($required in @(
                 "'6.7.3'",
                 'JRSoftware.InnoSetup',

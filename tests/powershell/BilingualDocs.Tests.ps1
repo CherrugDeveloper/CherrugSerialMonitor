@@ -8,7 +8,7 @@ Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
 Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
-    It 'defines exactly nineteen pairs including both release-note versions and README.zh-CN.md' {
+    It 'defines exactly twenty-one pairs including both release-note versions and README.zh-CN.md' {
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot/BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         $pairCount = 0
         foreach ($line in $moduleContent -split "`n") {
@@ -16,7 +16,7 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
                 $pairCount++
             }
         }
-        $pairCount | Should -Be 19
+        $pairCount | Should -Be 21
 
         $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
         if ($null -eq $docPairs) {
@@ -37,11 +37,11 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         }
     }
 
-    It 'accepts all nineteen complete bilingual document pairs' {
+    It 'accepts all twenty-one complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
         $output = Invoke-TestBilingualGuard -Root $root
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=19'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=21'
     }
 
     It 'rejects a missing English mirror' {
@@ -167,22 +167,22 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
     }
 }
 
-Describe 'Version 0.1.5 bilingual release documentation contract' -Skip:(-not $IsWindows) {
-    It 'pins the exact 0.1.5 heading and reciprocal link in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.5.md'; Heading = '# Cherrug串口监控 0.1.5 发布说明' },
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.5.en.md'; Heading = '# Cherrug Serial Monitor 0.1.5 Release Notes' },
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.5.zh-CN.md'; Heading = '# Cherrug串口监控 0.1.5 发布说明' }
+Describe 'Version 0.1.15 bilingual release documentation contract' -Skip:(-not $IsWindows) {
+    It 'pins the exact 0.1.15 heading and reciprocal link in <RelativePath>' -TestCases @(
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.15.md'; Heading = '# Cherrug串口监控 0.1.15 发布说明' },
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.15.en.md'; Heading = '# Cherrug Serial Monitor 0.1.15 Release Notes' },
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.15.zh-CN.md'; Heading = '# Cherrug串口监控 0.1.15 发布说明' }
     ) {
         param([string] $RelativePath, [string] $Heading)
         $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
         $lines[0].Equals($Heading) | Should -Be $true
         $lines[1].Equals('') | Should -Be $true
-        $lines[2].Equals('[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)') | Should -Be $true
+        $lines[2].Equals('[简体中文](RELEASE_NOTES_0.1.15.zh-CN.md) | [English](RELEASE_NOTES_0.1.15.en.md)') | Should -Be $true
     }
 
-    It 'declares 0.1.5 current and links matching release notes in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'README.md'; CurrentPattern = '当前版本为 `0\.1\.5`'; LinkPattern = '\[0\.1\.5 版本发布说明\]\(docs/RELEASE_NOTES_0\.1\.5\.zh-CN\.md\)' },
-        @{ RelativePath = 'README.en.md'; CurrentPattern = 'The current version is `0\.1\.5`'; LinkPattern = '\[0\.1\.5 release notes\]\(docs/RELEASE_NOTES_0\.1\.5\.en\.md\)' }
+    It 'declares 0.1.15 current and links matching release notes in <RelativePath>' -TestCases @(
+        @{ RelativePath = 'README.md'; CurrentPattern = '当前版本为 `0\.1\.15`'; LinkPattern = '\[0\.1\.15 版本发布说明\]\(docs/RELEASE_NOTES_0\.1\.15\.zh-CN\.md\)' },
+        @{ RelativePath = 'README.en.md'; CurrentPattern = 'The current version is `0\.1\.15`'; LinkPattern = '\[0\.1\.15 release notes\]\(docs/RELEASE_NOTES_0\.1\.15\.en\.md\)' }
     ) {
         param([string] $RelativePath, [string] $CurrentPattern, [string] $LinkPattern)
         $text = Get-RepositoryDocumentText -RelativePath $RelativePath
@@ -199,11 +199,11 @@ Describe 'Version 0.1.5 bilingual release documentation contract' -Skip:(-not $I
         $text | Should -Match $HistoricalPattern
     }
 
-    It 'identifies the current 0.1.5 local test-signed release in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'docs/INSTALL.md'; Pattern = '0\.1\.5 的安装文件使用本地测试签名' },
-        @{ RelativePath = 'docs/INSTALL.en.md'; Pattern = 'The 0\.1\.5 installation files use local test signing' },
-        @{ RelativePath = 'docs/SECURITY.md'; Pattern = '0\.1\.5 使用本地测试证书' },
-        @{ RelativePath = 'docs/SECURITY.en.md'; Pattern = 'Version 0\.1\.5 uses a local test certificate' }
+    It 'identifies the current 0.1.15 local test-signed release in <RelativePath>' -TestCases @(
+        @{ RelativePath = 'docs/INSTALL.md'; Pattern = '0\.1\.15 的安装文件使用本地测试签名' },
+        @{ RelativePath = 'docs/INSTALL.en.md'; Pattern = 'The 0\.1\.15 installation files use local test signing' },
+        @{ RelativePath = 'docs/SECURITY.md'; Pattern = '0\.1\.15 使用本地测试证书' },
+        @{ RelativePath = 'docs/SECURITY.en.md'; Pattern = 'Version 0\.1\.15 uses a local test certificate' }
     ) {
         param([string] $RelativePath, [string] $Pattern)
         Get-RepositoryDocumentText -RelativePath $RelativePath | Should -Match $Pattern
@@ -217,17 +217,17 @@ Describe 'Version 0.1.5 bilingual release documentation contract' -Skip:(-not $I
         Get-RepositoryDocumentText -RelativePath $RelativePath | Should -Match $Pattern
     }
 
-    It 'pins manual metadata, publication date, and 0.1.5 Server evidence boundary' {
+    It 'pins manual metadata, publication date, and 0.1.15 Server evidence boundary' {
         $builder = Get-RepositoryDocumentText -RelativePath 'scripts/docs/build_commmonitor_manual.py'
-        $builder | Should -Match ([regex]::Escape('doc.core_properties.comments = "Cherrug串口监控 0.1.5 完整操作手册"'))
-        $builder | Should -Match ([regex]::Escape('"AppVersion": "0.1.5"'))
-        $builder | Should -Match ([regex]::Escape('WINDOWS 串口被动监控  |  0.1.5'))
-        $builder | Should -Match ([regex]::Escape('文档版本：0.1.5  |  2026-07-18'))
+        $builder | Should -Match ([regex]::Escape('doc.core_properties.comments = "Cherrug串口监控 0.1.15 完整操作手册"'))
+        $builder | Should -Match ([regex]::Escape('"AppVersion": "0.1.15"'))
+        $builder | Should -Match ([regex]::Escape('WINDOWS 串口被动监控  |  0.1.15'))
+        $builder | Should -Match ([regex]::Escape('文档版本：0.1.15  |  2026-07-18'))
         $builder | Should -Match ([regex]::Escape('doc.core_properties.modified = datetime(2026, 7, 18, tzinfo=timezone.utc)'))
         $builder | Should -Match ([regex]::Escape('doc.core_properties.revision = 3'))
-        $builder | Should -Match '0\.1\.5 驱动使用本地测试证书'
-        $builder | Should -Match '0\.1\.5 不支持在已有新式安装上原地覆盖'
-        $builder | Should -Match '0\.1\.5[^\r\n]*没有新增[^\r\n]*Server[^\r\n]*驱动[^\r\n]*端到端验收'
+        $builder | Should -Match '0\.1\.15 驱动使用本地测试证书'
+        $builder | Should -Match '0\.1\.15 不支持在已有新式安装上原地覆盖'
+        $builder | Should -Match '0\.1\.15[^\r\n]*没有新增[^\r\n]*Server[^\r\n]*驱动[^\r\n]*端到端验收'
     }
 
     It 'prevents manual table data rows from splitting across pages' {

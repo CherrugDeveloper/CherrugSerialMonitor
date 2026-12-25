@@ -36,6 +36,8 @@ $docPairs = [ordered]@{
     'docs/RELEASE_NOTES_0.1.8.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.8.en.md'
     'docs/RELEASE_NOTES_0.1.9.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.9.en.md'
     'docs/RELEASE_NOTES_0.1.10.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.10.en.md'
+    'docs/RELEASE_NOTES_0.1.12.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
+    'docs/RELEASE_NOTES_0.1.13.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
     # RELEASE_NOTES_0.1.15 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
     'docs/RELEASE_NOTES_0.1.15.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
     'docs/RELEASE_NOTES_0.1.15.it.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
@@ -51,7 +53,9 @@ $releaseNotesWithChinese = @(
     'RELEASE_NOTES_0.1.6',
     'RELEASE_NOTES_0.1.8',
     'RELEASE_NOTES_0.1.9',
-    'RELEASE_NOTES_0.1.10'
+    'RELEASE_NOTES_0.1.10',
+    'RELEASE_NOTES_0.1.12',
+    'RELEASE_NOTES_0.1.13'
 )
 
 $safetyTerms = @(
