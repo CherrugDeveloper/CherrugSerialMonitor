@@ -8,9 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.16] - 2026-12-25
 
 ### Fixed
-- Fixed 52 `install-safety` test failures in `tests/powershell/Package.Tests.ps1` by enabling `Set-StrictMode` and correcting variable scoping (`$script:` scope) to align with strict mode requirements.
-- Removed duplicate code in `Package.Tests.ps1`.
-- Fixed test failure in `CherrugMonitor.Service.Tests.Sessions.AiSessionServiceTests.Export_creates_unique_service_managed_files_without_overwrite(format: "csv")` by adding retry logic with backoff in `SessionCatalog.ResolveAsync` to handle file system race conditions during consecutive export calls.
+- Fixed PowerShell Pester test suite failures by ensuring consistent initialization of script-scoped variables (`$script:repoRoot`, `$script:innoPath`, etc.) in all test files, preventing `RuntimeException` in strict mode.
 
 ## [0.1.15] - 2026-12-23
 
