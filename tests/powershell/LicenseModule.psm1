@@ -1,7 +1,8 @@
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Get repo root relative to this module's location
-$moduleRepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:moduleRepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 function Get-RequiredUtf8Content {
     param([Parameter(Mandatory)][string] $Path)

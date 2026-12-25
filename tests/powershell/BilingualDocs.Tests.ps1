@@ -1,11 +1,9 @@
-﻿$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$global:RepoRoot = $repoRoot
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force -Global
 Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
-
-Set-StrictMode -Version Latest
 
 Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
     It 'defines exactly twenty-one pairs including both release-note versions and README.zh-CN.md' {

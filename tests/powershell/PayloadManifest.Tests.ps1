@@ -1,7 +1,8 @@
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-Import-Module (Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1') -Force
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+Import-Module (Join-Path $script:repoRoot 'scripts/Cherrug.SetupTransactions.psm1') -Force
 
 function global:New-TestPayload {
     param([Parameter(Mandatory)][string] $Root)

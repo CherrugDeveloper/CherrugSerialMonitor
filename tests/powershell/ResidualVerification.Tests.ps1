@@ -1,7 +1,8 @@
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
 Import-Module $modulePath -Force
 
 function global:Assert-CherrugResidualThrowsLike {
