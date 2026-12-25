@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.16] - 2026-12-25
+
+### Fixed
+- Fixed 52 `install-safety` test failures in `tests/powershell/Package.Tests.ps1` by enabling `Set-StrictMode` and correcting variable scoping (`$script:` scope) to align with strict mode requirements.
+- Removed duplicate code in `Package.Tests.ps1`.
+
 ## [0.1.15] - 2026-12-23
 
 ### Changed

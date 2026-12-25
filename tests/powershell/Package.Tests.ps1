@@ -1,5 +1,3 @@
-﻿$ErrorActionPreference = 'Stop'
-
 # Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
 if (-not $PSScriptRoot) {
     $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -14,14 +12,19 @@ Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
 Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
 Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force -Global
 
-# Create variables in script scope
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+# ============================================================================
+# Strict Mode per rilevare variabili non inizializzate
+# ============================================================================
+Set-StrictMode -Version Latest
+
+# Create variables in script scope for visibility in It blocks
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Write-Host "DEBUG: Package.Tests.ps1 - repoRoot='$repoRoot'"
-$buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.15.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.15.en.md'
-$docsOutput = 'docs'
-$utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
+$script:buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
+$script:currentReleaseDocumentName = 'RELEASE_NOTES_0.1.15.md'
+$script:currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.15.en.md'
+$script:docsOutput = 'docs'
+$script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 # Initialize variables in script scope to ensure visibility in It blocks
 BeforeAll {
@@ -34,9 +37,9 @@ BeforeAll {
 }
 
 # Store local variables for use in tests
-$desktopExecutable = 'Cherrug.SerialMonitor.exe'
-$legacyBaseName = 'Comm' + 'Monitor.App'
-$legacyPublishFileNames = @(
+$script:desktopExecutable = 'Cherrug.SerialMonitor.exe'
+$script:legacyBaseName = 'Comm' + 'Monitor.App'
+$script:legacyPublishFileNames = @(
     $legacyBaseName + '.exe'
     $legacyBaseName + '.dll'
     $legacyBaseName + '.deps.json'
@@ -44,11 +47,6 @@ $legacyPublishFileNames = @(
     $legacyBaseName + '.pdb'
     'CommMonitor.Service.exe'
 )
-
-# Assign to script scope for visibility in It blocks
-$script:desktopExecutable = $desktopExecutable
-$script:legacyBaseName = $legacyBaseName
-$script:legacyPublishFileNames = $legacyPublishFileNames
 $script:licensePath = Join-Path $repoRoot 'LICENSE'
 $script:gitIgnoreLines = [IO.File]::ReadAllLines((Join-Path $repoRoot '.gitignore'))
 $script:requiredGitIgnorePatterns = @(
@@ -74,11 +72,6 @@ $script:requiredGitIgnorePatterns = @(
     '*.cmsession'
     '*.log'
 )
-
-# ============================================================================
-# IMPORTANT: Disable Set-StrictMode for Pester 5/6 compatibility on Linux
-# With Set-StrictMode, variables are not accessible in It blocks
-# ============================================================================
 
 Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
     It 'keeps the internal acceptance checklist source-only' {
