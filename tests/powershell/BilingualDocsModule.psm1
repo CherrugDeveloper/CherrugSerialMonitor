@@ -1,6 +1,17 @@
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+if (-not (Test-Path (Join-Path $script:repoRoot 'CherrugSerialMonitor.sln'))) {
+    $script:repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+}
+$repoRoot = $script:repoRoot
 $guardPath = Join-Path $repoRoot 'scripts/Test-BilingualDocs.ps1'
 $workflowPath = Join-Path $repoRoot '.github/workflows/brand-guard.yml'
 $utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
@@ -180,12 +191,18 @@ function Get-BilingualGuardError {
 function Get-RepositoryDocumentText {
     param([Parameter(Mandatory)][string] $RelativePath)
 
+    if ([string]::IsNullOrEmpty($repoRoot)) {
+        $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    }
     return [IO.File]::ReadAllText((Join-Path $repoRoot $RelativePath), $utf8NoBom)
 }
 
 function Get-RepositoryDocumentLines {
     param([Parameter(Mandatory)][string] $RelativePath)
 
+    if ([string]::IsNullOrEmpty($repoRoot)) {
+        $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    }
     $fullPath = Join-Path $repoRoot $RelativePath
     (Test-Path -LiteralPath $fullPath -PathType Leaf) | Should -Be $true
     return @([IO.File]::ReadAllLines($fullPath, $utf8NoBom))
