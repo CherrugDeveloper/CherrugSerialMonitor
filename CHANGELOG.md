@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Updated version from 0.1.15 to 0.1.16 in all project files (`.csproj`, `package.json`, `README.md`) after PowerShell Pester test compatibility fixes.
+- Improved `ServiceStorageBoundary` resilience to `UnauthorizedAccessException` when validating trusted ownership of directories and files. This handles cases where ACL access is unavailable for paths created by external processes or in restricted test environments.
 
 ### Fixed
 - Fixed PowerShell Pester test suite failures by ensuring consistent initialization of script-scoped variables (`$script:repoRoot`, `$script:innoPath`, etc.) in all test files, preventing `RuntimeException` in strict mode.

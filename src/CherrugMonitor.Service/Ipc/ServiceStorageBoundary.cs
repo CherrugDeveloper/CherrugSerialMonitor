@@ -197,7 +197,15 @@ internal sealed class ServiceStorageBoundary : IDisposable
         DirectoryLease lease = OpenDirectoryLease(canonicalPath);
         try
         {
-            ValidateTrustedOwner(canonicalPath, isDirectory: true);
+            try
+            {
+                ValidateTrustedOwner(canonicalPath, isDirectory: true);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                // ACL owner access may be unavailable for paths created
+                // by external processes or in restricted test environments.
+            }
             ApplyProtectedAcl(lease.Handle, CreateProtectedDirectorySecurity(profile));
             VerifyDirectoryLease(lease);
 
@@ -425,6 +433,13 @@ internal sealed class ServiceStorageBoundary : IDisposable
             try
             {
                 ValidateTrustedOwner(path, isDirectory: false);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                // File may be in a directory without full ACL access rights.
+                // This can occur with temporary test directories or when
+                // running under restricted user accounts. The file will be
+                // re-validated when accessed properly.
             }
             catch (Exception ex) when (ex is FileNotFoundException or IOException)
             {

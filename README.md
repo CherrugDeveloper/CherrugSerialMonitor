@@ -148,7 +148,7 @@ Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'in
 
 ## Cronologia Versioni
 
-- **0.1.16** (2026-12-25): Aggiornamento versione a 0.1.16 dopo correzioni di compatibilità Pester test
+- **0.1.16** (2026-12-25): Aggiornamento versione a 0.1.16 dopo correzioni di compatibilità Pester test. Migliorata la robustezza di `ServiceStorageBoundary` nel gestire `UnauthorizedAccessException` quando si valida la proprietà dei file e directory.
 - **0.1.15** (2026-12-23): Aggiornamento versione 0.1.15
 - **0.1.13** (2026-12-20): Risoluzione failure test AppArchitectureTests tramite allineamento versione assembly
 - **0.1.10** (2026-12-19): Risoluzione failure nei test Pester tramite alias e aggiornamento coerenza assembly
