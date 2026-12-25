@@ -1,3 +1,11 @@
+
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
 Set-StrictMode -Version Latest
 
 BeforeAll {

@@ -1,6 +1,14 @@
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 Describe 'Cherrug user-visible runtime branding' -Skip:(-not $IsWindows) {
     It 'keeps the internal identifier out of service-facing messages' {

@@ -1,8 +1,17 @@
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-Import-Module $modulePath -Force
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+Set-StrictMode -Version Latest
+
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:modulePath = Join-Path $script:repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
+Import-Module $script:modulePath -Force
 
 Describe 'CherrugMonitor multi-string filter helpers' -Skip:(-not $IsWindows) {
     It 'appends CherrugMonitorFilter without changing existing order' {
@@ -190,7 +199,7 @@ Describe 'CherrugMonitor install path safety' -Skip:(-not $IsWindows) {
     }
 
     It 'uses CreateNew and atomic replacement for protected JSON files' {
-        $moduleText = Get-Content -Raw -LiteralPath $modulePath
+        $moduleText = Get-Content -Raw -LiteralPath $script:modulePath
 
         $moduleText.Contains('[IO.FileMode]::CreateNew') | Should -Be $true
         $moduleText.Contains('[IO.File]::Replace') | Should -Be $true
@@ -215,7 +224,7 @@ Describe 'CherrugMonitor install path safety' -Skip:(-not $IsWindows) {
     }
 
     It 'checks existing ancestors before inspecting the target tree' {
-        $moduleText = Get-Content -Raw -LiteralPath $modulePath
+        $moduleText = Get-Content -Raw -LiteralPath $script:modulePath
 
         $moduleText.Contains('$ancestorPath') | Should -Be $true
         $moduleText.Contains('[IO.Path]::GetPathRoot') | Should -Be $true

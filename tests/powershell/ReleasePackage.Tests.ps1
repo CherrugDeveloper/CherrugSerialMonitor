@@ -6,14 +6,13 @@ if (-not $PSScriptRoot) {
     # Ultimo fallback: usa Get-Location o percorso hardcodato
     $PSScriptRoot = Join-Path $PWD 'tests/powershell'
 }
-Write-Host "DEBUG: ReleasePackage.Tests.ps1 - PSScriptRoot='$PSScriptRoot'"
 
 Import-Module "$(Join-Path $PSScriptRoot 'ReleasePackageFunctions.psm1')" -Force
+Set-StrictMode -Version Latest
 
 BeforeAll {
     # Create variables in script scope for visibility in It blocks
     $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-    Write-Host "DEBUG: ReleasePackage.Tests.ps1 - repoRoot='$script:repoRoot'"
 
     $script:releaseScriptPath = Join-Path $script:repoRoot 'scripts/Test-ReleaseBundle.ps1'
     $script:buildInstallerPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'

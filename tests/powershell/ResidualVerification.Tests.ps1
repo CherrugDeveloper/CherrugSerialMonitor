@@ -1,9 +1,17 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+
 $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
-Import-Module $modulePath -Force
+$script:modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
+Import-Module $script:modulePath -Force
 
 function global:Assert-CherrugResidualThrowsLike {
     param(

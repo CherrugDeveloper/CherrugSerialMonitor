@@ -19,8 +19,8 @@ Set-StrictMode -Version Latest
 
 # Create variables in script scope for visibility in It blocks
 $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-Write-Host "DEBUG: Package.Tests.ps1 - repoRoot='$repoRoot'"
-$script:buildScriptPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
+Write-Host "DEBUG: Package.Tests.ps1 - repoRoot='$script:repoRoot'"
+$script:buildScriptPath = Join-Path $script:repoRoot 'scripts/Build-All.ps1'
 $script:currentReleaseDocumentName = 'RELEASE_NOTES_0.1.15.md'
 $script:currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.15.en.md'
 $script:docsOutput = 'docs'
@@ -28,27 +28,27 @@ $script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 # Initialize variables in script scope to ensure visibility in It blocks
 BeforeAll {
-    $script:buildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
-    $script:platformText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'), $utf8NoBom)
-    $script:statusText = [IO.File]::ReadAllText((Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'), $utf8NoBom)
-    $script:installDocText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/INSTALL.md'), $utf8NoBom)
-    $script:userGuideText = [IO.File]::ReadAllText((Join-Path $repoRoot 'docs/USER_GUIDE.md'), $utf8NoBom)
-    $script:mainWindowText = [IO.File]::ReadAllText((Join-Path $repoRoot 'src/CherrugMonitor.App/MainWindow.xaml'), $utf8NoBom)
+    $script:buildText = [IO.File]::ReadAllText($script:buildScriptPath, $script:utf8NoBom)
+    $script:platformText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'scripts/Cherrug.Platform.psm1'), $script:utf8NoBom)
+    $script:statusText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'), $script:utf8NoBom)
+    $script:installDocText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'docs/INSTALL.md'), $script:utf8NoBom)
+    $script:userGuideText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'docs/USER_GUIDE.md'), $script:utf8NoBom)
+    $script:mainWindowText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'src/CherrugMonitor.App/MainWindow.xaml'), $script:utf8NoBom)
 }
 
 # Store local variables for use in tests
 $script:desktopExecutable = 'Cherrug.SerialMonitor.exe'
 $script:legacyBaseName = 'Comm' + 'Monitor.App'
 $script:legacyPublishFileNames = @(
-    $legacyBaseName + '.exe'
-    $legacyBaseName + '.dll'
-    $legacyBaseName + '.deps.json'
-    $legacyBaseName + '.runtimeconfig.json'
-    $legacyBaseName + '.pdb'
+    $script:legacyBaseName + '.exe'
+    $script:legacyBaseName + '.dll'
+    $script:legacyBaseName + '.deps.json'
+    $script:legacyBaseName + '.runtimeconfig.json'
+    $script:legacyBaseName + '.pdb'
     'CommMonitor.Service.exe'
 )
-$script:licensePath = Join-Path $repoRoot 'LICENSE'
-$script:gitIgnoreLines = [IO.File]::ReadAllLines((Join-Path $repoRoot '.gitignore'))
+$script:licensePath = Join-Path $script:repoRoot 'LICENSE'
+$script:gitIgnoreLines = [IO.File]::ReadAllLines((Join-Path $script:repoRoot '.gitignore'))
 $script:requiredGitIgnorePatterns = @(
     'tmp/'
     '**/__pycache__/'
@@ -75,17 +75,17 @@ $script:requiredGitIgnorePatterns = @(
 
 Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
     It 'keeps the internal acceptance checklist source-only' {
-        Test-Path -LiteralPath (Join-Path $repoRoot `
+        Test-Path -LiteralPath (Join-Path $script:repoRoot `
                 'tests/manual/cherrug-installer-acceptance.md') -PathType Leaf |
             Should -Be $true
-        $buildText -notmatch 'acceptanceOutput' | Should -Be $true
-        $buildText -notmatch 'tests/manual' | Should -Be $true
+        $script:buildText -notmatch 'acceptanceOutput' | Should -Be $true
+        $script:buildText -notmatch 'tests/manual' | Should -Be $true
     }
 
     It 'validates local Markdown links after packaging' {
-        $buildText.Contains('function Test-PackagedMarkdownLinks') |
+        $script:buildText.Contains('function Test-PackagedMarkdownLinks') |
             Should -Be $true
-        $buildText.Contains('Test-PackagedMarkdownLinks -PackageRoot $phaseRoot') |
+        $script:buildText.Contains('Test-PackagedMarkdownLinks -PackageRoot $phaseRoot') |
             Should -Be $true
     }
 
@@ -95,23 +95,23 @@ Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
                 'src\CherrugMonitor.Service\CherrugMonitor.Service.csproj',
                 'src\CherrugMonitor.SerialMonitor.AI\CherrugMonitor.SerialMonitor.AI.csproj',
                 'src\CherrugMonitor.UninstallHelper\CherrugMonitor.UninstallHelper.csproj')) {
-            $buildText.Contains("'$project'") | Should -Be $true
+            $script:buildText.Contains("'$project'") | Should -Be $true
         }
         foreach ($output in @(
                 'Cherrug.SerialMonitor.exe',
                 'CherrugMonitor.Service.exe',
                 'Cherrug.SerialMonitor.AI.exe',
                 'Cherrug.UninstallHelper.exe')) {
-            $buildText.Contains($output) | Should -Be $true
+            $script:buildText.Contains($output) | Should -Be $true
         }
-        $buildText.Contains('$aiOutput = Join-Path $phaseRoot ''ai''') |
+        $script:buildText.Contains('$aiOutput = Join-Path $phaseRoot ''ai''') |
             Should -Be $true
-        $buildText.Contains('$helperOutput = Join-Path $phaseRoot ''helper''') |
+        $script:buildText.Contains('$helperOutput = Join-Path $phaseRoot ''helper''') |
             Should -Be $true
     }
 
     It 'packages every public guide AI example and complete manual' {
-        $localBuildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
+        $localBuildText = [IO.File]::ReadAllText($script:buildScriptPath, $script:utf8NoBom)
         foreach ($documentName in @(
                 'INSTALL.md',
                 'INSTALL.en.md',
@@ -142,7 +142,7 @@ Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
                 'RELEASE_NOTES_0.1.6.en.md',
                 'RELEASE_NOTES_0.1.6.it.md',
                 'RELEASE_NOTES_0.1.6.zh-CN.md',
-                $currentReleaseDocumentName, $currentReleaseEnglishDocumentName,
+                $script:currentReleaseDocumentName, $script:currentReleaseEnglishDocumentName,
                 'RELEASE_NOTES_0.1.0.md',
                 'RELEASE_NOTES_0.1.0.en.md',
                 'RELEASE_NOTES_0.1.0.zh-CN.md',
@@ -171,11 +171,11 @@ Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
             $localBuildText.Contains($required) | Should -Be $true
         }
         $localBuildText.Contains(
-            '$manualSourceRoot = Join-Path $repoRoot ''manual''') |
+            '$manualSourceRoot = Join-Path $script:repoRoot ''manual''') |
             Should -Be $true
         ($localBuildText -notmatch "Join-Path\s+\`$artifactsRoot\s+'manual'") | Should -Be $true
         foreach ($extension in @('.docx', '.pdf')) {
-            Test-Path -LiteralPath (Join-Path $repoRoot `
+            Test-Path -LiteralPath (Join-Path $script:repoRoot `
                     ('manual/' + $manualPrefix + $extension)) -PathType Leaf |
                 Should -Be $true
         }
@@ -211,7 +211,7 @@ Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
     }
 
     It 'applies the package-only license rewrite to all current release notes' {
-        $localBuildText = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
+        $localBuildText = [IO.File]::ReadAllText($script:buildScriptPath, $script:utf8NoBom)
         ($localBuildText -match 'Convert-CherrugPackagedRepositoryLicenseLink') |
             Should -Be $true
         ($localBuildText.IndexOf(
@@ -267,7 +267,7 @@ Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
                 'RELEASE_NOTES_0.1.15.en.md',
                 'RELEASE_NOTES_0.1.15.it.md',
                 'RELEASE_NOTES_0.1.15.zh-CN.md')) {
-            $sourcePath = Join-Path $repoRoot "docs/$documentName"
+            $sourcePath = Join-Path $script:repoRoot "docs/$documentName"
             if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
                 Copy-Item `
                     -LiteralPath $sourcePath `
@@ -275,10 +275,10 @@ Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
             }
         }
         Copy-Item `
-            -LiteralPath (Join-Path $repoRoot 'LICENSE') `
+            -LiteralPath (Join-Path $script:repoRoot 'LICENSE') `
             -Destination (Join-Path $installedDocs 'LICENSE.txt')
         Copy-Item `
-            -Path (Join-Path $repoRoot 'examples/ai/*') `
+            -Path (Join-Path $script:repoRoot 'examples/ai/*') `
             -Destination $installedExamples `
             -Recurse
         foreach ($releaseDocumentName in @(
@@ -296,38 +296,38 @@ Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
 
 Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
     It 'uses the Cherrug executable throughout build layout shortcut and status paths' {
-        foreach ($text in @($buildText, $platformText, $statusText)) {
-            $text.Contains($desktopExecutable) | Should -Be $true
+        foreach ($text in @($script:buildText, $script:platformText, $script:statusText)) {
+            $text.Contains($script:desktopExecutable) | Should -Be $true
         }
     }
 
     It 'uses the Cherrug executable in tracked install and user documentation' {
-        $installDocText.Contains($desktopExecutable) | Should -Be $true
-        $userGuideText.Contains($desktopExecutable) | Should -Be $true
+        $script:installDocText.Contains($script:desktopExecutable) | Should -Be $true
+        $script:userGuideText.Contains($script:desktopExecutable) | Should -Be $true
     }
 
     It 'removes local source-path debug records from the release desktop payload' {
         $appProjectArgument = "'src\CherrugMonitor.App\CherrugMonitor.App.csproj'"
-        $runtimeRestoreIndex = $buildText.IndexOf(
+        $runtimeRestoreIndex = $script:buildText.IndexOf(
             "'restore', $appProjectArgument",
             [StringComparison]::Ordinal)
-        $cleanIndex = $buildText.IndexOf(
+        $cleanIndex = $script:buildText.IndexOf(
             "'clean', $appProjectArgument",
             [StringComparison]::Ordinal)
-        $publishIndex = $buildText.IndexOf(
+        $publishIndex = $script:buildText.IndexOf(
             "'publish', $appProjectArgument",
             [StringComparison]::Ordinal)
 
         ($runtimeRestoreIndex -ge 0) | Should -Be $true
         ($cleanIndex -gt $runtimeRestoreIndex) | Should -Be $true
         ($publishIndex -gt $cleanIndex) | Should -Be $true
-        $runtimeRestoreText = $buildText.Substring(
+        $runtimeRestoreText = $script:buildText.Substring(
             $runtimeRestoreIndex,
             $cleanIndex - $runtimeRestoreIndex)
         $runtimeRestoreText.Contains("'--runtime', 'win-x64'") |
             Should -Be $true
-        $buildText.Contains("'-p:DebugType=None'") | Should -Be $true
-        $buildText.Contains("'-p:DebugSymbols=false'") | Should -Be $true
+        $script:buildText.Contains("'-p:DebugType=None'") | Should -Be $true
+        $script:buildText.Contains("'-p:DebugSymbols=false'") | Should -Be $true
     }
 
     It 'clears only the desktop publish output even when stale files exist' {
@@ -337,8 +337,8 @@ Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
         New-Item -ItemType Directory -Path $appOutput -Force | Out-Null
         Set-Content -LiteralPath $preservedPath -Value 'preserve'
         foreach ($staleName in @(
-                ($legacyBaseName + '.exe'),
-                ($legacyBaseName + '.dll'),
+                ($script:legacyBaseName + '.exe'),
+                ($script:legacyBaseName + '.dll'),
                 'dependency.pdb',
                 'unrelated-stale.bin')) {
             Set-Content -LiteralPath (Join-Path $appOutput $staleName) `
@@ -479,7 +479,7 @@ Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
             -Value 'new'
         Assert-CherrugAppPublishOutput -AppOutput $appOutput
 
-        $legacyPath = Join-Path $appOutput ($legacyBaseName + '.exe')
+        $legacyPath = Join-Path $appOutput ($script:legacyBaseName + '.exe')
         Set-Content -LiteralPath $legacyPath -Value 'old'
         { Assert-CherrugAppPublishOutput -AppOutput $appOutput } | Should -Throw
         Remove-Item -LiteralPath $legacyPath -Force
@@ -491,7 +491,7 @@ Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
     }
 
     It 'verifies real published metadata before creating the package manifest' {
-        $buildTextContent = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
+        $buildTextContent = [IO.File]::ReadAllText($script:buildScriptPath, $script:utf8NoBom)
         $metadataCalls = [Text.RegularExpressions.Regex]::Matches(
             $buildTextContent,
             'Assert-CherrugPublishedMetadata')
@@ -515,7 +515,7 @@ Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
     }
 
     It 'resets and validates the desktop payload around publish and manifest creation' {
-        $buildTextContent = [IO.File]::ReadAllText($buildScriptPath, $utf8NoBom)
+        $buildTextContent = [IO.File]::ReadAllText($script:buildScriptPath, $script:utf8NoBom)
         $resetCallIndex = $buildTextContent.IndexOf(
             '[void] [IO.Directory]::CreateDirectory($phaseRoot)',
             [StringComparison]::Ordinal)
@@ -537,34 +537,34 @@ Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
 
     It 'contains no old desktop publish file family in product deployment or user docs' {
         $scopedText = @(
-            $buildText
-            $platformText
-            $statusText
-            $installDocText
-            $userGuideText
+            $script:buildText
+            $script:platformText
+            $script:statusText
+            $script:installDocText
+            $script:userGuideText
         ) -join [Environment]::NewLine
 
-        foreach ($legacyFileName in $legacyPublishFileNames) {
+        foreach ($legacyFileName in $script:legacyPublishFileNames) {
             $scopedText.Contains($legacyFileName) | Should -Be $false
         }
     }
 
     It 'retains the internal WPF namespace and project path' {
-        $mainWindowText.Contains('x:Class="CherrugMonitor.App.MainWindow"') |
+        $script:mainWindowText.Contains('x:Class="CherrugMonitor.App.MainWindow"') |
             Should -Be $true
         Test-Path -LiteralPath (
-            Join-Path $repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj') |
+            Join-Path $script:repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj') |
             Should -Be $true
     }
 }
 
 Describe 'Repository hygiene exclusions' -Skip:(-not $IsWindows) {
     It 'contains the exact required ignore pattern <Pattern>' -TestCases @(
-        $requiredGitIgnorePatterns | ForEach-Object { @{ Pattern = $_ } }
+        $script:requiredGitIgnorePatterns | ForEach-Object { @{ Pattern = $_ } }
     ) {
         param([string] $Pattern)
 
-        if ($gitIgnoreLines -and $gitIgnoreLines.Contains($Pattern)) {
+        if ($script:gitIgnoreLines -and $script:gitIgnoreLines.Contains($Pattern)) {
             $true | Should -Be $true
         }
         else {
@@ -594,7 +594,7 @@ Describe 'Repository hygiene exclusions' -Skip:(-not $IsWindows) {
         param([string] $Path)
 
         # On Linux, we verify these paths are NOT in .gitignore by checking content
-        $isIgnored = @($gitIgnoreLines | Where-Object { $_ -like "*$Path*" }).Count
+        $isIgnored = @($script:gitIgnoreLines | Where-Object { $_ -like "*$Path*" }).Count
         ($isIgnored) | Should -Be 0
     }
 }

@@ -5,16 +5,22 @@ Set-StrictMode -Version Latest
 Import-Module (Join-Path $PSScriptRoot 'PackageModule.psm1') -Force -Global
 Import-Module (Join-Path $PSScriptRoot 'LicenseModule.psm1') -Force -Global
 
-# Initialize variables in script scope for use in tests
-$repoRoot = Join-Path $PSScriptRoot '..\..'
-$guardPath = Join-Path $repoRoot 'scripts\Test-BilingualDocs.ps1'
-$workflowPath = Join-Path $repoRoot '.github\workflows\brand-guard.yml'
-$utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+
+# Initialize variables in script scope for visibility in It blocks
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:guardPath = Join-Path $repoRoot 'scripts\Test-BilingualDocs.ps1'
+$script:workflowPath = Join-Path $repoRoot '.github\workflows\brand-guard.yml'
+$script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 
 Describe 'Cherrug visible-brand guard' -Skip:(-not $IsWindows) {
     It 'accepts clean UTF-8 content' -Skip:(!$IsWindows) {
-        # This test verifies that the guard script runs successfully on the real repository root
-        # Create a temporary copy of a document without forbidden brand to test acceptance
         $tempRoot = Join-Path $TestDrive 'repo'
         $null = New-Item -ItemType Directory -Path $tempRoot -Force
         

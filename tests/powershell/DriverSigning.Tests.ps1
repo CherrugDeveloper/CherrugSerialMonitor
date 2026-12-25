@@ -1,13 +1,33 @@
 $ErrorActionPreference = 'Stop'
 
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+
 Set-StrictMode -Version Latest
 
-Import-Module "$PSScriptRoot\PackageModule.psm1" -Force -Global
-Import-Module "$PSScriptRoot\LicenseModule.psm1" -Force -Global
+# Create variables in script scope for visibility in It blocks
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:signingPath = Join-Path $script:repoRoot 'scripts/signer.ps1'
+$script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
+$script:driverInfPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
+$script:serviceProgramPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Service/Program.cs'
+$script:serviceProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Service/CherrugMonitor.Service.csproj'
+$script:coreProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Core/CherrugMonitor.Core.csproj'
+$script:appProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj'
+$script:aiProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.SerialMonitor.AI/CherrugMonitor.SerialMonitor.AI.csproj'
+$script:helperProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.UninstallHelper/CherrugMonitor.UninstallHelper.csproj'
+
+Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
+Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
 
 Describe 'Cherrug driver signing verification' -Skip:(!$IsWindows) {
     BeforeAll {
-        $script:signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
+        $script:signingText = [IO.File]::ReadAllText($script:signingPath, $script:utf8NoBom)
     }
 
     It 'uses the PnP Authenticode policy for test-signed SYS and CAT verification' {
@@ -33,14 +53,14 @@ Describe 'Cherrug driver signing verification' -Skip:(!$IsWindows) {
 
 Describe 'Cherrug visible Windows metadata' -Skip:(!$IsWindows) {
     BeforeAll {
-        $script:signingText = [IO.File]::ReadAllText($signingPath, $utf8NoBom)
-        $script:driverInfText = [IO.File]::ReadAllText($driverInfPath, $utf8NoBom)
-        $script:serviceProgramText = [IO.File]::ReadAllText($serviceProgramPath, $utf8NoBom)
-        $script:serviceProjectText = [IO.File]::ReadAllText($serviceProjectPath, $utf8NoBom)
-        $script:coreProjectText = [IO.File]::ReadAllText($coreProjectPath, $utf8NoBom)
-        $script:appProjectText = [IO.File]::ReadAllText($appProjectPath, $utf8NoBom)
-        $script:aiProjectText = [IO.File]::ReadAllText($aiProjectPath, $utf8NoBom)
-        $script:helperProjectText = [IO.File]::ReadAllText($helperProjectPath, $utf8NoBom)
+        $script:signingText = [IO.File]::ReadAllText($script:signingPath, $script:utf8NoBom)
+        $script:driverInfText = [IO.File]::ReadAllText($script:driverInfPath, $script:utf8NoBom)
+        $script:serviceProgramText = [IO.File]::ReadAllText($script:serviceProgramPath, $script:utf8NoBom)
+        $script:serviceProjectText = [IO.File]::ReadAllText($script:serviceProjectPath, $script:utf8NoBom)
+        $script:coreProjectText = [IO.File]::ReadAllText($script:coreProjectPath, $script:utf8NoBom)
+        $script:appProjectText = [IO.File]::ReadAllText($script:appProjectPath, $script:utf8NoBom)
+        $script:aiProjectText = [IO.File]::ReadAllText($script:aiProjectPath, $script:utf8NoBom)
+        $script:helperProjectText = [IO.File]::ReadAllText($script:helperProjectPath, $script:utf8NoBom)
     }
 
     It 'uses the Cherrug name in the certificate confirmation dialog' {
@@ -68,34 +88,34 @@ Describe 'Cherrug visible Windows metadata' -Skip:(!$IsWindows) {
     }
 
     It 'uses Cherrug product metadata for the service executable' {
-        $script:serviceProjectText.Contains("<Product>$serviceProductName</Product>") |
+        $script:serviceProjectText.Contains("<Product>$script:serviceProductName</Product>") |
             Should -Be $true
-        $script:serviceProjectText.Contains("<Title>$serviceProductName</Title>") |
+        $script:serviceProjectText.Contains("<Title>$script:serviceProductName</Title>") |
             Should -Be $true
         $script:serviceProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $script:serviceProjectText.Contains("<Description>$serviceDescription</Description>") |
+        $script:serviceProjectText.Contains("<Description>$script:serviceDescription</Description>") |
             Should -Be $true
     }
 
     It 'uses Cherrug product metadata for every managed Windows component' {
-        $script:coreProjectText.Contains("<Product>$publicProductName</Product>") |
+        $script:coreProjectText.Contains("<Product>$script:publicProductName</Product>") |
             Should -Be $true
-        $script:coreProjectText.Contains("<AssemblyTitle>$coreTitle</AssemblyTitle>") |
+        $script:coreProjectText.Contains("<AssemblyTitle>$script:coreTitle</AssemblyTitle>") |
             Should -Be $true
         $script:coreProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
         $script:appProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $script:aiProjectText.Contains("<AssemblyTitle>$aiTitle</AssemblyTitle>") |
+        $script:aiProjectText.Contains("<AssemblyTitle>$script:aiTitle</AssemblyTitle>") |
             Should -Be $true
         $script:aiProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
         $script:aiProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
             Should -Be $true
-        $script:helperProjectText.Contains("<Product>$helperTitle</Product>") |
+        $script:helperProjectText.Contains("<Product>$script:helperTitle</Product>") |
             Should -Be $true
-        $script:helperProjectText.Contains("<AssemblyTitle>$helperTitle</AssemblyTitle>") |
+        $script:helperProjectText.Contains("<AssemblyTitle>$script:helperTitle</AssemblyTitle>") |
             Should -Be $true
         $script:helperProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
@@ -108,7 +128,7 @@ Describe 'Windows PowerShell source encoding' -Skip:(!$IsWindows) {
     It 'keeps scripts ASCII or marks UTF-8 text with a BOM' {
         $invalidFiles = @()
         foreach ($file in Get-ChildItem -LiteralPath (
-                Join-Path $repoRoot 'scripts') -File |
+                Join-Path $script:repoRoot 'scripts') -File |
                 Where-Object Extension -In @('.ps1', '.psm1')) {
             $bytes = [IO.File]::ReadAllBytes($file.FullName)
             $hasNonAscii = @($bytes | Where-Object { $_ -gt 127 }).Count -gt 0

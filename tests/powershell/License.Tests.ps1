@@ -1,24 +1,29 @@
-﻿$ErrorActionPreference = 'Stop'
+# Fallback PSScriptRoot
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
 
 Import-Module (Join-Path $PSScriptRoot 'LicenseModule.psm1') -Force -Global
 Set-StrictMode -Version Latest
 
-# Create the module variables in the current scope since Export-ModuleMember -Variable
-# does not propagate variables to the caller's scope in PowerShell 7.
-# Create the module variables in the current scope since Export-ModuleMember -Variable
-# does not propagate variables to the caller's scope in PowerShell 7.
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$licensePath = Join-Path $repoRoot 'LICENSE'
-$manualBuilderPath = Join-Path $repoRoot 'scripts/docs/build_commmonitor_manual.py'
-$buildAllPath = Join-Path $repoRoot 'scripts/Build-All.ps1'
-$buildInstallerPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-$chineseReadmePath = Join-Path $repoRoot 'README.md'
-$englishReadmePath = Join-Path $repoRoot 'README.en.md'
-$installerDisclosurePath = Join-Path $repoRoot 'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
+BeforeAll {
+    $script:root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:licensePath = Join-Path $script:root 'LICENSE'
+    $script:manualBuilderPath = Join-Path $script:root 'scripts/docs/build_commmonitor_manual.py'
+    $script:buildAllPath = Join-Path $script:root 'scripts/Build-All.ps1'
+    $script:buildInstallerPath = Join-Path $script:root 'scripts/Build-Installer.ps1'
+    $script:chineseReadmePath = Join-Path $script:root 'README.md'
+    $script:englishReadmePath = Join-Path $script:root 'README.en.md'
+    $script:installerDisclosurePath = Join-Path $script:root 'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
+    $script:docsOutput = Join-Path $script:root 'docs'
+}
 
 Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     It 'provides the standard MIT license and attribution at repository root' {
-        $license = Get-RequiredUtf8Content -Path $licensePath
+        $license = Get-RequiredUtf8Content -Path $script:licensePath
         if ($null -eq $license) {
             return
         }
@@ -33,7 +38,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'embeds the canonical MIT terms in the standalone manual' {
-        $builder = Get-RequiredUtf8Content -Path $manualBuilderPath
+        $builder = Get-RequiredUtf8Content -Path $script:manualBuilderPath
         if ($null -eq $builder) { return }
         foreach ($requiredText in @(
                 'LICENSE_PATH = ROOT / "LICENSE"',
@@ -48,7 +53,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'reads the root license as UTF-8 while building the package' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -76,7 +81,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'targets LICENSE.txt in the package documentation directory' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -103,7 +108,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'copies the canonical license to the package root for Markdown links' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -129,7 +134,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the package-root license output' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -149,7 +154,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the packaged license output' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -182,7 +187,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'copies the third-party source record into the package documentation tree' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -208,7 +213,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'copies the third-party translation license into the package documentation tree' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -234,7 +239,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the packaged third-party source record output' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -254,7 +259,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the packaged third-party translation license output' {
-        $buildAll = Get-RequiredUtf8Content -Path $buildAllPath
+        $buildAll = Get-RequiredUtf8Content -Path $script:buildAllPath
         if ($null -eq $buildAll) {
             return
         }
@@ -274,7 +279,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the project license in the installer payload' {
-        $buildInstaller = Get-RequiredUtf8Content -Path $buildInstallerPath
+        $buildInstaller = Get-RequiredUtf8Content -Path $script:buildInstallerPath
         if ($null -eq $buildInstaller) {
             return
         }
@@ -287,7 +292,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the package-root project license in the installer payload' {
-        $buildInstaller = Get-RequiredUtf8Content -Path $buildInstallerPath
+        $buildInstaller = Get-RequiredUtf8Content -Path $script:buildInstallerPath
         if ($null -eq $buildInstaller) {
             return
         }
@@ -300,7 +305,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the third-party source record in the installer payload' {
-        $buildInstaller = Get-RequiredUtf8Content -Path $buildInstallerPath
+        $buildInstaller = Get-RequiredUtf8Content -Path $script:buildInstallerPath
         if ($null -eq $buildInstaller) {
             return
         }
@@ -313,7 +318,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'requires the third-party translation license in the installer payload' {
-        $buildInstaller = Get-RequiredUtf8Content -Path $buildInstallerPath
+        $buildInstaller = Get-RequiredUtf8Content -Path $script:buildInstallerPath
         if ($null -eq $buildInstaller) {
             return
         }
@@ -327,7 +332,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'states the MIT commercial-use terms in the Chinese README' {
-        $readme = Get-RequiredUtf8Content -Path $chineseReadmePath
+        $readme = Get-RequiredUtf8Content -Path $script:chineseReadmePath
         if ($null -eq $readme) {
             return
         }
@@ -342,7 +347,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'states the MIT commercial-use terms in the English README' {
-        $readme = Get-RequiredUtf8Content -Path $englishReadmePath
+        $readme = Get-RequiredUtf8Content -Path $script:englishReadmePath
         if ($null -eq $readme) {
             return
         }
@@ -357,7 +362,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'keeps searchable MIT serial-monitor terms in the Chinese README front matter' {
-        $readme = Get-RequiredUtf8Content -Path $chineseReadmePath
+        $readme = Get-RequiredUtf8Content -Path $script:chineseReadmePath
         if ($null -eq $readme) {
             return
         }
@@ -389,7 +394,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'keeps searchable MIT serial-monitor terms in the English README front matter' {
-        $readme = Get-RequiredUtf8Content -Path $englishReadmePath
+        $readme = Get-RequiredUtf8Content -Path $script:englishReadmePath
         if ($null -eq $readme) {
             return
         }
@@ -423,7 +428,7 @@ Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
     }
 
     It 'states the MIT attribution terms in the installer disclosure' {
-        $disclosure = Get-RequiredUtf8Content -Path $installerDisclosurePath
+        $disclosure = Get-RequiredUtf8Content -Path $script:installerDisclosurePath
         if ($null -eq $disclosure) {
             return
         }

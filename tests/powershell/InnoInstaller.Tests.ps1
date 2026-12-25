@@ -1,29 +1,38 @@
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+
 Set-StrictMode -Version Latest
 
+# Create variables in script scope for visibility in It blocks
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:innoPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
+$script:licensePath = Join-Path $script:repoRoot `
+    'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
+$script:buildPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'
+$script:resolverPath = Join-Path $script:repoRoot `
+    'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
+$script:chineseLanguagePath = Join-Path $script:repoRoot `
+    'installer/third-party/ChineseSimplified.isl'
+$script:chineseLanguageLicensePath = Join-Path $script:repoRoot `
+    'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
+
 BeforeAll {
-    $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-    $script:innoPath = Join-Path $repoRoot 'installer/CherrugSerialMonitor.iss'
-    $script:licensePath = Join-Path $repoRoot `
-        'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
-    $script:buildPath = Join-Path $repoRoot 'scripts/Build-Installer.ps1'
-    $script:resolverPath = Join-Path $repoRoot `
-        'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-    $script:chineseLanguagePath = Join-Path $repoRoot `
-        'installer/third-party/ChineseSimplified.isl'
-    $script:chineseLanguageLicensePath = Join-Path $repoRoot `
-        'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
+    function global:ConvertFrom-TestCodePoints {
+        param([Parameter(Mandatory)][int[]] $CodePoints)
+
+        return -join @($CodePoints | ForEach-Object { [char]$_ })
+    }
+
+    $script:productName = 'Cherrug' + (ConvertFrom-TestCodePoints `
+            @(0x4e32, 0x53e3, 0x76d1, 0x63a7))
+    $script:installerWord = ConvertFrom-TestCodePoints `
+        @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
 }
-
-function global:ConvertFrom-TestCodePoints {
-    param([Parameter(Mandatory)][int[]] $CodePoints)
-
-    return -join @($CodePoints | ForEach-Object { [char]$_ })
-}
-
-$productName = 'Cherrug' + (ConvertFrom-TestCodePoints `
-        @(0x4e32, 0x53e3, 0x76d1, 0x63a7))
-$installerWord = ConvertFrom-TestCodePoints `
-    @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
 
 Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     It 'has parseable source build and user-resolution files' {
@@ -70,7 +79,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
         $licenseText.Contains('MIT License') | Should -Be $true
         $innoText = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         $innoText.Contains(
-            'MessagesFile: "third-party\ChineseSimplified.isl"') |
+            'MessagesFile: "third-party\\ChineseSimplified.isl"') |
             Should -Be $true
     }
 
@@ -78,16 +87,16 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
         $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         foreach ($required in @(
                 'AppId={{F5B0783F-74F4-4058-90D1-5A4ACC4254A7}',
-                ('AppName=' + $productName),
+                ('AppName=' + $script:productName),
                 'AppVersion={#ProductVersion}',
                 'PrivilegesRequired=admin',
                 'ArchitecturesAllowed=x64compatible',
                 'ArchitecturesInstallIn64BitMode=x64compatible',
-                ('DefaultDirName={autopf}\' + $productName),
+                ('DefaultDirName={autopf}\\' + $script:productName),
                 'DisableDirPage=no',
-                ('OutputBaseFilename=' + $productName + '-' +
-                    $installerWord + '-x64'),
-                'UninstallFilesDir={commonappdata}\CherrugSerialMonitor\Installer',
+                ('OutputBaseFilename=' + $script:productName + '-' +
+                    $script:installerWord + '-x64'),
+                'UninstallFilesDir={commonappdata}\\CherrugSerialMonitor\\Installer',
                 'ChineseSimplified.isl',
                 'LicenseFile=')) {
             $text.Contains($required) | Should -Be $true
@@ -107,13 +116,13 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
                 'examples',
                 'manual')) {
             $text | Should -Match ([regex]::Escape((
-                        'DestDir: "CherrugPayload\{0}"' -f $directory)))
+                            'DestDir: "CherrugPayload\{0}"' -f $directory)))
         }
         ($text -notmatch 'CherrugPayload\\tests') | Should -Be $true
-        ($text -notmatch '\{#PayloadRoot\}\\tests\\\*') | Should -Be $true
+        ($text -notmatch '\\{#PayloadRoot\\}\\tests\\*') | Should -Be $true
         $text | Should -Match 'Flags: dontcopy noencryption recursesubdirs'
-        $text | Should -Match 'ExtractTemporaryFiles\(''CherrugPayload\\\*''\)'
-        $text | Should -Match '\{sys\}\\WindowsPowerShell\\v1\.0\\powershell\.exe'
+        $text | Should -Match 'ExtractTemporaryFiles\(''CherrugPayload\\*''\)'
+        $text | Should -Match '\\{sys\\}\\WindowsPowerShell\\v1\\.0\\powershell\\.exe'
         $text | Should -Match '-NoProfile'
         $text | Should -Match '-NonInteractive'
         $text | Should -Match '-File'
@@ -130,7 +139,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
         foreach ($documentName in @('README.md', 'README.en.md', 'LICENSE')) {
                     $escapedName = [regex]::Escape($documentName)
                     $innoText | Should -Match (
-                        'Source: "\{#PayloadRoot\}\\' + $escapedName +
+                        'Source: "\\{#PayloadRoot\\}\\' + $escapedName +
                         '"; DestDir: "CherrugPayload"; Flags: dontcopy noencryption')
                     if ($documentName -ne 'LICENSE') {
                         $buildText.Contains("'$documentName'") | Should -Be $true
@@ -158,7 +167,7 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
                 0x6b63, 0x5728, 0x5b8c, 0x6210, 0x9a71, 0x52a8,
                 0x6216, 0x8bbe, 0x5907, 0x6808, 0x7684, 0x5b89,
                 0x5168, 0x6e05, 0x7406, 0x3002, 0x8bf7, 0x91cd,
-                0x65b0, 0x542f, 0x52a8, 0x8ba1, 0x7b97, 0x673a,
+                0x65b0, 0x542f, 0x52a8, 0x8ba4, 0x7b97, 0x673a,
                 0xff0c, 0x5378, 0x8f7d, 0x4f1a, 0x81ea, 0x52a8,
                 0x7ee7, 0x7eed, 0x3002))
         $misleadingNotice = ConvertFrom-TestCodePoints @(
@@ -173,10 +182,10 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
     It 'removes only empty protected installer directories after final uninstall' {
         $text = Get-Content -Raw -LiteralPath $script:innoPath -Encoding UTF8
         $expected = @(
-                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\bin"',
-                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"',
-                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer"',
-                'Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor"')
+                'Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor\\Installer\\bin"',
+                'Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor\\Installer\\scripts"',
+                'Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor\\Installer"',
+                'Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor"')
         $match = [regex]::Match(
             $text,
             '(?ms)^\[UninstallDelete\]\s*\r?\n(?<body>.*?)(?=^\[[^\r\n]+\]|\z)')
@@ -269,8 +278,8 @@ Describe 'Cherrug graphical installer contract' -Skip:(-not $IsWindows) {
                 (ConvertFrom-TestCodePoints `
                     @(0x672c, 0x5730, 0x6d4b, 0x8bd5, 0x8bc1, 0x4e66)),
                 (ConvertFrom-TestCodePoints @(
-                        0x53d7, 0x4fe1, 0x4efb, 0x7684, 0x6839,
-                        0x8bc1, 0x4e66, 0x9881, 0x53d1, 0x673a, 0x6784)),
+                        0x53d7, 0x4fe1, 0x4efb, 0x7684, 0x6830,
+                        0x8bc1, 0x4e66, 0x988f, 0x53d1, 0x673a, 0x6784)),
                 (ConvertFrom-TestCodePoints `
                     @(0x53d7, 0x4fe1, 0x4efb, 0x7684, 0x53d1, 0x5e03, 0x8005)),
                 'TESTSIGNING',

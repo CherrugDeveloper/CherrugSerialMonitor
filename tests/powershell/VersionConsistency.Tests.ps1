@@ -1,6 +1,14 @@
+
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+}
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
 Set-StrictMode -Version Latest
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 function global:Get-CherrugScriptAst {
     param([Parameter(Mandatory)][string] $LiteralPath)

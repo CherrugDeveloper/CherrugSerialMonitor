@@ -1,11 +1,16 @@
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$global:RepoRoot = $repoRoot
-BeforeAll {
-    $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-    $global:RepoRoot = $repoRoot
-    $script:modulePath = Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1'
-    Import-Module $script:modulePath -Force -Global
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 }
+if (-not $PSScriptRoot) {
+    $PSScriptRoot = Join-Path $PWD 'tests/powershell'
+}
+Set-StrictMode -Version Latest
+
+# Initialize variables in script scope for visibility in It blocks
+$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.Platform.psm1'
+Import-Module $script:modulePath -Force -Global
 
 Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
     It 'supports Windows Server 2019 Desktop Experience' {
@@ -577,11 +582,11 @@ Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
     }
 
     It 'wires the same platform contract into install and status scripts' {
-        $installPath = Join-Path $repoRoot 'scripts/Install-CherrugMonitor.ps1'
-        $statusPath = Join-Path $repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'
+        $installPath = Join-Path $script:repoRoot 'scripts/Install-CherrugMonitor.ps1'
+        $statusPath = Join-Path $script:repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'
         $installText = Get-Content -Raw -LiteralPath $installPath
         $statusText = Get-Content -Raw -LiteralPath $statusPath
-        $uninstallPath = Join-Path $repoRoot 'scripts/Uninstall-CherrugMonitor.ps1'
+        $uninstallPath = Join-Path $script:repoRoot 'scripts/Uninstall-CherrugMonitor.ps1'
         $uninstallText = Get-Content -Raw -LiteralPath $uninstallPath
 
         $installText.Contains("Import-Module (Join-Path `$PSScriptRoot 'Cherrug.Platform.psm1') -Force") |
@@ -596,7 +601,7 @@ Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
             Should -Be $true
         $installText.Contains('Assert-CherrugPayloadManifest') | Should -Be $true
         $platformText = Get-Content -Raw -LiteralPath (
-            Join-Path $repoRoot 'scripts/Cherrug.Platform.psm1')
+            Join-Path $script:repoRoot 'scripts/Cherrug.Platform.psm1')
         foreach ($directoryName in @(
                 'app', 'service', 'ai', 'helper', 'driver', 'scripts', 'docs')) {
             $platformText.Contains("'$directoryName'") | Should -Be $true
@@ -621,7 +626,7 @@ Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
     }
 
     It 'runs hosted compatibility checks on Server 2022 and Server 2025' {
-        $workflowPath = Join-Path $repoRoot `
+        $workflowPath = Join-Path $script:repoRoot `
             '.github\workflows\windows-server-compat.yml'
         $workflowText = Get-Content -Raw -LiteralPath $workflowPath
 
