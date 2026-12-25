@@ -9,9 +9,13 @@ if (-not $PSScriptRoot) {
 }
 Set-StrictMode -Version Latest
 
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:modulePath = Join-Path $script:repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-Import-Module $script:modulePath -Force
+BeforeAll {
+    BeforeAll {
+        $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+        $script:modulePath = Join-Path $script:repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
+        Import-Module $script:modulePath -Force -Global
+    }
+}
 
 Describe 'CherrugMonitor multi-string filter helpers' -Skip:(-not $IsWindows) {
     It 'appends CherrugMonitorFilter without changing existing order' {

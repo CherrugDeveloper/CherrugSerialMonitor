@@ -11,28 +11,30 @@ Import-Module "$(Join-Path $PSScriptRoot 'ReleasePackageFunctions.psm1')" -Force
 Set-StrictMode -Version Latest
 
 # Create variables in script scope for visibility in It blocks
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+BeforeAll {
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
-$script:releaseScriptPath = Join-Path $script:repoRoot 'scripts/Test-ReleaseBundle.ps1'
-$script:buildInstallerPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'
-$script:innoPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
+    $script:releaseScriptPath = Join-Path $script:repoRoot 'scripts/Test-ReleaseBundle.ps1'
+    $script:buildInstallerPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'
+    $script:innoPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
 
-function global:ConvertFrom-TestCodePoints {
-    param([Parameter(Mandatory)][int[]] $CodePoints)
+    function global:ConvertFrom-TestCodePoints {
+        param([Parameter(Mandatory)][int[]] $CodePoints)
 
-    return -join @($CodePoints | ForEach-Object { [char]$_ })
+        return -join @($CodePoints | ForEach-Object { [char]$_ })
+    }
+
+    $script:productName = 'Cherrug' + (ConvertFrom-TestCodePoints @(0x4e32, 0x53e3, 0x76d1, 0x63a7))
+    $script:installerWord = ConvertFrom-TestCodePoints @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
+    $script:manualWords = ConvertFrom-TestCodePoints @(0x5b8c, 0x6574, 0x64cd, 0x4f5c, 0x624b, 0x518c)
+    $script:simplifiedChineseLabel = ConvertFrom-TestCodePoints @(0x7b80, 0x4f53, 0x4e2d, 0x6587)
+    $script:releaseNotesWords = ConvertFrom-TestCodePoints @(0x53d1, 0x5e03, 0x8bf4, 0x660e)
+    $script:chineseBodyMarker = ConvertFrom-TestCodePoints @(0x4e2d, 0x6587, 0x6b6f, 0x6587)
+    $script:installerSourceFileName = $script:productName + '-' + $script:installerWord + '-x64.exe'
+    $script:manualSourceFileName = $script:productName + '-' + $script:manualWords + '.pdf'
+    $script:installerPublicFileName = 'CherrugSerialMonitor-Setup-x64.exe'
+    $script:manualPublicFileName = 'CherrugSerialMonitor-User-Manual-zh-CN.pdf'
 }
-
-$script:productName = 'Cherrug' + (ConvertFrom-TestCodePoints @(0x4e32, 0x53e3, 0x76d1, 0x63a7))
-$script:installerWord = ConvertFrom-TestCodePoints @(0x5b89, 0x88c5, 0x7a0b, 0x5e8f)
-$script:manualWords = ConvertFrom-TestCodePoints @(0x5b8c, 0x6574, 0x64cd, 0x4f5c, 0x624b, 0x518c)
-$script:simplifiedChineseLabel = ConvertFrom-TestCodePoints @(0x7b80, 0x4f53, 0x4e2d, 0x6587)
-$script:releaseNotesWords = ConvertFrom-TestCodePoints @(0x53d1, 0x5e03, 0x8bf4, 0x660e)
-$script:chineseBodyMarker = ConvertFrom-TestCodePoints @(0x4e2d, 0x6587, 0x6b6f, 0x6587)
-$script:installerSourceFileName = $script:productName + '-' + $script:installerWord + '-x64.exe'
-$script:manualSourceFileName = $script:productName + '-' + $script:manualWords + '.pdf'
-$script:installerPublicFileName = 'CherrugSerialMonitor-Setup-x64.exe'
-$script:manualPublicFileName = 'CherrugSerialMonitor-User-Manual-zh-CN.pdf'
 
 Describe 'Cherrug release bundle contract' -Skip:(!$IsWindows) {
     It 'has a parseable strict release verifier' {

@@ -9,9 +9,11 @@ if (-not $PSScriptRoot) {
     $PSScriptRoot = Join-Path $PWD 'tests/powershell'
 }
 
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
-Import-Module $script:modulePath -Force
+BeforeAll {
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.SetupTransactions.psm1'
+    Import-Module $script:modulePath -Force -Global
+}
 
 function global:Assert-CherrugResidualThrowsLike {
     param(

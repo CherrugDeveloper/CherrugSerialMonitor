@@ -13,19 +13,18 @@ if (-not $PSScriptRoot) {
 Set-StrictMode -Version Latest
 
 # Create variables in script scope for visibility in It blocks
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:buildScriptPath = Join-Path $script:repoRoot 'scripts/Build-All.ps1'
-$script:currentReleaseDocumentName = 'RELEASE_NOTES_0.1.15.md'
-$script:currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.15.en.md'
-$script:docsOutput = 'docs'
-$script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
-
-Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
-Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
-Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force -Global
-
-# Initialize variables in script scope to ensure visibility in It blocks
 BeforeAll {
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:buildScriptPath = Join-Path $script:repoRoot 'scripts/Build-All.ps1'
+    $script:currentReleaseDocumentName = 'RELEASE_NOTES_0.1.15.md'
+    $script:currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.15.en.md'
+    $script:docsOutput = 'docs'
+    $script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
+
+    Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
+    Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
+    Import-Module "$(Join-Path $PSScriptRoot 'BuildFunctions.psm1')" -Force -Global
+
     $script:buildText = [IO.File]::ReadAllText($script:buildScriptPath, $script:utf8NoBom)
     $script:platformText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'scripts/Cherrug.Platform.psm1'), $script:utf8NoBom)
     $script:statusText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'scripts/Get-CherrugMonitorStatus.ps1'), $script:utf8NoBom)
@@ -34,42 +33,41 @@ BeforeAll {
     $script:mainWindowText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'src/CherrugMonitor.App/MainWindow.xaml'), $script:utf8NoBom)
 }
 
-# Store local variables for use in tests
-$script:desktopExecutable = 'Cherrug.SerialMonitor.exe'
-$script:legacyBaseName = 'Comm' + 'Monitor.App'
-$script:legacyPublishFileNames = @(
-    $script:legacyBaseName + '.exe'
-    $script:legacyBaseName + '.dll'
-    $script:legacyBaseName + '.deps.json'
-    $script:legacyBaseName + '.runtimeconfig.json'
-    $script:legacyBaseName + '.pdb'
-    'CommMonitor.Service.exe'
-)
-$script:licensePath = Join-Path $script:repoRoot 'LICENSE'
-$script:gitIgnoreLines = [IO.File]::ReadAllLines((Join-Path $script:repoRoot '.gitignore'))
-$script:requiredGitIgnorePatterns = @(
-    'tmp/'
-    '**/__pycache__/'
-    '*.py[cod]'
-    '*.user'
-    '*.suo'
-    '.env*'
-    '*.pfx'
-    '*.p12'
-    '*.p8'
-    '*.pem'
-    '*.key'
-    '*.pvk'
-    '*.snk'
-    '*.cer'
-    '*.crt'
-    '*.der'
-    '*.db'
-    '*.db-wal'
-    '*.db-shm'
-    '*.cmsession'
-    '*.log'
-)
+    $script:desktopExecutable = 'Cherrug.SerialMonitor.exe'
+    $script:legacyBaseName = 'Comm' + 'Monitor.App'
+    $script:legacyPublishFileNames = @(
+        $script:legacyBaseName + '.exe'
+        $script:legacyBaseName + '.dll'
+        $script:legacyBaseName + '.deps.json'
+        $script:legacyBaseName + '.runtimeconfig.json'
+        $script:legacyBaseName + '.pdb'
+        'CommMonitor.Service.exe'
+    )
+    $script:licensePath = Join-Path $script:repoRoot 'LICENSE'
+    $script:gitIgnoreLines = [IO.File]::ReadAllLines((Join-Path $script:repoRoot '.gitignore'))
+    $script:requiredGitIgnorePatterns = @(
+        'tmp/'
+        '**/__pycache__/'
+        '*.py[cod]'
+        '*.user'
+        '*.suo'
+        '.env*'
+        '*.pfx'
+        '*.p12'
+        '*.p8'
+        '*.pem'
+        '*.key'
+        '*.pvk'
+        '*.snk'
+        '*.cer'
+        '*.crt'
+        '*.der'
+        '*.db'
+        '*.db-wal'
+        '*.db-shm'
+        '*.cmsession'
+        '*.log'
+    )
 
 Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
     It 'keeps the internal acceptance checklist source-only' {

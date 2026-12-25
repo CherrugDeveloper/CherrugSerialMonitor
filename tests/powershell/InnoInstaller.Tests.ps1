@@ -22,7 +22,7 @@ BeforeAll {
     $script:chineseLanguageLicensePath = Join-Path $script:repoRoot `
         'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
 
-    function global:ConvertFrom-TestCodePoints {
+    function ConvertFrom-TestCodePoints {
         param([Parameter(Mandatory)][int[]] $CodePoints)
 
         return -join @($CodePoints | ForEach-Object { [char]$_ })

@@ -23,15 +23,12 @@ BeforeAll {
     $script:appProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj'
     $script:aiProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.SerialMonitor.AI/CherrugMonitor.SerialMonitor.AI.csproj'
     $script:helperProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.UninstallHelper/CherrugMonitor.UninstallHelper.csproj'
+    Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
+    Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
+    $script:signingText = [IO.File]::ReadAllText($script:signingPath, $script:utf8NoBom)
 }
 
-Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
-Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global
-
 Describe 'Cherrug driver signing verification' -Skip:(!$IsWindows) {
-    BeforeAll {
-        $script:signingText = [IO.File]::ReadAllText($script:signingPath, $script:utf8NoBom)
-    }
 
     It 'uses the PnP Authenticode policy for test-signed SYS and CAT verification' {
         ($script:signingText -match '(?s)''verify'',\s*''/pa''.*?\$sysPath') |

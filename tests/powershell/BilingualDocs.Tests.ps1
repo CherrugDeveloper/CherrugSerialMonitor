@@ -9,9 +9,12 @@ if (-not $PSScriptRoot) {
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force -Global
-Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
+BeforeAll {
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force -Global
+    Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
+    $script:MissingRealMirrors = Get-Variable -Name MissingRealMirrors -Scope Global -ValueOnly
+}
 
 Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
     It 'defines exactly twenty-one pairs including both release-note versions and README.zh-CN.md' {
@@ -167,8 +170,8 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         $workflowText | Should -Match '(?ms)- name: Check bilingual documentation\s+shell: pwsh\s+run: \.\/scripts\/Test-BilingualDocs\.ps1'
     }
 
-    It 'validates the real repository root once all mirrors exist' -Skip:($MissingRealMirrors.Count -ne 0) {
-        $output = @(& (Join-Path $repoRoot 'scripts/Test-BilingualDocs.ps1'))
+    It 'validates the real repository root once all mirrors exist' -Skip:($script:MissingRealMirrors.Count -ne 0) {
+        $output = @(& (Join-Path $script:repoRoot 'scripts/Test-BilingualDocs.ps1'))
         ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=19'
     }
 }
