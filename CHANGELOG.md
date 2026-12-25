@@ -8,12 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.17] - 2026-12-25
 
 ### Changed
-- Updated version from 0.1.16 to 0.1.17 in all project files (`.csproj`, `package.json`, `AGENTS.md`).
-
-## [0.1.17] - 2026-12-25
-
-### Changed
-- Updated version from 0.1.16 to 0.1.17 in all project files (`.csproj`, `package.json`, `README.md`).
+- Updated version from 0.1.16 to 0.1.17 in all project files (`.csproj`, `package.json`, `AGENTS.md`, `README.md`).
 
 ### Fixed
 - Improved debugging in `InstallerTransaction.Tests.ps1` by adding detailed warning logs on failed profile list lookups.

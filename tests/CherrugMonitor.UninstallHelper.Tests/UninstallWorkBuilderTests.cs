@@ -40,7 +40,7 @@ public sealed class UninstallWorkBuilderTests : IDisposable
         Assert.Contains(root.Objects, item =>
             item.Kind == OwnedObjectKind.ImmutableFile &&
             item.RelativePath == "CherrugSerialMonitor.SerialMonitor.exe" &&
-            item.ProductMarker == "CherrugSerialMonitor:0.1.16.0");
+            item.ProductMarker == "CherrugSerialMonitor:0.1.17.0");
         Assert.Contains(root.Objects, item =>
             item.Kind == OwnedObjectKind.Directory && item.RelativePath == "nested");
         Assert.Contains(root.Objects, item =>

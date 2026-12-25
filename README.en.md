@@ -16,7 +16,7 @@ The kernel-level filter driver copies only completed read, write, and control ev
 
 The current version is `0.1.17`, released under the MIT license. Personal and commercial use (including profit and sale purposes), modifications, redistribution, licensing and sale are permitted. Distributing copies or substantial portions of the software requires maintaining attribution `Copyright (c) 2026 qingningmneg` and the MIT license notice. This project is a branch of `CherrugDeveloper` of the original project `qingningmneg`.
 
-See the [0.1.17 release notes](docs/RELEASE_NOTES_0.1.17.en.md).
+See the [0.1.16 release notes](docs/RELEASE_NOTES_0.1.16.en.md).
 
 ## 3 Minutes to Start Monitoring
 
