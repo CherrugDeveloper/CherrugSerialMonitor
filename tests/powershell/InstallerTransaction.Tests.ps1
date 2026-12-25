@@ -13,10 +13,12 @@ if (-not $PSScriptRoot) {
     $PSScriptRoot = Join-Path $PWD 'tests/powershell'
 }
 
-# Initialize variables in script scope for visibility in It blocks
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:modulePath = Join-Path $script:repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-Import-Module $script:modulePath -Force
+# Initialize variables in BeforeAll for visibility in It blocks
+BeforeAll {
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:modulePath = Join-Path $script:repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
+    Import-Module $script:modulePath -Force
+}
 
 if (-not ('CherrugSerialMonitorInstallerTestCodeProperty' -as [type])) {
     Add-Type -TypeDefinition @'

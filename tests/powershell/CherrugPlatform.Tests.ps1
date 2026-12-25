@@ -7,12 +7,15 @@ if (-not $PSScriptRoot) {
 }
 Set-StrictMode -Version Latest
 
-# Initialize variables in script scope for visibility in It blocks
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:modulePath = Join-Path $script:repoRoot 'scripts/Cherrug.Platform.psm1'
-Import-Module $script:modulePath -Force -Global
+# Import the module at file level for functions used across tests
+$modulePath = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'scripts/Cherrug.Platform.psm1'
 
 Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
+    BeforeAll {
+        $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+        $script:modulePath = $modulePath
+        Import-Module $script:modulePath -Force -Global
+    }
     It 'supports Windows Server 2019 Desktop Experience' {
         $actual = Resolve-CherrugWindowsPlatform `
             -ProductType 3 `

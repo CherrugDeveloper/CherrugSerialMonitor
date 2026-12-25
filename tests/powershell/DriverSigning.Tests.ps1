@@ -10,17 +10,20 @@ if (-not $PSScriptRoot) {
 
 Set-StrictMode -Version Latest
 
-# Create variables in script scope for visibility in It blocks
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:signingPath = Join-Path $script:repoRoot 'scripts/signer.ps1'
-$script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
-$script:driverInfPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
-$script:serviceProgramPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Service/Program.cs'
-$script:serviceProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Service/CherrugMonitor.Service.csproj'
-$script:coreProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Core/CherrugMonitor.Core.csproj'
-$script:appProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj'
-$script:aiProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.SerialMonitor.AI/CherrugMonitor.SerialMonitor.AI.csproj'
-$script:helperProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.UninstallHelper/CherrugMonitor.UninstallHelper.csproj'
+# Initialize variables in BeforeAll for visibility in It blocks
+
+BeforeAll {
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:signingPath = Join-Path $script:repoRoot 'scripts/signer.ps1'
+    $script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
+    $script:driverInfPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
+    $script:serviceProgramPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Service/Program.cs'
+    $script:serviceProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Service/CherrugMonitor.Service.csproj'
+    $script:coreProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.Core/CherrugMonitor.Core.csproj'
+    $script:appProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.App/CherrugMonitor.App.csproj'
+    $script:aiProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.SerialMonitor.AI/CherrugMonitor.SerialMonitor.AI.csproj'
+    $script:helperProjectPath = Join-Path $script:repoRoot 'src/CherrugMonitor.UninstallHelper/CherrugMonitor.UninstallHelper.csproj'
+}
 
 Import-Module "$(Join-Path $PSScriptRoot 'PackageModule.psm1')" -Force -Global
 Import-Module "$(Join-Path $PSScriptRoot 'LicenseModule.psm1')" -Force -Global

@@ -8,20 +8,20 @@ if (-not $PSScriptRoot) {
 
 Set-StrictMode -Version Latest
 
-# Create variables in script scope for visibility in It blocks
-$script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:innoPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
-$script:licensePath = Join-Path $script:repoRoot `
-    'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
-$script:buildPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'
-$script:resolverPath = Join-Path $script:repoRoot `
-    'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-$script:chineseLanguagePath = Join-Path $script:repoRoot `
-    'installer/third-party/ChineseSimplified.isl'
-$script:chineseLanguageLicensePath = Join-Path $script:repoRoot `
-    'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-
 BeforeAll {
+    # Initialize variables in script scope for visibility in It blocks
+    $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+    $script:innoPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
+    $script:licensePath = Join-Path $script:repoRoot `
+        'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
+    $script:buildPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'
+    $script:resolverPath = Join-Path $script:repoRoot `
+        'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
+    $script:chineseLanguagePath = Join-Path $script:repoRoot `
+        'installer/third-party/ChineseSimplified.isl'
+    $script:chineseLanguageLicensePath = Join-Path $script:repoRoot `
+        'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
+
     function global:ConvertFrom-TestCodePoints {
         param([Parameter(Mandatory)][int[]] $CodePoints)
 
