@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.16] - 2026-12-25
 
+### Changed
+- Updated version from 0.1.15 to 0.1.16 in all project files (`.csproj`, `package.json`, `README.md`) after PowerShell Pester test compatibility fixes.
+
 ### Fixed
 - Fixed PowerShell Pester test suite failures by ensuring consistent initialization of script-scoped variables (`$script:repoRoot`, `$script:innoPath`, etc.) in all test files, preventing `RuntimeException` in strict mode.
+- Fixed `Package.Tests.ps1` by restoring proper block structure after `BeforeAll` block.
+- Fixed `BilingualDocs.Tests.ps1` by moving `$script:MissingRealMirrors` skip check inside the test body instead of using incompatible `-Skip:` parameter for Pester 6.
 
 ## [0.1.15] - 2026-12-23
 

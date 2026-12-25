@@ -31,7 +31,6 @@ BeforeAll {
     $script:installDocText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'docs/INSTALL.md'), $script:utf8NoBom)
     $script:userGuideText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'docs/USER_GUIDE.md'), $script:utf8NoBom)
     $script:mainWindowText = [IO.File]::ReadAllText((Join-Path $script:repoRoot 'src/CherrugMonitor.App/MainWindow.xaml'), $script:utf8NoBom)
-}
 
     $script:desktopExecutable = 'Cherrug.SerialMonitor.exe'
     $script:legacyBaseName = 'Comm' + 'Monitor.App'
@@ -68,6 +67,7 @@ BeforeAll {
         '*.cmsession'
         '*.log'
     )
+}
 
 Describe 'CherrugMonitor package completeness' -Skip:(-not $IsWindows) {
     It 'keeps the internal acceptance checklist source-only' {
