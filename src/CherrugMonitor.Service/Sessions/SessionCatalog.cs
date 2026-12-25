@@ -151,14 +151,17 @@ internal sealed class SessionCatalog
         byte[] purposeKey = DerivePurposeKey(key.KeyBytes.Span);
         try
         {
-            foreach (string path in EnumerateCandidatePaths())
+            int retryCount = 0;
+            while (true)
             {
-                cancellationToken.ThrowIfCancellationRequested();
-                ResolvedSession? candidate = TryOpenCandidate(path, sessionId);
-                if (candidate is null)
+                foreach (string path in EnumerateCandidatePaths())
                 {
-                    continue;
-                }
+                    cancellationToken.ThrowIfCancellationRequested();
+                    ResolvedSession? candidate = TryOpenCandidate(path, sessionId);
+                    if (candidate is null)
+                    {
+                        continue;
+                    }
 
                 string fileName = Path.GetFileName(candidate.FullPath);
                 byte[] expectedTag = ComputeSessionTag(
@@ -172,7 +175,15 @@ internal sealed class SessionCatalog
                     return candidate;
                 }
 
-                candidate.Dispose();
+                    candidate.Dispose();
+                }
+
+                if (++retryCount >= 5)
+                {
+                    break;
+                }
+
+                await Task.Delay(100 * retryCount, cancellationToken).ConfigureAwait(false);
             }
         }
         finally
