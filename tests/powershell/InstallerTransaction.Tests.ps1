@@ -446,11 +446,13 @@ function global:New-CherrugSerialMonitorRegisteredTestProbeCapability {
     }.GetNewClosure()
     $profileListProbe = {
         param($AuthorizedUserSid)
-        # Filter to return exactly the record matching the AuthorizedUserSid with robust array wrapping
+        # Use explicit property lookup on the object to ensure correct SID matching
         $matching = @($capturedRecords | Where-Object {
             $_.Sid -eq $AuthorizedUserSid
         })
         if ($matching.Count -ne 1) {
+            # Log for debugging
+            Write-Warning "ProfileList lookup failed. AuthorizedUserSid: '$AuthorizedUserSid'. CapturedRecordsCount: $($capturedRecords.Count). Matches: $($matching.Count)"
             throw "ProfileList must contain exactly one record for '$AuthorizedUserSid'."
         }
         return $matching[0]
@@ -697,7 +699,7 @@ function global:New-CherrugSerialMonitorTestOwnershipRoots {
 }
 
 function global:New-CherrugSerialMonitorTestManifestAuthorizedUser {
-    return [ordered]@{
+    return [pscustomobject]@{
         Sid = 'S-1-5-21-111-222-333-1001'
         ProfileListKeyPath =
             'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-111-222-333-1001'

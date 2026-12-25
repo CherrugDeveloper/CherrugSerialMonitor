@@ -14,9 +14,9 @@ Cherrug Serial Monitor is a free and open-source (MIT-licensed) serial port moni
 
 The kernel-level filter driver copies only completed read, write, and control events; the desktop application does not directly open or hold the COM port being monitored; the WPF interface, CLI and MCP support manual inspection, automation and AI-assisted hardware/software debugging. Compatible with Windows 10/11 x64 and Windows Server 2019/2022/2025/2026 x64.
 
-The current version is `0.1.16`, released under the MIT license. Personal and commercial use (including profit and sale purposes), modifications, redistribution, licensing and sale are permitted. Distributing copies or substantial portions of the software requires maintaining attribution `Copyright (c) 2026 qingningmneg` and the MIT license notice. This project is a branch of `CherrugDeveloper` of the original project `qingningmneg`.
+The current version is `0.1.17`, released under the MIT license. Personal and commercial use (including profit and sale purposes), modifications, redistribution, licensing and sale are permitted. Distributing copies or substantial portions of the software requires maintaining attribution `Copyright (c) 2026 qingningmneg` and the MIT license notice. This project is a branch of `CherrugDeveloper` of the original project `qingningmneg`.
 
-See the [0.1.16 release notes](docs/RELEASE_NOTES_0.1.16.en.md).
+See the [0.1.17 release notes](docs/RELEASE_NOTES_0.1.17.en.md).
 
 ## 3 Minutes to Start Monitoring
 

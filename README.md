@@ -14,9 +14,9 @@ CherrugSerialMonitor è uno strumento gratuito e open source (licenza MIT) per i
 
 Il driver di filtro a livello kernel copia solo gli eventi di lettura, scrittura e controllo completati; l'applicazione desktop non apre né occupa direttamente la porta COM monitorata; l'interfaccia WPF, CLI e MCP supportano ispezione interattiva, automazione e debug AI per hardware/software. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
-La versione corrente è `0.1.16`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Cherrug Serial Monitor` di `qingningmneg`, mantenuto come `CherrugDeveloper`.
+La versione corrente è `0.1.17`, rilasciata sotto licenza MIT. È consentito l'uso personale e commerciale (compreso l'uso a fini di profitto e vendita), modifiche, redistribuzione, concessione in licenza e vendita. La distribuzione di copie o parti sostanziali del software richiede il mantenimento del credito `Copyright (c) 2026 qingningmneg` e della dichiarazione di licenza MIT. Questo progetto è un fork del progetto originale `Cherrug Serial Monitor` di `qingningmneg`, mantenuto come `CherrugDeveloper`.
 
-Vedi le [note di rilascio 0.1.15](docs/RELEASE_NOTES_0.1.15.it.md).
+Vedi le [note di rilascio 0.1.16](docs/RELEASE_NOTES_0.1.16.it.md).
 
 ## 3 Minuti per Iniziare il Monitoraggio
 
@@ -54,7 +54,7 @@ Se l'elenco è vuoto, verificare di aver cliccato "Avvia" e che il software orig
 
 Server Core non installa l'applicazione desktop WPF. Installa solo il driver, il servizio in background, le interfacce AI/righe di comando e la documentazione. L'installer rifiuta build x86, ARM64, build Windows Server sconosciute e ambienti con Secure Boot abilitato.
 
-Vedi le [note di rilascio 0.1.15](docs/RELEASE_NOTES_0.1.15.md).
+Vedi le [note di rilascio 0.1.16](docs/RELEASE_NOTES_0.1.16.md).
 
 ## Differenze rispetto ai Traditional Serial Terminal/Assistant
 
@@ -148,7 +148,7 @@ Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'in
 
 ## Cronologia Versioni
 
-- **0.1.16** (2026-12-25): Aggiornamento versione a 0.1.16 dopo correzioni di compatibilità Pester test. Migliorata la robustezza di `ServiceStorageBoundary` nel gestire `UnauthorizedAccessException` quando si valida la proprietà dei file e directory.
+- **0.1.17** (2026-12-25): Aggiornamento versione a 0.1.17 dopo correzioni di compatibilità Pester test. Migliorata la robustezza di `ServiceStorageBoundary` nel gestire `UnauthorizedAccessException` quando si valida la proprietà dei file e directory.
 - **0.1.15** (2026-12-23): Aggiornamento versione 0.1.15
 - **0.1.13** (2026-12-20): Risoluzione failure test AppArchitectureTests tramite allineamento versione assembly
 - **0.1.10** (2026-12-19): Risoluzione failure nei test Pester tramite alias e aggiornamento coerenza assembly
