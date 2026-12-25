@@ -7,13 +7,10 @@ if (-not $PSScriptRoot) {
 }
 Set-StrictMode -Version Latest
 
-# Import the module at file level for functions used across tests
-$modulePath = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'scripts/Cherrug.Platform.psm1'
-
 Describe 'Cherrug Windows platform contract' -Skip:(-not $IsWindows) {
     BeforeAll {
         $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-        $script:modulePath = $modulePath
+        $script:modulePath = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'scripts/Cherrug.Platform.psm1'
         Import-Module $script:modulePath -Force -Global
     }
     It 'supports Windows Server 2019 Desktop Experience' {

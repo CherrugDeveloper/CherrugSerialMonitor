@@ -50,8 +50,8 @@ $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
 $thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party\SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
     'third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.15.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.15.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.16.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.16.en.md'
 
 $publicDocumentNames = @(
     'INSTALL.md',
@@ -99,10 +99,10 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.8.en.md',
     'RELEASE_NOTES_0.1.8.it.md',
     'RELEASE_NOTES_0.1.8.zh-CN.md',
-    'RELEASE_NOTES_0.1.15.md',
-    'RELEASE_NOTES_0.1.15.en.md',
-    'RELEASE_NOTES_0.1.15.it.md',
-    'RELEASE_NOTES_0.1.15.zh-CN.md')
+    'RELEASE_NOTES_0.1.16.md',
+    'RELEASE_NOTES_0.1.16.en.md',
+    'RELEASE_NOTES_0.1.16.it.md',
+    'RELEASE_NOTES_0.1.16.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(

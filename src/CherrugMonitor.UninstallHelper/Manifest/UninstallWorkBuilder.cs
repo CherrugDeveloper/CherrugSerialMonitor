@@ -7,7 +7,7 @@ namespace CherrugMonitor.UninstallHelper.Manifest;
 
 public static class UninstallWorkBuilder
 {
-    private const string ProductMarker = "CherrugSerialMonitor:0.1.15.0";
+    private const string ProductMarker = "CherrugSerialMonitor:0.1.16.0";
 
     public static byte[] Build(
         string installId,
