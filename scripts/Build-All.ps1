@@ -366,8 +366,8 @@ function Assert-CherrugPublishedMetadata {
         [Parameter(Mandatory)][string] $ProductName,
         [Parameter(Mandatory)][string] $FileDescription,
         [Parameter(Mandatory)][string] $CompanyName,
-        [string] $FileVersion = '0.1.15.0',
-        [string] $ProductVersion = '0.1.15'
+        [string] $FileVersion = '0.1.16.0',
+        [string] $ProductVersion = '0.1.16'
     )
 
     $normalizedPath = [IO.Path]::GetFullPath($FilePath)
@@ -668,10 +668,10 @@ foreach ($releaseDocumentName in @(
         'RELEASE_NOTES_0.1.8.en.md',
         'RELEASE_NOTES_0.1.8.it.md',
         'RELEASE_NOTES_0.1.8.zh-CN.md',
-        'RELEASE_NOTES_0.1.15.md',
-        'RELEASE_NOTES_0.1.15.en.md',
-        'RELEASE_NOTES_0.1.15.it.md',
-        'RELEASE_NOTES_0.1.15.zh-CN.md')) {
+        'RELEASE_NOTES_0.1.16.md',
+        'RELEASE_NOTES_0.1.16.en.md',
+        'RELEASE_NOTES_0.1.16.it.md',
+        'RELEASE_NOTES_0.1.16.zh-CN.md')) {
     Convert-CherrugPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }

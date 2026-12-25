@@ -31,10 +31,10 @@ $pairs = [ordered]@{
     'docs/RELEASE_NOTES_0.1.10.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.10.en.md'
     'docs/RELEASE_NOTES_0.1.12.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.12.en.md'
     'docs/RELEASE_NOTES_0.1.13.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.13.en.md'
-    # RELEASE_NOTES_0.1.15 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
-    'docs/RELEASE_NOTES_0.1.15.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
-    'docs/RELEASE_NOTES_0.1.15.it.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
-    'docs/RELEASE_NOTES_0.1.15.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.15.en.md'
+    # RELEASE_NOTES_0.1.16 has no .zh-CN.md in $releaseNotesWithChinese (base .md is Chinese already)
+    'docs/RELEASE_NOTES_0.1.16.md' = 'docs/RELEASE_NOTES_0.1.16.en.md'
+    'docs/RELEASE_NOTES_0.1.16.it.md' = 'docs/RELEASE_NOTES_0.1.16.en.md'
+    'docs/RELEASE_NOTES_0.1.16.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.16.en.md'
 }
 
 # Additional pairs for release notes with Chinese characters in the base file
@@ -47,7 +47,8 @@ $releaseNotesWithChinese = @(
     'docs/RELEASE_NOTES_0.1.9.en.md',
     'docs/RELEASE_NOTES_0.1.10.en.md',
     'docs/RELEASE_NOTES_0.1.12.en.md',
-    'docs/RELEASE_NOTES_0.1.13.en.md'
+    'docs/RELEASE_NOTES_0.1.13.en.md',
+    'docs/RELEASE_NOTES_0.1.16.en.md'
 )
 
 $requiredSafetyTerms = @(
