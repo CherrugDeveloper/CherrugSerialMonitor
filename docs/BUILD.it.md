@@ -53,7 +53,7 @@ Build di sviluppo non firmata:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
-  -Configuration Release -Version 0.1.5
+  -Configuration Release -Version 0.1.15
 ```
 
 Generare un payload per un installer firmato localmente per test:
@@ -62,7 +62,7 @@ Generare un payload per un installer firmato localmente per test:
 powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\Build-All.ps1 `
   -Configuration Release `
-  -TestSignDriver -Version 0.1.5
+  -TestSignDriver -Version 0.1.15
 ```
 
 Questo comando:
@@ -89,7 +89,7 @@ Lo script `Build-Installer.ps1` accetta i seguenti parametri:
 | `SkipSigning` | Switch | — | `false` | Genera l'installer non firmato (solo debug) |
 | `TimestampUrl` | Stringa | URL HTTPS RFC 3161 | Nessuno | Per timestamp di firma pubblico |
 
-> **Nota importante**: Questo script **non richiede** il parametro `-Version`. Il valore della versione è internamente hardcoded a `0.1.5` per corrispondere al progetto principale. Alcune guide precedenti potrebbero mostrare `-Version 0.1.5` come esempio errato.
+> **Nota importante**: Questo script **non richiede** il parametro `-Version`. Il valore della versione è internamente hardcoded a `0.1.15` per corrispondere al progetto principale. Alcune guide precedenti potrebbero mostrare `-Version 0.1.15` come esempio errato.
 
 ### Generazione dell'installer
 

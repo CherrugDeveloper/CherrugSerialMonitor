@@ -21,7 +21,7 @@ L'installazione richiede i permessi di amministratore locale. Il driver utilizza
 
 L'installer non disabilita Secure Boot, non mette in pausa né modifica BitLocker, e non utilizza `nointegritychecks` per bypassare i meccanismi di sicurezza di Windows.
 
-I file di installazione versione 0.1.5 utilizzano firma digitale locale di test, senza catena di fiducia Microsoft né marcatura temporale pubblica RFC 3161. Il certificato di test deve essere importato dopo che l'installer ha ottenuto i permessi di amministratore, quindi il primo avvio potrebbe mostrare SmartScreen o "Editore sconosciuto"; questo non è una firma di codice ufficiale. Eseguire l'installer solo dalla pagina Releases del progetto e verificare lo SHA-256.
+I file di installazione versione 0.1.15 utilizzano firma digitale locale di test, senza catena di fiducia Microsoft né marcatura temporale pubblica RFC 3161. Il certificato di test deve essere importato dopo che l'installer ha ottenuto i permessi di amministratore, quindi il primo avvio potrebbe mostrare SmartScreen o "Editore sconosciuto"; questo non è una firma di codice ufficiale. Eseguire l'installer solo dalla pagina Releases del progetto e verificare lo SHA-256.
 
 ## Verifica del File dopo il Download
 
@@ -120,7 +120,7 @@ Lo stato deve essere verificato attentamente: piattaforma, Secure Boot, TESTSIGN
 
 ## Aggiornamento in Uso Normale
 
-L'installer corrente 0.1.5 non esegue sovrascrittura in-place su installazione esistente con nuova versione. Quando viene rilasciata una nuova versione:
+L'installer corrente 0.1.15 non esegue sovrascrittura in-place su installazione esistente con nuova versione. Quando viene rilasciata una nuova versione:
 
 1. Interrompere il monitoraggio.
 2. Esportare o eseguire backup dei dati da conservare.

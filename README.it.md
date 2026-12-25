@@ -152,5 +152,5 @@ Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'in
 - **0.1.8** (2026-12-17): Version update con correzioni minori e aggiornamento sicurezza SQLite
 - **0.1.7** (2026-12-17): Aggiornamento versione con correzioni minori
 - **0.1.6** (2026-12-16): Aggiornamento di integrità e correzioni
-- **0.1.5** (2026-12-15): Aggiornamento con nuove funzionalità
+- **0.1.15** (2026-12-15): Aggiornamento con nuove funzionalità
 - **0.1.0**: Basestazione storica

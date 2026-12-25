@@ -108,5 +108,5 @@ The code, protocols, session formats, installation flows and interfaces of this 
 - **0.1.8** (2026-12-17): Version update with minor fixes and SQLite Security Update
 - **0.1.7** (2026-12-17): Version update with minor fixes
 - **0.1.6** (2026-12-16): Integrity update and fixes
-- **0.1.5** (2026-12-15): Update with new features
+- **0.1.15** (2026-12-15): Update with new features
 - **0.1.0**: Historical baseline
