@@ -12,7 +12,7 @@ This file provides guidance to agents when working with code in this repository.
 
 **Versioning**: Version stored in `.csproj` files as `<Version>0.1.15</Version>`. Three segments for `<Version>` and `<InformationalVersion>`, but four segments for `<FileVersion>` (e.g., `0.1.15.0`).
 
-**PowerShell Tests**: PowerShell 5.1 with Pester 3.4.0 - use `-OutputFormat LegacyNUnitXml`. Mocks in `InstallerTransaction.Tests.ps1` require precise filtering (e.g., `Where-Object { $_.Sid -eq $AuthorizedUserSid }`) to avoid `RuntimeException`.
+**PowerShell Tests**: PowerShell 5.1 with Pester 3.4.0 - use `-OutputFormat LegacyNUnitXml`. Mocks in `InstallerTransaction.Tests.ps1` require precise filtering (e.g., `Where-Object { $_.Sid -eq $AuthorizedUserSid }`) to avoid `RuntimeException`. Under Pester 6 isolated runspaces, all `$script:` variables must be initialized inside `BeforeAll` blocks rather than at file scope.
 
 **Test Cleanup**: SQLite tests must use `SafeDeleteDirectory` pattern (5 retry with sleep 50ms-100ms + `SqliteConnection.ClearAllPools()`) to avoid file locks.
 
