@@ -12,8 +12,8 @@ BeforeAll {
     $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force -Global
     Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
-    $script:utf8NoBom = $script:Utf8NoBom
-    $script:MissingRealMirrors = $script:MissingRealMirrors
+    $script:utf8NoBom = $Global:Utf8NoBom
+    $script:MissingRealMirrors = $Global:MissingRealMirrors
 }
 
 Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {

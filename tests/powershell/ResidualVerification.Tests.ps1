@@ -69,10 +69,11 @@ Describe 'Cherrug exact residual assessment' -Skip:(-not $IsWindows) {
         @($assessment.ResidualObjectIds).Count | Should -Be 0
     }
 
-    It 'lists exact residual IDs without treating unrelated filter entries as owned' {
+    It 'lists exact residual IDs and includes upper-filter when CherrugMonitorFilter is present' {
         $observation = New-EmptyCherrugResidualObservation
         $observation.UserServicePresent = $true
-        $observation.UpperFilterValues = @('VendorA', 'CommMonitorFilter', 'VendorB')
+        $observation.KernelServicePresent = $true
+        $observation.UpperFilterValues = @('VendorA', 'CherrugMonitorFilter', 'VendorB')
         $observation.AppRootPresent = $true
         $observation.ControlPipePresent = $true
         $observation.CoexistenceBaselineUnchanged = $false
@@ -83,7 +84,7 @@ Describe 'Cherrug exact residual assessment' -Skip:(-not $IsWindows) {
 
         $assessment.Status | Should -Be 'Failed'
         (@($assessment.ResidualObjectIds) -join '|') |
-            Should -Be 'user-service|app-root|control-pipe|coexistence-baseline|upper-filter'
+            Should -Be 'user-service|kernel-service|upper-filter|app-root|control-pipe|coexistence-baseline'
         @($assessment.ResidualObjectIds) -contains 'VendorA' | Should -Be $false
         @($assessment.ResidualObjectIds) -contains 'VendorB' | Should -Be $false
     }

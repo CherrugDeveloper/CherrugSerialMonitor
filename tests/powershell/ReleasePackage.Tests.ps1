@@ -1,4 +1,4 @@
-﻿# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
+# Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
 if (-not $PSScriptRoot) {
     $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 }
@@ -17,6 +17,7 @@ BeforeAll {
     $script:releaseScriptPath = Join-Path $script:repoRoot 'scripts/Test-ReleaseBundle.ps1'
     $script:buildInstallerPath = Join-Path $script:repoRoot 'scripts/Build-Installer.ps1'
     $script:innoPath = Join-Path $script:repoRoot 'installer/CherrugSerialMonitor.iss'
+    $script:utf8NoBomStrict = [Text.UTF8Encoding]::new($false, $true)
 
     function global:ConvertFrom-TestCodePoints {
         param([Parameter(Mandatory)][int[]] $CodePoints)
@@ -100,37 +101,36 @@ Describe 'Cherrug release bundle contract' -Skip:(!$IsWindows) {
             Invoke-Expression $matches[0].Extent.Text
         }
 
-        $utf8NoBomStrict = [Text.UTF8Encoding]::new($false, $true)
         $sourcePath = Join-Path $TestDrive 'source-notes.md'
         $englishSourcePath = Join-Path $TestDrive 'source-notes.en.md'
         $sourceNavigation = "[$script:simplifiedChineseLabel](source-notes.md) | [English](source-notes.en.md)"
         $validChineseSource = "# $script:productName Notes`n`n$sourceNavigation`n`n$script:chineseBodyMarker`n`n[MIT](../LICENSE)`n"
         $validEnglishSource = "# Cherrug Serial Monitor Notes`n`n$sourceNavigation`n`nVersion 0.1.1 is ready.`n`n[MIT](../LICENSE)`n"
-        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $utf8NoBomStrict)
-        [IO.File]::WriteAllText($englishSourcePath, $validEnglishSource, $utf8NoBomStrict)
+        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $script:utf8NoBomStrict)
+        [IO.File]::WriteAllText($englishSourcePath, $validEnglishSource, $script:utf8NoBomStrict)
         $converted = Convert-CherrugReleaseNotesForBundle -LiteralPath $sourcePath -EnglishLiteralPath $englishSourcePath
         [regex]::Matches($converted, '\]\(LICENSE\.txt\)').Count | Should -Be 2
         $converted.Contains('](../LICENSE)') | Should -Be $false
 
         $bundlePath = Join-Path $TestDrive 'RELEASE-NOTES.md'
-        [IO.File]::WriteAllText($bundlePath, $converted, $utf8NoBomStrict)
+        [IO.File]::WriteAllText($bundlePath, $converted, $script:utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesLicenseLink -LiteralPath $bundlePath } | Should -Not Throw
 
         foreach ($invalidSource in @('# no license link', '[one](../LICENSE) [two](../LICENSE)', '[already packaged](LICENSE.txt)')) {
-                [IO.File]::WriteAllText($sourcePath, "# $script:productName Notes`n`n$sourceNavigation`n`n$invalidSource`n", $utf8NoBomStrict)
+                [IO.File]::WriteAllText($sourcePath, "# $script:productName Notes`n`n$sourceNavigation`n`n$invalidSource`n", $script:utf8NoBomStrict)
                 { Convert-CherrugReleaseNotesForBundle -LiteralPath $sourcePath -EnglishLiteralPath $englishSourcePath } | Should -Throw
         }
-        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $utf8NoBomStrict)
-        [IO.File]::WriteAllText($englishSourcePath, "# Cherrug Serial Monitor Notes`n`n$sourceNavigation`n`nVersion 0.1.1 is ready.`n`n# extra title`n`n[MIT](../LICENSE)`n", $utf8NoBomStrict)
+        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $script:utf8NoBomStrict)
+        [IO.File]::WriteAllText($englishSourcePath, "# Cherrug Serial Monitor Notes`n`n$sourceNavigation`n`nVersion 0.1.1 is ready.`n`n# extra title`n`n[MIT](../LICENSE)`n", $script:utf8NoBomStrict)
         { Convert-CherrugReleaseNotesForBundle -LiteralPath $sourcePath -EnglishLiteralPath $englishSourcePath } | Should -Throw
-        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $utf8NoBomStrict)
+        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $script:utf8NoBomStrict)
         foreach ($invalidBundle in @('# no license link', '[repository](../LICENSE)', '[only one](LICENSE.txt)', '[one](LICENSE.txt) [two](LICENSE.txt) [three](LICENSE.txt)')) {
-            [IO.File]::WriteAllText($bundlePath, $invalidBundle, $utf8NoBomStrict)
+            [IO.File]::WriteAllText($bundlePath, $invalidBundle, $script:utf8NoBomStrict)
             { Assert-CherrugBundleReleaseNotesLicenseLink -LiteralPath $bundlePath } | Should -Throw
         }
 
-        $sourceWithBom = [byte[]](@(0xEF, 0xBB, 0xBF) + @($utf8NoBomStrict.GetBytes('[MIT](../LICENSE)')))
-        $bundleWithBom = [byte[]](@(0xEF, 0xBB, 0xBF) + @($utf8NoBomStrict.GetBytes('[MIT](LICENSE.txt)')))
+        $sourceWithBom = [byte[]](@(0xEF, 0xBB, 0xBF) + @($script:utf8NoBomStrict.GetBytes('[MIT](../LICENSE)')))
+        $bundleWithBom = [byte[]](@(0xEF, 0xBB, 0xBF) + @($script:utf8NoBomStrict.GetBytes('[MIT](LICENSE.txt)')))
         $invalidUtf8 = [byte[]]@(0xC3, 0x28)
         $utf16Source = [byte[]](@([Text.Encoding]::Unicode.GetPreamble()) + @([Text.Encoding]::Unicode.GetBytes('[MIT](../LICENSE)')))
         $utf16Bundle = [byte[]](@([Text.Encoding]::Unicode.GetPreamble()) + @([Text.Encoding]::Unicode.GetBytes('[MIT](LICENSE.txt)')))
@@ -138,7 +138,7 @@ Describe 'Cherrug release bundle contract' -Skip:(!$IsWindows) {
             [IO.File]::WriteAllBytes($sourcePath, $invalidBytes)
             { Convert-CherrugReleaseNotesForBundle -LiteralPath $sourcePath -EnglishLiteralPath $englishSourcePath } | Should -Throw
         }
-        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $utf8NoBomStrict)
+        [IO.File]::WriteAllText($sourcePath, $validChineseSource, $script:utf8NoBomStrict)
         foreach ($invalidBytes in @($sourceWithBom, $invalidUtf8, $utf16Source)) {
             [IO.File]::WriteAllBytes($englishSourcePath, $invalidBytes)
             { Convert-CherrugReleaseNotesForBundle -LiteralPath $sourcePath -EnglishLiteralPath $englishSourcePath } | Should -Throw
@@ -169,14 +169,13 @@ Describe 'Cherrug release bundle contract' -Skip:(!$IsWindows) {
             Invoke-Expression $matches[0].Extent.Text
         }
 
-        $utf8NoBomStrict = [Text.UTF8Encoding]::new($false, $true)
         $chinesePath = Join-Path $TestDrive 'source-notes.md'
         $englishPath = Join-Path $TestDrive 'source-notes.en.md'
         $sourceNavigation = "[$script:simplifiedChineseLabel](source-notes.md) | [English](source-notes.en.md)"
         $chineseText = "# $script:productName 0.1.1 $script:releaseNotesWords`n`n$sourceNavigation`n`n0.1.1 $script:chineseBodyMarker`n`n## $script:releaseNotesWords`n`n[MIT](../LICENSE)`n"
         $englishText = "# Cherrug Serial Monitor 0.1.1 Release Notes`n`n$sourceNavigation`n`nVersion 0.1.1 is a maintenance update.`n`n## What Changed`n`n[MIT](../LICENSE)`n"
-        [IO.File]::WriteAllText($chinesePath, $chineseText, $utf8NoBomStrict)
-        [IO.File]::WriteAllText($englishPath, $englishText, $utf8NoBomStrict)
+        [IO.File]::WriteAllText($chinesePath, $chineseText, $script:utf8NoBomStrict)
+        [IO.File]::WriteAllText($englishPath, $englishText, $script:utf8NoBomStrict)
 
         $converted = Convert-CherrugReleaseNotesForBundle -LiteralPath $chinesePath -EnglishLiteralPath $englishPath
         $internalNavigation = "[$script:simplifiedChineseLabel](#zh-cn) | [English](#english)"
@@ -190,20 +189,20 @@ Describe 'Cherrug release bundle contract' -Skip:(!$IsWindows) {
         [regex]::Matches($converted, '\]\(LICENSE\.txt\)').Count | Should -Be 2
 
         $bundlePath = Join-Path $TestDrive 'RELEASE-NOTES.md'
-        [IO.File]::WriteAllText($bundlePath, $converted, $utf8NoBomStrict)
+        [IO.File]::WriteAllText($bundlePath, $converted, $script:utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesLicenseLink -LiteralPath $bundlePath } | Should -Not Throw
         { Assert-CherrugBundleReleaseNotesBilingualContent -LiteralPath $bundlePath -ExpectedVersion '0.1.1' } | Should -Not Throw
 
         foreach ($unpackagedLink in @('[unpackaged text](not-in-six-assets.txt)', '[unpackaged manual](not-in-six-assets.pdf)', "[guide][guide-ref]`n`n[guide-ref]: ../README.md")) {
-            [IO.File]::WriteAllText($bundlePath, $converted + "`n$unpackagedLink`n", $utf8NoBomStrict)
+            [IO.File]::WriteAllText($bundlePath, $converted + "`n$unpackagedLink`n", $script:utf8NoBomStrict)
             { Assert-CherrugBundleReleaseNotesBilingualContent -LiteralPath $bundlePath -ExpectedVersion '0.1.1' } | Should -Throw
         }
 
         $genericTitle = [string]([regex]::Replace($converted, '(?m)^# .+$', '# Generic release notes', 1)) + "`n$script:productName / Cherrug Serial Monitor`n"
-        [IO.File]::WriteAllText($bundlePath, $genericTitle, $utf8NoBomStrict)
+        [IO.File]::WriteAllText($bundlePath, $genericTitle, $script:utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesBilingualContent -LiteralPath $bundlePath -ExpectedVersion '0.1.1' } | Should -Throw
 
-        [IO.File]::WriteAllText($bundlePath, $converted.Replace('0.1.1', '0.1.0'), $utf8NoBomStrict)
+        [IO.File]::WriteAllText($bundlePath, $converted.Replace('0.1.1', '0.1.0'), $script:utf8NoBomStrict)
         { Assert-CherrugBundleReleaseNotesBilingualContent -LiteralPath $bundlePath -ExpectedVersion '0.1.1' } | Should -Throw
     }
 
