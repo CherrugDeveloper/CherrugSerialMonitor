@@ -16,7 +16,7 @@ BeforeAll {
 }
 
 Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
-    It 'defines exactly twenty-one pairs including both release-note versions and README.zh-CN.md' {
+    It 'defines exactly twenty-four pairs including both release-note versions and README.zh-CN.md' {
         $moduleContent = [IO.File]::ReadAllText("$PSScriptRoot/BilingualDocsModule.psm1", [Text.UTF8Encoding]::new($false, $true))
         $pairCount = 0
         foreach ($line in $moduleContent -split "`n") {
@@ -24,7 +24,7 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
                 $pairCount++
             }
         }
-        $pairCount | Should -Be 21
+        $pairCount | Should -Be 24
 
         $docPairs = Get-Variable -Name DocPairs -Scope Global -ValueOnly -ErrorAction SilentlyContinue
         if ($null -eq $docPairs) {
@@ -45,11 +45,11 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         }
     }
 
-    It 'accepts all twenty-one complete bilingual document pairs' {
+    It 'accepts all twenty-four complete bilingual document pairs' {
         $root = Join-Path $TestDrive 'complete'
         New-BilingualDocsFixture -Root $root
         $output = Invoke-TestBilingualGuard -Root $root
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=21'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=24'
     }
 
     It 'rejects a missing English mirror' {
@@ -156,7 +156,7 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         New-BilingualDocsFixture -Root $root
         Copy-Item -LiteralPath (Join-Path $repoRoot 'scripts/Test-BilingualDocs.ps1') -Destination (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
         $output = & (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=19'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=24'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
@@ -175,26 +175,26 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
             return
         }
         $output = @(& (Join-Path $script:repoRoot 'scripts/Test-BilingualDocs.ps1'))
-        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=19'
+        ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=24'
     }
 }
 
-Describe 'Version 0.1.15 bilingual release documentation contract' -Skip:(-not $IsWindows) {
-    It 'pins the exact 0.1.15 heading and reciprocal link in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.15.md'; Heading = '# Cherrug串口监控 0.1.15 发布说明' },
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.15.en.md'; Heading = '# Cherrug Serial Monitor 0.1.15 Release Notes' },
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.15.zh-CN.md'; Heading = '# Cherrug串口监控 0.1.15 发布说明' }
+Describe 'Version 0.1.17 bilingual release documentation contract' -Skip:(-not $IsWindows) {
+    It 'pins the exact 0.1.17 heading and reciprocal link in <RelativePath>' -TestCases @(
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.17.md'; Heading = '# Cherrug串口监控 0.1.17 发布说明' },
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.17.en.md'; Heading = '# Cherrug Serial Monitor 0.1.17 Release Notes' },
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.17.zh-CN.md'; Heading = '# Cherrug串口监控 0.1.17 发布说明' }
     ) {
         param([string] $RelativePath, [string] $Heading)
         $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
         $lines[0].Equals($Heading) | Should -Be $true
         $lines[1].Equals('') | Should -Be $true
-        $lines[2].Equals('[简体中文](RELEASE_NOTES_0.1.15.zh-CN.md) | [English](RELEASE_NOTES_0.1.15.en.md)') | Should -Be $true
+        $lines[2].Equals('[简体中文](RELEASE_NOTES_0.1.17.zh-CN.md) | [English](RELEASE_NOTES_0.1.17.en.md)') | Should -Be $true
     }
 
-    It 'declares 0.1.15 current and links matching release notes in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'README.md'; CurrentPattern = '当前版本为 `0\.1\.15`'; LinkPattern = '\[0\.1\.15 版本发布说明\]\(docs/RELEASE_NOTES_0\.1\.15\.zh-CN\.md\)' },
-        @{ RelativePath = 'README.en.md'; CurrentPattern = 'The current version is `0\.1\.15`'; LinkPattern = '\[0\.1\.15 release notes\]\(docs/RELEASE_NOTES_0\.1\.15\.en\.md\)' }
+    It 'declares 0.1.17 current and links matching release notes in <RelativePath>' -TestCases @(
+        @{ RelativePath = 'README.md'; CurrentPattern = '当前版本为 `0\.1\.17`'; LinkPattern = '\[0\.1\.17 版本发布说明\]\(docs/RELEASE_NOTES_0\.1\.17\.zh-CN\.md\)' },
+        @{ RelativePath = 'README.en.md'; CurrentPattern = 'The current version is `0\.1\.17`'; LinkPattern = '\[0\.1\.17 release notes\]\(docs/RELEASE_NOTES_0\.1\.17\.en\.md\)' }
     ) {
         param([string] $RelativePath, [string] $CurrentPattern, [string] $LinkPattern)
         $text = Get-RepositoryDocumentText -RelativePath $RelativePath
@@ -211,11 +211,11 @@ Describe 'Version 0.1.15 bilingual release documentation contract' -Skip:(-not $
         $text | Should -Match $HistoricalPattern
     }
 
-    It 'identifies the current 0.1.15 local test-signed release in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'docs/INSTALL.md'; Pattern = '0\.1\.15 的安装文件使用本地测试签名' },
-        @{ RelativePath = 'docs/INSTALL.en.md'; Pattern = 'The 0\.1\.15 installation files use local test signing' },
-        @{ RelativePath = 'docs/SECURITY.md'; Pattern = '0\.1\.15 使用本地测试证书' },
-        @{ RelativePath = 'docs/SECURITY.en.md'; Pattern = 'Version 0\.1\.15 uses a local test certificate' }
+    It 'identifies the current 0.1.17 local test-signed release in <RelativePath>' -TestCases @(
+        @{ RelativePath = 'docs/INSTALL.md'; Pattern = '0\.1\.17 的安装文件使用本地测试签名' },
+        @{ RelativePath = 'docs/INSTALL.en.md'; Pattern = 'The 0\.1\.17 installation files use local test signing' },
+        @{ RelativePath = 'docs/SECURITY.md'; Pattern = '0\.1\.17 使用本地测试证书' },
+        @{ RelativePath = 'docs/SECURITY.en.md'; Pattern = 'Version 0\.1\.17 uses a local test certificate' }
     ) {
         param([string] $RelativePath, [string] $Pattern)
         Get-RepositoryDocumentText -RelativePath $RelativePath | Should -Match $Pattern

@@ -43,6 +43,10 @@ $docPairs = [ordered]@{
     'docs/RELEASE_NOTES_0.1.16.md' = 'docs/RELEASE_NOTES_0.1.16.en.md'
     'docs/RELEASE_NOTES_0.1.16.it.md' = 'docs/RELEASE_NOTES_0.1.16.en.md'
     'docs/RELEASE_NOTES_0.1.16.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.16.en.md'
+    # Version 0.1.17 release notes
+    'docs/RELEASE_NOTES_0.1.17.md' = 'docs/RELEASE_NOTES_0.1.17.en.md'
+    'docs/RELEASE_NOTES_0.1.17.it.md' = 'docs/RELEASE_NOTES_0.1.17.en.md'
+    'docs/RELEASE_NOTES_0.1.17.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.17.en.md'
 }
 
 # Release notes that have a base .md file which should link to both .zh-CN.md and .en.md
@@ -57,7 +61,8 @@ $releaseNotesWithChinese = @(
     'RELEASE_NOTES_0.1.10',
     'RELEASE_NOTES_0.1.12',
     'RELEASE_NOTES_0.1.13',
-    'RELEASE_NOTES_0.1.16'
+    'RELEASE_NOTES_0.1.16',
+    'RELEASE_NOTES_0.1.17'
 )
 
 $safetyTerms = @(
