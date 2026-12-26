@@ -10,7 +10,7 @@ The software's monitoring function is read-only: it does not actively send, inje
 
 ## Local Test Signing
 
-Version 0.1.15 uses a local test certificate; it is not Microsoft WHQL, Attestation, or production signing:
+Version 0.1.17 uses a local test certificate; it is not Microsoft WHQL, Attestation, or production signing:
 
 - The installer carries only the public `.cer` certificate, not the private key.
 - The test certificate private key on the build machine is marked non-exportable.

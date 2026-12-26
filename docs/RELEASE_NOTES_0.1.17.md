@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.17 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.17.zh-CN.md) | [English](RELEASE_NOTES_0.1.17.en.md) | [Italiano](RELEASE_NOTES_0.1.17.it.md)
+[简体中文](RELEASE_NOTES_0.1.17.zh-CN.md) | [English](RELEASE_NOTES_0.1.17.en.md)
 
 0.1.17 是一个维护版本，旨在同步版本号并修复安装测试中 Pester 6 导致的问题。
 

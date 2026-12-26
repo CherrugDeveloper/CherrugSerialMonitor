@@ -556,7 +556,10 @@ Describe 'Cherrug desktop publish identity' -Skip:(-not $IsWindows) {
 
 Describe 'Repository hygiene exclusions' -Skip:(-not $IsWindows) {
     It 'contains the exact required ignore pattern <Pattern>' -TestCases @(
-        $script:requiredGitIgnorePatterns | ForEach-Object { @{ Pattern = $_ } }
+        'tmp/', '**/__pycache__/', '*.py[cod]', '*.user', '*.suo', '.env*',
+        '*.pfx', '*.p12', '*.p8', '*.pem', '*.key', '*.pvk', '*.snk', '*.cer',
+        '*.crt', '*.der', '*.db', '*.db-wal', '*.db-shm', '*.cmsession', '*.log' |
+        ForEach-Object { @{ Pattern = $_ } }
     ) {
         param([string] $Pattern)
 

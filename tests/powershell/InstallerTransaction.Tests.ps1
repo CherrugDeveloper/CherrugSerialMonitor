@@ -1,9 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-if (-not $IsWindows) {
-    Write-Host "Skipping Windows-specific tests on Linux"
-    return
-}
+# Windows-specific test file - tests are conditionally skipped via -Skip:(-not $IsWindows)
 
 # Fallback per $PSScriptRoot se è null (Pester 6 su Linux)
 if (-not $PSScriptRoot) {

@@ -12,7 +12,8 @@ BeforeAll {
     $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     Import-Module "$PSScriptRoot/BilingualDocsModule.psm1" -Force -Global
     Import-Module "$PSScriptRoot/LicenseModule.psm1" -Force -Global
-    $script:MissingRealMirrors = Get-Variable -Name MissingRealMirrors -Scope Global -ValueOnly
+    $script:utf8NoBom = $script:Utf8NoBom
+    $script:MissingRealMirrors = $script:MissingRealMirrors
 }
 
 Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
@@ -109,7 +110,7 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         $root = Join-Path $TestDrive ('wrong-installer-' + $fixtureName)
         New-BilingualDocsFixture -Root $root
         $documentPath = Join-Path $root $RelativePath
-        $document = [IO.File]::ReadAllText($documentPath, $utf8NoBom)
+        $document = [IO.File]::ReadAllText($documentPath, $script:utf8NoBom)
         Write-TestUtf8File -Path $documentPath -Content $document.Replace('CherrugSerialMonitor-Setup-x64.exe', 'CherrugSerialMonitor-Setup.exe')
         $message = Get-BilingualGuardError -Root $root
         $message | Should -Match ([regex]::Escape($RelativePath))
@@ -129,7 +130,7 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         $root = Join-Path $TestDrive ('missing-term-' + ($Term -replace '\W', '-'))
         New-BilingualDocsFixture -Root $root
         $englishReadmePath = Join-Path $root 'README.en.md'
-        $englishReadme = [IO.File]::ReadAllText($englishReadmePath, $utf8NoBom)
+        $englishReadme = [IO.File]::ReadAllText($englishReadmePath, $script:utf8NoBom)
         Write-TestUtf8File -Path $englishReadmePath -Content $englishReadme.Replace($Term, '[removed safety term]')
         $message = Get-BilingualGuardError -Root $root
         $message | Should -Match ([regex]::Escape($Term))
@@ -144,7 +145,7 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
         $root = Join-Path $TestDrive ('placeholder-' + $Marker)
         New-BilingualDocsFixture -Root $root
         $installPath = Join-Path $root 'docs/INSTALL.en.md'
-        $install = [IO.File]::ReadAllText($installPath, $utf8NoBom)
+        $install = [IO.File]::ReadAllText($installPath, $script:utf8NoBom)
         Write-TestUtf8File -Path $installPath -Content ($install + "`n$Marker`n")
         $message = Get-BilingualGuardError -Root $root
         $message | Should -Match $Marker
@@ -154,14 +155,14 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
     It 'uses the parent of scripts as the default repository root' {
         $root = Join-Path $TestDrive 'default-root'
         New-BilingualDocsFixture -Root $root
-        Copy-Item -LiteralPath (Join-Path $repoRoot 'scripts/Test-BilingualDocs.ps1') -Destination (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
+        Copy-Item -LiteralPath (Join-Path $script:repoRoot 'scripts/Test-BilingualDocs.ps1') -Destination (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
         $output = & (Join-Path $root 'scripts/Test-BilingualDocs.ps1')
         ($output -join [Environment]::NewLine) | Should -Be 'BILINGUAL_DOCS_OK=24'
     }
 
     It 'runs after the visible-brand step in the GitHub workflow' {
-        $workflowPath = Join-Path $repoRoot '.github/workflows/brand-guard.yml'
-        $workflowText = [IO.File]::ReadAllText($workflowPath, $utf8NoBom)
+        $workflowPath = Join-Path $script:repoRoot '.github/workflows/brand-guard.yml'
+        $workflowText = [IO.File]::ReadAllText($workflowPath, $script:utf8NoBom)
         $visibleBrandIndex = $workflowText.IndexOf('run: ./scripts/Test-CherrugBrand.ps1', [StringComparison]::Ordinal)
         $bilingualIndex = $workflowText.IndexOf('- name: Check bilingual documentation', [StringComparison]::Ordinal)
         ($visibleBrandIndex -ge 0) | Should -Be $true

@@ -21,7 +21,7 @@ Installation requires local administrator privileges. The driver currently uses 
 
 Setup does not disable Secure Boot, suspend or modify BitLocker, or use `nointegritychecks` to bypass Windows security mechanisms.
 
-The 0.1.15 installation files use local test signing and have no Microsoft trust chain and no RFC 3161 public timestamp. The test certificate cannot be imported until setup has obtained administrator privileges, so the first run may still show SmartScreen or **Unknown Publisher** (**`Unknown Publisher`**); this is not production code signing. Download only from this project's Release and verify the SHA-256.
+The 0.1.17 installation files use local test signing and have no Microsoft trust chain and no RFC 3161 public timestamp. The test certificate cannot be imported until setup has obtained administrator privileges, so the first run may still show SmartScreen or **Unknown Publisher** (**`Unknown Publisher`**); this is not production code signing. Download only from this project's Release and verify the SHA-256.
 
 ## Verify After Downloading
 

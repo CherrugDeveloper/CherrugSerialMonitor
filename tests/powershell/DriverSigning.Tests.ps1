@@ -88,34 +88,34 @@ Describe 'Cherrug visible Windows metadata' -Skip:(!$IsWindows) {
     }
 
     It 'uses Cherrug product metadata for the service executable' {
-        $script:serviceProjectText.Contains("<Product>$script:serviceProductName</Product>") |
+        $script:serviceProjectText.Contains("<Product>$publicProductName</Product>") |
             Should -Be $true
-        $script:serviceProjectText.Contains("<Title>$script:serviceProductName</Title>") |
+        $script:serviceProjectText.Contains("<Title>$publicProductName</Title>") |
             Should -Be $true
         $script:serviceProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $script:serviceProjectText.Contains("<Description>$script:serviceDescription</Description>") |
+        $script:serviceProjectText.Contains("<Description>$serviceDescription</Description>") |
             Should -Be $true
     }
 
     It 'uses Cherrug product metadata for every managed Windows component' {
-        $script:coreProjectText.Contains("<Product>$script:publicProductName</Product>") |
+        $script:coreProjectText.Contains("<Product>$publicProductName</Product>") |
             Should -Be $true
-        $script:coreProjectText.Contains("<AssemblyTitle>$script:coreTitle</AssemblyTitle>") |
+        $script:coreProjectText.Contains("<AssemblyTitle>$coreTitle</AssemblyTitle>") |
             Should -Be $true
         $script:coreProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
         $script:appProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
-        $script:aiProjectText.Contains("<AssemblyTitle>$script:aiTitle</AssemblyTitle>") |
+        $script:aiProjectText.Contains("<AssemblyTitle>$aiTitle</AssemblyTitle>") |
             Should -Be $true
         $script:aiProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true
         $script:aiProjectText.Contains('<FileVersion>0.1.8.0</FileVersion>') |
             Should -Be $true
-        $script:helperProjectText.Contains("<Product>$script:helperTitle</Product>") |
+        $script:helperProjectText.Contains("<Product>$helperTitle</Product>") |
             Should -Be $true
-        $script:helperProjectText.Contains("<AssemblyTitle>$script:helperTitle</AssemblyTitle>") |
+        $script:helperProjectText.Contains("<AssemblyTitle>$helperTitle</AssemblyTitle>") |
             Should -Be $true
         $script:helperProjectText.Contains('<Company>Cherrug Serial Monitor</Company>') |
             Should -Be $true

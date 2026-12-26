@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.17 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.17.zh-CN.md) | [English](RELEASE_NOTES_0.1.17.en.md) | [Italiano](RELEASE_NOTES_0.1.17.it.md) | [中文简体](RELEASE_NOTES_0.1.17.md)
+[简体中文](RELEASE_NOTES_0.1.17.zh-CN.md) | [English](RELEASE_NOTES_0.1.17.en.md)
 
 0.1.17 is a maintenance release that synchronizes version numbers and fixes issues caused by Pester 6 in installation tests.
 
