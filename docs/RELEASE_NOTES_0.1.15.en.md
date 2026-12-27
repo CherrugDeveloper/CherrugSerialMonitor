@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.15 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.15.zh-CN.md) | [English](RELEASE_NOTES_0.1.15.en.md) | [Italiano](RELEASE_NOTES_0.1.15.it.md) | [中文简体](RELEASE_NOTES_0.1.15.md)
+[简体中文](RELEASE_NOTES_0.1.15.zh-CN.md) | [English](RELEASE_NOTES_0.1.15.en.md)
 
 0.1.15 is a maintenance release that resolves remaining version inconsistencies and completes the documentation for the latest release.
 

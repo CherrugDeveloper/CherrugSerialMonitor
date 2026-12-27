@@ -150,6 +150,7 @@ Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'in
 
 ## Cronologia Versioni
 
+- **0.1.17** (2026-12-25): Version update to 0.1.17
 - **0.1.15** (2026-12-23): Aggiornamento versione a 0.1.15
 - **0.1.8** (2026-12-17): Version update con correzioni minori e aggiornamento sicurezza SQLite
 - **0.1.7** (2026-12-17): Aggiornamento versione con correzioni minori

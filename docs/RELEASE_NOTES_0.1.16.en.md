@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.16 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.16.zh-CN.md) | [English](RELEASE_NOTES_0.1.16.en.md) | [Italiano](RELEASE_NOTES_0.1.16.it.md) | [中文简体](RELEASE_NOTES_0.1.16.md)
+[简体中文](RELEASE_NOTES_0.1.16.zh-CN.md) | [English](RELEASE_NOTES_0.1.16.en.md)
 
 0.1.16 is a maintenance release aimed at adapting to the Pester 6.3.0 test environment and improving version consistency.
 
