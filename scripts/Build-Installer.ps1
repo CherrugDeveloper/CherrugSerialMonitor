@@ -16,7 +16,7 @@ $ErrorActionPreference = 'Stop'
 $requiredInnoVersion = '6.7.3'
 $wingetPackageId = 'JRSoftware.InnoSetup'
 $repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-$productVersion = '0.1.17'
+$productVersion = '0.1.18'
 $releaseNotesPath = Join-Path $repoRoot `
     "docs\RELEASE_NOTES_$productVersion.md"
 $payloadRoot = Join-Path $repoRoot 'artifacts\phase1'
@@ -171,6 +171,8 @@ if (-not $SkipPayloadBuild) {
 $requiredPayload = @(
     'README.md',
     'README.en.md',
+    'README.it.md',
+    'README.zh-CN.md',
     'LICENSE',
     'app\Cherrug.SerialMonitor.exe',
     'service\CherrugMonitor.Service.exe',

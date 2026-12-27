@@ -50,8 +50,8 @@ $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
 $thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party\SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
     'third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.17.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.17.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.18.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.18.en.md'
 
 $publicDocumentNames = @(
     'INSTALL.md',
@@ -106,7 +106,11 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.17.md',
     'RELEASE_NOTES_0.1.17.en.md',
     'RELEASE_NOTES_0.1.17.it.md',
-    'RELEASE_NOTES_0.1.17.zh-CN.md')
+    'RELEASE_NOTES_0.1.17.zh-CN.md',
+    'RELEASE_NOTES_0.1.18.md',
+    'RELEASE_NOTES_0.1.18.en.md',
+    'RELEASE_NOTES_0.1.18.it.md',
+    'RELEASE_NOTES_0.1.18.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
@@ -370,8 +374,8 @@ function Assert-CherrugPublishedMetadata {
         [Parameter(Mandatory)][string] $ProductName,
         [Parameter(Mandatory)][string] $FileDescription,
         [Parameter(Mandatory)][string] $CompanyName,
-        [string] $FileVersion = '0.1.17.0',
-        [string] $ProductVersion = '0.1.17'
+        [string] $FileVersion = '0.1.18.0',
+        [string] $ProductVersion = '0.1.18'
     )
 
     $normalizedPath = [IO.Path]::GetFullPath($FilePath)
@@ -679,7 +683,11 @@ foreach ($releaseDocumentName in @(
         'RELEASE_NOTES_0.1.17.md',
         'RELEASE_NOTES_0.1.17.en.md',
         'RELEASE_NOTES_0.1.17.it.md',
-        'RELEASE_NOTES_0.1.17.zh-CN.md')) {
+        'RELEASE_NOTES_0.1.17.zh-CN.md',
+        'RELEASE_NOTES_0.1.18.md',
+        'RELEASE_NOTES_0.1.18.en.md',
+        'RELEASE_NOTES_0.1.18.it.md',
+        'RELEASE_NOTES_0.1.18.zh-CN.md')) {
     Convert-CherrugPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }
