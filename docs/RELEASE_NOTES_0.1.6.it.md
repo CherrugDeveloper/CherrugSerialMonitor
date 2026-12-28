@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.6 Nota di Rilascio
 
-[简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.en.md)
+[简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.en.md) | [中文简体](RELEASE_NOTES_0.1.6.md)
 
 0.1.6 è un aggiornamento di manutenzione e integrità della release, focalizzato sulla coerenza della versione e sulla correzione dei test del README; non è una versione con nuove capacità di acquisizione, funzionalità dell'interfaccia o funzionalità AI.
 

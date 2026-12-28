@@ -47,3 +47,5 @@ INSTALLATION_LOG.md
 # AI agent guidance files (generated/transient)
 AGENTS.md
 🛡️ AGENTS.md
+# Test result artifacts (Windows test runs)
+testResults.xml

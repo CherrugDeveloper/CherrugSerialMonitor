@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.6 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.en.md)
+[简体中文](RELEASE_NOTES_0.1.6.zh-CN.md) | [English](RELEASE_NOTES_0.1.6.en.md) | [中文简体](RELEASE_NOTES_0.1.6.md)
 
 0.1.6 是维护与发布完整性更新，重点是版本一致性校验和修复 README 测试故障；它不是新增捕获能力、界面功能或 AI 功能的版本。
 

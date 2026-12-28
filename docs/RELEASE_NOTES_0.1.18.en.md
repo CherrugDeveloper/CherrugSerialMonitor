@@ -1,6 +1,8 @@
 # Cherrug Serial Monitor 0.1.18 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.18.zh-CN.md) | [English](RELEASE_NOTES_0.1.18.en.md) | [Italiano](RELEASE_NOTES_0.1.18.it.md)
+[简体中文](RELEASE_NOTES_0.1.18.zh-CN.md) | [English](RELEASE_NOTES_0.1.18.en.md)
+
+[Italiano](RELEASE_NOTES_0.1.18.it.md) | [中文简体](RELEASE_NOTES_0.1.18.md)
 
 0.1.18 is a maintenance release.
 
@@ -13,8 +15,6 @@
 - Updated version references from 0.1.17 to 0.1.18 across all project files, build scripts, and documentation.
 
 ## Release Files
-
-Six publicly loadable files:
 
 1. `CherrugSerialMonitor-Setup-x64.exe`
 2. `Cherrug串口监控-完整操作手册-zh-CN.pdf`

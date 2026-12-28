@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.15 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.15.zh-CN.md) | [English](RELEASE_NOTES_0.1.15.en.md) | [Italiano](RELEASE_NOTES_0.1.15.it.md)
+[简体中文](RELEASE_NOTES_0.1.15.zh-CN.md) | [English](RELEASE_NOTES_0.1.15.en.md) | [Italiano](RELEASE_NOTES_0.1.15.it.md) | [中文简体](RELEASE_NOTES_0.1.15.md)
 
 0.1.15 是一个维护版本，修复了剩余的版本不一致问题，并完成了最新版本的发布说明文档。
 

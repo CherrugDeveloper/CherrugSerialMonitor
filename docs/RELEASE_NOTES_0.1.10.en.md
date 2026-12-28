@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.10 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.10.zh-CN.md) | [English](RELEASE_NOTES_0.1.10.en.md) | [Italiano](RELEASE_NOTES_0.1.10.it.md)
+[简体中文](RELEASE_NOTES_0.1.10.zh-CN.md) | [English](RELEASE_NOTES_0.1.10.en.md) | [Italiano](RELEASE_NOTES_0.1.10.it.md) | [中文简体](RELEASE_NOTES_0.1.10.md)
 
 0.1.10 is a major branding update, transitioning the product brand completely from CommMonitor to CherrugMonitor.
 

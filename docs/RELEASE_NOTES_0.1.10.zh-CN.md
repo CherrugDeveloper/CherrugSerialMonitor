@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.10 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.10.zh-CN.md) | [English](RELEASE_NOTES_0.1.10.en.md) | [Italiano](RELEASE_NOTES_0.1.10.it.md)
+[简体中文](RELEASE_NOTES_0.1.10.zh-CN.md) | [English](RELEASE_NOTES_0.1.10.en.md) | [Italiano](RELEASE_NOTES_0.1.10.it.md) | [中文简体](RELEASE_NOTES_0.1.10.md)
 
 0.1.10 是一个重要的品牌升级版本，将产品品牌从 CommMonitor 全面切换至 CherrugMonitor。
 

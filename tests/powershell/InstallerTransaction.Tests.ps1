@@ -2107,7 +2107,7 @@ function global:New-CherrugSerialMonitorTestAuthorizedUserBinding {
         }
     )
 
-    $localAppDataPath = Join-Path $ProfileImagePath 'AppData/Local'
+    $localAppDataPath = $ProfileImagePath + '\AppData\Local'
     $knownFolderProbe = {
         param($requestedSid, $knownFolder)
         [pscustomobject]@{

@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.5 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)
+[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md) | [中文简体](RELEASE_NOTES_0.1.5.md)
 
 Version 0.1.5 is a maintenance and release-integrity update. It focuses on version consistency verification and test suite optimization; it is not a release of new capture, UI, or AI features.
 

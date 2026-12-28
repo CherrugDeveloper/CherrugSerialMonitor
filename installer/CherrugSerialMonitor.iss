@@ -77,10 +77,10 @@ Source: "{#PayloadRoot}\scripts\*"; DestDir: "{commonappdata}\CherrugSerialMonit
 Name: "{commonappdata}\CherrugSerialMonitor\Installer\state\results"; Flags: uninsalwaysuninstall
 
 [UninstallDelete]
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\bin"
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer\scripts"
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor\Installer"
-Type: dirifempty; Name: "{commonappdata}\CherrugSerialMonitor"
+Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor\\Installer\\bin"
+Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor\\Installer\\scripts"
+Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor\\Installer"
+Type: dirifempty; Name: "{commonappdata}\\CherrugSerialMonitor"
 
 [Icons]
 Name: "{commondesktop}\Cherrug串口监控"; Filename: "{app}\app\Cherrug.SerialMonitor.exe"; WorkingDir: "{app}\app"; Tasks: desktopicon; Check: ShouldCreateDesktopIcon
@@ -334,7 +334,7 @@ begin
   try
     if not PayloadExtracted then
     begin
-      ExtractedCount := ExtractTemporaryFiles('CherrugPayload\*');
+      ExtractedCount := ExtractTemporaryFiles('CherrugPayload\\*');
       if ExtractedCount < 1 then
       begin
         Result := '安装包载荷为空，无法继续。';

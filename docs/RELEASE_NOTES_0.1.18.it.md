@@ -2,6 +2,8 @@
 
 [简体中文](RELEASE_NOTES_0.1.18.zh-CN.md) | [English](RELEASE_NOTES_0.1.18.en.md)
 
+[Italiano](RELEASE_NOTES_0.1.18.it.md) | [中文简体](RELEASE_NOTES_0.1.18.md)
+
 0.1.18 è un rilascio di manutenzione che sincronizza i numeri di versione e risolve i problemi causati da Pester 6 nei test di installazione.
 
 ## Modifiche

@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.8 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.en.md)
+[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.en.md) | [中文简体](RELEASE_NOTES_0.1.8.md)
 
 0.1.8 是一个维护和完整性更新。
 

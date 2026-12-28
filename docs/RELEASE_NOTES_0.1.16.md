@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.16 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.16.zh-CN.md) | [English](RELEASE_NOTES_0.1.16.en.md)
+[简体中文](RELEASE_NOTES_0.1.16.zh-CN.md) | [English](RELEASE_NOTES_0.1.16.en.md) | [中文简体](RELEASE_NOTES_0.1.16.md)
 
 0.1.16 是一个维护版本，旨在适配 Pester 6.3.0 测试环境并提升版本一致性。
 

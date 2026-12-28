@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.5 Nota di Rilascio
 
-[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md)
+[简体中文](RELEASE_NOTES_0.1.5.zh-CN.md) | [English](RELEASE_NOTES_0.1.5.en.md) | [中文简体](RELEASE_NOTES_0.1.5.md)
 
 0.1.5 è un aggiornamento di manutenzione e integrità, focalizzato sulla coerenza della versione e sull'ottimizzazione dei test; non è una versione con nuove capacità di acquisizione, funzionalità dell'interfaccia o funzionalità AI.
 

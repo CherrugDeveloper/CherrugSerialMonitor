@@ -8,7 +8,7 @@
 
 MIT | Uso commerciale | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | Monitoraggio porta seriale | COM port monitoring | Serial packet capture | Serial sniffer | Serial communication analysis | CLI | MCP | AI-assisted hardware/software debugging | Copyright (c) 2026 qingningmneg | MIT License Statement
 
-0.1.0 storica: test su Windows 11 x64 fisico
+0.1.0 历史基线：physical Windows 11 x64 实机验收
 
 CherrugSerialMonitor è uno strumento gratuito e open source (licenza MIT) per il monitoraggio della porta seriale COM in modalità sola lettura, che permette l'uso commerciale. È ideale per il monitoraggio di porte COM, il catturamento di pacchetti seriali e l'analisi dei protocolli di comunicazione. Compatibile con Windows 10/11 x64 e Windows Server 2019/2022/2025/2026 x64.
 
@@ -159,4 +159,4 @@ Il codice, i protocolli, i formati di sessione, i flussi di installazione e l'in
 - **0.1.7** (2026-12-17): Aggiornamento versione con correzioni minori
 - **0.1.6** (2026-12-16): Aggiornamento di integrità e correzioni
 - **0.1.15** (2026-12-15): Aggiornamento con nuove funzionalità
-- **0.1.0**: Basestazione storica
+- **0.1.0**: Baseline storica

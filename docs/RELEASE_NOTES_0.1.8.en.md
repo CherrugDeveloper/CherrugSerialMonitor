@@ -1,6 +1,6 @@
 # Cherrug Serial Monitor 0.1.8 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.en.md)
+[简体中文](RELEASE_NOTES_0.1.8.zh-CN.md) | [English](RELEASE_NOTES_0.1.8.en.md) | [中文简体](RELEASE_NOTES_0.1.8.md)
 
 Version 0.1.8 is a maintenance and integrity update, focused on ensuring all project references in the fork use consistent `CherrugSerialMonitor` naming conventions.
 

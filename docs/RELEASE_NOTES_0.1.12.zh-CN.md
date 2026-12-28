@@ -1,6 +1,6 @@
 # Cherrug串口监控 0.1.12 发布说明
 
-[简体中文](RELEASE_NOTES_0.1.12.zh-CN.md) | [English](RELEASE_NOTES_0.1.12.en.md) | [Italiano](RELEASE_NOTES_0.1.12.it.md)
+[简体中文](RELEASE_NOTES_0.1.12.zh-CN.md) | [English](RELEASE_NOTES_0.1.12.en.md) | [Italiano](RELEASE_NOTES_0.1.12.it.md) | [中文简体](RELEASE_NOTES_0.1.12.md)
 
 0.1.12 是一个维护版本，改进了 PowerShell 兼容性并完善了测试基础设施。
 
