@@ -2523,6 +2523,13 @@ Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows
         $script:aiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
         $script:authorizedSid = 'S-1-5-21-111-222-333-1001'
         $script:authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
+        $programFiles = $script:programFiles
+        $programData = $script:programData
+        $profile = $script:profile
+        $localAppData = $script:localAppData
+        $aiRoot = $script:aiRoot
+        $authorizedSid = $script:authorizedSid
+        $authorizedBinding = $script:authorizedBinding
     }
 
     It 'computes the four fixed roles and binds the original interactive user' {
@@ -3272,6 +3279,10 @@ Describe 'CherrugSerialMonitor trusted probe invariants' -Skip:(-not $IsWindows)
         $script:programData = 'C:\ProgramData'
         $script:authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $script:components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
+        $programFiles = $script:programFiles
+        $programData = $script:programData
+        $authorizedBinding = $script:authorizedBinding
+        $components = $script:components
     }
 
     It 'rejects a handle-final volume root that contains the other ownership roots' {
