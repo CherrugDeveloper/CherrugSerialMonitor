@@ -684,7 +684,7 @@ function global:New-CherrugSerialMonitorTestOwnershipRoots {
             -CanonicalPath 'C:\Program Files\CherrugSerialMonitor'
         DataRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role DataRoot `
-            -CanonicalPath 'C:\ProgramData\CherrugSerialMonitor' `
+            -CanonicalPath 'C:\ProgramData\CherrugMonitor' `
             -ContentPolicy ProtectedManagedTree
         InstallerRoot = New-CherrugSerialMonitorTestOwnershipRootRecord `
             -Role InstallerRoot `
@@ -2544,7 +2544,7 @@ Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows
 
         $roots.AppRoot.CanonicalPath | Should -Be 'C:\Program Files\Cherrug串口监控'
         $roots.CoreRoot.CanonicalPath | Should -Be 'C:\Program Files\CherrugSerialMonitor'
-        $roots.DataRoot.CanonicalPath | Should -Be 'C:\ProgramData\CherrugSerialMonitor'
+        $roots.DataRoot.CanonicalPath | Should -Be 'C:\ProgramData\CherrugMonitor'
         $roots.InstallerRoot.CanonicalPath | Should -Be 'C:\ProgramData\CherrugSerialMonitor\Installer'
         $roots.AuthorizedUser.Sid | Should -Be $script:authorizedSid
         $roots.AuthorizedUser.ProfileImagePath | Should -Be $script:profile

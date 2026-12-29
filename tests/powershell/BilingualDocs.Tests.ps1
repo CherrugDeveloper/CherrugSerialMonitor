@@ -180,20 +180,20 @@ Describe 'Bilingual documentation guard' -Skip:(-not $IsWindows) {
     }
 }
 
-Describe 'Version 0.1.19 bilingual release documentation contract' -Skip:(-not $IsWindows) {
-    It 'pins the exact 0.1.19 heading and reciprocal link in <RelativePath>' -TestCases @(
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.19.md'; Heading = '# Cherrug串口监控 0.1.19 发布说明' },
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.19.en.md'; Heading = '# Cherrug Serial Monitor 0.1.19 Release Notes' },
-        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.19.zh-CN.md'; Heading = '# Cherrug串口监控 0.1.19 发布说明' }
+Describe 'Version 0.1.20 bilingual release documentation contract' -Skip:(-not $IsWindows) {
+    It 'pins the exact 0.1.20 heading and reciprocal link in <RelativePath>' -TestCases @(
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.20.md'; Heading = '# Cherrug串口监控 0.1.20 发布说明' },
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.20.en.md'; Heading = '# Cherrug Serial Monitor 0.1.20 Release Notes' },
+        @{ RelativePath = 'docs/RELEASE_NOTES_0.1.20.zh-CN.md'; Heading = '# Cherrug串口监控 0.1.20 发布说明' }
     ) {
         param([string] $RelativePath, [string] $Heading)
         $lines = Get-RepositoryDocumentLines -RelativePath $RelativePath
         $lines[0].Equals($Heading) | Should -Be $true
         $lines[1].Equals('') | Should -Be $true
-        $lines[2].Equals('[简体中文](RELEASE_NOTES_0.1.19.zh-CN.md) | [English](RELEASE_NOTES_0.1.19.en.md)') | Should -Be $true
+        $lines[2].Equals('[简体中文](RELEASE_NOTES_0.1.20.zh-CN.md) | [English](RELEASE_NOTES_0.1.20.en.md)') | Should -Be $true
     }
 
-    It 'declares 0.1.19 current and links matching release notes in <RelativePath>' -TestCases @(
+    It 'declares 0.1.20 current and links matching release notes in <RelativePath>' -TestCases @(
         @{ RelativePath = 'README.md'; CurrentPattern = '当前版本为 `0\.1\.19`'; LinkPattern = '\[0\.1\.19 版本发布说明\]\(docs/RELEASE_NOTES_0\.1\.19\.zh-CN\.md\)' },
         @{ RelativePath = 'README.en.md'; CurrentPattern = 'The current version is `0\.1\.19`'; LinkPattern = '\[0\.1\.19 release notes\]\(docs/RELEASE_NOTES_0\.1\.19\.en\.md\)' }
     ) {
@@ -212,7 +212,7 @@ Describe 'Version 0.1.19 bilingual release documentation contract' -Skip:(-not $
         $text | Should -Match $HistoricalPattern
     }
 
-    It 'identifies the current 0.1.19 local test-signed release in <RelativePath>' -TestCases @(
+    It 'identifies the current 0.1.20 local test-signed release in <RelativePath>' -TestCases @(
         @{ RelativePath = 'docs/INSTALL.md'; Pattern = '0\.1\.19 的安装文件使用本地测试签名' },
         @{ RelativePath = 'docs/INSTALL.en.md'; Pattern = 'The 0\.1\.19 installation files use local test signing' },
         @{ RelativePath = 'docs/SECURITY.md'; Pattern = '0\.1\.19 使用本地测试证书' },

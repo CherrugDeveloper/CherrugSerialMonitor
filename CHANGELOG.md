@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.20] - 2026-12-29
+
+### Fixed
+- Fixed PowerShell test fixture "DataRoot overlaps InstallerRoot" by separating the DataRoot canonical path (`C:\ProgramData\CherrugMonitor`) from the InstallerRoot path (`C:\ProgramData\CherrugSerialMonitor\Installer`) in `tests/powershell/InstallerTransaction.Tests.ps1`.
+
+### Changed
+- Updated version references from 0.1.19 to 0.1.20 across all project files (`package.json`, `.csproj` files, `installer/CherrugSerialMonitor.iss`, scripts, tests, README, and documentation).
+- Added release notes for version 0.1.20 (`RELEASE_NOTES_0.1.20.*`).
+
 ## [0.1.19] - 2026-12-27
 
 ### Fixed
