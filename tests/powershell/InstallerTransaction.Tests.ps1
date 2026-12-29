@@ -14,7 +14,7 @@ if (-not $PSScriptRoot) {
 BeforeAll {
     $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     $script:modulePath = Join-Path $script:repoRoot 'scripts/CherrugSerialMonitor.InstallHelpers.psm1'
-    Import-Module $script:modulePath -Force
+    Import-Module $script:modulePath -Force -Global
 }
 
 if (-not ('CherrugSerialMonitorInstallerTestCodeProperty' -as [type])) {
@@ -443,15 +443,20 @@ function global:New-CherrugSerialMonitorRegisteredTestProbeCapability {
     }.GetNewClosure()
     $profileListProbe = {
         param($AuthorizedUserSid)
-                 # Use explicit property lookup on the object to ensure correct SID matching
-                 $matching = @($capturedRecords | Where-Object {
-                     $_.Sid -eq $AuthorizedUserSid
-                 })
-                 
-                 if ($matching.Count -ne 1) {
-                     Write-Warning "ProfileList lookup failed. AuthorizedUserSid: '$AuthorizedUserSid'. CapturedRecordsCount: $($capturedRecords.Count). Matches: $($matching.Count)"
-                     throw "ProfileList must contain exactly one record for '$AuthorizedUserSid'."
-                 }
+        # Validate ProfileListRecords structure before SID matching
+        if (-not $capturedRecords -or $capturedRecords.Count -ne 1) {
+            throw "ProfileList must contain exactly one record for '$AuthorizedUserSid'"
+        }
+
+        # Use explicit property lookup on the object to ensure correct SID matching
+        $matching = @($capturedRecords | Where-Object {
+            $_.Sid -eq $AuthorizedUserSid
+        })
+
+        if ($matching.Count -ne 1) {
+            Write-Warning "ProfileList lookup failed. AuthorizedUserSid: '$AuthorizedUserSid'. CapturedRecordsCount: $($capturedRecords.Count). Matches: $($matching.Count)"
+            throw "ProfileList must contain exactly one record for '$AuthorizedUserSid'."
+        }
         return $matching[0]
     }.GetNewClosure()
     $profilePathExpansionProbeAdapter = {
@@ -2510,13 +2515,15 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' -Skip:(-not 
 }
 
 Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows) {
-    $programFiles = 'C:\Program Files'
-    $programData = 'C:\ProgramData'
-    $profile = 'C:\Users\测试 用户'
-    $localAppData = 'C:\Users\测试 用户\AppData\Local'
-    $aiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
-    $authorizedSid = 'S-1-5-21-111-222-333-1001'
-    $authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
+    BeforeAll {
+        $script:programFiles = 'C:\Program Files'
+        $script:programData = 'C:\ProgramData'
+        $script:profile = 'C:\Users\测试 用户'
+        $script:localAppData = 'C:\Users\测试 用户\AppData\Local'
+        $script:aiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
+        $script:authorizedSid = 'S-1-5-21-111-222-333-1001'
+        $script:authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
+    }
 
     It 'computes the four fixed roles and binds the original interactive user' {
         $roots = Resolve-CherrugSerialMonitorTestOwnershipRoots `
@@ -2532,10 +2539,10 @@ Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows
         $roots.CoreRoot.CanonicalPath | Should -Be 'C:\Program Files\CherrugSerialMonitor'
         $roots.DataRoot.CanonicalPath | Should -Be 'C:\ProgramData\CherrugSerialMonitor'
         $roots.InstallerRoot.CanonicalPath | Should -Be 'C:\ProgramData\CherrugSerialMonitor\Installer'
-        $roots.AuthorizedUser.Sid | Should -Be $authorizedSid
-        $roots.AuthorizedUser.ProfileImagePath | Should -Be $profile
-        $roots.AuthorizedUser.LocalAppDataPath | Should -Be $localAppData
-        $roots.AuthorizedUser.AiRoot | Should -Be $aiRoot
+        $roots.AuthorizedUser.Sid | Should -Be $script:authorizedSid
+        $roots.AuthorizedUser.ProfileImagePath | Should -Be $script:profile
+        $roots.AuthorizedUser.LocalAppDataPath | Should -Be $script:localAppData
+        $roots.AuthorizedUser.AiRoot | Should -Be $script:aiRoot
         $roots.AppRoot.Active | Should -Be $true
         $roots.AppRoot.FileId.Length | Should -Be 32
         $roots.Platform.Kind | Should -Be 'Desktop'
@@ -2547,9 +2554,9 @@ Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows
             -PlatformBuild 22631 `
             -PlatformComponents @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut') `
             -AppRoot 'D:\Cherrug Apps\串口监控' `
-            -ProgramFilesPath $programFiles `
-            -ProgramDataPath $programData `
-            -AuthorizedUserBinding $authorizedBinding `
+            -ProgramFilesPath $script:programFiles `
+            -ProgramDataPath $script:programData `
+            -AuthorizedUserBinding $script:authorizedBinding `
             -PathProbe (New-CherrugSerialMonitorTestPathProbe)
 
         $roots.AppRoot.CanonicalPath | Should -Be 'D:\Cherrug Apps\串口监控'
@@ -3260,10 +3267,12 @@ Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows
 }
 
 Describe 'CherrugSerialMonitor trusted probe invariants' -Skip:(-not $IsWindows) {
-    $programFiles = 'C:\Program Files'
-    $programData = 'C:\ProgramData'
-    $authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
-    $components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
+    BeforeAll {
+        $script:programFiles = 'C:\Program Files'
+        $script:programData = 'C:\ProgramData'
+        $script:authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
+        $script:components = @('WPF', 'Service', 'Driver', 'AI', 'StartMenuShortcut')
+    }
 
     It 'rejects a handle-final volume root that contains the other ownership roots' {
         $appRoot = 'C:\AliasVolume'
