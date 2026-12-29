@@ -27,6 +27,7 @@ tmp/
 *.pvk
 *.snk
 *.crt
+*.cert
 *.der
 *.db
 *.db-wal

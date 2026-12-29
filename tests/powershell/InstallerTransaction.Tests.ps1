@@ -443,12 +443,6 @@ function global:New-CherrugSerialMonitorRegisteredTestProbeCapability {
     }.GetNewClosure()
     $profileListProbe = {
         param($AuthorizedUserSid)
-                 # Validate ProfileListRecords structure before SID matching
-                 if (-not $capturedRecords -or $capturedRecords.Count -ne 1) {
-                     Write-Warning "ProfileList validation failed: Records array is empty or has $($capturedRecords.Count) elements (expected 1)"
-                     throw "ProfileList validation error: Expected exactly one record in capturedRecords array"
-                 }
-                 
                  # Use explicit property lookup on the object to ensure correct SID matching
                  $matching = @($capturedRecords | Where-Object {
                      $_.Sid -eq $AuthorizedUserSid

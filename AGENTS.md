@@ -6,7 +6,7 @@ This file provides guidance to agents when working with code in this repository.
 
 **Platform**: Windows-only C# .NET 10.0 project with kernel driver component.
 
-**Versioning**: Version stored in `.csproj` files as `<Version>0.1.18</Version>`. Three segments for `<Version>` and `<InformationalVersion>`, but four segments for `<FileVersion>` (e.g., `0.1.18.0`).
+**Versioning**: Version stored in `.csproj` files as `<Version>0.1.19</Version>`. Three segments for `<Version>` and `<InformationalVersion>`, but four segments for `<FileVersion>` (e.g., `0.1.19.0`).
 
 **Detailed rules** (non-obvious, mode-specific) are maintained in `.roo/rules-code/AGENTS.md` and `.roo/rules-debug/AGENTS.md`.
 
