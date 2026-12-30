@@ -6,7 +6,7 @@
 
 [![Download CherrugSerialMonitor-Setup-x64.exe](https://img.shields.io/badge/download-Cherrug.SerialMonitor-Setup-x64.exe-blue?logo=download)](https://github.com/CherrugDeveloper/CherrugSerialMonitor/releases/latest/download/CherrugSerialMonitor-Setup-x64.exe)
 
-MIT | 商业使用 | Windows x64 | Windows Server 2019/2022/2025/2026 x64 | 串口监控 | COM 端口监控 | COM 端口抓包 | 串口嗅探 | 串口通信分析 | CLI | MCP | AI 辅助硬件/软件调试 | Copyright (c) 2026 qingningmneg | MIT 许可声明
+MIT | 商业使用 | Windows x64 | Windows Server 2019/2022/2025 x64 | Windows Server 2019/2022/2025/2026 x64 | 串口监控 | COM 端口监控 | COM 端口抓包 | 串口嗅探 | 串口通信分析 | CLI | MCP | AI 辅助软硬件调试 | AI 辅助硬件/软件调试 | Copyright (c) 2026 qingningmneg | MIT 许可声明
 
 0.1.0 历史基线：physical Windows 11 x64 实机验收
 
@@ -14,9 +14,9 @@ CherrugSerialMonitor (CherrugSerialMonitor 串口监控) 是一款免费且开�
 
 内核级过滤驱动仅复制已完成的读写和控制事件，桌面应用程序不直接打开或占用被监控的 COM 端口；WPF界面、CLI和MCP功能支持手动查看、自动化和AI辅助软硬件调试。
 
-当前版本为 `0.1.21`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。该软件是 `qingningmneg` 原项目 `Cherrug Serial Monitor` 的 fork，由 `CherrugDeveloper` 维护。
+当前版本为 `0.1.22`，发行于 MIT 许可证下。允许个人使用和商业使用（包括营利用途和出售），修改、再分发、授权和出售。分发软件的副本或实质性内容需要保留版权归属 `Copyright (c) 2026 qingningmneg` 以及 MIT 许可声明。该软件是 `qingningmneg` 原项目 `Cherrug Serial Monitor` 的 fork，由 `CherrugDeveloper` 维护。
 
-详见 [0.1.21 版本发布说明](docs/RELEASE_NOTES_0.1.21.zh-CN.md)。
+详见 [0.1.22 版本发布说明](docs/RELEASE_NOTES_0.1.22.zh-CN.md)。
 
 ## 3分钟开始监控
 
@@ -54,7 +54,7 @@ CherrugSerialMonitor (CherrugSerialMonitor 串口监控) 是一款免费且开�
 
 Server Core不安装 WPF 桌面应用程序。只安装驱动、后端服务、AI/命令行界面和文档。安装器会拒绝 x86、ARM64、未知的 Windows Server 版本以及 secure 启动被启用的环境。
 
-详见 [0.1.21 版本发布说明](docs/RELEASE_NOTES_0.1.21.zh-CN.md)。
+详见 [0.1.22 版本发布说明](docs/RELEASE_NOTES_0.1.22.zh-CN.md)。
 
 ## 与传统串口终端/助手的区别
 

@@ -27,15 +27,15 @@ public sealed class AppArchitectureTests
             "不占用串口的串口通信监控工具",
             assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description);
         Assert.Equal(
-            "0.1.21",
+            "0.1.22",
             assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
                 .InformationalVersion);
 
         FileVersionInfo versionInfo = FileVersionInfo.GetVersionInfo(assembly.Location);
         Assert.Equal("Cherrug串口监控", versionInfo.ProductName);
         Assert.Equal("Cherrug串口监控", versionInfo.FileDescription);
-        Assert.Equal("0.1.21.0", versionInfo.FileVersion);
-        Assert.Equal("0.1.21", versionInfo.ProductVersion);
+        Assert.Equal("0.1.22.0", versionInfo.FileVersion);
+        Assert.Equal("0.1.22", versionInfo.ProductVersion);
     }
 
     [Fact]

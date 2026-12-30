@@ -7068,7 +7068,7 @@ function Assert-CherrugMonitorOwnershipCrossObjectSemantics {
         [StringComparer]::OrdinalIgnoreCase)
     $immutableByPath = [Collections.Generic.Dictionary[string, object]]::new(
         [StringComparer]::OrdinalIgnoreCase)
-    $expectedProductMarker = 'CherrugMonitor:' + $ProductVersion
+    $expectedProductMarker = 'CherrugSerialMonitor:' + $ProductVersion
 
     foreach ($ownedObjectInput in $OwnedObjects) {
         $ownedObject = ConvertTo-CherrugMonitorOrderedDictionary `

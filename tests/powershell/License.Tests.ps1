@@ -15,7 +15,7 @@ BeforeAll {
     $script:manualBuilderPath = Join-Path $script:root 'scripts/docs/build_commmonitor_manual.py'
     $script:buildAllPath = Join-Path $script:root 'scripts/Build-All.ps1'
     $script:buildInstallerPath = Join-Path $script:root 'scripts/Build-Installer.ps1'
-    $script:chineseReadmePath = Join-Path $script:root 'README.md'
+    $script:chineseReadmePath = Join-Path $script:root 'README.zh-CN.md'
     $script:englishReadmePath = Join-Path $script:root 'README.en.md'
     $script:installerDisclosurePath = Join-Path $script:root 'installer/TEST_CERTIFICATE_AGREEMENT.zh-CN.txt'
     $script:docsOutput = Join-Path $script:root 'docs'
