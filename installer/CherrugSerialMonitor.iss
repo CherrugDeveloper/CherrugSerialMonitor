@@ -1,5 +1,5 @@
 #define ProductName "Cherrug串口监控"
-#define ProductVersion "0.1.20"
+#define ProductVersion "0.1.21"
 #define ProductAppId "{F5B0783F-74F4-4058-90D1-5A4ACC4254A7}"
 #define PayloadRoot "..\artifacts\phase1"
 

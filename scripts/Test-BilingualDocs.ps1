@@ -43,10 +43,10 @@ $pairs = [ordered]@{
     'docs/RELEASE_NOTES_0.1.17.md' = 'docs/RELEASE_NOTES_0.1.17.en.md'
     'docs/RELEASE_NOTES_0.1.17.it.md' = 'docs/RELEASE_NOTES_0.1.17.en.md'
     'docs/RELEASE_NOTES_0.1.17.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.17.en.md'
-    # Version 0.1.20 release notes
-    'docs/RELEASE_NOTES_0.1.20.md' = 'docs/RELEASE_NOTES_0.1.20.en.md'
-    'docs/RELEASE_NOTES_0.1.20.it.md' = 'docs/RELEASE_NOTES_0.1.20.en.md'
-    'docs/RELEASE_NOTES_0.1.20.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.20.en.md'
+    # Version 0.1.21 release notes
+    'docs/RELEASE_NOTES_0.1.21.md' = 'docs/RELEASE_NOTES_0.1.21.en.md'
+    'docs/RELEASE_NOTES_0.1.21.it.md' = 'docs/RELEASE_NOTES_0.1.21.en.md'
+    'docs/RELEASE_NOTES_0.1.21.zh-CN.md' = 'docs/RELEASE_NOTES_0.1.21.en.md'
 }
 
 # Additional pairs for release notes with Chinese characters in the base file
@@ -63,7 +63,7 @@ $releaseNotesWithChinese = @(
     'docs/RELEASE_NOTES_0.1.15.en.md',
     'docs/RELEASE_NOTES_0.1.16.en.md',
     'docs/RELEASE_NOTES_0.1.17.en.md',
-    'docs/RELEASE_NOTES_0.1.20.en.md'
+    'docs/RELEASE_NOTES_0.1.21.en.md'
 )
 
 $requiredSafetyTerms = @(

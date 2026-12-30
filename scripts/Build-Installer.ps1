@@ -16,9 +16,9 @@ $ErrorActionPreference = 'Stop'
 $requiredInnoVersion = '6.7.3'
 $wingetPackageId = 'JRSoftware.InnoSetup'
 $repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-$productVersion = '0.1.20'
+$productVersion = '0.1.21'
 $releaseNotesPath = Join-Path $repoRoot `
-    "docs\RELEASE_NOTES_$productVersion.md"
+    "docs/RELEASE_NOTES_$productVersion.md"
 $payloadRoot = Join-Path $repoRoot 'artifacts\phase1'
 $outputRoot = Join-Path $repoRoot 'artifacts\installer'
 $innoScript = Join-Path $repoRoot 'installer\CherrugSerialMonitor.iss'
@@ -174,39 +174,39 @@ $requiredPayload = @(
     'README.it.md',
     'README.zh-CN.md',
     'LICENSE',
-    'app\Cherrug.SerialMonitor.exe',
-    'service\CherrugMonitor.Service.exe',
-    'ai\Cherrug.SerialMonitor.AI.exe',
-    'helper\Cherrug.UninstallHelper.exe',
-    'driver\CherrugMonitor.Driver.sys',
-    'driver\CherrugMonitor.Driver.inf',
-    'driver\CherrugMonitor.Driver.cat',
-    'driver\CherrugMonitor.LocalTestDriver.cer',
-    'scripts\Install-CherrugMonitor.ps1',
-    'scripts\Uninstall-CherrugMonitor.ps1',
-    'scripts\Resolve-CherrugInteractiveUserSid.ps1',
-    'docs\LICENSE.txt',
-    'docs\third-party\SOURCE.md',
-    'docs\third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt',
-    'docs\INSTALL.md',
-    'docs\INSTALL.en.md',
-    'docs\USER_GUIDE.md',
-    'docs\USER_GUIDE.en.md',
-    'docs\TROUBLESHOOTING.md',
-    'docs\TROUBLESHOOTING.en.md',
-    'docs\AI_INTEGRATION.md',
-    'docs\AI_INTEGRATION.en.md',
-    'docs\AI_API_REFERENCE.md',
-    'docs\AI_API_REFERENCE.en.md',
-    'docs\BUILD.md',
-    'docs\BUILD.en.md',
-    'docs\SECURITY.md',
-    'docs\SECURITY.en.md',
-    "docs\RELEASE_NOTES_$productVersion.md",
-    "docs\RELEASE_NOTES_$productVersion.en.md",
-    'examples\ai\mcp-config.json',
-    'manual\Cherrug串口监控-完整操作手册.docx',
-    'manual\Cherrug串口监控-完整操作手册.pdf',
+    'app/Cherrug.SerialMonitor.exe',
+    'service/CherrugMonitor.Service.exe',
+    'ai/Cherrug.SerialMonitor.AI.exe',
+    'helper/Cherrug.UninstallHelper.exe',
+    'driver/CherrugMonitor.Driver.sys',
+    'driver/CherrugMonitor.Driver.inf',
+    'driver/CherrugMonitor.Driver.cat',
+    'driver/CherrugMonitor.LocalTestDriver.cer',
+    'scripts/Install-CherrugMonitor.ps1',
+    'scripts/Uninstall-CherrugMonitor.ps1',
+    'scripts/Resolve-CherrugInteractiveUserSid.ps1',
+    'docs/LICENSE.txt',
+    'docs/third-party/SOURCE.md',
+    'docs/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt',
+    'docs/INSTALL.md',
+    'docs/INSTALL.en.md',
+    'docs/USER_GUIDE.md',
+    'docs/USER_GUIDE.en.md',
+    'docs/TROUBLESHOOTING.md',
+    'docs/TROUBLESHOOTING.en.md',
+    'docs/AI_INTEGRATION.md',
+    'docs/AI_INTEGRATION.en.md',
+    'docs/AI_API_REFERENCE.md',
+    'docs/AI_API_REFERENCE.en.md',
+    'docs/BUILD.md',
+    'docs/BUILD.en.md',
+    'docs/SECURITY.md',
+    'docs/SECURITY.en.md',
+    "docs/RELEASE_NOTES_$productVersion.md",
+    "docs/RELEASE_NOTES_$productVersion.en.md",
+    'examples/ai/mcp-config.json',
+    'manual/Cherrug串口监控-完整操作手册.docx',
+    'manual/Cherrug串口监控-完整操作手册.pdf',
     'SHA256SUMS.txt')
 foreach ($relativePath in $requiredPayload) {
     $path = Join-Path $payloadRoot $relativePath
@@ -235,7 +235,7 @@ if (-not (Test-Path -LiteralPath $installerPath -PathType Leaf)) {
 $releaseBundlePath = $null
 if (-not $SkipSigning) {
     $certificatePath = Join-Path $payloadRoot `
-        'driver\CherrugMonitor.LocalTestDriver.cer'
+        'driver/CherrugMonitor.LocalTestDriver.cer'
     $certificate = [Security.Cryptography.X509Certificates.X509Certificate2]::new(
         $certificatePath)
     try {
@@ -274,7 +274,7 @@ if (-not $SkipSigning) {
                 -Create `
                 -InstallerPath $installerPath `
                 -ManualPath (Join-Path $payloadRoot `
-                    'manual\Cherrug串口监控-完整操作手册.pdf') `
+                    'manual/Cherrug串口监控-完整操作手册.pdf') `
                 -ReleaseNotesPath $releaseNotesPath `
                 -InnoCompilerPath $compiler `
                 -ExpectedSignerThumbprint $thumbprint `
@@ -283,7 +283,7 @@ if (-not $SkipSigning) {
                 throw "Test-ReleaseBundle.ps1 failed with exit code $LASTEXITCODE."
             }
             $releaseBundlePath = Join-Path `
-                (Join-Path $repoRoot 'artifacts\release') `
+                (Join-Path $repoRoot 'artifacts/release') `
                 $productVersion
         }
         finally {

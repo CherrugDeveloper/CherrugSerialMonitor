@@ -1,10 +1,10 @@
-# Cherrug Serial Monitor 0.1.20 Release Notes
+# Cherrug Serial Monitor 0.1.21 Release Notes
 
-[简体中文](RELEASE_NOTES_0.1.20.zh-CN.md) | [English](RELEASE_NOTES_0.1.20.en.md)
+[简体中文](RELEASE_NOTES_0.1.21.zh-CN.md) | [English](RELEASE_NOTES_0.1.21.en.md)
 
-[Italiano](RELEASE_NOTES_0.1.20.it.md) | [中文简体](RELEASE_NOTES_0.1.20.md)
+[Italiano](RELEASE_NOTES_0.1.21.it.md) | [中文简体](RELEASE_NOTES_0.1.21.md)
 
-0.1.20 is a maintenance release.
+0.1.21 is a maintenance release.
 
 ## Changes
 
@@ -13,7 +13,7 @@
 - Improved ProfileList validation in test code for better error messages and structure validation.
 
 ### Changed
-- Updated version references from 0.1.18 to 0.1.20 across all project files, build scripts, and documentation.
+- Updated version references from 0.1.18 to 0.1.21 across all project files, build scripts, and documentation.
 
 ## Release Files
 
@@ -28,11 +28,11 @@ SHA256SUMS.txt covers the other five assets. After downloading, verify against t
 
 ## Installation and Security
 
-0.1.20 still uses local test certificates without Microsoft WHQL, Attestation, or production signatures. Release files lack the Microsoft production trust chain and RFC 3161 public timestamps; local test signing is not a substitute for production release signing.
+0.1.21 still uses local test certificates without Microsoft WHQL, Attestation, or production signatures. Release files lack the Microsoft production trust chain and RFC 3161 public timestamps; local test signing is not a substitute for production release signing.
 
 The installer verifies the payload, certificates, and hashes, and may enable `TESTSIGNING` after importing the public certificate. System policy changes and loading port class filters may require a restart. The software does not disable Secure Boot; installation will halt when Secure Boot is enabled or organizational policy prohibits `TESTSIGNING`.
 
-0.1.20 will not perform in-place upgrades of existing modern installations. Do not directly overwrite running services, loaded drivers, or protected installation records.
+0.1.21 will not perform in-place upgrades of existing modern installations. Do not directly overwrite running services, loaded drivers, or protected installation records.
 
 ## Functional Boundaries
 
@@ -42,11 +42,11 @@ The installer verifies the payload, certificates, and hashes, and may enable `TE
 
 ## Verification Evidence Boundaries
 
-0.1.20 continues the historical baseline, adding acceptance of new physical serial devices or Windows Server kernel driver end-to-end acceptance. Critical environments must still follow historical baseline documentation for verification.
+0.1.21 continues the historical baseline, adding acceptance of new physical serial devices or Windows Server kernel driver end-to-end acceptance. Critical environments must still follow historical baseline documentation for verification.
 
 ## Updates and Uninstall
 
-To update from an older version, first stop the monitor, export or back up data you need to retain, and then perform a full uninstall using the old version's uninstaller. Wait for cleanup to finish after restart, then install 0.1.20. Do not perform in-place overwrites of old versions.
+To update from an older version, first stop the monitor, export or back up data you need to retain, and then perform a full uninstall using the old version's uninstaller. Wait for cleanup to finish after restart, then install 0.1.21. Do not perform in-place overwrites of old versions.
 
 A full uninstall permanently deletes the software's sessions, exports, settings, logs, cache, and AI state, as well as software-owned services, drivers, filters, certificates, and program files. First, copy data you must retain outside the software management directory.
 

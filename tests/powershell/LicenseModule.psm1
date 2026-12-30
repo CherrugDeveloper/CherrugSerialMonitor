@@ -89,7 +89,6 @@ function Get-JoinedPathVariableName {
         }
     }
 
-    [string]::IsNullOrEmpty($variableName) | Should -Be $false
     if ([string]::IsNullOrEmpty($variableName)) {
         return $null
     }

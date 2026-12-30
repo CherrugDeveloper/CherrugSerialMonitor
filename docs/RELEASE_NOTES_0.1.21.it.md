@@ -1,10 +1,10 @@
-# Cherrug Monitor Serial 0.1.20 Note di rilascio
+# Cherrug Monitor Serial 0.1.21 Note di rilascio
 
-[简体中文](RELEASE_NOTES_0.1.20.zh-CN.md) | [English](RELEASE_NOTES_0.1.20.en.md)
+[简体中文](RELEASE_NOTES_0.1.21.zh-CN.md) | [English](RELEASE_NOTES_0.1.21.en.md)
 
-[Italiano](RELEASE_NOTES_0.1.20.it.md) | [中文简体](RELEASE_NOTES_0.1.20.md)
+[Italiano](RELEASE_NOTES_0.1.21.it.md) | [中文简体](RELEASE_NOTES_0.1.21.md)
 
-0.1.20 è un rilascio di manutenzione.
+0.1.21 è un rilascio di manutenzione.
 
 ## Modifiche
 
@@ -13,7 +13,7 @@
 - Migliorata la validazione di ProfileList nel codice di test per migliori messaggi di errore e validazione della struttura.
 
 ### Changed
-- Aggiornati i riferimenti di versione da 0.1.18 a 0.1.20 in tutti i file del progetto, script di build e documentazione.
+- Aggiornati i riferimenti di versione da 0.1.18 a 0.1.21 in tutti i file del progetto, script di build e documentazione.
 
 ## File di Rilascio
 
@@ -30,11 +30,11 @@ SHA256SUMS.txt copre gli altri cinque asset. Dopo il download, verificare rispet
 
 ## Installazione e Sicurezza
 
-0.1.20 utilizza ancora certificati di test locali senza Microsoft WHQL, Attestazione o firme di produzione. I file di rilascio mancano della catena di fiducia di produzione Microsoft e dei timestamp pubblici RFC 3161; la firma di test locale non è un sostituto per la firma di rilascio di produzione.
+0.1.21 utilizza ancora certificati di test locali senza Microsoft WHQL, Attestazione o firme di produzione. I file di rilascio mancano della catena di fiducia di produzione Microsoft e dei timestamp pubblici RFC 3161; la firma di test locale non è un sostituto per la firma di rilascio di produzione.
 
 Il programma di installazione verifica il carico utile, i certificati e gli hash, e potrebbe abilitare `TESTSIGNING` dopo l'importazione del certificato pubblico. Le modifiche ai criteri di sistema e il caricamento di filtri di classe porta potrebbero richiedere un riavvio. Il software non disabilita il Secure Boot; l'installazione si interromperà quando il Secure Boot è abilitato o i criteri organizzativi vietano `TESTSIGNING`.
 
-0.1.20 non eseguirà aggiornamenti in-place di installazioni moderne esistenti. Non sovrascrivere direttamente servizi in esecuzione, driver caricati o record di installazione protetti.
+0.1.21 non eseguirà aggiornamenti in-place di installazioni moderne esistenti. Non sovrascrivere direttamente servizi in esecuzione, driver caricati o record di installazione protetti.
 
 ## Limiti Funzionali
 
@@ -44,11 +44,11 @@ Il programma di installazione verifica il carico utile, i certificati e gli hash
 
 ## Limiti dell'Evidenza di Verifica
 
-0.1.20 continua la baseline storica, aggiungendo l'accettazione di nuovi dispositivi seriali fisici o l'accettazione end-to-end del driver del kernel di Windows Server. Gli ambienti critici devono comunque seguire la documentazione della baseline storica per la verifica.
+0.1.21 continua la baseline storica, aggiungendo l'accettazione di nuovi dispositivi seriali fisici o l'accettazione end-to-end del driver del kernel di Windows Server. Gli ambienti critici devono comunque seguire la documentazione della baseline storica per la verifica.
 
 ## Aggiornamenti e Disinstallazione
 
-Per aggiornare da una versione precedente, prima interrompere il monitor, esportare o eseguire il backup dei dati da conservare, quindi eseguire una disinstallazione completa utilizzando il disinstallatore della vecchia versione. Attendere il completamento della pulizia dopo il riavvio, quindi installare 0.1.20. Non eseguire sovrascritture in-place di vecchie versioni.
+Per aggiornare da una versione precedente, prima interrompere il monitor, esportare o eseguire il backup dei dati da conservare, quindi eseguire una disinstallazione completa utilizzando il disinstallatore della vecchia versione. Attendere il completamento della pulizia dopo il riavvio, quindi installare 0.1.21. Non eseguire sovrascritture in-place di vecchie versioni.
 
 Una disinstallazione completa elimina permanentemente sessioni, esportazioni, impostazioni, log, cache e stato AI del software, nonché servizi, driver, filtri, certificati e file di programma di proprietà del software. Prima, copiare i dati da conservare al di fuori della directory di gestione del software.
 

@@ -25,33 +25,33 @@ if ($PSVersionTable.PSVersion.Major -ge 7) {
     $skipPowerShellTests = $SkipTests -or (-not $isWindows)
 }
 
-$repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-$artifactsRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'artifacts'))
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$artifactsRoot = Join-Path $repoRoot 'artifacts'
 $manualSourceRoot = Join-Path $repoRoot 'manual'
-$phaseRoot = [IO.Path]::GetFullPath((Join-Path $artifactsRoot 'phase1'))
-$appOutput = [IO.Path]::GetFullPath((Join-Path $phaseRoot 'app'))
+$phaseRoot = Join-Path $artifactsRoot 'phase1'
+$appOutput = Join-Path $phaseRoot 'app'
 $serviceOutput = Join-Path $phaseRoot 'service'
 $aiOutput = Join-Path $phaseRoot 'ai'
 $helperOutput = Join-Path $phaseRoot 'helper'
 $driverOutput = Join-Path $phaseRoot 'driver'
 $scriptsOutput = Join-Path $phaseRoot 'scripts'
 $docsOutput = Join-Path $phaseRoot 'docs'
-$examplesOutput = Join-Path $phaseRoot 'examples\ai'
+$examplesOutput = Join-Path $phaseRoot 'examples/ai'
 $manualOutput = Join-Path $phaseRoot 'manual'
-$licenseSource = [IO.Path]::GetFullPath((Join-Path $repoRoot 'LICENSE'))
+$licenseSource = Join-Path $repoRoot 'LICENSE'
 $licensePath = $licenseSource
 $rootLicenseOutput = Join-Path $phaseRoot 'LICENSE'
 $licenseTxtPath = Join-Path $docsOutput 'LICENSE.txt'
 $packageLicensePath = Join-Path $phaseRoot 'LICENSE.txt'
 $licenseOutput = $licenseTxtPath
-$thirdPartySourceRecord = [IO.Path]::GetFullPath((Join-Path $repoRoot 'installer\third-party\SOURCE.md'))
-$thirdPartyLicenseSource = [IO.Path]::GetFullPath((Join-Path $repoRoot 'installer\third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'))
+$thirdPartySourceRecord = Join-Path $repoRoot 'installer/third-party/SOURCE.md'
+$thirdPartyLicenseSource = Join-Path $repoRoot 'installer/third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
 $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
-$thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party\SOURCE.md'
+$thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party/SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
-    'third-party\Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.20.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.20.en.md'
+    'third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.21.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.21.en.md'
 
 $publicDocumentNames = @(
     'INSTALL.md',
@@ -107,10 +107,10 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.17.en.md',
     'RELEASE_NOTES_0.1.17.it.md',
     'RELEASE_NOTES_0.1.17.zh-CN.md',
-    'RELEASE_NOTES_0.1.20.md',
-    'RELEASE_NOTES_0.1.20.en.md',
-    'RELEASE_NOTES_0.1.20.it.md',
-    'RELEASE_NOTES_0.1.20.zh-CN.md')
+    'RELEASE_NOTES_0.1.21.md',
+    'RELEASE_NOTES_0.1.21.en.md',
+    'RELEASE_NOTES_0.1.21.it.md',
+    'RELEASE_NOTES_0.1.21.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
@@ -374,8 +374,8 @@ function Assert-CherrugPublishedMetadata {
         [Parameter(Mandatory)][string] $ProductName,
         [Parameter(Mandatory)][string] $FileDescription,
         [Parameter(Mandatory)][string] $CompanyName,
-        [string] $FileVersion = '0.1.20.0',
-        [string] $ProductVersion = '0.1.20'
+        [string] $FileVersion = '0.1.21.0',
+        [string] $ProductVersion = '0.1.21'
     )
 
     $normalizedPath = [IO.Path]::GetFullPath($FilePath)
@@ -684,10 +684,10 @@ foreach ($releaseDocumentName in @(
         'RELEASE_NOTES_0.1.17.en.md',
         'RELEASE_NOTES_0.1.17.it.md',
         'RELEASE_NOTES_0.1.17.zh-CN.md',
-        'RELEASE_NOTES_0.1.20.md',
-        'RELEASE_NOTES_0.1.20.en.md',
-        'RELEASE_NOTES_0.1.20.it.md',
-        'RELEASE_NOTES_0.1.20.zh-CN.md')) {
+        'RELEASE_NOTES_0.1.21.md',
+        'RELEASE_NOTES_0.1.21.en.md',
+        'RELEASE_NOTES_0.1.21.it.md',
+        'RELEASE_NOTES_0.1.21.zh-CN.md')) {
     Convert-CherrugPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }

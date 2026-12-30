@@ -21,7 +21,7 @@ BeforeAll {
     $script:docsOutput = Join-Path $script:root 'docs'
 }
 
-Describe 'MIT license distribution contract' -Skip:(!$IsWindows) {
+Describe 'MIT license distribution contract' {
     It 'provides the standard MIT license and attribution at repository root' {
         $license = Get-RequiredUtf8Content -Path $script:licensePath
         if ($null -eq $license) {
