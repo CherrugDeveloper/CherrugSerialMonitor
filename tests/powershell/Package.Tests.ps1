@@ -16,8 +16,8 @@ Set-StrictMode -Version Latest
 BeforeAll {
     $script:repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
     $script:buildScriptPath = Join-Path $script:repoRoot 'scripts/Build-All.ps1'
-    $script:currentReleaseDocumentName = 'RELEASE_NOTES_0.1.22.md'
-    $script:currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.22.en.md'
+    $script:currentReleaseDocumentName = 'RELEASE_NOTES_0.1.23.md'
+    $script:currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.23.en.md'
     $script:docsOutput = 'docs'
     $script:utf8NoBom = [Text.UTF8Encoding]::new($false, $true)
 

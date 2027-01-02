@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 
 # Scriptblock mock per Get-ItemProperty su registry Windows
 # Restituisce dati fittizi per simulare la lettura del registro
-$Mock_Get-ItemProperty_WindowsRegistry = {
+$Mock_GetItemProperty_WindowsRegistry = {
     param(
         [Parameter(Mandatory)][string] $LiteralPath,
         [string[]] $Name
@@ -120,7 +120,7 @@ function Set-CherrugPlatformMocks {
     Mock `
         -CommandName Get-ItemProperty `
         -ModuleName $ModuleName `
-        -MockWith $Mock_Get-ItemProperty_WindowsRegistry `
+        -MockWith $Mock_GetItemProperty_WindowsRegistry `
         -ParameterFilter {
             $LiteralPath -like 'Registry::*' -and
             $LiteralPath -match '(Windows NT|CurrentControlSet)'
@@ -192,7 +192,7 @@ Export-ModuleMember -Function @(
     'Set-CherrugWindowsPlatformMocks',
     'Clear-CherrugPlatformMocks'
 ) -Variable @(
-    'Mock_Get-ItemProperty_WindowsRegistry',
+    'Mock_GetItemProperty_WindowsRegistry',
     'Mock_Environment_Is64Bit',
     'Mock_Environment_GetFolderPath'
 )

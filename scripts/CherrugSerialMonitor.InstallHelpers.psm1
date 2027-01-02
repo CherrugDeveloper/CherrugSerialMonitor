@@ -11867,12 +11867,10 @@ function Test-CherrugSerialMonitorTerminalCleanupComplete {
     [CmdletBinding()]
     [OutputType([bool])]
     param(
-        [Parameter(Mandatory)][object] $CleanupEnvelope,
-        [Parameter(Mandatory)][byte[]] $Key
+        [Parameter(Mandatory)][object] $Observation
     )
-    Test-CherrugMonitorTerminalCleanupComplete -CleanupEnvelope $CleanupEnvelope -Key $Key
+    Test-CherrugMonitorTerminalCleanupComplete -Observation $Observation
 }
-
 
 function New-CherrugSerialMonitorOwnershipPayload {
     [CmdletBinding()]
@@ -12085,6 +12083,69 @@ function ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope {
     ConvertTo-CherrugMonitorActiveTerminalCleanupEnvelope -PreparedEnvelope $PreparedEnvelope -Manifest $Manifest -Anchor $Anchor -ManifestKey $ManifestKey -ExpectedManifestPath $ExpectedManifestPath -ExpectedAppId $ExpectedAppId -ExpectedInstallId $ExpectedInstallId -UnprotectScript $UnprotectScript
 }
 
+
+function Get-CherrugSerialMonitorCanonicalJsonBytes {
+    [CmdletBinding()]
+    [OutputType([byte[]])]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline)]
+        [AllowNull()]
+        [object] $InputObject
+    )
+    process { Get-CherrugMonitorCanonicalJsonBytes -InputObject $InputObject }
+}
+
+function Get-CherrugSerialMonitorCanonicalStateFileBytes {
+    [CmdletBinding()]
+    [OutputType([byte[]])]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline)]
+        [AllowNull()]
+        [object] $InputObject
+    )
+    process { Get-CherrugMonitorCanonicalStateFileBytes -InputObject $InputObject }
+}
+
+function ConvertFrom-CherrugSerialMonitorStrictJson {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string] $Json,
+        [Parameter(Mandatory)]
+        [AllowNull()]
+        [AllowEmptyCollection()]
+        [object[]] $AllowedRootFields
+    )
+    ConvertFrom-CherrugMonitorStrictJson -Json $Json -AllowedRootFields $AllowedRootFields
+}
+
+function Get-CherrugSerialMonitorOwnershipProbeCapabilityRecord {
+    [CmdletBinding()]
+    param([AllowNull()][object] $Capability)
+    Get-CherrugMonitorOwnershipProbeCapabilityRecord -Capability $Capability
+}
+
+function ConvertTo-CherrugSerialMonitorCanonicalWindowsPath {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory)]
+        [ValidateNotNullOrEmpty()]
+        [string] $Path,
+
+        [Parameter(Mandatory)]
+        [ValidateNotNullOrEmpty()]
+        [string] $Role
+    )
+    ConvertTo-CherrugMonitorCanonicalWindowsPath -Path $Path -Role $Role
+}
+
+function ConvertTo-CherrugSerialMonitorCanonicalProfileUserSid {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param([Parameter(Mandatory)][object] $Sid)
+    ConvertTo-CherrugMonitorCanonicalProfileUserSid -Sid $Sid
+}
+
 Export-ModuleMember -Function @(
     'Add-MultiStringValue',
     'Remove-MultiStringValue',
@@ -12192,5 +12253,11 @@ Export-ModuleMember -Function @(
     'Resolve-CherrugSerialMonitorTerminalCleanupAuthority',
     'Test-CherrugSerialMonitorTerminalPreparationCapability',
     'ConvertTo-CherrugSerialMonitorActiveContinuationEnvelope',
-    'ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope'
+    'ConvertTo-CherrugSerialMonitorActiveTerminalCleanupEnvelope',
+    'Get-CherrugSerialMonitorCanonicalJsonBytes',
+    'Get-CherrugSerialMonitorCanonicalStateFileBytes',
+    'ConvertFrom-CherrugSerialMonitorStrictJson',
+    'Get-CherrugSerialMonitorOwnershipProbeCapabilityRecord',
+    'ConvertTo-CherrugSerialMonitorCanonicalWindowsPath',
+    'ConvertTo-CherrugSerialMonitorCanonicalProfileUserSid'
 )

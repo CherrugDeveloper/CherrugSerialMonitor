@@ -39,7 +39,6 @@ $docsOutput = Join-Path $phaseRoot 'docs'
 $examplesOutput = Join-Path $phaseRoot 'examples/ai'
 $manualOutput = Join-Path $phaseRoot 'manual'
 $licenseSource = Join-Path $repoRoot 'LICENSE'
-$licensePath = $licenseSource
 $rootLicenseOutput = Join-Path $phaseRoot 'LICENSE'
 $licenseTxtPath = Join-Path $docsOutput 'LICENSE.txt'
 $packageLicensePath = Join-Path $phaseRoot 'LICENSE.txt'
@@ -50,8 +49,8 @@ $thirdPartyDocsOutput = Join-Path $docsOutput 'third-party'
 $thirdPartySourceRecordOutput = Join-Path $docsOutput 'third-party/SOURCE.md'
 $thirdPartyLicenseOutput = Join-Path $docsOutput `
     'third-party/Inno-Setup-Chinese-Simplified-Translation.LICENSE.txt'
-$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.22.md'
-$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.22.en.md'
+$currentReleaseDocumentName = 'RELEASE_NOTES_0.1.23.md'
+$currentReleaseEnglishDocumentName = 'RELEASE_NOTES_0.1.23.en.md'
 
 $publicDocumentNames = @(
     'INSTALL.md',
@@ -107,10 +106,10 @@ $publicDocumentNames = @(
     'RELEASE_NOTES_0.1.17.en.md',
     'RELEASE_NOTES_0.1.17.it.md',
     'RELEASE_NOTES_0.1.17.zh-CN.md',
-    'RELEASE_NOTES_0.1.22.md',
-    'RELEASE_NOTES_0.1.22.en.md',
-    'RELEASE_NOTES_0.1.22.it.md',
-    'RELEASE_NOTES_0.1.22.zh-CN.md')
+    'RELEASE_NOTES_0.1.23.md',
+    'RELEASE_NOTES_0.1.23.en.md',
+    'RELEASE_NOTES_0.1.23.it.md',
+    'RELEASE_NOTES_0.1.23.zh-CN.md')
 
 function Invoke-CheckedCommand {
     param(
@@ -374,8 +373,8 @@ function Assert-CherrugPublishedMetadata {
         [Parameter(Mandatory)][string] $ProductName,
         [Parameter(Mandatory)][string] $FileDescription,
         [Parameter(Mandatory)][string] $CompanyName,
-        [string] $FileVersion = '0.1.22.0',
-        [string] $ProductVersion = '0.1.22'
+        [string] $FileVersion = '0.1.23.0',
+        [string] $ProductVersion = '0.1.23'
     )
 
     $normalizedPath = [IO.Path]::GetFullPath($FilePath)
@@ -405,7 +404,7 @@ function Assert-CherrugPublishedMetadata {
 if (-not (Test-Path -LiteralPath $licenseSource -PathType Leaf)) {
     throw "Required project license was not found: $licenseSource"
 }
-$licenseContent = Get-Content -LiteralPath $licensePath -Raw -Encoding UTF8
+$licenseContent = Get-Content -LiteralPath $licenseSource -Raw -Encoding UTF8
 foreach ($requiredLicenseText in @(
         'MIT License',
         'Copyright (c) 2026 qingningmneg',
@@ -637,8 +636,9 @@ if ($TestSignDriver) {
 
 Copy-Item -Path (Join-Path $PSScriptRoot '*.ps1') -Destination $scriptsOutput -Force
 Copy-Item -Path (Join-Path $PSScriptRoot '*.psm1') -Destination $scriptsOutput -Force
-Copy-Item -LiteralPath $licensePath -Destination $licenseTxtPath -Force
-Copy-Item -LiteralPath $licensePath -Destination $packageLicensePath -Force
+Copy-Item -LiteralPath $licenseSource -Destination $licenseTxtPath -Force
+Copy-Item -LiteralPath $licenseSource -Destination $packageLicensePath -Force
+Copy-Item -LiteralPath $licenseSource -Destination $rootLicenseOutput -Force
 [void] [IO.Directory]::CreateDirectory($thirdPartyDocsOutput)
 Copy-Item -LiteralPath $thirdPartySourceRecord `
     -Destination $thirdPartySourceRecordOutput `
@@ -684,10 +684,10 @@ foreach ($releaseDocumentName in @(
         'RELEASE_NOTES_0.1.17.en.md',
         'RELEASE_NOTES_0.1.17.it.md',
         'RELEASE_NOTES_0.1.17.zh-CN.md',
-        'RELEASE_NOTES_0.1.22.md',
-        'RELEASE_NOTES_0.1.22.en.md',
-        'RELEASE_NOTES_0.1.22.it.md',
-        'RELEASE_NOTES_0.1.22.zh-CN.md')) {
+        'RELEASE_NOTES_0.1.23.md',
+        'RELEASE_NOTES_0.1.23.en.md',
+        'RELEASE_NOTES_0.1.23.it.md',
+        'RELEASE_NOTES_0.1.23.zh-CN.md')) {
     Convert-CherrugPackagedRepositoryLicenseLink `
         -Path (Join-Path $docsOutput $releaseDocumentName)
 }
@@ -736,6 +736,7 @@ $requiredPackageOutputs = @(
     (Join-Path $driverOutput 'CherrugMonitor.Driver.inf'),
     $rootLicenseOutput,
     $licenseOutput,
+    $licenseTxtPath,
     $thirdPartySourceRecordOutput,
     $thirdPartyLicenseOutput,
     (Join-Path $phaseRoot 'README.md'),

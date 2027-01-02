@@ -696,22 +696,22 @@ function global:New-CherrugSerialMonitorTestOwnershipRoots {
     $roots.AiStateRoot.AclProfile.AllowedFullControlSids = @(
         'S-1-5-18',
         'S-1-5-32-544',
-        'S-1-5-21-111-222-333-1001')
+        'S-1-5-21-1-2-3-1001')
     return $roots
 }
 
 function global:New-CherrugSerialMonitorTestManifestAuthorizedUser {
     return [pscustomobject]@{
-        Sid = 'S-1-5-21-111-222-333-1001'
+        Sid = 'S-1-5-21-1-2-3-1001'
         ProfileListKeyPath =
-            'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-111-222-333-1001'
+            'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-1-2-3-1001'
         ProfileImagePathRaw = 'C:\Users\测试 用户'
         ProfileImagePathValueKind = 'String'
         ProfileExpansionSource = 'ExpandEnvironmentStringsForUserW'
-        ProfileExpansionSid = 'S-1-5-21-111-222-333-1001'
+        ProfileExpansionSid = 'S-1-5-21-1-2-3-1001'
         ProfileImagePath = 'C:\Users\测试 用户'
         KnownFolderId = '{f1b32785-6fba-4fcf-9d55-7b8e7f157091}'
-        KnownFolderSid = 'S-1-5-21-111-222-333-1001'
+        KnownFolderSid = 'S-1-5-21-1-2-3-1001'
         LocalAppDataPath = 'C:\Users\测试 用户\AppData\Local'
         AiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
     }
@@ -2105,7 +2105,7 @@ function global:New-CherrugSerialMonitorTestDocsDefinition {
 
 function global:New-CherrugSerialMonitorTestAuthorizedUserBinding {
     param(
-        [string] $Sid = 'S-1-5-21-111-222-333-1001',
+        [string] $Sid = 'S-1-5-21-1-2-3-1001',
         [string] $ProfileImagePath = 'C:\Users\测试 用户',
         [scriptblock] $LegacyMarkerProbe = {
             throw 'No TestOnly legacy-marker probe was registered.'
@@ -2165,7 +2165,7 @@ function global:New-CherrugSerialMonitorTestAuthorizedUserArguments {
         }
     )
 
-    $sid = 'S-1-5-21-111-222-333-1001'
+    $sid = 'S-1-5-21-1-2-3-1001'
     $profile = [ordered]@{
         Sid = $sid
         ProfileListKeyPath =
@@ -2368,7 +2368,7 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' -Skip:(-not 
     }
 
     It 'persists exact ProfileList session and Known Folder audit identity fields' {
-        $sid = 'S-1-5-21-111-222-333-1001'
+        $sid = 'S-1-5-21-1-2-3-1001'
         $profile = 'C:\Users\Audited User'
         $profileKey = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$sid"
         $knownFolderId = '{f1b32785-6fba-4fcf-9d55-7b8e7f157091}'
@@ -2415,7 +2415,7 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' -Skip:(-not 
         $clone = $capability.PSObject.Copy()
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
-                    -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
+                    -AuthorizedUserSid 'S-1-5-21-1-2-3-1001' `
                     -OwnershipProbeCapability $clone `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
@@ -2426,7 +2426,7 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' -Skip:(-not 
         $reimported = $capability | ConvertTo-Json | ConvertFrom-Json
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
-                    -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
+                    -AuthorizedUserSid 'S-1-5-21-1-2-3-1001' `
                     -OwnershipProbeCapability $reimported `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
@@ -2440,7 +2440,7 @@ Describe 'CherrugSerialMonitor ownership probe capability boundary' -Skip:(-not 
             -Value { throw 'canonical capability trap executed' }
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
-                    -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
+                    -AuthorizedUserSid 'S-1-5-21-1-2-3-1001' `
                     -OwnershipProbeCapability $capability `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
@@ -2521,7 +2521,7 @@ Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows
         $script:profile = 'C:\Users\测试 用户'
         $script:localAppData = 'C:\Users\测试 用户\AppData\Local'
         $script:aiRoot = 'C:\Users\测试 用户\AppData\Local\CherrugSerialMonitor\AI'
-        $script:authorizedSid = 'S-1-5-21-111-222-333-1001'
+        $script:authorizedSid = 'S-1-5-21-1-2-3-1001'
         $script:authorizedBinding = New-CherrugSerialMonitorTestAuthorizedUserBinding
         $programFiles = $script:programFiles
         $programData = $script:programData
@@ -2572,9 +2572,9 @@ Describe 'CherrugSerialMonitor ownership root resolution' -Skip:(-not $IsWindows
 
     It 'allows a nonexistent protected root to inherit an ordinary parent before creation' {
         $ordinaryParentAcl = [pscustomobject][ordered]@{
-            OwnerSid = 'S-1-5-21-111-222-333-1001'
+            OwnerSid = 'S-1-5-21-1-2-3-1001'
             AreAccessRulesProtected = $false
-            AllowedFullControlSids = @('S-1-5-21-111-222-333-1001')
+            AllowedFullControlSids = @('S-1-5-21-1-2-3-1001')
             DenyRuleCount = 0
             UsersWritable = $true
         }
@@ -3424,7 +3424,7 @@ Describe 'CherrugSerialMonitor trusted probe invariants' -Skip:(-not $IsWindows)
     }
 
     It 'rejects case-confused dictionary fields before ordered conversion can fold them' {
-        $sid = 'S-1-5-21-111-222-333-1001'
+        $sid = 'S-1-5-21-1-2-3-1001'
         $record = [Collections.Generic.Dictionary[string, object]]::new(
             [StringComparer]::Ordinal)
         $record.Add('sid', $sid)
@@ -4032,7 +4032,7 @@ Describe 'CherrugSerialMonitor DataRoot adoption gate' -Skip:(-not $IsWindows) {
 
 Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not $IsWindows) {
     It 'binds ProfileList data for the original SID instead of the elevated administrator' {
-        $originalSid = 'S-1-5-21-111-222-333-1001'
+        $originalSid = 'S-1-5-21-1-2-3-1001'
         $administratorSid = 'S-1-5-21-111-222-333-500'
         $records = @(
             [pscustomobject]@{
@@ -4168,7 +4168,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not 
     It 'rejects a non-string ProfileList Sid evidence value' {
         $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{
-                Sid = [Text.StringBuilder]::new('S-1-5-21-111-222-333-1001')
+                Sid = [Text.StringBuilder]::new('S-1-5-21-1-2-3-1001')
             }
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
@@ -4179,7 +4179,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not 
         $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -ProfileOverrides @{
                 ProfileListKeyPath = [Text.StringBuilder]::new(
-                    'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-111-222-333-1001')
+                    'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-1-2-3-1001')
             }
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
@@ -4221,7 +4221,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not 
     }
 
     It 'preserves raw ExpandString metadata and accepts only token-bound expansion evidence' {
-        $sid = 'S-1-5-21-111-222-333-1001'
+        $sid = 'S-1-5-21-1-2-3-1001'
         $rawPath = '%SystemDrive%\Users\One'
         $expansionProbe = {
             param($requestedSid, $requestedRawPath)
@@ -4381,7 +4381,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not 
         $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -SessionOverrides @{
                 OriginalInteractiveSid =
-                    [Text.StringBuilder]::new('S-1-5-21-111-222-333-1001')
+                    [Text.StringBuilder]::new('S-1-5-21-1-2-3-1001')
             }
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
@@ -4391,7 +4391,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not 
     It 'rejects a non-string Known Folder Sid evidence value' {
         $arguments = New-CherrugSerialMonitorTestAuthorizedUserArguments `
             -KnownFolderOverrides @{
-                Sid = [Text.StringBuilder]::new('S-1-5-21-111-222-333-1001')
+                Sid = [Text.StringBuilder]::new('S-1-5-21-1-2-3-1001')
             }
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUserForTest @arguments } `
@@ -4454,7 +4454,7 @@ Describe 'CherrugSerialMonitor authorized interactive user binding' -Skip:(-not 
     }
 
     It 'rejects UAC-other-admin missing duplicate and untrusted bindings' {
-        $sid = 'S-1-5-21-111-222-333-1001'
+        $sid = 'S-1-5-21-1-2-3-1001'
         $adminSid = 'S-1-5-21-111-222-333-500'
         $record = [pscustomobject]@{
             Sid = $sid
@@ -5564,7 +5564,7 @@ Describe 'CherrugSerialMonitor canonical ownership schema' -Skip:(-not $IsWindow
             Should -Be 'C:\Program Files\Cherrug串口监控'
         $payload.roots.appRoot.aclProfile.allowedFullControlSids[0] |
             Should -Be 'S-1-5-18'
-        $payload.authorizedUser.sid | Should -Be 'S-1-5-21-111-222-333-1001'
+        $payload.authorizedUser.sid | Should -Be 'S-1-5-21-1-2-3-1001'
         $payload.upperFiltersRollback.present | Should -Be $false
         $payload.keyMetadata.manifest.state | Should -Be 'Active'
         $payload.operationState.operationId |
@@ -11641,7 +11641,7 @@ Describe 'CherrugSerialMonitor ownership capability module epochs' -Skip:(-not $
 
         Assert-CherrugSerialMonitorTestThrowsLike `
             -Action { Resolve-CherrugSerialMonitorAuthorizedUser `
-                    -AuthorizedUserSid 'S-1-5-21-111-222-333-1001' `
+                    -AuthorizedUserSid 'S-1-5-21-1-2-3-1001' `
                     -OwnershipProbeCapability $oldCapability `
                     -AiRelativePath 'CherrugSerialMonitor\AI' } `
             -MessagePattern 'registered ownership-probe capability is required'
